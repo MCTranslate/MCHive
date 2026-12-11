@@ -713,3 +713,186 @@ pre.code-block, .file-content { border-color: rgba(183,166,227,.25); background:
   .markdown-body { font-size: 15px; line-height: 1.82; }
   .markdown-body blockquote, .callout { padding: 15px 17px; }
 }
+
+/* ============================================================
+   v7 — 滚动逐层浮现 + 连续曲率圆角 + 莫奈精致化
+   浮现：.rv 隐藏态 → .rv-in 交错浮现 → .rv-done 恢复常态过渡
+   圆角：border-radius 兜底 + corner-shape: squircle 连续曲率
+   ============================================================ */
+:root {
+  --radius-xs: 10px;
+  --radius-sm: 13px;
+  --radius: 19px;
+  --radius-card: 24px;
+  --radius-panel: 28px;
+  --radius-lg: 30px;
+  --wash-lavender: rgba(150,130,205,.20);
+  --wash-sky: rgba(127,168,207,.20);
+  --wash-blush: rgba(207,143,171,.19);
+  --wash-sage: rgba(95,138,109,.16);
+  --card-face: rgba(255,255,255,.72);
+  --card-edge: linear-gradient(140deg, rgba(150,130,205,.5), rgba(127,168,207,.34) 42%, rgba(207,143,171,.42) 78%, rgba(95,138,109,.36));
+  --card-highlight: inset 0 1px 0 rgba(255,255,255,.85);
+  --shadow-card: 0 2px 6px rgba(96,80,150,.06), 0 14px 34px rgba(96,80,150,.10), 0 30px 60px rgba(150,130,205,.08);
+  --shadow-card-hover: 0 4px 10px rgba(96,80,150,.08), 0 22px 44px rgba(96,80,150,.16), 0 40px 80px rgba(207,143,171,.13);
+  --ease-reveal: cubic-bezier(.22,.75,.28,1);
+}
+[data-theme='dark'] {
+  --wash-lavender: rgba(150,130,205,.17);
+  --wash-sky: rgba(127,168,207,.14);
+  --wash-blush: rgba(207,143,171,.13);
+  --wash-sage: rgba(95,138,109,.12);
+  --card-face: rgba(255,255,255,.05);
+  --card-edge: linear-gradient(140deg, rgba(183,166,227,.46), rgba(168,198,228,.28) 42%, rgba(227,174,196,.34) 78%, rgba(159,199,168,.28));
+  --card-highlight: inset 0 1px 0 rgba(255,255,255,.09);
+  --shadow-card: 0 2px 6px rgba(6,4,18,.3), 0 16px 38px rgba(6,4,18,.36), 0 34px 68px rgba(90,70,160,.14);
+  --shadow-card-hover: 0 4px 10px rgba(6,4,18,.34), 0 26px 52px rgba(6,4,18,.44), 0 46px 88px rgba(150,90,140,.16);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='system'] {
+    --wash-lavender: rgba(150,130,205,.17);
+    --wash-sky: rgba(127,168,207,.14);
+    --wash-blush: rgba(207,143,171,.13);
+    --wash-sage: rgba(95,138,109,.12);
+    --card-face: rgba(255,255,255,.05);
+    --card-edge: linear-gradient(140deg, rgba(183,166,227,.46), rgba(168,198,228,.28) 42%, rgba(227,174,196,.34) 78%, rgba(159,199,168,.28));
+    --card-highlight: inset 0 1px 0 rgba(255,255,255,.09);
+    --shadow-card: 0 2px 6px rgba(6,4,18,.3), 0 16px 38px rgba(6,4,18,.36), 0 34px 68px rgba(90,70,160,.14);
+    --shadow-card-hover: 0 4px 10px rgba(6,4,18,.34), 0 26px 52px rgba(6,4,18,.44), 0 46px 88px rgba(150,90,140,.16);
+  }
+}
+
+/* ---------- 莫奈色晕：多层睡莲色雾，固定不随滚动 ---------- */
+body {
+  background:
+    radial-gradient(62rem 36rem at 6% -8%, var(--wash-blush), transparent 62%),
+    radial-gradient(56rem 34rem at 98% 2%, var(--wash-sky), transparent 62%),
+    radial-gradient(50rem 32rem at 82% 62%, var(--wash-lavender), transparent 64%),
+    radial-gradient(48rem 30rem at 12% 96%, var(--wash-sage), transparent 62%),
+    radial-gradient(40rem 26rem at 52% 38%, var(--wash-lavender), transparent 66%),
+    var(--bg-primary);
+  background-attachment: fixed;
+}
+.site-footer {
+  background:
+    radial-gradient(44rem 20rem at 12% 0%, var(--wash-lavender), transparent 66%),
+    radial-gradient(40rem 18rem at 92% 10%, var(--wash-blush), transparent 66%),
+    linear-gradient(180deg, transparent, var(--surface-accent));
+}
+.hero, .plugins-panel, .contribute-panel {
+  background:
+    radial-gradient(36rem 18rem at 10% 0%, var(--wash-blush), transparent 64%),
+    radial-gradient(34rem 18rem at 94% 12%, var(--wash-sky), transparent 64%),
+    radial-gradient(30rem 16rem at 55% 112%, var(--wash-sage), transparent 64%),
+    var(--hero-bg) !important;
+}
+
+/* ---------- 标题与分隔的莫奈笔触 ---------- */
+.hero h1 em, .section-heading h2, .index-header h1, .search-header h1,
+.page-heading h1, .detail-header h1, .guide-header h1 {
+  background: linear-gradient(115deg, var(--text-primary) 30%, var(--accent-strong) 68%, var(--blush) 108%);
+  -webkit-background-clip: text; background-clip: text; color: transparent !important;
+}
+.markdown-body hr, .index-header, .search-header {
+  border-image: linear-gradient(90deg, transparent, var(--accent), var(--sky), var(--blush), transparent) 1;
+}
+.eyebrow::before { background: linear-gradient(90deg, transparent, var(--accent), var(--blush)); }
+
+/* ---------- 卡片：渐变描边 + 内高光 + 薰衣草层叠柔影 ---------- */
+.audience-item, .step-card, .category-card, .latest-row, .plugin-card,
+.resource-row, .result-row, .contribution-card, .related-card,
+.sequence-item, .download-item, .glass-card, .not-found-card,
+.filter-panel, .tools-note, .citation-note {
+  border: 1px solid transparent !important;
+  background:
+    linear-gradient(var(--card-face), var(--card-face)) padding-box,
+    var(--card-edge) border-box !important;
+  box-shadow: var(--card-highlight), var(--shadow-card) !important;
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+}
+a.audience-item:hover, a.step-card:hover, a.category-card:hover, a.latest-row:hover,
+a.plugin-card:hover, a.resource-row:hover, a.result-row:hover,
+a.related-card:hover, a.sequence-item:hover, .contribution-card:hover {
+  box-shadow: var(--card-highlight), var(--shadow-card-hover) !important;
+}
+
+/* ---------- 连续曲率圆角（squircle） ----------
+   border-radius 给所有浏览器兜底；支持 corner-shape 的浏览器
+   得到 iOS 式连续曲率。胶囊与圆形保持全圆，不套 squircle。 */
+.audience-item, .step-card, .category-card, .plugin-card, .contribution-card,
+.related-card, .resource-row, .result-row, .latest-row, .sequence-item,
+.download-item, .glass-card, .not-found-card, .empty-state {
+  border-radius: var(--radius-card) !important;
+}
+.filter-panel, .doc-panel, .plugins-panel, .contribute-panel, .hero,
+.detail-header, .guide-header, .sg-form, .sg-output, .search-dialog,
+.theme-menu, .mobile-nav, .citation-note, .tools-note {
+  border-radius: var(--radius-panel) !important;
+}
+.filter-sheet { border-radius: var(--radius-lg) var(--radius-lg) 0 0 !important; }
+.icon-tile, .plugin-tile, .resource-tile, .result-tile, .guide-tile,
+.sg-tile, .related-tile, .seq-tile, .pager-tile, .empty-state .icon {
+  border-radius: 17px !important;
+}
+.markdown-body blockquote, .callout, .pricing-banner {
+  border-radius: var(--radius-xs) var(--radius) var(--radius) var(--radius-xs);
+}
+.markdown-body table, pre.code-block, .file-content, .sg-script-block,
+.markdown-body img {
+  border-radius: var(--radius);
+}
+.markdown-body :not(pre) > code { border-radius: 7px; }
+.select-control, .index-search, .hero-search, .view-toggle,
+.toc-item, .tab, .theme-menu button, .mobile-nav-item,
+input[type='text'], input[type='search'], textarea, select {
+  border-radius: var(--radius-sm);
+}
+@supports (corner-shape: squircle) {
+  .audience-item, .step-card, .category-card, .plugin-card, .contribution-card,
+  .related-card, .resource-row, .result-row, .latest-row, .sequence-item,
+  .download-item, .glass-card, .not-found-card, .empty-state,
+  .filter-panel, .doc-panel, .plugins-panel, .contribute-panel, .hero,
+  .detail-header, .guide-header, .sg-form, .sg-output, .search-dialog,
+  .theme-menu, .mobile-nav, .citation-note, .tools-note, .filter-sheet,
+  .icon-tile, .plugin-tile, .resource-tile, .result-tile, .guide-tile,
+  .sg-tile, .related-tile, .seq-tile, .pager-tile, .empty-state .icon,
+  .markdown-body blockquote, .callout, .pricing-banner,
+  .markdown-body table, pre.code-block, .file-content, .sg-script-block,
+  .markdown-body img, .select-control, .index-search, .hero-search,
+  .view-toggle, .toc-item, .tab, .theme-menu button, .mobile-nav-item,
+  .btn, .category-chip, .tag, .pricing-badge, .filter-fab,
+  input[type='text'], input[type='search'], textarea, select {
+    corner-shape: squircle;
+  }
+}
+
+/* ---------- 滚动逐层浮现 ---------- */
+html.js-reveal .rv {
+  opacity: 0;
+  transform: translateY(26px) scale(.985);
+  transition:
+    opacity .76s var(--ease-reveal) var(--rv-delay, 0ms),
+    transform .76s var(--ease-reveal) var(--rv-delay, 0ms);
+  will-change: opacity, transform;
+}
+html.js-reveal .rv-in { opacity: 1; transform: none; }
+html.js-reveal .rv-done {
+  will-change: auto;
+  transition:
+    transform .22s var(--ease-standard),
+    box-shadow .3s var(--ease-standard),
+    border-color .22s var(--ease-standard),
+    background-color .22s var(--ease-standard),
+    color .18s var(--ease-standard);
+}
+/* 旧入场动画与浮现叠加会冲突，统一交给浮现机制 */
+.js-reveal .resource-row, .js-reveal .result-row, .js-reveal .reveal-list > * {
+  animation: none !important;
+}
+@media (max-width: 700px) {
+  html.js-reveal .rv { transform: translateY(16px) scale(.992); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js-reveal .rv { opacity: 1; transform: none; transition: none; }
+}

@@ -181,3 +181,5 @@ HuskClaims 的付费才花得值；想要领地玩法本身成为核心系统，
 - 官方领地机制文档：<https://william278.net/docs/huskclaims/claims>
 - 官方信任等级文档：<https://william278.net/docs/huskclaims/trust>
 - 官方仓库（开源代码，官方二进制与支持为付费模式）：<https://github.com/WiIIiam278/HuskClaims>
+
+> MineBBS 说明：2026-12-11 以 `site:minebbs.com HuskClaims` 检索，未找到 HuskClaims 本体的中文介绍帖，故本文只引用官方来源，不编造社区帖链接。

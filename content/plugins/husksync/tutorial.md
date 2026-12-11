@@ -200,3 +200,5 @@ HuskSync 不管经济余额。余额跨服要另配跨服经济方案，
 - 官方命令文档：<https://william278.net/docs/husksync/commands>
 - 官方 Redis 文档：<https://william278.net/docs/husksync/redis>
 - 官方仓库（开源代码，官方二进制与支持为付费模式）：<https://github.com/WiIIiam278/HuskSync>
+
+> MineBBS 说明：2026-12-11 以 `site:minebbs.com HuskSync` 检索，未找到 HuskSync 本体的中文介绍帖，故本文只引用官方来源，不编造社区帖链接。
