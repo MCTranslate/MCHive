@@ -3,6 +3,7 @@ id: skript
 name: Skript
 description: 用接近英语的语法写 .sk 脚本来造自定义玩法、事件、命令和菜单 — 不写 Java 就能改服务器逻辑，适合小服主和想快速迭代的开发者。
 category: 开发前置
+pricing: free
 version: Skript（MC 1.13.2 - 26.2）
 tags: [脚本, 事件, 自定义玩法, 菜单, 命令, 汉化]
 sections:

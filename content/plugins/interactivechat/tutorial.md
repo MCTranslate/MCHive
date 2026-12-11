@@ -3,6 +3,7 @@ id: interactivechat
 name: InteractiveChat
 description: 聊天增强组件库 — 让玩家在聊天里[分享物品]、[展示背包]、@人，配自定义关键词与悬停点击内容；它是别的聊天插件的地基，自己不直接给玩家用。
 category: 开发前置
+pricing: free
 version: 2026.1.2（MC 1.8 - 26.3）
 tags: [聊天, 组件库, 物品分享, 悬停, 前置, API]
 sections:

@@ -3,6 +3,7 @@ id: nova
 name: Nova
 description: 服务端「伪模组」框架 — 不用玩家装客户端模组，就能加自定义物品、方块、机器、线缆网络和 GUI，靠资源包把材质送过去。
 category: 功能插件
+pricing: free
 version: Nova（MC 1.19.3 - 26.3）
 tags: [自定义物品, 机器, 资源包, 模组化, 框架, NPC]
 sections:

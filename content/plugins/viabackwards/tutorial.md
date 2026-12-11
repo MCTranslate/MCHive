@@ -3,6 +3,7 @@ id: viabackwards
 name: ViaBackwards
 description: 跨版本登录的核心组件 — 配合 ViaVersion，让 1.10 到最新版的玩家都能进同一个服。ViaVersion 单独装没有用，这一个是必需品。
 category: 跨版本
+pricing: free
 version: 5.12.0（MC 1.10 - 26.3）
 tags: [跨版本, ViaVersion, 兼容, 老版本, 必备]
 sections:

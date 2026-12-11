@@ -3,6 +3,7 @@ id: tabtps
 name: TabTPS
 description: 把 TPS / MSPT / 内存 / 延迟实时显示在 Tab 列表、Boss 血条或 ActionBar 上 — 让玩家自己就能看出服务器卡没卡，不用再问管理员。
 category: 运维工具
+pricing: free
 version: TabTPS（MC 1.8 - 26.3）
 tags: [TPS, MSPT, 监控, 性能, 排障]
 sections:

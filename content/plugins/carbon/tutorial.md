@@ -3,6 +3,7 @@ id: carbon
 name: Carbon
 description: 频道制聊天系统 — 取代原版全局聊天，把交易/闲聊/管理分成独立频道，支持私聊、Discord 转发、跨服务器同步。⚠️ 当前是 beta 测试版，不建议上生产服。
 category: 聊天美化
+pricing: free
 version: 3.0.0-beta.39（MC 1.19.4 - 26.3 · 测试版）
 tags: [聊天, 频道, 跨服, Discord, MiniMessage]
 sections:

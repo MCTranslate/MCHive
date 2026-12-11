@@ -3,6 +3,7 @@ id: mcmmo
 name: mcMMO
 description: 经典 RPG 技能系统 — 挖矿、剑术、草药、钓鱼等行为独立升级并解锁能力，适合长期生存与轻 RPG 服务器。
 category: 功能插件
+pricing: paid
 version: 2.3.002（MC 1.20.5+，官方标注理想版本 26.2 / 1.21，核对 2026-12-11）
 tags: [RPG, 技能, 等级, 组队, 付费插件]
 sections:
@@ -11,6 +12,8 @@ sections:
     file: tutorial.md
 downloads: []
 ---
+
+> **付费声明**：mcMMO 为**付费插件**，需通过官方渠道购买后才能使用。本站仅提供文档说明，**不提供 jar 下载，也不链接非官方/盗版来源**；购买前请确认价格、授权范围与版本支持。
 
 ## mcMMO 安装教程
 

@@ -3,6 +3,7 @@ id: simpletpa
 name: SimpleTPA
 description: 传送请求 — /tpa 发起传送请求，对方同意后到达，是绝大多数服务器都会装的底层小插件。也是给队友递东西、找人做事的标准动作。
 category: 基础工具
+pricing: free
 version: SimpleTPA（MC 1.21.4 - 26.3）
 tags: [传送, TPA, 基础, 社交, 队友]
 sections:

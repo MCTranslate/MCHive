@@ -3,6 +3,7 @@ id: toolstats
 name: ToolStats
 description: 给工具和装备挂上「传记」— 记录挖了多少方块、杀了多少怪、钓了多少鱼，还能记录这把武器的来历（谁打造、哪搜来的、跟谁换的）。生存服的长期道具很有意义。
 category: 基础工具
+pricing: free
 version: ToolStats（MC 1.15 - 26.2）
 tags: [装备, 数据, 统计, 生存,  Lore]
 sections:

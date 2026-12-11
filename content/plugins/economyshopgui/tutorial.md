@@ -3,14 +3,17 @@ id: economyshopgui
 name: EconomyShopGUI
 description: 免费的 GUI 系统商店插件，支持游戏内编辑商品、分类、多货币与按玩家语言显示，适合生存与空岛等经济服。
 category: 经济交易
+pricing: freemium
 version: 7.4.0（支持至 MC 26.4，2026-12-11 核对）
-tags: [商店, GUI, 经济, Vault, 售卖, 菜单]
+tags: [商店, GUI, 经济, Vault, 售卖, 菜单, 含付费版]
 sections:
   - id: tutorial
     name: 安装教程
     file: tutorial.md
 downloads: []
 ---
+
+> **付费声明**：EconomyShopGUI 为**含付费版的插件**。免费版可正常使用；Premium 版付费，含动态定价、命令商品、NBT 自定义物品、多价格与 GUI 编辑器等功能。本站仅提供文档说明，不提供付费版 jar，也不链接非官方/盗版来源。
 
 ## EconomyShopGUI 安装教程
 

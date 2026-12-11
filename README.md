@@ -51,6 +51,7 @@ content/
    - `id` — 必须等于目录名
    - `name` / `description` — 必填，用于卡片与搜索
    - `category` — 左侧分组；已有「基础工具」；新增分类会自动建分组
+   - `pricing` — **必填，付费必须明示、禁止隐瞒**：`free` 完全免费 / `paid` 付费 / `freemium` 含付费版或付费扩展 / `unknown` 官方来源与价格未核实。非 `free` 时教程正文开头必须写付费声明（付费性质、官方购买渠道、本站不提供 jar）；界面会在卡片、搜索与详情页显示付费徽标/横幅。缺失该字段校验会失败
    - `tags` / `version` — 可选，搜索关键字与版本区间
    - `sections` — 可省略；省略时自动扫描本目录下所有 `.md`（`tutorial.md` 走 markdown 渲染，其余走代码块）
    - `downloads` — 列出可下载文件路径，文件必须放在 `public/downloads/plugins/<id>/` 下

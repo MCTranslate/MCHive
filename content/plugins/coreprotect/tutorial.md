@@ -3,8 +3,9 @@ id: coreprotect
 name: CoreProtect
 description: 回滚与日志神器 — 记录所有方块与容器操作，被熊了能一键查凶手、一键回滚，也能查谁偷了箱子的东西。
 category: 安全管理
+pricing: freemium
 version: 24.1（MC 1.16.5 - 26.2）
-tags: [查询, 回滚, 防熊, 日志, 监控]
+tags: [查询, 回滚, 防熊, 日志, 监控, 含付费版]
 sections:
   - id: tutorial
     name: 安装教程
@@ -18,6 +19,8 @@ sections:
     file: config.md
     description: config.yml 常用项中文注释版（基于 24.1 真实默认值），含 SQLite 换 MySQL 指引
 ---
+
+> **付费声明**：CoreProtect 为**含付费版的插件**。Community Edition 免费；新版/Edge 构建经 Patreon 订阅付费分发（源码公开可自行编译）。本站仅提供文档说明，不提供付费版 jar，也不链接非官方/盗版来源。
 
 ## CoreProtect 安装教程
 

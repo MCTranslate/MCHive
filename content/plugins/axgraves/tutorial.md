@@ -3,6 +3,7 @@ id: axgraves
 name: AxGraves
 description: 死亡掉落墓碑 — 玩家死亡时物品封进一个墓碑方块里而不是散落一地，等于把「尸体被人摸走」变成「要找到并打开墓碑」。
 category: 玩家管理
+pricing: free
 version: AxGraves（MC 1.18 - 26.3）
 tags: [墓碑, 死亡, 掉落, 防盗, PvP]
 sections:

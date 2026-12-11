@@ -3,6 +3,7 @@ id: plugmanx
 name: PlugManX
 description: 运行时插件管理器 — 不重启就能加载/卸载/重载单个插件。开发测试服很顺手，生产服热插拔官方明确不建议，别拿它当常规运维手段。
 category: 运维工具
+pricing: free
 version: 3.2.1（MC 1.21 - 26.3）
 tags: [插件管理, 热重载, 卸载, 运维, 风险]
 sections:

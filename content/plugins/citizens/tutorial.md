@@ -3,14 +3,17 @@ id: citizens
 name: Citizens
 description: 经典 NPC 插件与 API — 创建可换皮肤、对话、巡逻、执行点击命令的 NPC，是商店、任务和大厅引导的常用底座。
 category: 功能插件
+pricing: freemium
 version: 2.0.44（MC 26.1 - 26.3；2026-12-11 核对）
-tags: [NPC, 皮肤, 对话, 点击命令, 巡逻, API, 商店]
+tags: [NPC, 皮肤, 对话, 点击命令, 巡逻, API, 商店, 含付费版]
 sections:
   - id: tutorial
     name: 安装教程
     file: tutorial.md
 downloads: []
 ---
+
+> **付费声明**：Citizens 为**含付费版的插件**。SpigotMC 上为付费资源，但作者在官方 Jenkins 免费发布相同构建，付费本质是支持开发；请只走官方渠道，不要用非官方来源。本站仅提供文档说明，不提供付费版 jar，也不链接非官方/盗版来源。
 
 ## Citizens 安装教程
 
@@ -29,7 +32,7 @@ Citizens 用来在 Bukkit 系服务器里创建真正的服务端 NPC：可以�
 
 ### 2. 版本、平台与获取方式
 
-截至 **2026-12-11** 核对，Citizens 的 SpigotMC 正式发布为 **2.0.44（26.3 BUILD #2）**，页面列出的 Minecraft 版本包括 **26.3、26.2、26.1**。Citizens 在 SpigotMC 上是付费资源，本站只提供使用文档，不提供 jar 下载，也不链接非官方来源。
+截至 **2026-12-11** 核对，Citizens 的 SpigotMC 正式发布为 **2.0.44（26.3 BUILD #2）**，页面列出的 Minecraft 版本包括 **26.3、26.2、26.1**。Citizens 在 SpigotMC 上是付费资源，但作者在官方 Jenkins 免费发布相同构建，付费本质是支持开发。本站只提供使用文档，不提供 jar 下载；获取时请走 SpigotMC 官方页或官方 Jenkins，不要用非官方来源。
 
 官方入口：
 

@@ -3,6 +3,7 @@ id: towny
 name: Towny
 description: 城镇与国家系统 — 玩家建镇、招居民、收税升级、建国外交与战争，是把「保护家园」做成长期玩法的最完整方案。
 category: 领地保护
+pricing: free
 version: 0.101.2.0（MC 1.19 - 26.2）
 tags: [领地, 城镇, 国家, 税收, 战争, 保护, 长期玩法]
 sections:

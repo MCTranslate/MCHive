@@ -3,6 +3,7 @@ id: blueslimecore
 name: BlueSlimeCore
 description: 工具库插件 — 提供跨版本兼容、菜单、物品构建、语言管理等 API，给别的插件当依赖用。自己不给玩家提供任何功能，普通服主不需要装。
 category: 开发前置
+pricing: free
 version: BlueSlimeCore（MC 1.8 - 26.2）
 tags: [库, 前置, API, 跨版本, 菜单, 开发者]
 sections:

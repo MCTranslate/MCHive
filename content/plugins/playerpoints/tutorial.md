@@ -3,6 +3,7 @@ id: playerpoints
 name: PlayerPoints
 description: 独立点券系统 — 和主经济货币分开的钱包，给活动奖励/VIP/贡献用，支持 MySQL 群组服同步，不会污染主经济平衡。
 category: 经济交易
+pricing: free
 version: 3.3.5（MC 1.8 - 26.2）
 tags: [点券, 经济, 货币, 排行, Vault]
 sections:

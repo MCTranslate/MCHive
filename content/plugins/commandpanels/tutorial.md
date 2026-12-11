@@ -3,6 +3,7 @@ id: commandpanels
 name: CommandPanels
 description: 图形化菜单编辑器 — 用 YAML 定义带图标的 GUI 面板，把指令、传送、权限检查包成一个界面，适合商店入口、帮助菜单、传送选择器。
 category: 菜单界面
+pricing: free
 version: CommandPanels（MC 1.8 - 26.3）
 tags: [GUI, 菜单, 面板, 传送, 权限]
 sections:

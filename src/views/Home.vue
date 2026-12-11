@@ -4,7 +4,7 @@ import { useRouter } from 'vue-router'
 import pluginIndex from '../../data/plugins.json'
 import guideIndex from '../../data/guides.json'
 import AppIcon from '../components/AppIcon.vue'
-import { categoryIcon, guideIcon, tileStyle } from '../composables/icons.js'
+import { categoryIcon, guideIcon, tileStyle, pricingLabel } from '../composables/icons.js'
 
 const router = useRouter()
 const search = ref('')
@@ -70,6 +70,7 @@ const featuredPlugins = computed(() => activePluginGroup.value?.items.slice(0, 8
 function pluginBadges(plugin) {
   const sectionIds = new Set((plugin.sections || []).map(section => section.id))
   return [
+    plugin.pricing && plugin.pricing !== 'free' ? pricingLabel(plugin.pricing) : null,
     sectionIds.has('lang') ? 'Lang 汉化' : null,
     sectionIds.has('config') ? 'Config 说明' : null,
     plugin.downloads?.length ? '可下载文件' : null
@@ -208,7 +209,7 @@ function submitSearch() {
                 <b>{{ plugin.name }}</b>
                 <small>{{ plugin.description }}</small>
                 <span v-if="pluginBadges(plugin).length" class="plugin-badges">
-                  <i v-for="badge in pluginBadges(plugin)" :key="badge">{{ badge }}</i>
+                  <i v-for="badge in pluginBadges(plugin)" :key="badge" :class="{ 'badge-pricing': badge.includes('付费') || badge.includes('价格') }">{{ badge }}</i>
                 </span>
               </span>
             </RouterLink>
@@ -456,4 +457,9 @@ function submitSearch() {
   .audience-grid, .steps-grid, .category-grid { grid-template-columns: 1fr; }
   .hero-actions .btn { flex: 1; justify-content: center; }
 }
+</style>
+
+<style scoped>
+.plugin-badges i.badge-pricing{color:#b3261e;font-weight:800}
+.plugin-badges i.badge-pricing::before{background:#b3261e}
 </style>

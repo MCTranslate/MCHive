@@ -3,6 +3,7 @@ id: protocollib
 name: ProtocolLib
 description: 协议层基础设施 — 让其他插件读取和修改底层网络包，是反作弊、GUI 插件、跨版本插件的前置依赖。
 category: 开发前置
+pricing: free
 version: 5.3.0（MC 1.19.4 - 26.x）
 tags: [协议, 前置, 开发, 必备]
 sections:

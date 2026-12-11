@@ -87,3 +87,15 @@ export function tileStyle(category, seed = '') {
     color: `hsl(${hue} 38% 38%)`
   }
 }
+
+// Pricing disclosure: every plugin carries pricing: free | paid | freemium.
+// Paid/freemium must be visible wherever the plugin is recommended.
+export const pricingLabels = {
+  paid: '付费插件',
+  freemium: '含付费版',
+  free: '免费',
+  unknown: '价格未核实'
+}
+export function pricingLabel(pricing) {
+  return pricingLabels[pricing] || ''
+}

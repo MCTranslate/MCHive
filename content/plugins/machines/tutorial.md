@@ -3,6 +3,7 @@ id: machines
 name: Machines
 description: Nova 的官方机器附属 — 挖矿机、粉碎机、发电机、自动农场等自动化装置，把 Nova 的能量系统变成完整的工业链。
 category: 功能插件
+pricing: free
 version: Machines（MC 1.19.3 - 26.3）
 tags: [Nova, 机器, 自动化, 能量, 工业]
 sections:

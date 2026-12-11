@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { searchContent } from './data/content.js'
 import AppIcon from './components/AppIcon.vue'
 import BrandMark from './components/BrandMark.vue'
+import { pricingLabel } from './composables/icons.js'
 
 const themeModes = ['system', 'light', 'dark']
 const theme = ref('system')
@@ -387,7 +388,7 @@ watch(() => route.fullPath, () => {
               @mouseenter="activeSearchIndex = index"
               @click="go(item.to)"
             >
-              <span class="result-type">{{ item.type }}</span>
+              <span class="result-type">{{ item.type }}<em v-if="item.pricing && item.pricing !== 'free'" class="result-pricing">{{ pricingLabel(item.pricing) }}</em></span>
               <span class="result-copy">
                 <strong><template v-for="(part, partIndex) in highlightedParts(item.name)" :key="partIndex"><mark v-if="part.match">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template></strong>
                 <small><template v-for="(part, partIndex) in highlightedParts(item.description)" :key="partIndex"><mark v-if="part.match">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template></small>
@@ -690,4 +691,8 @@ kbd {
   .search-hints > span:first-child { display: none; }
   .result-type { min-width: 46px; }
 }
+</style>
+
+<style scoped>
+.result-pricing{display:block;font-style:normal;background:#b3261e;color:#fff;border-radius:999px;padding:1px 7px;font-size:10.5px;font-weight:800;margin-top:3px;text-align:center}
 </style>

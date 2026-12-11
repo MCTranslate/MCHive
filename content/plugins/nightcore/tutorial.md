@@ -3,6 +3,7 @@ id: nightcore
 name: nightcore
 description: 轻量级库插件 — 给开发者提供通用工具和 API，本身不提供任何玩家可见功能。普通服主不需要装，也装了不会「变强」。
 category: 开发前置
+pricing: free
 version: nightcore（MC 1.19.4 - 26.3）
 tags: [库, API, 轻量, 开发者, 前置]
 sections:

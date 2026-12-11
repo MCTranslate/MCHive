@@ -3,6 +3,7 @@ id: griefprevention
 name: GriefPrevention
 description: 自助领地保护 — 玩家自己用金 shovel 圈地、扣 claim blocks 扩张、互相给信任。2011 年至今的老牌插件，管理成本几乎为零，但只能矩形、没有 GUI。
 category: 领地保护
+pricing: free
 version: 16.18.7（MC 1.17.1 - 1.21）
 tags: [领地, 保护, 防熊, 生存服, claim]
 sections:

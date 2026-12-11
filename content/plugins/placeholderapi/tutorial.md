@@ -3,6 +3,7 @@ id: placeholderapi
 name: PlaceholderAPI
 description: 变量统一接口 — 记分板、Tab 列表、聊天栏里的 %player_name% 这类变量都靠它，几乎所有插件的前置依赖。
 category: 开发前置
+pricing: free
 version: 2.12.3（MC 1.8 - 26.3）
 tags: [变量, 占位符, 记分板, 前置, 美化]
 sections:

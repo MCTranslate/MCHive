@@ -3,6 +3,7 @@ id: fancynpcs
 name: FancyNpcs
 description: 轻量级 NPC 插件 — 用数据包做「假玩家」，可自定义皮肤、姿势、对话和点击命令 unlike重型 NPC 方案。
 category: 菜单界面
+pricing: free
 version: FancyNpcs（MC 1.19.4 - 26.3）
 tags: [NPC, 对话, 皮肤, 装饰, 菜单, 引导]
 sections:

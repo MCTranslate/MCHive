@@ -3,6 +3,8 @@ id: your-plugin-id
 name: 插件展示名
 description: 一句话讲清楚这个插件解决什么问题、适合什么场景
 category: 基础工具
+# pricing 必填（付费必须明示，禁止隐瞒）：free 完全免费 / paid 付费 / freemium 含付费版 / unknown 价格未核实；非 free 时正文开头必须写付费声明
+pricing: free
 version: 插件版本号（MC 支持区间）
 tags: [标签1, 标签2]
 sections:

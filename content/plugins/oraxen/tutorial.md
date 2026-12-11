@@ -3,6 +3,7 @@ id: oraxen
 name: Oraxen
 description: 付费自定义内容插件 — 用 YAML 与资源包创建自定义物品、方块、家具、字形、画作和唱片，支持 Paper 与 Folia。
 category: 美化
+pricing: paid
 version: 1.222.1（MC 1.20.1 - 26.4；2026-12-11 核对）
 tags: [自定义物品, 资源包, 家具, 方块, 字形, Folia, 付费]
 sections:
@@ -11,6 +12,8 @@ sections:
     file: tutorial.md
 downloads: []
 ---
+
+> **付费声明**：Oraxen 为**付费插件**，需通过官方渠道购买后才能使用。本站仅提供文档说明，**不提供 jar 下载，也不链接非官方/盗版来源**；购买前请确认价格、授权范围与版本支持。
 
 ## Oraxen 安装教程
 

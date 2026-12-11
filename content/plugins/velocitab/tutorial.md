@@ -3,6 +3,7 @@ id: velocitab
 name: Velocitab
 description: Velocity 代理端的 TAB 列表插件 — 在代理层统一管理 TAB 列表的排序、格式和分组，不需要后端配合。装在 Velocity 上，不是 Paper 后端。
 category: 聊天美化
+pricing: free
 version: Velocitab（MC 3.2 - 3.3）
 tags: [Velocity, 代理端, TAB, 玩家列表, 排序, 格式化]
 sections:

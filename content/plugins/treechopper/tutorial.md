@@ -3,6 +3,7 @@ id: treechopper
 name: TreeChopper
 description: 连锁采集 — 打一下树干倒整棵树、打一块矿整条矿脉都出来。效率极高，但它直接削掉了探索和采矿的仪式感，适合已有独立矿物倍增机制的服。
 category: 建筑工具
+pricing: free
 version: TreeChopper（MC 1.21 - 1.21.10）
 tags: [砍树, 连锁, 采矿, 效率, 玩法取舍]
 sections:
@@ -169,6 +170,10 @@ downloads: []
 - **没有矿物倍增系统却想装** —— 先做调控
 - **硬核生存服** —— 定义冲突
 - **同时想用 Timber / VeinMiner** —— 选一个
+
+## 和同类插件怎么选
+
+本站收录了三个连锁采集插件，选一个即可，不要叠装：[Timber](#/plugin/timber) 只砍树、跟进新版本，是大多数服的主推；**TreeChopper（本页）砍树加连锁挖矿**，适合已有矿物产出调控的服；[TreeFella](#/plugin/treefella) 同样砍树加挖矿、Shift 触发零配置，但已停更、仅支持 1.20.x，只适合 1.20 小服。
 
 ## 下一步
 

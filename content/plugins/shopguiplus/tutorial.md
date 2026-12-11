@@ -3,6 +3,7 @@ id: shopguiplus
 name: ShopGUI+
 description: 付费的 GUI 系统商店插件，可售卖物品、附魔、权限与命令，适合需要成熟分类商店与价格修饰的经济服。
 category: 经济交易
+pricing: paid
 version: 1.114.0（MC 1.8 - 26.3，2026-12-11 核对）
 tags: [商店, GUI, 付费插件, Vault, 经济, 菜单]
 sections:
@@ -11,6 +12,8 @@ sections:
     file: tutorial.md
 downloads: []
 ---
+
+> **付费声明**：ShopGUI+ 为**付费插件**，需通过官方渠道购买后才能使用。本站仅提供文档说明，**不提供 jar 下载，也不链接非官方/盗版来源**；购买前请确认价格、授权范围与版本支持。
 
 ## ShopGUI+ 安装教程
 

@@ -3,6 +3,7 @@ id: userprefix
 name: UserPrefix
 description: 轻量级玩家前缀系统 — 权限驱动、实时同步、自动 Tab 排序、自带可翻页选择 GUI，适合只想改个昵称前缀的服。
 category: 玩家管理
+pricing: free
 version: 3.4.1（MC 1.8 - 1.21.8）
 tags: [前缀, 昵称, 称号, 权限, 轻量, Tab]
 sections:

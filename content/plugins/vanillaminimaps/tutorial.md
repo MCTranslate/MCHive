@@ -3,6 +3,7 @@ id: vanillaminimaps
 name: VanillaMinimaps
 description: 不用客户端mod 的小地图 — 用原版着色器渲染，服务端下发，Java版专有。配资源包工作。
 category: 地图工具
+pricing: free
 version: VanillaMinimaps（MC 1.20.4 - 1.21.x）
 tags: [地图, 小地图, 原版, 渲染, Java, 资源包]
 sections:

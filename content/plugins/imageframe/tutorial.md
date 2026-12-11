@@ -3,6 +3,7 @@ id: imageframe
 name: ImageFrame
 description: 图片展框 — 用物品展示框加地图拼出画框，把图片挂到墙上、放进建筑里做装饰，服务器内置生成无需外部图床。
 category: 建筑工具
+pricing: free
 version: ImageFrame（MC 1.16 - 26.3）
 tags: [图片, 装饰, 建筑, 画框, 展示]
 sections:

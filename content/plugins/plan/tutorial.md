@@ -3,6 +3,7 @@ id: plan
 name: Plan
 description: 玩家数据分析面板 — 装上就有一个网页后台，看谁在线、玩多久、什么时候流失、TPS 和内存曲线，比看日志真实得多。
 category: 运维工具
+pricing: free
 version: 5.8+build.3638（MC 1.12.2 - 26.3）
 tags: [数据, 分析, 网页, 运维, 留存]
 sections:

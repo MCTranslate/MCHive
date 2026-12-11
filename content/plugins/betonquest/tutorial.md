@@ -3,6 +3,7 @@ id: betonquest
 name: BetonQuest
 description: 剧情任务系统 — 用 YAML 写任务链、对话、条件和奖励，是长线服务器的「主线剧情」引擎，支持中文对话与变量条件。
 category: 任务系统
+pricing: free
 version: 3.2.0（MC 1.18.2 - 26.3）
 tags: [任务, 剧情, 对话, RPG, 变量]
 sections:

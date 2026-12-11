@@ -3,6 +3,7 @@ id: invsee-plus-plus
 name: InvSee++
 description: 查看和编辑玩家的背包、末影箱、装备栏 — 关键是支持离线玩家，甚至能查从来没登录过的人，附赠 give/clear 子插件。
 category: 玩家管理
+pricing: free
 version: InvSee++（MC 1.8 - 26.3）
 tags: [查背包, 离线玩家, 末影箱, 管理, 经济]
 sections:

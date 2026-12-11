@@ -3,14 +3,17 @@ id: playertitle
 name: PlayerTitle
 description: 称号系统 — 商店购买、仓库切换、限时称号卡、称号 BUFF 与粒子特效，聊天/Tab/头顶三处独立开关。
 category: 玩家管理
+pricing: freemium
 version: 5.4.0（MC 1.7.2 - 26.3）
-tags: [称号, 商店, 仓库, 称号卡, BUFF, 粒子]
+tags: [称号, 商店, 仓库, 称号卡, BUFF, 粒子, 含付费版]
 sections:
   - id: tutorial
     name: 安装教程
     file: tutorial.md
 downloads: []
 ---
+
+> **付费声明**：PlayerTitle 为**含付费版的插件**。免费版有称号数量上限（100 个）；付费版为无限称号与优先支持，经官方渠道购买、单服授权。本站仅提供文档说明，不提供付费版 jar，也不链接非官方/盗版来源。
 
 ## PlayerTitle 安装教程
 

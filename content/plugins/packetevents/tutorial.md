@@ -3,6 +3,7 @@ id: packetevents
 name: PacketEvents
 description: 数据包协议库 — 拦读改写原始网络数据包，这是 Bukkit API 做不到的事。Vulcan / GrimAC 等反作弊的硬前置，自己不给玩家提供任何功能。
 category: 开发前置
+pricing: free
 version: 2.14.0+spigot（MC 1.8 - 26.3）
 tags: [前置, 协议, 数据包, API, 反作弊依赖]
 sections:

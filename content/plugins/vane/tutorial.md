@@ -3,6 +3,7 @@ id: vane
 name: Vane
 description: 原版沉浸向增强插件合集 — 背包、附魔、区域、传送门、剪刀锄等一堆「原版就该有」的小改进。模块化，自带中文。
 category: 基础工具
+pricing: free
 version: Vane（MC 1.18 - 26.3）
 tags: [原版增强, 模块化, 生存, 沉浸, 中文, 附魔]
 sections:

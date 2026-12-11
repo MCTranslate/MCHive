@@ -3,14 +3,17 @@ id: auctionhouseplugin
 name: AuctionHousePlugin
 description: 玩家间拍卖行 — 上架挂价、竞价、成交，玩家自己定价，服务器不必再当中间商。⚠️ 要求 MC 1.21 起，老服直接装不上。
 category: 经济交易
+pricing: unknown
 version: AuctionHousePlugin（MC 1.21 - 26.2）
-tags: [拍卖, 经济, 交易, 玩家市场, 商店]
+tags: [拍卖, 经济, 交易, 玩家市场, 商店, 价格未核实]
 sections:
   - id: tutorial
     name: 安装教程
     file: tutorial.md
 downloads: []
 ---
+
+> **价格未核实声明**：本站尚未核实到 AuctionHousePlugin 的官方发布渠道，其免费/付费属性**未经确认**。下载前请先认准官方来源并确认是否收费，不要从非官方渠道获取 jar。
 
 ## ⚠️ 第一件事：MC 1.21 版本门槛
 

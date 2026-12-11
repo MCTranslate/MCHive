@@ -3,6 +3,7 @@ id: gsit
 name: GSit
 description: 坐下 / 躺下姿态系统 — 让玩家坐在台阶、方块、椅子上，或躺在地上睡觉，同样支持躺姿模型和自定义姿势。自带简繁中文。
 category: 玩家管理
+pricing: free
 version: GSit（MC 1.13 - 26.3）
 tags: [坐下, 躺下, 姿态, 装饰, 角色扮演]
 sections:

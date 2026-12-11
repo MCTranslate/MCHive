@@ -3,6 +3,7 @@ id: authmerereloaded
 name: AuthMeReReloaded
 description: 登录认证 — 离线模式下强制玩家登录，防止别人用同名进服刷掉你的存档。AuthMe Reloaded 的 fork，需要单独下载。
 category: 安全管理
+pricing: free
 version: 5.7.0-FORK（MC 1.8 - 1.21.3）
 tags: [登录, 认证, 离线模式, 防盗号, AuthMe, fork]
 sections:

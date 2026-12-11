@@ -3,6 +3,7 @@ id: sleepfixer
 name: SleepFixer
 description: 允许单人直接睡过夜 — 不用凑够人数百分比就能跳过夜晚，同时把「必须有人在线才天亮」这条防夜袭机制也一起拆了。
 category: 玩家管理
+pricing: free
 version: SleepFixer（MC 1.8 - 1.21.4）
 tags: [睡觉, 跳过夜晚, 单人, PvP, 夜袭]
 sections:

@@ -3,6 +3,7 @@ id: minimotd
 name: MiniMOTD
 description: 服务器列表 MOTD 定制 — MiniMessage 写 RGB 渐变、随机 MOTD、图标配文案、可伪造玩家数，Paper/Folia 专用也有代理端版本。
 category: 基础工具
+pricing: free
 version: 2.2.5（MC 1.21.8 - 26.3）
 tags: [MOTD, 服务器列表, 迷你消息, RGB, 渐变, 图标]
 sections:

@@ -3,6 +3,7 @@ id: deluxemenus
 name: DeluxeMenus
 description: YAML 驱动的箱子 GUI 菜单 — 用配置做主菜单、商店入口、传送面板和权限按钮，并深度联动 PlaceholderAPI。
 category: 菜单界面
+pricing: free
 version: 1.14.1-Release（MC 1.16.5 - 26.3；2026-12-11 核对）
 tags: [GUI, 菜单, YAML, PlaceholderAPI, 商店, 传送, 按钮]
 sections:

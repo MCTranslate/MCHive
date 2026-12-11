@@ -3,6 +3,7 @@ id: multiverse-netherportals
 name: Multiverse-NetherPortals
 description: Multiverse-Core 附属 — 让自建世界里的下界/末地传送门能正确找到对应世界，解决传送门把人丢进虚空或原地不动的问题。
 category: 世界管理
+pricing: free
 version: Multiverse-NetherPortals（MC 1.13 - 26.2）
 tags: [Multiverse, 传送门, 下界, 末地, 多世界]
 sections:

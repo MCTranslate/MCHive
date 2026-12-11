@@ -3,6 +3,7 @@ id: backuper
 name: Backuper
 description: 自动备份 — 把世界、配置和数据库定时传到 FTP 或 Google Drive，服务器炸了还能重建。⚠️ 备份策略配错会直接把硬盘撑爆，配置前先算空间。
 category: 运维工具
+pricing: free
 version: Backuper（MC 1.13 - 26.3）
 tags: [备份, 运维, FTP, Google Drive, 远程, 容灾]
 sections:

@@ -101,6 +101,7 @@ function buildPluginEntry(pluginId) {
     description: frontmatter.description || '',
     category: frontmatter.category || '',
     version: frontmatter.version || '',
+    pricing: frontmatter.pricing || '',
     tags: Array.isArray(frontmatter.tags) ? frontmatter.tags : [],
     sections,
     downloads: Array.isArray(frontmatter.downloads) ? frontmatter.downloads : []

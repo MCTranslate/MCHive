@@ -3,6 +3,7 @@ id: vanillahammers
 name: Vanilla-Hammers
 description: 给 Nova 框架补充「锤」类工具 — 采矿锤、锤类升级链，是 Nova 自定义物品体系里用来替代效率工具的手感向选择，玩家端零门槛（只吃资源包）。
 category: 功能插件
+pricing: free
 version: Vanilla-Hammers（MC 1.19.4 - 26.3）
 tags: [Nova, 附属, 锤, 采矿, 自定义物品]
 sections:

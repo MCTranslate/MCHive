@@ -3,6 +3,7 @@ id: essentialsx
 name: EssentialsX
 description: 全能基础功能 — 家、传送、经济、飞行、昵称、邮件、天气与时间控制，生存服必装的瑞士军刀。
 category: 功能插件
+pricing: free
 version: 2.22.0（MC 1.8.8 - 26.1.2）
 tags: [经济, 传送, 家, 基础, 必备]
 sections:

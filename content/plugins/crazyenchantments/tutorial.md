@@ -3,6 +3,7 @@ id: crazyenchantments
 name: CrazyEnchantments
 description: 给装备附加 80+ 种自定义附魔 — 让附魔系统从原版的 5 种扩展成一整套可配置玩法，支持附魔等级上限与稀有度调优。
 category: 功能插件
+pricing: free
 version: CrazyEnchantments（MC 1.20 - 26.2）
 tags: [附魔, 装备, 玩法, 刷宝, 生存]
 sections:

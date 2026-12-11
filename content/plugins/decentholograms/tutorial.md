@@ -3,6 +3,7 @@ id: decentholograms
 name: DecentHolograms
 description: 轻量全息文字 — 不用装额外依赖就能在空中悬浮显示文字与物品图标，建筑服和商店装饰必备。
 category: 美化
+pricing: free
 version: 2.8.11（MC 1.8 - 26.x）
 tags: [全息, 装饰, 美化]
 sections:

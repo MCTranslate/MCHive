@@ -3,6 +3,7 @@ id: cleanping
 name: CleanPing
 description: 更好看的 /ping 延迟显示 — 统一单位、按延迟高低上色、可查别人的延迟和两人延迟差。⚠️ 纯显示美化，不加速网络。
 category: 基础工具
+pricing: free
 version: CleanPing（MC 1.8 - 3.4）
 tags: [延迟, ping, 显示, 美化, 基础]
 sections:

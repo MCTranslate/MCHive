@@ -3,6 +3,7 @@ id: papertweaks
 name: PaperTweaks
 description: VanillaTweaks 数据包集的插件化替代 — 用插件实现那批「原版就该有」的小改进，性能比数据包好，不占数据包槽位。
 category: 性能优化
+pricing: free
 version: PaperTweaks（MC 1.20 - 1.21.4）
 tags: [性能优化, VanillaTweaks, 玩法改进, Paper, 数据包]
 sections:

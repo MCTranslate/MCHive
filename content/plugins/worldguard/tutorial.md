@@ -3,6 +3,7 @@ id: worldguard
 name: WorldGuard
 description: 区域保护 — 给主城、资源区、玩家领地划定不可建造/不可破坏的安全区，防熊与领地管理的核心插件。
 category: 安全管理
+pricing: free
 version: 7.0.19（MC 26.2 - 26.3）
 tags: [保护, 区域, 领地, 防熊, 编辑]
 sections:

@@ -3,6 +3,7 @@ id: plasmo-voice
 name: Plasmo Voice
 description: 带距离衰减与立体声定位的近距离语音聊天，服务端插件配合玩家客户端模组，支持 Paper、Folia、Fabric 与 NeoForge。
 category: 社区互动
+pricing: free
 version: 2.1.17 稳定版 / 2.2.0-beta.3（2026-12-11 核对）
 tags: [语音, 社交, UDP, 客户端模组, Paper, Folia]
 sections:

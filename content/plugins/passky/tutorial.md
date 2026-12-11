@@ -3,6 +3,7 @@ id: passky
 name: Passky
 description: 登录认证插件 — 离线模式下强制玩家登录，防止别人用同名进服刷掉存档，定位是 AuthMe 的替代品。两者只能选一个，不能叠加。
 category: 安全管理
+pricing: free
 version: Passky（MC 1.8 - 26.2）
 tags: [登录, 认证, 离线模式, 防盗号, AuthMe, 替代品]
 sections:

@@ -3,6 +3,7 @@ id: lifestealz
 name: LifestealZ
 description: 吸血 — 近战命中回血，用血量换输出，把生存的容错拉长。⚠️ 会明显改变 PvP 平衡，共 15 个语言文件含简体中文。
 category: 玩家管理
+pricing: free
 version: LifestealZ（MC 1.19 - 26.1.2）
 tags: [吸血, PVP, 生存, 回血, 战斗]
 sections:

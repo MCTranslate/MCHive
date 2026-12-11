@@ -3,6 +3,7 @@ id: vaultunlocked
 name: VaultUnlocked
 description: Vault 的现代 fork — drop-in 替换，带 Folia 支持和增强 API。解决原版 Vault 长期无人维护、各插件不跟进的问题。
 category: 权限管理
+pricing: free
 version: VaultUnlocked（MC 1.8 - 26.2）
 tags: [Vault, fork, 经济, 权限, 桥接, API, Folia]
 sections:

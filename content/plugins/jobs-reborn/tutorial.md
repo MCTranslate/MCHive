@@ -3,6 +3,7 @@ id: jobs-reborn
 name: Jobs Reborn
 description: 职业经济系统 — 玩家加入矿工、农夫、猎人等职业后，日常行为可获得金钱、职业经验和点数，适合需要稳定赚钱渠道的生存服。
 category: 经济交易
+pricing: free
 version: 5.2.6.7（SpigotMC 标注测试至 MC 26.2，核对 2026-12-11）
 tags: [职业, 经济, 赚钱, Vault, 生存服]
 sections:

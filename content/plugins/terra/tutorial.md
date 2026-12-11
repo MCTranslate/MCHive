@@ -3,6 +3,7 @@ id: terra
 name: Terra
 description: 数据驱动的世界生成平台，用配置包定义地形、生物群系、结构与矿石，适合想做定制地貌的 Paper 系服务器。
 category: 世界管理
+pricing: free
 version: 6.6.6-BETA（Paper/Folia/Purpur，MC 1.21.8，2026-12-11 核对）
 tags: [世界生成, 地形, 生物群系, 配置包, Paper, Folia]
 sections:

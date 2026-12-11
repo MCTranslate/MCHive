@@ -3,6 +3,7 @@ id: worldeditsui
 name: WorldEditSUI
 description: 用粒子把 WorldEdit 的选区框画出来 — 服务端实现，玩家不用装 WorldEditCUI 客户端模组，还能预览剪贴板和 WorldGuard 区域。
 category: 建筑工具
+pricing: free
 version: WorldEditSUI（MC 1.9 - 26.3）
 tags: [WorldEdit, 选区可视化, 粒子, 建筑, FAWE]
 sections:

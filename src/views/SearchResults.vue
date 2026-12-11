@@ -3,7 +3,7 @@ import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { searchContent } from '../data/content.js'
 import AppIcon from '../components/AppIcon.vue'
-import { categoryIcon, guideIcon, tileStyle } from '../composables/icons.js'
+import { categoryIcon, guideIcon, tileStyle, pricingLabel } from '../composables/icons.js'
 
 const route = useRoute()
 const query = computed(() => String(route.query.q || '').trim())
@@ -80,7 +80,7 @@ function typeCount(type) {
           <AppIcon :name="itemIcon(item)" :size="22" />
         </span>
         <span class="result-copy">
-          <span class="result-type"><AppIcon :name="typeIcon(item.type)" :size="11" />{{ item.type }}<template v-if="item.category"> · {{ item.category }}</template></span>
+          <span class="result-type"><AppIcon :name="typeIcon(item.type)" :size="11" />{{ item.type }}<template v-if="item.category"> · {{ item.category }}</template><em v-if="item.pricing && item.pricing !== 'free'" class="result-pricing">{{ pricingLabel(item.pricing) }}</em></span>
           <b>{{ item.name }}</b>
           <small>{{ item.description }}</small>
         </span>
@@ -164,4 +164,8 @@ function typeCount(type) {
   .result-tile { width: 46px; height: 46px; border-radius: 14px; }
   .result-arrow { display: none; }
 }
+</style>
+
+<style scoped>
+.result-pricing{font-style:normal;background:#b3261e;color:#fff;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:800;letter-spacing:0}
 </style>

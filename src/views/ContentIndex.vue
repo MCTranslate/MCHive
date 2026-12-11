@@ -4,7 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import pluginIndex from '../../data/plugins.json'
 import guideIndex from '../../data/guides.json'
 import AppIcon from '../components/AppIcon.vue'
-import { categoryIcon, guideIcon, tileStyle } from '../composables/icons.js'
+import { categoryIcon, guideIcon, tileStyle, pricingLabel } from '../composables/icons.js'
 
 const props = defineProps({ kind: { type: String, required: true } })
 const route = useRoute()
@@ -12,6 +12,7 @@ const router = useRouter()
 const query = ref(String(route.query.q || ''))
 const activeCategory = ref(String(route.query.category || 'all'))
 const material = ref(String(route.query.material || 'all'))
+const pricing = ref(String(route.query.pricing || 'all'))
 const sortMode = ref(String(route.query.sort || 'recommended'))
 const viewMode = ref(route.query.view === 'grid' ? 'grid' : 'list')
 const visibleCount = ref(24)
@@ -41,6 +42,7 @@ function materialScore(item) {
 function materialBadges(item) {
   const sectionIds = new Set((item.sections || []).map(section => section.id))
   return [
+    item.pricing && item.pricing !== 'free' ? pricingLabel(item.pricing) : null,
     sectionIds.has('lang') ? 'Lang 汉化' : null,
     sectionIds.has('config') ? 'Config 说明' : null,
     item.downloads?.length ? '可下载文件' : null
@@ -113,6 +115,7 @@ const filteredItems = computed(() => {
       if (material.value === 'config' && !sectionIds.has('config')) return false
       if (material.value === 'downloads' && !item.downloads?.length) return false
     }
+    if (props.kind === 'plugins' && pricing.value !== 'all' && item.pricing !== pricing.value) return false
     if (!tokens.length) return true
     const haystack = item.searchable.toLocaleLowerCase()
     return tokens.every(token => haystack.includes(token))
@@ -135,21 +138,23 @@ function clearFilters() {
   query.value = ''
   activeCategory.value = 'all'
   material.value = 'all'
+  pricing.value = 'all'
   sortMode.value = 'recommended'
 }
 
-watch([query, activeCategory, material, sortMode], () => {
+watch([query, activeCategory, material, pricing, sortMode], () => {
   visibleCount.value = PAGE_SIZE
 })
 
 watch(
-  [query, activeCategory, material, sortMode, viewMode],
+  [query, activeCategory, material, pricing, sortMode, viewMode],
   () => {
     if (props.kind !== 'plugins') return
     const nextQuery = {}
     if (query.value.trim()) nextQuery.q = query.value.trim()
     if (activeCategory.value !== 'all') nextQuery.category = activeCategory.value
     if (material.value !== 'all') nextQuery.material = material.value
+    if (pricing.value !== 'all') nextQuery.pricing = pricing.value
     if (sortMode.value !== 'recommended') nextQuery.sort = sortMode.value
     if (viewMode.value !== 'list') nextQuery.view = viewMode.value
     if (JSON.stringify(nextQuery) !== JSON.stringify(route.query)) {
@@ -164,6 +169,7 @@ function applyRouteQuery(next) {
   const category = String(next.category || 'all')
   activeCategory.value = pluginCategories.value.includes(category) ? category : 'all'
   material.value = ['all', 'lang', 'config', 'downloads'].includes(next.material) ? next.material : 'all'
+  pricing.value = ['all', 'free', 'paid', 'freemium', 'unknown'].includes(next.pricing) ? next.pricing : 'all'
   sortMode.value = ['recommended', 'name', 'category'].includes(next.sort) ? next.sort : 'recommended'
   viewMode.value = next.view === 'grid' ? 'grid' : 'list'
 }
@@ -183,6 +189,7 @@ watch(
       query.value = ''
       activeCategory.value = 'all'
       material.value = 'all'
+      pricing.value = 'all'
       sortMode.value = 'recommended'
       viewMode.value = 'list'
     }
@@ -198,6 +205,7 @@ function itemTileIcon(item) {
 }
 
 function badgeIcon(badge) {
+  if (badge.includes('付费') || badge.includes('价格')) return 'alert'
   if (badge.startsWith('Lang')) return 'languages'
   if (badge.startsWith('Config')) return 'settings'
   return 'download'
@@ -275,6 +283,17 @@ const categoryCounts = computed(() => {
               <option value="downloads">有可下载文件</option>
             </select>
           </label>
+          <label v-if="kind === 'plugins'" class="select-control">
+            <AppIcon name="alert" :size="14" />
+            <span>价格</span>
+            <select v-model="pricing" aria-label="按付费属性筛选">
+              <option value="all">全部价格</option>
+              <option value="free">免费</option>
+              <option value="paid">付费插件</option>
+              <option value="freemium">含付费版</option>
+              <option value="unknown">价格未核实</option>
+            </select>
+          </label>
           <label v-if="!isTools" class="select-control">
             <AppIcon name="list" :size="14" />
             <span>排序</span>
@@ -325,7 +344,7 @@ const categoryCounts = computed(() => {
           <small>{{ item.description }}</small>
           <span class="resource-meta">{{ item.meta }}</span>
           <span v-if="item.badges?.length" class="resource-badges">
-            <i v-for="badge in item.badges" :key="badge"><AppIcon :name="badgeIcon(badge)" :size="11" />{{ badge }}</i>
+            <i v-for="badge in item.badges" :key="badge" :class="{ 'badge-pricing': badge.includes('付费') || badge.includes('价格') }"><AppIcon :name="badgeIcon(badge)" :size="11" />{{ badge }}</i>
           </span>
         </span>
         <span v-if="isTools" class="planned-label"><AppIcon name="clock" :size="12" />{{ item.state }}</span>
@@ -335,7 +354,7 @@ const categoryCounts = computed(() => {
       <div v-if="!filteredItems.length" class="empty-state index-empty">
         <span class="icon"><AppIcon name="search" :size="26" /></span>
         <h3>{{ config.emptyText }}</h3>
-        <button v-if="activeCategory !== 'all' || material !== 'all' || query" class="btn btn-secondary" @click="clearFilters">
+        <button v-if="activeCategory !== 'all' || material !== 'all' || pricing !== 'all' || query" class="btn btn-secondary" @click="clearFilters">
           <AppIcon name="x" :size="14" />清除筛选
         </button>
       </div>
@@ -534,4 +553,8 @@ const categoryCounts = computed(() => {
   .planned-label { font-size: 10.5px; padding: 4px 9px; }
   .tools-note { padding: 20px; }
 }
+</style>
+
+<style scoped>
+.resource-badges i.badge-pricing{background:#b3261e;color:#fff;font-weight:700}
 </style>

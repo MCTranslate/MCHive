@@ -3,6 +3,7 @@ id: treefella
 name: TreeFella
 description: 按住 Shift 挖一下，整棵树或整条矿脉瞬间全掉 — 单人友好、无需配置的连锁采集插件。适合 1.20 单机/小服。
 category: 基础工具
+pricing: free
 version: TreeFella（MC 1.20 - 1.20.x）
 tags: [连锁, 砍树, 挖矿, 生存, 小工具]
 sections:
@@ -138,6 +139,10 @@ sections:
 实际情况是：**这个插件几乎没有玩家可见的文案。** 它不发消息、没有 GUI、没有命令输出。唯一的「文字」就是物品名和耐久。
 
 **装上之后你找不到语言文件是正常的——因为它没有需要翻译的东西。**
+
+## 和同类插件怎么选
+
+本站收录了三个连锁采集插件，选一个即可，不要叠装：[Timber](#/plugin/timber) 只砍树、跟进新版本，是新服的主推；[TreeChopper](#/plugin/treechopper) 砍树加连锁挖矿，支持到 1.21.10；**TreeFella（本页）已停更、仅支持 1.20.x**，优势只有 Shift 触发、零配置，适合 1.20 单机/小服，新服不要选它。
 
 ## 下一步
 

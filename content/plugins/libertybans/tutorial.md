@@ -3,6 +3,7 @@ id: libertybans
 name: LibertyBans
 description: 处罚管理 — 封禁/禁言/踢出/警告，含 IP 封禁、限时处罚、alt 小号检测、多代理同步、豁免层级和处罚模板。有测试框架的工程级实现。
 category: 玩家管理
+pricing: free
 version: 1.1.4（MC 1.10.2 - 26.3）
 tags: [封禁, 禁言, 处罚, 权限, 网络]
 sections:

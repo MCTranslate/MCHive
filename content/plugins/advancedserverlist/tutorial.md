@@ -3,6 +3,7 @@ id: advancedserverlist
 name: AdvancedServerList
 description: 自定义多人列表里服务器条目的显示 — MOTD、人数文字、人数悬停、服务器图标都可用 YAML 档案配置，支持优先级和条件判断，按服务器状态切不同显示。⚠️ 群组服需装代理端版本。
 category: 运维工具
+pricing: free
 version: AdvancedServerList（MC 1.19 - 26.3）
 tags: [MOTD, 服务器列表, 图标, 代理端, Velocity, BungeeCord]
 sections:

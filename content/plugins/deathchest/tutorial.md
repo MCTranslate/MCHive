@@ -3,6 +3,7 @@ id: deathchest
 name: DeathChest
 description: 死亡时把掉落物存进死亡点的运输矿车（可用信标标出）而不是直接掉一地 — 死后 30 分钟自动消失。⚠️ 原生是数据包/模组，不是 Paper 插件。
 category: 玩家管理
+pricing: free
 version: DeathChest（MC 1.17 - 26.2）
 tags: [死亡, 掉落, 找回, 生存, 数据包]
 sections:

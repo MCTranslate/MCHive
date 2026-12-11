@@ -3,8 +3,9 @@ id: vulcan
 name: Vulcan
 description: 反作弊系统 — 41 项检查覆盖战斗/移动/玩家行为，支持 Folia，需要 PacketEvents 前置，所有消息在 config.yml 中自定义。
 category: 安全管理
+pricing: paid
 version: 2.9.7.22（MC 1.13 - 26.x）
-tags: [反作弊, 安全, 检查, 防熊]
+tags: [反作弊, 安全, 检查, 防熊, 付费插件]
 sections:
   - id: tutorial
     name: 安装教程
@@ -22,6 +23,8 @@ downloads:
     description: 完整 config.yml 中文注释版（4193 行，与官方原版逐键对应，注释与 46 条消息全部汉化，可直接覆盖使用）
     path: /downloads/plugins/vulcan/config.yml
 ---
+
+> **付费声明**：Vulcan 为**付费插件**，需通过官方渠道购买后才能使用。 官方售价约 $19.99 一次性付费（含终身更新与 Premium 支持），官方购买页：https://vulcanac.net/ 与 SpigotMC Premium 资源页。本站仅提供文档说明，**不提供 jar 下载，也不链接非官方/盗版来源**；购买前请确认价格、授权范围与版本支持。
 
 ## Vulcan 安装教程
 

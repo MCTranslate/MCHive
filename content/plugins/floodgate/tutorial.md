@@ -3,6 +3,7 @@ id: floodgate
 name: Floodgate
 description: 基岩版跨玩入口 — 让基岩玩家不用 Java 账号就能进服，必须和 Geyser 一起装，单装它没有任何作用。
 category: 跨版本
+pricing: free
 version: 2.2.7-b69（MC 1.8 - 26.2）
 tags: [Geyser, 基岩版, 跨玩, 登录, UUID]
 sections:

@@ -3,6 +3,7 @@ id: viabungee
 name: ViaBungee
 description: ViaVersion 在 BungeeCord/Waterfall 代理端的加载器 — 想让老客户端连你的群组服，但服务端是代理架构时需要它。装在代理端，不是后端 Paper 服。
 category: 跨版本
+pricing: free
 version: ViaBungee（MC 1.11 - 1.21）
 tags: [跨版本, BungeeCord, Waterfall, 代理端, ViaVersion, 群组服]
 sections:

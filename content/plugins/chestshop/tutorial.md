@@ -3,6 +3,7 @@ id: chestshop
 name: ChestShop
 description: 经典箱子商店 — 玩家在箱子旁挂招牌即可买卖物品，与 QuickShop 二选一的另一种经济交易方案。
 category: 经济交易
+pricing: free
 version: 3.12.2（MC 1.13.2 - 26.2）
 tags: [商店, 经济, 交易, 箱子]
 sections:

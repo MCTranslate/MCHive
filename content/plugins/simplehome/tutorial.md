@@ -3,6 +3,7 @@ id: simplehome
 name: SimpleHome
 description: 家园点 — /sethome 记录位置、/home 随时回自己基地，跨世界区分家，是服务器里最日常的一个小插件。
 category: 玩家管理
+pricing: free
 version: SimpleHome（MC 1.21 - 26.3）
 tags: [传送, 家, 家园, 基础, 日常]
 sections:

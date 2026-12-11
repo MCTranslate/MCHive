@@ -4,7 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import pluginIndex from '../../data/plugins.json'
 import DownloadSection from '../components/DownloadSection.vue'
 import AppIcon from '../components/AppIcon.vue'
-import { categoryIcon, tileStyle } from '../composables/icons.js'
+import { categoryIcon, tileStyle, pricingLabel } from '../composables/icons.js'
 import { parseMarkdown } from '../composables/markdown.js'
 
 // 构建时静态扫描所有插件 Markdown，必须在模块顶层调用才能被 Vite 识别
@@ -246,6 +246,7 @@ function onTabKeydown(event, index) {
           <h1>{{ plugin.name }}</h1>
           <p class="tagline">{{ plugin.description }}</p>
           <div class="meta">
+            <span v-if="plugin.pricing && plugin.pricing !== 'free'" class="pricing-badge" :class="'pricing-' + plugin.pricing">{{ pricingLabel(plugin.pricing) }}</span>
             <span class="meta-item meta-version" v-if="plugin.version">
               <AppIcon name="package" :size="13" />{{ plugin.version }}
             </span>
@@ -262,6 +263,16 @@ function onTabKeydown(event, index) {
         </div>
       </div>
     </header>
+
+    <div v-if="plugin.pricing === 'paid'" class="pricing-banner pricing-banner-paid" role="note">
+      <strong>付费声明</strong>：{{ plugin.name }} 为付费插件，需通过官方渠道购买后使用。本站仅提供文档说明，不提供 jar 下载，也不链接非官方/盗版来源。
+    </div>
+    <div v-else-if="plugin.pricing === 'freemium'" class="pricing-banner pricing-banner-freemium" role="note">
+      <strong>付费声明</strong>：{{ plugin.name }} 含付费版/付费扩展，免费版与付费部分的差异见教程开头的声明。本站不提供付费版 jar，也不链接非官方/盗版来源。
+    </div>
+    <div v-else-if="plugin.pricing === 'unknown'" class="pricing-banner pricing-banner-unknown" role="note">
+      <strong>价格未核实</strong>：本站尚未核实 {{ plugin.name }} 的官方发布渠道与免费/付费属性，下载前请先认准官方来源并确认是否收费。
+    </div>
 
     <nav class="tabs plugin-tabs" role="tablist" aria-label="插件资料">
       <button
@@ -493,4 +504,15 @@ function onTabKeydown(event, index) {
  .pager-next .pager-main{flex-direction:row-reverse}
  .related-head{align-items:flex-start;flex-direction:column}
 }
+</style>
+
+<style scoped>
+.pricing-badge{display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.6}
+.pricing-paid{background:#b3261e;color:#fff}
+.pricing-freemium{background:#e8a13a;color:#3a2403}
+.pricing-unknown{background:#6b7280;color:#fff}
+.pricing-banner{margin:14px 0 4px;padding:12px 16px;border-radius:14px;font-size:14px;line-height:1.7}
+.pricing-banner-paid{background:rgba(179,38,30,.1);border:1px solid rgba(179,38,30,.45);color:var(--text-primary)}
+.pricing-banner-freemium{background:rgba(232,161,58,.14);border:1px solid rgba(232,161,58,.55);color:var(--text-primary)}
+.pricing-banner-unknown{background:rgba(107,114,128,.12);border:1px solid rgba(107,114,128,.45);color:var(--text-primary)}
 </style>

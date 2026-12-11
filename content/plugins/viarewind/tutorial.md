@@ -3,6 +3,7 @@ id: viarewind
 name: ViaRewind
 description: 1.8 / 1.7 玩家的准入通道 — 补上 ViaBackwards 够不到的老版本，让非常老的客户端也能进服，代价是包体更大。
 category: 跨版本
+pricing: free
 version: 4.2.0（MC 1.8.8 - 26.3）
 tags: [跨版本, ViaVersion, "1.8", 老版本, 兼容]
 sections:

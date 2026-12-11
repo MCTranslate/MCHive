@@ -3,6 +3,7 @@ id: veinminer
 name: VeinMiner
 description: 挖一整条矿脉 — 挖到一块矿石自动挖掉相连的同种矿。服务端侧生效，全服可用，附魔附属自带中文。
 category: 建筑工具
+pricing: free
 version: VeinMiner（MC 1.21 - 1.21.5）
 tags: [挖矿, 矿脉, 自动化, 效率, 附属]
 sections:

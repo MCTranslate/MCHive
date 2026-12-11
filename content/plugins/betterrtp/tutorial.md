@@ -3,13 +3,16 @@ id: betterrtp
 name: BetterRTP
 description: 随机传送 — 强制在安全落点传送，可设世界边界、黑名单方块、生物群系、冷却、延迟、经济收费，并自动避开所有领地插件的保护区。
 category: 世界管理
+pricing: freemium
 version: BetterRTP（MC 1.8 - 1.19.4）
-tags: [随机传送, 探索, 世界边界, 领地, 冷却]
+tags: [随机传送, 探索, 世界边界, 领地, 冷却, 含付费版]
 sections:
   - id: tutorial
     name: 安装教程
     file: tutorial.md
 ---
+
+> **付费声明**：BetterRTP 为**含付费版的插件**。本体免费；官方扩展 BetterRTP-Addons 为付费 Premium 扩展（传送门、组队、RTP 菜单、特效等）。本站仅提供文档说明，不提供付费版 jar，也不链接非官方/盗版来源。
 
 ## ⚠️ 先看清楚：只到 1.19.4
 

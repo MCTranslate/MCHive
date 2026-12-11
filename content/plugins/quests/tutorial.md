@@ -3,6 +3,7 @@ id: quests
 name: Quests
 description: 任务系统 — 用聊天编辑器把「挖 32 个木头」这类目标串成多阶段任务链，配 NPC 发任务、自动发奖，适合给生存服造长期目标。
 category: 任务系统
+pricing: free
 version: 3.16.1（MC 1.8 - 1.21.10）
 tags: [任务, 任务链, 奖励, NPC, 玩法]
 sections:

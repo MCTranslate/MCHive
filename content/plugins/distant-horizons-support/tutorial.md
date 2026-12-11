@@ -3,6 +3,7 @@ id: distant-horizons-support
 name: DistantHorizonsSupport
 description: 让服务端支持 Distant Horizons 模组的远景渲染 — 玩家自己装 DH 就能看到大范围地形和 LOD 细节，代价是服务端要额外承担区块与视野数据。
 category: 地图工具
+pricing: free
 version: DistantHorizonsSupport（MC 1.16 - 26.2）
 tags: [远景, LOD, 地图, 视野, 模组联动]
 sections:

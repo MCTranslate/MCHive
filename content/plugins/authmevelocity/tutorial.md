@@ -3,6 +3,7 @@ id: authmevelocity
 name: AuthMeVelocity
 description: AuthMeReloaded 的 Velocity 代理端组件 — 让玩家在登录前不能执行命令或发言，跨服时不用反复登录，附带 FastLogin 自动登录支持。装在代理端，后端仍需装 AuthMe。
 category: 安全管理
+pricing: free
 version: AuthMeVelocity（MC 1.8 - 3.4）
 tags: [登录, 验证, AuthMe, Velocity, 代理端, 跨服]
 sections:

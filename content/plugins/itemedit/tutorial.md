@@ -3,6 +3,7 @@ id: itemedit
 name: ItemEdit
 description: 物品编辑器 — 用命令改名字、Lore、附魔、属性、稀有度，做隐藏附魔发光、秘密药水、服务器统一发放的定制物品。
 category: 基础工具
+pricing: free
 version: 3.6.3（MC 1.8 - 26.2）
 tags: [物品, 编辑, 附魔, Lore, 隐藏附魔, 发放]
 sections:

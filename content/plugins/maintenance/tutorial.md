@@ -3,6 +3,7 @@ id: maintenance
 name: Maintenance
 description: 维护模式开关 — 一条命令把服切成维护状态，白名单以外的人进不来，带倒计时和自定义踢出理由。适合改配置、装插件、备份数据库时用。
 category: 运维工具
+pricing: free
 version: Maintenance（MC 1.8 - 26.3）
 tags: [维护模式, 运维, 白名单, 踢出, 服务器管理]
 sections:

@@ -3,6 +3,7 @@ id: multiverse-inventories
 name: Multiverse-Inventories
 description: Multiverse-Core 的官方附属 — 把背包/末影箱按世界分组隔离，跨世界要带东西得走箱子或末影箱。配groups 配置用。
 category: 世界管理
+pricing: free
 version: Multiverse-Inventories（MC 1.13 - 26.3）
 tags: [多世界, 背包, 隔离, Multiverse, 附属, 前置]
 sections:

@@ -3,6 +3,7 @@ id: orebfuscator
 name: Orebfuscator
 description: 反透视（Anti-X-Ray）— 在发包层面把矿脉替换成假方块，不改世界存档，但吃 CPU 和带宽，且对现代客户端的绕过手段不是万能的。
 category: 安全管理
+pricing: free
 version: Orebfuscator（MC 1.9.4 - 26.3）
 tags: [反透视, X-Ray, 性能, ProtocolLib, 区块]
 sections:
@@ -212,4 +213,4 @@ Orebfuscator 几乎没有玩家可见的文案——它是纯服务端包处理�
 - 装了它变卡怎么查 → [卡顿与掉帧诊断](#/guide/lag-diagnosis)
 - 服务端参数优化 → [性能调优](#/guide/performance-tuning)
 - 前置怎么装 → [ProtocolLib](#/plugin/protocollib)
-- 反作弊怎么配 → [GrimAnticheat](#/plugin/grimanticheat)
+- 反作弊怎么配 → [GrimAC](#/plugin/grimac)

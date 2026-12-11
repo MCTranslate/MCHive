@@ -3,6 +3,7 @@ id: chunky
 name: Chunky
 description: 地图预生成 — 让服务器提前把世界区块生成好，玩家跑图时不再卡顿，新服必装。
 category: 运维工具
+pricing: free
 version: 1.4.16（MC 1.19.4 - 26.x）
 tags: [预生成, 性能, 运维, 区块]
 sections:

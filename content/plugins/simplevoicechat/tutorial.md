@@ -3,6 +3,7 @@ id: simplevoicechat
 name: Simple Voice Chat
 description:  proximity 语音聊天 — 玩家在服务器里直接说话，走 UDP 端口，不依赖第三方语音软件。⚠️ 玩家端必须自己装模组。
 category: 社区互动
+pricing: free
 version: 2.0.0-beta.9（MC 1.8 - 26.3）
 tags: [语音, 社交, 联机, UDP, 模组]
 sections:

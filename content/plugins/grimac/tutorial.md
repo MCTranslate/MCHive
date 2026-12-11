@@ -3,6 +3,7 @@ id: grimac
 name: GrimAC
 description: 预测型反作弊 — 1:1 重放玩家可能的移动再比对，从原理上治加速/飞行/自动点击，误报远低于阈值式检测。开源、带 API，和 Vulcan 是互补关系。
 category: 安全管理
+pricing: free
 version: 2.3.73（MC 1.7.2 - 26.2）
 tags: [反作弊, 移动检测, 预测, 开源, PacketEvents]
 sections:
@@ -24,6 +25,8 @@ sections:
 | 检查项数量 | 相对少，但准 | 多 |
 
 **常见搭配**：GrimAC 管移动类（飞行、加速、耶稣、墙类），Vulcan 管战斗类（Aura、Reach、AutoClicker）。
+
+> **价格先说清**：GrimAC 是免费开源的；[Vulcan](#/plugin/vulcan) 是**付费插件**（本站在 Vulcan 页有付费声明）。两者不是必须二选一，可以互补同装，但同装的前提是分工明确——谁管哪类检查、谁负责处罚，提前划好，避免重复判定。预算有限时只装 GrimAC 也完全成立。
 
 装一个能解决大部分问题。**两个都装，覆盖最全。**
 

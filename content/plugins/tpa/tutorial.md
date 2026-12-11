@@ -3,14 +3,17 @@ id: tpa
 name: TPA
 description: 传送请求 — 玩家发请求、对方确认后才传送，避免误传送和骚扰；支持反向请求、冷却和落地保护。
 category: 玩家管理
+pricing: unknown
 version: TPA（MC 1.20.1）
-tags: [传送, 传送请求, 社交, 冷却, 基础]
+tags: [传送, 传送请求, 社交, 冷却, 基础, 价格未核实]
 sections:
   - id: tutorial
     name: 安装教程
     file: tutorial.md
 downloads: []
 ---
+
+> **价格未核实声明**：本站尚未核实到 TPA 的官方发布渠道，其免费/付费属性**未经确认**。下载前请先认准官方来源并确认是否收费，不要从非官方渠道获取 jar。
 
 ## 它的价值在「确认」这一步
 

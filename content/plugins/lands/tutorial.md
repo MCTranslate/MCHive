@@ -3,6 +3,7 @@ id: lands
 name: Lands
 description: GUI 领地与国家系统 — 以区块为单位圈地，包含角色权限、税收、升级、国家与战争，适合需要完整领地玩法的生存服。
 category: 领地保护
+pricing: paid
 version: 9.4.0（MC 1.20 / 1.21 / 26.1，Spigot / Paper，核对 2026-12-11）
 tags: [领地, 国家, 税收, 战争, GUI, 付费插件]
 sections:
@@ -11,6 +12,8 @@ sections:
     file: tutorial.md
 downloads: []
 ---
+
+> **付费声明**：Lands 为**付费插件**，需通过官方渠道购买后才能使用。本站仅提供文档说明，**不提供 jar 下载，也不链接非官方/盗版来源**；购买前请确认价格、授权范围与版本支持。
 
 ## Lands 安装教程
 

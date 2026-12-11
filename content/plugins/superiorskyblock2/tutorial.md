@@ -3,6 +3,7 @@ id: superiorskyblock2
 name: SuperiorSkyblock2
 description: 空岛核心 — 自带岛屿世界、团队、任务、升级、银行、生成器与菜单，适合从零搭建完整 SkyBlock 玩法。
 category: 世界管理
+pricing: free
 version: 2026.3（支持 MC 26.3，核对 2026-12-11）
 tags: [空岛, SkyBlock, 岛屿, 任务, 升级]
 sections:

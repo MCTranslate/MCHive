@@ -3,6 +3,7 @@ id: stargate
 name: Stargate
 description: 给玩家用的自定义传送门网络 — 用告示牌和苔石搭出门，玩家自己建门、自己连网络，跨世界跨服都能传。不是原版下界传送门。
 category: 建筑工具
+pricing: free
 version: Stargate（MC 1.8 - 1.21.3）
 tags: [传送门, 传送, 跨世界, 生存, 玩家自建]
 sections:

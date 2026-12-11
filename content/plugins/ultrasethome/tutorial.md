@@ -3,14 +3,17 @@ id: ultrasethome
 name: UltraSetHome
 description: 带 GUI 的传送点插件 — 每个家可设独立图标、可设主家园、家园数量走可堆叠权限节点，支持导入 Essentials 家园。适合偏家园管理的服，注意它的版本已滞后。
 category: 玩家管理
+pricing: freemium
 version: UltraSetHome（MC 1.16 - 1.20.1）
-tags: [传送点, 家, GUI, 权限, 家园]
+tags: [传送点, 家, GUI, 权限, 家园, 含付费版]
 sections:
   - id: tutorial
     name: 安装教程
     file: tutorial.md
 downloads: []
 ---
+
+> **付费声明**：UltraSetHome 为**含付费版的插件**。免费版可用；另有独立售卖的付费 Premium Edition，购买前请在官方页面确认功能差异。本站仅提供文档说明，不提供付费版 jar，也不链接非官方/盗版来源。
 
 ## ⚠️ 先看这里：版本已经滞后
 

@@ -3,6 +3,7 @@ id: atomshulkers
 name: AtomShulkers
 description: 手持潜影盒时直接打开它的 GUI，不用先放到地上。完全原版兼容 — 没有配置、没有命令、没有权限，装上就生效。
 category: 基础工具
+pricing: free
 version: AtomShulkers（MC 1.19.4 - 1.20.4）
 tags: [潜影盒, 箱子, 收纳, 免配置, 原版友好]
 sections:

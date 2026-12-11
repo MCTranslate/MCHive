@@ -3,6 +3,7 @@ id: geyser
 name: Geyser
 description: 让基岩版玩家直接进 Java 版服务器 — 水蛭端协议转换，配 Floodgate 才能进，Geyser 本身是 beta 通道发布。
 category: 跨版本
+pricing: free
 version: 2.11.3-b1248（MC 1.13 - 26.2 · beta）
 tags: [基岩版, 跨版本, 协议转换, Floodgate, 手机版, beta]
 sections:

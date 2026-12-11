@@ -3,13 +3,16 @@ id: livekit
 name: LiveKit
 description: 语音聊天 — 把服务器变成语音房，队伍频道、按距离衰减、私密频道。⚠️ 需要额外搭一套 LiveKit 媒体服务，不是装个 jar 就完事。
 category: 社区互动
+pricing: freemium
 version: LiveKit（MC 1.16 - 1.21.8）
-tags: [语音, 语音聊天, LiveKit, 社交, 队伍]
+tags: [语音, 语音聊天, LiveKit, 社交, 队伍, 含付费版]
 sections:
   - id: tutorial
     name: 安装教程
     file: tutorial.md
 ---
+
+> **付费声明**：LiveKit 为**含付费版的插件**。插件本身可免费使用，但其依赖的 LiveKit 实时音视频服务：自建 SFU 免费，使用 LiveKit Cloud 按用量付费，选型前先算服务成本。本站仅提供文档说明，不提供付费版 jar，也不链接非官方/盗版来源。
 
 ## ⚠️ 先看这里：LiveKit 需要一套独立的媒体服务器
 

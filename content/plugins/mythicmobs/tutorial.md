@@ -3,14 +3,17 @@ id: mythicmobs
 name: MythicMobs
 description: 配置驱动的自定义怪物/Boss 引擎 — 用 YAML 写技能、掉落、刷怪规则，RPG 服刷怪系统的地基。
 category: 功能插件
+pricing: freemium
 version: 5.7.1（MC 1.18.2 - 26.2）
-tags: [刷怪, Boss, 怪物, 技能, RPG, YAML]
+tags: [刷怪, Boss, 怪物, 技能, RPG, YAML, 含付费版]
 sections:
   - id: tutorial
     name: 安装教程
     file: tutorial.md
 downloads: []
 ---
+
+> **付费声明**：MythicMobs 为**含付费版的插件**。免费版可正常使用；Premium 订阅（约 $4.99/月起）解锁高级机制与开发构建。本站仅提供文档说明，不提供付费版 jar，也不链接非官方/盗版来源。
 
 ## MythicMobs 安装教程
 

@@ -3,6 +3,7 @@ id: drivebackupv2
 name: DriveBackupV2
 description: 定时把世界与插件目录打包并上传到 Google Drive、OneDrive、Dropbox、(S)FTP 或 S3 的异地备份插件。
 category: 运维工具
+pricing: free
 version: 1.8.1（Bukkit/Paper/Purpur/Spigot，MC 1.8+，2026-12-11 核对）
 tags: [备份, 云盘, Google Drive, OneDrive, SFTP, 运维]
 sections:

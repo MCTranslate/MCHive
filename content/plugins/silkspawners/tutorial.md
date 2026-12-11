@@ -3,14 +3,17 @@ id: silkspawners
 name: SilkSpawners
 description: 让附魔精准采集的镐能挖走刷怪笼并保留原刷怪种类的插件，带完整的权限矩阵与掉落概率配置。装之前先想清楚服务器还撑不撑得住刷怪笼农场。
 category: 世界管理
+pricing: freemium
 version: SilkSpawners（MC 1.8 - 26.2）
-tags: [刷怪笼, 精准采集, 刷怪, 平衡, 权限]
+tags: [刷怪笼, 精准采集, 刷怪, 平衡, 权限, 含付费版]
 sections:
   - id: tutorial
     name: 安装教程
     file: tutorial.md
 downloads: []
 ---
+
+> **付费声明**：SilkSpawners 为**含付费版的插件**。主插件免费；官方可选扩展 SilkSpawnersShopAddon 为付费 Premium 扩展，不买不影响主插件使用。本站仅提供文档说明，不提供付费版 jar，也不链接非官方/盗版来源。
 
 ## SilkSpawners 安装教程
 

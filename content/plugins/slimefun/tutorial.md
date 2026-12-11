@@ -3,6 +3,7 @@ id: slimefun
 name: Slimefun
 description: 数百种可自定义的机器、物品与研究系统 — 把废弃科技、魔法、食物、矿物玩出花，是长期生存服的中后期核心玩法插件。
 category: 功能插件
+pricing: free
 version: Slimefun 4（MC 1.14+ · 需 Java 17+）
 tags: [科技, 机器, 研究, 玩法, Slimefun]
 sections:

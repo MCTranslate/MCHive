@@ -3,6 +3,7 @@ id: luckperms
 name: LuckPerms
 description: 主流权限管理 — 分组、继承、前缀后缀、跨服同步与可视化编辑器一应俱全，让你精确控制每个玩家能做什么。
 category: 权限管理
+pricing: free
 version: 5.5.85（MC 1.8.9 – 26.3）
 tags: [权限, 分组, 前缀, 管理, 必备]
 sections:

@@ -3,6 +3,7 @@ id: dynmap
 name: Dynmap
 description: 老牌网页地图 — 功能丰富、生态成熟，但**项目已滞后：MC 版本只到 1.21.11，不支持 26.x**。
 category: 运维工具
+pricing: free
 version: 3.8（MC 1.10.2 - 1.21.11）⚠ 不支持 26.x
 tags: [地图, 网页, Dynmap, 已过时]
 sections:

@@ -3,6 +3,7 @@ id: directionhud
 name: DirectionHUD
 description: 方向指示 HUD — 在屏幕上常驻显示其他玩家/队友的方位，不用问「你在哪」，看了一眼就知道往哪走。
 category: 玩家管理
+pricing: free
 version: DirectionHUD（MC 1.18 - 1.21.7）
 tags: [HUD, 方向, 指示, 社交, 联机, 界面]
 sections:

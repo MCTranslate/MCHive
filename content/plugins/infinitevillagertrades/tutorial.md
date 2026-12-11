@@ -3,6 +3,7 @@ id: infinitevillagertrades
 name: InfiniteVillager Trades
 description: 取消村民交易的次数限制 — 同一个村民可以无限次交易，不用等补货。适合交易大厅和挖典藏书的生存服，一行配置都不用改。
 category: 经济交易
+pricing: free
 version: InfiniteVillager Trades（MC 1.14 - 26.2）
 tags: [村民, 交易, 经济, 生存, 挖书]
 sections:

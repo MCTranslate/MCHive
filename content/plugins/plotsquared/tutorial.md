@@ -3,6 +3,7 @@ id: plotsquared
 name: PlotSquared
 description: 地皮世界系统 — 生成整齐的道路与地皮网格，玩家自助认领、合并、授权和设置 flag，是创造服与建筑服的经典方案。
 category: 世界管理
+pricing: paid
 version: 7.6.1（核对 2026-12-11；Minecraft 26.x 支持以官方发布页为准）
 tags: [地皮, 创造服, 建筑, WorldEdit, 付费插件]
 sections:
@@ -11,6 +12,8 @@ sections:
     file: tutorial.md
 downloads: []
 ---
+
+> **付费声明**：PlotSquared 为**付费插件**，需通过官方渠道购买后才能使用。本站仅提供文档说明，**不提供 jar 下载，也不链接非官方/盗版来源**；购买前请确认价格、授权范围与版本支持。
 
 ## PlotSquared 安装教程
 

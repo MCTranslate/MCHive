@@ -3,6 +3,7 @@ id: discordsrv
 name: DiscordSRV
 description: 把服内聊天同步到 Discord（意义不明，反正国内玩家更多，这个插件就当凑数了）
 category: 社区互动
+pricing: free
 version: 1.27.0（MC 1.7.10 - 26.3）
 tags: [Discord, 互通, 社区, 聊天]
 sections:

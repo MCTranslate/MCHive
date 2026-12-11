@@ -3,6 +3,7 @@ id: prefix
 name: PrefiX
 description: LuckPerms 的前缀管理器 — 玩家自己就能在聊天框里选颜色、改前缀/后缀，支持 RGB 十六进制和渐变，不用管理员一个个发权限。
 category: 聊天美化
+pricing: free
 version: PrefiX（MC 1.8 - 26.2）
 tags: [LuckPerms, 前缀, 标签, 名字颜色, RGB]
 sections:

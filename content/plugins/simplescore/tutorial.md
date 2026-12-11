@@ -3,6 +3,7 @@ id: simplescore
 name: SimpleScore
 description: 动态记分板 — 侧边栏动画显示信息，按世界/权限/WorldGuard 区域自动切换，能拉 PlaceholderAPI 变量。4.x 是不兼容重构，升 v3 要小心。
 category: 菜单界面
+pricing: free
 version: 4.3.1（MC 1.10.2 - 26.2）
 tags: [记分板, 侧边栏, HUD, 变量, WorldGuard]
 sections:

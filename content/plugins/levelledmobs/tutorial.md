@@ -3,6 +3,7 @@ id: levelledmobs
 name: LevelledMobs
 description: 按距离给怪物分级加血加伤 — 离出生点越远越强，把刷怪点变成「越深入越危险」的梯度地图。适合生存/冒险服。
 category: 任务系统
+pricing: free
 version: LevelledMobs（MC 1.16 - 26.2）
 tags: [怪物, 难度, 生存, RPG, 梯度, 平衡]
 sections:

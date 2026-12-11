@@ -3,6 +3,7 @@ id: skinsrestorer
 name: SkinsRestorer
 description: 皮肤系统 — 玩家在游戏里直接换皮肤、改自己的 UUID 名皮肤、重载皮肤，给不想折腾启动器的人用的方案。⚠️ 菜单按钮文字是硬编码英文，没有独立语言文件。
 category: 玩家管理
+pricing: free
 version: 15.12.6（MC 1.8 - 26.1.1）
 tags: [皮肤, 皮肤系统, UUID, 换皮肤, 菜单]
 sections:

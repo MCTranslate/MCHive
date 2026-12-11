@@ -5,7 +5,13 @@
   "description": "Schema for the YAML frontmatter at the top of content/plugins/<id>/tutorial.md.",
   "type": "object",
   "additionalProperties": true,
-  "required": ["id", "name", "description", "category"],
+  "required": [
+    "id",
+    "name",
+    "description",
+    "category",
+    "pricing"
+  ],
   "properties": {
     "id": {
       "type": "string",
@@ -33,23 +39,36 @@
     },
     "tags": {
       "type": "array",
-      "items": { "type": "string", "minLength": 1 },
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
       "description": "Searchable keywords."
     },
     "sections": {
       "type": "array",
       "description": "Optional explicit tab configuration. If omitted, sections are derived from .md files in the plugin folder (tutorial.md renders as markdown; the rest render as code blocks).",
-      "items": { "$ref": "./section.schema.json" }
+      "items": {
+        "$ref": "./section.schema.json"
+      }
     },
     "downloads": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["name", "path"],
+        "required": [
+          "name",
+          "path"
+        ],
         "additionalProperties": false,
         "properties": {
-          "name": { "type": "string", "minLength": 1 },
-          "description": { "type": "string" },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string"
+          },
           "path": {
             "type": "string",
             "pattern": "^/",
@@ -57,6 +76,16 @@
           }
         }
       }
+    },
+    "pricing": {
+      "type": "string",
+      "enum": [
+        "free",
+        "paid",
+        "freemium",
+        "unknown"
+      ],
+      "description": "Mandatory pricing disclosure: free = fully free, paid = must pay to obtain/use, freemium = free version plus paid premium edition/add-ons, unknown = official source/pricing not yet verified (must be declared as such). Paid/freemium/unknown must also be declared in the tutorial body."
     }
   }
 }

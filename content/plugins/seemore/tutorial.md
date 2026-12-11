@@ -3,6 +3,7 @@ id: seemore
 name: SeeMore
 description: 把每个玩家的服务端视距按他自己的客户端渲染距离设定 — 客户端只拉 8 格的玩家，服务端不再替他加载 16 格，白省区块和带宽。
 category: 性能优化
+pricing: free
 version: SeeMore（MC 1.19 - 1.21.x）
 tags: [视距, 性能, 区块, 优化, Paper]
 sections:

@@ -3,6 +3,7 @@ id: multiverse-portals
 name: Multiverse-Portals
 description: Multiverse-Core 的传送门附属 — 把任意形状的门框变成通往其他世界/坐标的传送门，支持权限限制、收费、载具通过和执行命令。
 category: 世界管理
+pricing: free
 version: Multiverse-Portals（MC 1.13 - 26.2）
 tags: [Multiverse, 传送门, 多世界, 附属]
 sections:

@@ -3,6 +3,7 @@ id: crazycrates
 name: CrazyCrates
 description: 抽奖箱 / 扭蛋机 — 用拉杆或右键开箱，弹随机奖励，胜率权重在配置里调，本质是给经济加一个「概率消耗」出口。
 category: 经济交易
+pricing: free
 version: CrazyCrates（MC 1.20 - 26.2）
 tags: [抽奖, 扭蛋, 开箱, 经济, 概率, 商店]
 sections:

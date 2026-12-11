@@ -3,6 +3,7 @@ id: vault
 name: Vault
 description: 经济与权限的 API 桥梁 — EssentialsX、ChestShop、Jobs 等插件能互通的前提，权限/经济/聊天三合一中间件。
 category: 权限管理
+pricing: free
 version: 1.7.3（遗留版本 · 兼容 MC 1.13+）
 tags: [经济, 权限, 桥接, 前置, API]
 sections:

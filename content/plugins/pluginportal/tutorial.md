@@ -3,14 +3,17 @@ id: pluginportal
 name: Plugin Portal
 description: 游戏内插件下载器与更新器 — 管理员在聊天框里搜 Modrinth/Hangar/SpigotMC/Polymart 并直接装插件，不用 SSH 传文件。Premium 收费版。
 category: 运维工具
+pricing: freemium
 version: PluginPortal（MC 1.8 - 26.2）
-tags: [运维, 插件管理, 下载, 更新, Modrinth, 高级]
+tags: [运维, 插件管理, 下载, 更新, Modrinth, 高级, 含付费版]
 sections:
   - id: tutorial
     name: 安装教程
     file: tutorial.md
 downloads: []
 ---
+
+> **付费声明**：Plugin Portal 为**含付费版的插件**。免费版可用；Premium 密钥（约 $14.99）解锁高级功能，免费版不支持 Polymart 付费插件下载。本站仅提供文档说明，不提供付费版 jar，也不链接非官方/盗版来源。
 
 ## Plugin Portal 安装教程
 

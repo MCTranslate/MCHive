@@ -3,6 +3,7 @@ id: nobuildplus
 name: NoBuildPlus
 description: 世界规则管理 — 给世界挂一堆开关（禁建造、禁破坏、禁交互、禁 TNT……），内置 GUI 菜单可视化配置，每世界独立权限与提示。
 category: 世界管理
+pricing: free
 version: 1.7.20（MC 1.8 - 26.2）
 tags: [世界, 规则, 禁止, 建造, 菜单, 领地]
 sections:

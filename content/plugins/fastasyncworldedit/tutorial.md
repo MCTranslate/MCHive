@@ -3,6 +3,7 @@ id: fastasyncworldedit
 name: FastAsyncWorldEdit
 description: WorldEdit 的高性能分支 — 命令基本兼容，但异步改方块，大范围操作不卡服。⚠️ 不要和 WorldEdit 同时装。
 category: 建筑工具
+pricing: free
 version: 2.12.2（MC 1.16.5 - 26.2）
 tags: [WorldEdit, 建筑, 批量操作, 异步, 前置]
 sections:

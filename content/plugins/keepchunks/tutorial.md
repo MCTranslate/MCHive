@@ -3,6 +3,7 @@ id: keepchunks
 name: KeepChunks
 description: 区块加载插件 — 标记一片区块让它在没人时也保持加载，给红石电路、矿车轨道、命令方块系统用。⚠️ 加载区块是持续消耗服务器资源的操作，挂多了会直接拖垮 TPS。
 category: 世界管理
+pricing: free
 version: KeepChunks（MC 1.13.2 - 1.21.1）
 tags: [区块加载, 常加载, 红石, 矿车, 轨道, 农场, 性能风险]
 sections:

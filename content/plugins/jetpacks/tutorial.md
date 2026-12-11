@@ -3,6 +3,7 @@ id: jetpacks
 name: Jetpacks
 description: Nova 附属插件 — 加入 8 种喷气背包，把「飞」变成可科技化的常规能力。必须先装 Nova。
 category: 功能插件
+pricing: free
 version: Jetpacks（MC 1.19.3 - 26.3）
 tags: [Nova, 喷气背包, 科技, 飞行, 附属]
 sections:

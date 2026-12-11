@@ -3,14 +3,17 @@ id: mythicprefixes
 name: MythicPrefixes
 description: 玩家称号/标签框架 — 多称号并行、权限驱动、可绑 BUFF 与动作，刻意不做商店和聊天渲染，只管发牌。
 category: 玩家管理
+pricing: freemium
 version: 2.1.4（MC 1.13 - 26.2）
-tags: [称号, 标签, 头衔, 权限, BUFF, 菜单]
+tags: [称号, 标签, 头衔, 权限, BUFF, 菜单, 含付费版]
 sections:
   - id: tutorial
     name: 安装教程
     file: tutorial.md
 downloads: []
 ---
+
+> **付费声明**：MythicPrefixes 为**含付费版的插件**。免费版可用；另有付费 MythicPrefixes-Premium（含基岩版表单 UI、自动翻译、按玩家语言等功能）。本站仅提供文档说明，不提供付费版 jar，也不链接非官方/盗版来源。
 
 ## MythicPrefixes 安装教程
 

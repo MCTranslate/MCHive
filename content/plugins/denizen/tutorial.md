@@ -3,6 +3,7 @@ id: denizen
 name: Denizen
 description: 脚本化 Minecraft 引擎 — 用自定义脚本语法写事件触发器、命令流程和 NPC 逻辑，本质是给服主用的开发工具，不是「装完就有玩法」的插件。
 category: 开发前置
+pricing: free
 version: Denizen（MC 1.16 - 1.20.4）
 tags: [脚本, 编程, 事件, NPC, 任务, 高级]
 sections:

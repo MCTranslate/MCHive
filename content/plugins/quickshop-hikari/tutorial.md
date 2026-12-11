@@ -3,6 +3,7 @@ id: quickshop-hikari
 name: QuickShop-Hikari
 description: 箱子商店插件 — 右键箱子挂招牌就能卖东西，玩家自助买卖，配合 Vault 实现全服经济流转。
 category: 经济交易
+pricing: free
 version: 6.3.0.3（MC 1.20 - 26.2）
 tags: [商店, 经济, 交易, 箱子, 必备]
 sections:

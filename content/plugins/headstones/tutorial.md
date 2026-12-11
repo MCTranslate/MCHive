@@ -3,6 +3,7 @@ id: headstones
 name: Headstones
 description: 死亡掉落封进「头石」方块 — 把掉落物从公共地面收进私有容器，代价是 PvP 抢装备的博弈变复杂，且给刷物品留了空间。
 category: 玩家管理
+pricing: free
 version: Headstones（MC 1.18 - 1.21.3）
 tags: [墓碑, 死亡, 掉落, 防盗, PvP, 风险]
 sections:

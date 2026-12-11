@@ -3,6 +3,7 @@ id: bentobox
 name: BentoBox
 description: 岛屿玩法平台 — 天空岛/空岛/一键生存等模式的底层框架，20+ 官方扩展，靠权限而非管理员手动分配资源，适合长期生存服。
 category: 世界管理
+pricing: free
 version: 3.23.3（MC 1.18.2 - 26.3）
 tags: [岛屿, 空岛, 天空岛, 生存, BentoBox]
 sections:

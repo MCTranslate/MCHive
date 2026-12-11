@@ -3,6 +3,7 @@ id: huskhomes
 name: HuskHomes
 description: 家的传送插件 — /sethome /home /tpa /rtp 全都有，MySQL 跨服共享家园数据，自带简繁中文。
 category: 玩家管理
+pricing: free
 version: HuskHomes（MC 1.16.5 - 26.2）
 tags: [传送, 家, TPA, 跨服, 菜单, 中文]
 sections:

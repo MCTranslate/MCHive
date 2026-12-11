@@ -65,7 +65,7 @@ const checklist = [
         </div>
         <h2>{{ item.title }}</h2>
         <p v-if="item.step === '01'">在 <code>content/guides/</code> 新建 Markdown 文件，并在文件顶部用 frontmatter 写 <code>id</code>、<code>title</code>、<code>description</code>、<code>tags</code>。</p>
-        <p v-else-if="item.step === '02'">复制 <code>content/plugins/_template/</code> 作为起点，在 <code>tutorial.md</code> 的 frontmatter 中写插件元数据（名称、版本、描述、分类等）。</p>
+        <p v-else-if="item.step === '02'">复制 <code>content/plugins/_template/</code> 作为起点，在 <code>tutorial.md</code> 的 frontmatter 中写插件元数据（名称、版本、描述、分类等），其中 <code>pricing</code> 必填：付费插件必须特别声明、禁止隐瞒，非免费时正文开头要写付费声明。</p>
         <p v-else>将可直接使用的语言或配置文件放入对应插件下载目录，并在插件索引中列出文件名与用途。</p>
         <a :href="repository + item.path" target="_blank" rel="noreferrer">
           {{ item.linkText }}<AppIcon name="arrow-up-right" :size="14" />

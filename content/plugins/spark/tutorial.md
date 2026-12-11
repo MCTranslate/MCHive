@@ -3,6 +3,7 @@ id: spark
 name: spark
 description: 性能剖析与健康检查工具 — 用采样报告定位卡顿、掉 TPS 和内存压力到底来自哪个插件、实体或线程。
 category: 性能优化
+pricing: free
 version: 1.10.201（MC 26.4 构建已发布；2026-12-11 核对）
 tags: [性能, 卡顿, TPS, MSPT, profiler, 诊断, Paper]
 sections:

@@ -3,6 +3,7 @@ id: justplayer-tpa
 name: JustPlayer-TPA
 description: 传送请求 — /tpa 发起请求、对方同意后到达，是绝大多数服务器都会装的底层小插件。作者自己写的轻量实现，权限节点细到每条命令。
 category: 基础工具
+pricing: free
 version: JustPlayer-TPA（MC 1.19 - 1.21.4）
 tags: [传送, TPA, 基础, 社交, 队友, 轻量]
 sections:

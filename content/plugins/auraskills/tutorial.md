@@ -3,6 +3,7 @@ id: auraskills
 name: AuraSkills
 description: RPG 技能系统 — 砍树、挖矿、钓鱼、战斗各有独立等级和加成，玩家靠日常玩法变强。前身是 Aurelium Skills，自带中文。
 category: 任务系统
+pricing: free
 version: AuraSkills（MC 1.14.4 - 26.3）
 tags: [RPG, 技能, 成长, 等级, 中文, 长期]
 sections:

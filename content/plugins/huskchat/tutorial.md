@@ -3,6 +3,7 @@ id: huskchat
 name: HuskChat
 description: 轻量聊天系统 — 频道、私聊、权限过滤、机器学习脏话识别，跨 Spigot 与 Velocity/BungeeCord 同步。⚠️ 作者已宣布停止维护，介意稳定性就别用。
 category: 聊天美化
+pricing: free
 version: 3.0.1（MC 1.16.5+ · 已停更）
 tags: [聊天, 频道, 私聊, 跨服, 脏话过滤]
 sections:

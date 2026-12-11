@@ -3,6 +3,7 @@ id: bluemap
 name: BlueMap
 description: 网页实时地图 — 玩家在浏览器里看整个服务器地形、找建筑、看地形高度图，渲染在后台异步完成。
 category: 运维工具
+pricing: free
 version: 5.28（MC 1.13 - 26.3）
 tags: [地图, 网页, 渲染, BlueMap, 运维]
 sections:

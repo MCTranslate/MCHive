@@ -3,6 +3,7 @@ id: interactionvisualizer
 name: InteractionVisualizer
 description: 玩家动作可视化 — 把每个玩家正在破坏/放置/交互的方块画出来，服务器管理员能直接看见谁在干什么，抓违规和刷怪场设计都用得上。
 category: 运维工具
+pricing: free
 version: InteractionVisualizer（MC 1.11.2 - 26.3）
 tags: [可视化, 运维, 管理, 调试, 反作弊, 刷怪]
 sections:

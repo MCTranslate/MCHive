@@ -3,6 +3,7 @@ id: fancyholograms
 name: FancyHolograms
 description: 用展示实体做全息文字/物品/方块悬浮展示 — 公告牌、排行榜、菜单标题、装饰方块展示，支持 MiniMessage 格式。
 category: 菜单界面
+pricing: free
 version: FancyHolograms（MC 1.19.4 - 26.3）
 tags: [全息, 文字, 展示, 装饰, MiniMessage, 菜单]
 sections:

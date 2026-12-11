@@ -3,6 +3,7 @@ id: sayanvanish
 name: SayanVanish
 description: 模块化隐身系统 — 除了「消失」，还能从 TAB、玩家列表、命令参数里彻底抹掉自己，代理端和后端双端都支持，适合staff 抓作弊。
 category: 玩家管理
+pricing: free
 version: SayanVanish（MC 1.8 - 26.3）
 tags: [隐身, 管理, 代理端, API, 跨服]
 sections:
@@ -198,5 +199,5 @@ staff 隐身 → 潜行观察 → 看到有人开飞 / 透视 → 记下 → 直
 
 - 权限怎么设计 → [权限系统设计](#/guide/permissions-design)
 - 代理端架构 → [Velocity 网络](#/guide/velocity-network)
-- 反作弊怎么配（隐身是它的补充）→ [GrimAnticheat](#/plugin/grimanticheat)
+- 反作弊怎么配（隐身是它的补充）→ [GrimAC](#/plugin/grimac)
 - 查背包 → [InvSee++](#/plugin/invsee-plus-plus)

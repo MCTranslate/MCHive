@@ -3,6 +3,7 @@ id: bettermessages
 name: BetterMessages
 description: 接管加入/离开/世界切换提示 — 支持随机文案、按次数触发、观众分组（谁能看到这条消息）和占位符，定位是 EssentialsX 自定义 join 消息的替代品。⚠️ 代理端功能仅在 BungeeCord 系可用。
 category: 聊天美化
+pricing: free
 version: BetterMessages（MC 1.8 - 3.3）
 tags: [加入提示, 离开提示, 世界切换, 随机消息, 群组服]
 sections:

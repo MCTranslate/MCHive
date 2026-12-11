@@ -3,6 +3,7 @@ id: itemsadder
 name: ItemsAdder
 description: 付费自定义内容框架 — 用配置和资源包添加自定义物品、方块、家具、表情、HUD 与生物，适合做服务器专属内容。
 category: 美化
+pricing: paid
 version: 4.0.18（MC 1.20.6 - 26.2；2026-12-11 核对）
 tags: [自定义物品, 资源包, 家具, 方块, HUD, 表情, 付费]
 sections:
@@ -11,6 +12,8 @@ sections:
     file: tutorial.md
 downloads: []
 ---
+
+> **付费声明**：ItemsAdder 为**付费插件**，需通过官方渠道购买后才能使用。本站仅提供文档说明，**不提供 jar 下载，也不链接非官方/盗版来源**；购买前请确认价格、授权范围与版本支持。
 
 ## ItemsAdder 安装教程
 

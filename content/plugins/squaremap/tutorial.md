@@ -3,6 +3,7 @@ id: squaremap
 name: squaremap
 description: 轻量级网页地图 — 和 BlueMap 同类的地形渲染插件，但资源占用低得多，代价是功能少，且必须自己配一个外部 HTTP 服务才能访问。
 category: 地图工具
+pricing: free
 version: squaremap（MC 1.19.3 - 26.3）
 tags: [地图, 网页, 渲染, 轻量, 运维, BlueMap]
 sections:

@@ -3,6 +3,7 @@ id: viaversion
 name: ViaVersion
 description: 让新版客户端连接老服务端 — 服务器升版本时不想丢玩家？这个插件让新客户端也能进旧服务端。
 category: 跨版本
+pricing: free
 version: 5.12.0（MC 1.8.9 - 26.3）
 tags: [跨版本, 兼容, 客户端, 必备]
 sections:

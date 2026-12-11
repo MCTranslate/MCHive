@@ -3,6 +3,7 @@ id: viarewindlegacysupport
 name: ViaRewindLegacySupport
 description: 1.7.2 及更早版本客户端的准入通道 — ViaRewind 往下一层的补充件，只在真的要接 1.7.2 时代客户端时才需要，普通服装了纯属浪费。
 category: 跨版本
+pricing: free
 version: ViaRewindLegacySupport（MC 1.8 - 26.3）
 tags: [跨版本, ViaVersion, 老版本, "1.7", "1.8", 兼容]
 sections:

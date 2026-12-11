@@ -3,6 +3,7 @@ id: damageindicator
 name: Damage Indicator
 description: 把怪物血量变化（伤害/治疗）显示成悬浮数字 — 战斗反馈更直观，PvE 手感提升明显。
 category: 聊天美化
+pricing: free
 version: DamageIndicator（MC 1.16.3 - 1.21.11）
 tags: [战斗, 伤害数字, 反馈, PvE, 悬浮文字]
 sections:
