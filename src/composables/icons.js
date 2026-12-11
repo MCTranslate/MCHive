@@ -48,7 +48,19 @@ export const guideIcons = {
   'startup-script': 'terminal',
   'tab-scoreboard': 'chart',
   'velocity-network': 'network',
-  'version-compat': 'compass'
+  'version-compat': 'compass',
+  'hosting-choice': 'server',
+  'domain-and-srv': 'globe',
+  'first-week-checklist': 'calendar',
+  'crash-report-reading': 'alert',
+  'backup-and-rollback': 'refresh',
+  'datapack-resourcepack': 'package',
+  'server-properties-guide': 'settings',
+  'spigot-bukkit-config': 'sliders',
+  'luckperms-config-practice': 'shield',
+  'essentials-config-practice': 'wrench',
+  'worldgen-and-seed': 'map',
+  'anti-xray-and-ore': 'search'
 }
 
 export function categoryIcon(category) {
@@ -71,7 +83,7 @@ export function tileStyle(category, seed = '') {
   const hue = (tileHues[idx % tileHues.length] + (hash % 17) - 8 + 360) % 360
   return {
     '--tile-hue': hue,
-    background: `linear-gradient(145deg, hsl(${hue} 72% 88%), hsl(${hue} 62% 76%))`,
-    color: `hsl(${hue} 58% 30%)`
+    background: `linear-gradient(145deg, hsl(${hue} 55% 90%), hsl(${(hue + 36) % 360} 48% 82%))`,
+    color: `hsl(${hue} 38% 38%)`
   }
 }

@@ -84,74 +84,34 @@ function downloadName(item) {
 </template>
 
 <style scoped>
-.download-section {
-  margin-top: 44px; padding-top: 28px;
-  border-top: 2px dashed var(--border-strong);
-  max-width: var(--measure-plugin); min-width: 0;
-}
-.download-head {
-  display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 18px;
-}
-.download-title { margin: 6px 0 0; font-size: 20px; font-weight: 800; color: var(--text-primary); }
-.download-count {
-  display: inline-flex; align-items: center; gap: 7px; flex: none;
-  padding: 6px 13px; border: 1.5px solid var(--border-strong); border-radius: var(--radius-full);
-  background: var(--bg-card); color: var(--text-secondary);
-  font: 700 11.5px var(--font-mono);
-}
-.download-list { display: flex; flex-direction: column; gap: 12px; }
-.download-item {
-  display: flex; align-items: center; justify-content: space-between; gap: 16px; min-width: 0;
-  padding: 16px 18px;
-  background: var(--bg-card);
-  border: 1.5px solid var(--border); border-radius: var(--radius);
-  transition: all .18s var(--ease-standard);
-}
-.download-item:hover {
-  border-color: var(--text-primary);
-  box-shadow: 3px 3px 0 var(--accent);
-  transform: translate(-1px,-1px);
-}
-.download-info { display: flex; align-items: center; gap: 14px; min-width: 0; }
-.download-icon {
-  width: 48px; height: 48px; border-radius: 13px;
-  border: 1.5px solid var(--text-primary);
-  box-shadow: 2px 2px 0 var(--text-primary);
-}
-.download-icon.is-empty { border-style: dashed; box-shadow: none; background: var(--bg-tertiary); color: var(--text-muted); }
-.download-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.download-name { font-size: 14.5px; font-weight: 700; color: var(--text-primary); overflow-wrap: anywhere; }
-.download-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.6; overflow-wrap: anywhere; }
-.download-path { font: 11px var(--font-mono); color: var(--accent-strong); overflow-wrap: anywhere; }
-.download-btn { flex: none; }
-.download-btn.loading { opacity: .65; pointer-events: none; }
-.spin { animation: spin .9s linear infinite; }
-.download-tip {
-  display: flex; gap: 12px; align-items: flex-start;
-  margin-top: 16px; padding: 16px 18px;
-  background: var(--info-dim);
-  border: 1.5px solid var(--border-strong); border-left: 5px solid var(--info);
-  border-radius: var(--radius);
-  font-size: 12.5px; color: var(--text-secondary); line-height: 1.75;
-}
-.tip-icon { flex: none; margin-top: 2px; color: var(--info); }
-.download-tip p { margin: 0; min-width: 0; overflow-wrap: anywhere; }
-.download-tip code {
-  padding: 2px 7px; border: 1px solid var(--border); border-radius: 6px;
-  background: var(--bg-card); color: var(--accent-strong);
-  font: 11.5px var(--font-mono); overflow-wrap: anywhere;
-}
-.empty-download {
-  display: flex; align-items: center; gap: 16px;
-  padding: 22px; color: var(--text-muted);
-  background: var(--bg-card);
-  border: 1.5px dashed var(--border-strong); border-radius: var(--radius);
-}
-.empty-download p { margin: 0 0 3px; font-size: 14.5px; font-weight: 700; color: var(--text-secondary); }
-.empty-download .note { font-size: 12.5px; }
-@media (max-width: 560px) {
-  .download-item { align-items: flex-start; flex-direction: column; }
-  .download-btn { width: 100%; }
-  .download-head { align-items: flex-start; flex-direction: column; }
+.download-section{margin-top:48px;padding-top:30px;border-top:1px solid var(--border);max-width:var(--measure-plugin);min-width:0}
+.download-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}
+.download-title{margin:6px 0 0;font-size:21px;font-weight:700;color:var(--text-primary)}
+.download-count{display:inline-flex;align-items:center;gap:7px;flex:none;color:var(--text-muted);font-size:12px}
+.download-count .app-icon{color:var(--accent)}
+.download-list{display:flex;flex-direction:column;gap:12px}
+.download-item{display:flex;align-items:center;justify-content:space-between;gap:16px;min-width:0;padding:17px 19px;background:var(--bg-card);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--radius-lg);transition:transform .2s var(--ease-standard),box-shadow .2s}
+.download-item:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.download-info{display:flex;align-items:center;gap:14px;min-width:0}
+.download-icon{width:44px;height:44px;border-radius:14px}
+.download-icon.is-empty{background:var(--bg-tertiary);color:var(--text-muted)}
+.download-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.download-name{font-size:14.5px;font-weight:650;color:var(--text-primary);overflow-wrap:anywhere}
+.download-desc{font-size:12.5px;color:var(--text-muted);line-height:1.6;overflow-wrap:anywhere}
+.download-path{font:11px var(--font-mono);color:var(--accent-strong);overflow-wrap:anywhere}
+.download-btn{flex:none}
+.download-btn.loading{opacity:.65;pointer-events:none}
+.spin{animation:spin .9s linear infinite}
+.download-tip{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:16px 18px;background:linear-gradient(120deg,var(--info-dim),transparent 85%);border-left:3px solid var(--info);border-radius:0 var(--radius) var(--radius) 0;font-size:12.5px;color:var(--text-secondary);line-height:1.8}
+.tip-icon{flex:none;margin-top:2px;color:var(--info)}
+.download-tip p{margin:0;min-width:0;overflow-wrap:anywhere}
+.download-tip code{padding:2px 7px;border-radius:6px;background:var(--accent-dim);color:var(--accent-strong);font:11.5px var(--font-mono);overflow-wrap:anywhere}
+.empty-download{display:flex;align-items:center;gap:15px;padding:20px 22px;color:var(--text-muted);background:var(--surface);border:1px dashed var(--border-strong);border-radius:var(--radius-lg)}
+.empty-download p{margin:0 0 3px;font-size:14.5px;font-weight:650;color:var(--text-secondary)}
+.empty-download .note{font-size:12.5px}
+@media(max-width:560px){
+ .download-item{align-items:flex-start;flex-direction:column}
+ .download-btn{width:100%}
+ .download-head{align-items:flex-start;flex-direction:column}
 }
 </style>
