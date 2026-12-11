@@ -3,6 +3,8 @@ import { ref, computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import pluginIndex from '../../data/plugins.json'
 import DownloadSection from '../components/DownloadSection.vue'
+import AppIcon from '../components/AppIcon.vue'
+import { categoryIcon, tileStyle } from '../composables/icons.js'
 import { parseMarkdown } from '../composables/markdown.js'
 
 // 构建时静态扫描所有插件 Markdown，必须在模块顶层调用才能被 Vite 识别
@@ -204,6 +206,13 @@ function selectTab(tabId) {
   router.replace({ path: route.path, query: tabId === 'tutorial' ? {} : { tab: tabId } })
 }
 
+function tabIcon(tabId) {
+  if (tabId === 'tutorial') return 'book-open'
+  if (tabId === 'lang') return 'languages'
+  if (tabId === 'config') return 'settings'
+  return 'file'
+}
+
 function onTabKeydown(event, index) {
   if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
   event.preventDefault()
@@ -218,30 +227,50 @@ function onTabKeydown(event, index) {
 
 <template>
   <div class="plugin-detail" v-if="plugin">
-    <div class="breadcrumb"><RouterLink to="/">首页</RouterLink><span>/</span><RouterLink to="/plugins">插件中心</RouterLink><span>/</span><span>{{ plugin.name }}</span></div>
+    <nav class="breadcrumb" aria-label="面包屑">
+      <RouterLink to="/"><AppIcon name="home" :size="13" />首页</RouterLink>
+      <AppIcon name="chevron-right" :size="12" class="crumb-sep" />
+      <RouterLink to="/plugins">插件中心</RouterLink>
+      <AppIcon name="chevron-right" :size="12" class="crumb-sep" />
+      <span aria-current="page">{{ plugin.name }}</span>
+    </nav>
+
     <header class="detail-header">
+      <div class="header-grid" aria-hidden="true"></div>
       <div class="header-info">
-        <div class="plugin-icon-lg">{{ plugin.name[0] }}</div>
-        <div>
+        <div class="plugin-tile" :style="tileStyle(plugin.category, plugin.id)">
+          <span class="tile-letter">{{ plugin.name[0] }}</span>
+          <span class="tile-badge"><AppIcon :name="categoryIcon(plugin.category)" :size="17" /></span>
+        </div>
+        <div class="header-main">
+          <span class="eyebrow">Plugin / {{ plugin.id }}</span>
           <h1>{{ plugin.name }}</h1>
           <p class="tagline">{{ plugin.description }}</p>
           <div class="meta">
-            <span class="meta-item" v-if="plugin.version">版本: {{ plugin.version }}</span>
-            <RouterLink class="meta-item meta-link" v-if="plugin.category" :to="{ path: '/plugins', query: { category: plugin.category } }">
-              分类: {{ plugin.category }}
+            <span class="meta-item meta-version" v-if="plugin.version">
+              <AppIcon name="package" :size="13" />{{ plugin.version }}
+            </span>
+            <RouterLink class="meta-item meta-link meta-category" v-if="plugin.category" :to="{ path: '/plugins', query: { category: plugin.category } }">
+              <AppIcon :name="categoryIcon(plugin.category)" :size="13" />{{ plugin.category }}
             </RouterLink>
+            <span class="meta-item" v-if="tabs.length">
+              <AppIcon name="layers" :size="13" />{{ tabs.length }} 份资料
+            </span>
+            <span class="meta-item" v-if="plugin.downloads && plugin.downloads.length">
+              <AppIcon name="download" :size="13" />{{ plugin.downloads.length }} 个可下载文件
+            </span>
             <RouterLink
               v-for="tag in plugin.tags || []"
               :key="tag"
               class="meta-item meta-link"
               :to="{ path: '/plugins', query: { q: tag } }"
-            >#{{ tag }}</RouterLink>
+            ><AppIcon name="hexagon" :size="11" />{{ tag }}</RouterLink>
           </div>
         </div>
       </div>
     </header>
 
-    <nav class="tabs" role="tablist" aria-label="插件资料">
+    <nav class="tabs plugin-tabs" role="tablist" aria-label="插件资料">
       <button
         v-for="(tab, index) in tabs"
         :key="tab.id"
@@ -253,35 +282,39 @@ function onTabKeydown(event, index) {
         @click="selectTab(tab.id)"
         @keydown="onTabKeydown($event, index)"
       >
-        {{ tab.name }}
+        <AppIcon :name="tabIcon(tab.id)" :size="15" />{{ tab.name }}
       </button>
     </nav>
 
     <div class="tab-content">
       <div v-if="loading" class="empty-state">
-        <span class="icon">&#9881;</span>
-        <h3>正在加载内容...</h3>
+        <span class="icon"><AppIcon name="settings" :size="28" class="spin-slow" /></span>
+        <h3>正在加载内容…</h3>
+        <p>正在读取 {{ plugin.name }} 的资料文件</p>
       </div>
 
-      <div v-else-if="error" class="empty-state">
-        <span class="icon">&#9888;</span>
+      <div v-else-if="error" class="empty-state is-error">
+        <span class="icon"><AppIcon name="alert" :size="28" /></span>
         <h3>{{ error }}</h3>
         <p>请检查 content/plugins/{{ plugin.id }}/ 目录下是否有对应文件</p>
       </div>
 
-      <div v-else-if="activeTab === 'tutorial'">
+      <div v-else-if="activeTab === 'tutorial'" class="doc-panel">
         <div class="markdown-body" v-html="tutorialHtml" @click="copyCode"></div>
       </div>
 
       <section v-else-if="activeTab === 'lang'">
         <div class="section-desc">
-          <h3>语言文件说明</h3>
-          <p>{{ findSection('lang') && findSection('lang').description }}</p>
+          <span class="icon-tile"><AppIcon name="languages" :size="20" /></span>
+          <div>
+            <h3>语言文件说明</h3>
+            <p>{{ findSection('lang') && findSection('lang').description }}</p>
+          </div>
         </div>
         <div class="file-toolbar">
-          <span class="file-name">{{ findSection('lang') && findSection('lang').file }}</span>
-          <button class="btn btn-secondary" @click="copyContent(sectionContents['lang'])">
-            {{ copied ? '已复制' : '复制内容' }}
+          <span class="file-name"><AppIcon name="file" :size="14" />{{ findSection('lang') && findSection('lang').file }}</span>
+          <button class="btn btn-secondary copy-btn" @click="copyContent(sectionContents['lang'])">
+            <AppIcon :name="copied ? 'check' : 'copy'" :size="14" />{{ copied ? '已复制' : '复制内容' }}
           </button>
         </div>
         <pre class="file-content"><code>{{ sectionContents['lang'] }}</code></pre>
@@ -289,13 +322,16 @@ function onTabKeydown(event, index) {
 
       <section v-else-if="activeTab === 'config'">
         <div class="section-desc">
-          <h3>配置文件说明</h3>
-          <p>{{ findSection('config') && findSection('config').description }}</p>
+          <span class="icon-tile"><AppIcon name="settings" :size="20" /></span>
+          <div>
+            <h3>配置文件说明</h3>
+            <p>{{ findSection('config') && findSection('config').description }}</p>
+          </div>
         </div>
         <div class="file-toolbar">
-          <span class="file-name">{{ findSection('config') && findSection('config').file }}</span>
-          <button class="btn btn-secondary" @click="copyContent(sectionContents['config'])">
-            {{ copied ? '已复制' : '复制内容' }}
+          <span class="file-name"><AppIcon name="file" :size="14" />{{ findSection('config') && findSection('config').file }}</span>
+          <button class="btn btn-secondary copy-btn" @click="copyContent(sectionContents['config'])">
+            <AppIcon :name="copied ? 'check' : 'copy'" :size="14" />{{ copied ? '已复制' : '复制内容' }}
           </button>
         </div>
         <pre class="file-content"><code>{{ sectionContents['config'] }}</code></pre>
@@ -303,13 +339,16 @@ function onTabKeydown(event, index) {
 
       <section v-else-if="activeSection">
         <div class="section-desc">
-          <h3>{{ activeSection.name }}</h3>
-          <p v-if="activeSection.description">{{ activeSection.description }}</p>
+          <span class="icon-tile"><AppIcon :name="tabIcon(activeSection.id)" :size="20" /></span>
+          <div>
+            <h3>{{ activeSection.name }}</h3>
+            <p v-if="activeSection.description">{{ activeSection.description }}</p>
+          </div>
         </div>
         <div class="file-toolbar">
-          <span class="file-name">{{ activeSection.file }}</span>
-          <button class="btn btn-secondary" @click="copyContent(sectionContents[activeSection.id])">
-            {{ copied ? '已复制' : '复制内容' }}
+          <span class="file-name"><AppIcon name="file" :size="14" />{{ activeSection.file }}</span>
+          <button class="btn btn-secondary copy-btn" @click="copyContent(sectionContents[activeSection.id])">
+            <AppIcon :name="copied ? 'check' : 'copy'" :size="14" />{{ copied ? '已复制' : '复制内容' }}
           </button>
         </div>
         <pre class="file-content"><code>{{ sectionContents[activeSection.id] }}</code></pre>
@@ -321,275 +360,250 @@ function onTabKeydown(event, index) {
       :plugin-id="plugin.id"
       :plugin-name="plugin.name"
     />
+
     <nav class="plugin-pager" aria-label="相邻插件">
-      <RouterLink v-if="previousPlugin" :to="`/plugin/${previousPlugin.id}`">
-        <span>← 上一个</span><b>{{ previousPlugin.name }}</b><small>{{ previousPlugin.category }}</small>
+      <RouterLink v-if="previousPlugin" :to="`/plugin/${previousPlugin.id}`" class="pager-card">
+        <span class="pager-dir"><AppIcon name="arrow-left" :size="14" />上一个插件</span>
+        <span class="pager-main">
+          <span class="pager-tile" :style="tileStyle(previousPlugin.category, previousPlugin.id)"><AppIcon :name="categoryIcon(previousPlugin.category)" :size="18" /></span>
+          <span class="pager-text"><b>{{ previousPlugin.name }}</b><small>{{ previousPlugin.category }}</small></span>
+        </span>
       </RouterLink>
       <span v-else class="pager-placeholder"></span>
-      <RouterLink v-if="nextPlugin" class="pager-next" :to="`/plugin/${nextPlugin.id}`">
-        <span>下一个 →</span><b>{{ nextPlugin.name }}</b><small>{{ nextPlugin.category }}</small>
+      <RouterLink v-if="nextPlugin" :to="`/plugin/${nextPlugin.id}`" class="pager-card pager-next">
+        <span class="pager-dir">下一个插件<AppIcon name="arrow-right" :size="14" /></span>
+        <span class="pager-main">
+          <span class="pager-text"><b>{{ nextPlugin.name }}</b><small>{{ nextPlugin.category }}</small></span>
+          <span class="pager-tile" :style="tileStyle(nextPlugin.category, nextPlugin.id)"><AppIcon :name="categoryIcon(nextPlugin.category)" :size="18" /></span>
+        </span>
       </RouterLink>
     </nav>
 
     <section class="related-plugins" v-if="relatedPlugins.length">
       <div class="related-head">
-        <h2>相关插件</h2>
-        <RouterLink :to="{ path: '/plugins', query: { category: plugin.category } }">查看同分类全部 →</RouterLink>
+        <div>
+          <span class="eyebrow">Related</span>
+          <h2>相关插件</h2>
+        </div>
+        <RouterLink class="related-all" :to="{ path: '/plugins', query: { category: plugin.category } }">
+          查看同分类全部<AppIcon name="arrow-right" :size="14" />
+        </RouterLink>
       </div>
-      <div><RouterLink v-for="item in relatedPlugins" :key="item.id" :to="`/plugin/${item.id}`"><span>{{ item.category }}</span><b>{{ item.name }}</b><small>{{ item.description }}</small></RouterLink></div>
+      <div class="related-grid">
+        <RouterLink v-for="item in relatedPlugins" :key="item.id" :to="`/plugin/${item.id}`" class="related-card">
+          <span class="related-tile" :style="tileStyle(item.category, item.id)">
+            <span class="tile-letter">{{ item.name[0] }}</span>
+            <span class="tile-badge"><AppIcon :name="categoryIcon(item.category)" :size="13" /></span>
+          </span>
+          <span class="related-body">
+            <span class="related-cat"><AppIcon :name="categoryIcon(item.category)" :size="11" />{{ item.category }}</span>
+            <b>{{ item.name }}</b>
+            <small>{{ item.description }}</small>
+          </span>
+          <AppIcon name="arrow-up-right" :size="15" class="related-arrow" />
+        </RouterLink>
+      </div>
     </section>
   </div>
 
   <div v-else class="plugin-detail">
     <div class="empty-state">
-      <span class="icon">&#128230;</span>
+      <span class="icon"><AppIcon name="package" :size="28" /></span>
       <h3>未找到该插件</h3>
       <p>这个插件可能尚未收录，或链接已经失效。</p>
-      <button class="btn btn-primary" @click="router.push('/')">返回首页</button>
+      <button class="btn btn-primary" @click="router.push('/')"><AppIcon name="home" :size="15" />返回首页</button>
     </div>
   </div>
 </template>
 
 <style scoped>
 .plugin-detail {
-  width: min(1120px, calc(100% - 64px));
-  max-width: none;
+  width: min(var(--page-width), calc(100% - 48px));
   margin: 0 auto;
-  padding: 32px 0 48px;
+  padding: 28px 0 56px;
+  min-width: 0;
 }
-.breadcrumb { display: flex; gap: 8px; margin-bottom: 28px; color: var(--text-muted); font-size: var(--fs-caption); }
-.breadcrumb a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+.breadcrumb {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 7px;
+  margin-bottom: 20px; color: var(--text-muted); font-size: var(--fs-caption); font-weight: 600;
+}
+.breadcrumb a { display: inline-flex; align-items: center; gap: 5px; color: var(--text-muted); text-decoration: none; }
 .breadcrumb a:hover { color: var(--accent-strong); }
+.breadcrumb [aria-current] { color: var(--text-primary); overflow-wrap: anywhere; }
+.crumb-sep { opacity: .55; }
 
+/* ---------- 页头 ---------- */
 .detail-header {
-  margin-bottom: 28px;
-  padding: 28px;
-  background: var(--glass-bg);
-  backdrop-filter: blur(var(--blur-amount)) saturate(180%);
-  -webkit-backdrop-filter: blur(var(--blur-amount)) saturate(180%);
-  border: 1px solid var(--glass-border);
+  position: relative; overflow: hidden;
+  margin-bottom: 8px; padding: 30px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--text-primary);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow), inset 0 1px 0 var(--glass-highlight);
+  box-shadow: var(--shadow-hard);
 }
-
-.header-info {
-  display: flex;
-  gap: 20px;
-  align-items: flex-start;
+.detail-header::before {
+  content: ''; position: absolute; inset: 0 auto 0 0; width: 8px;
+  background: repeating-linear-gradient(180deg, var(--accent) 0 16px, var(--accent-2) 16px 32px);
 }
-
-.plugin-icon-lg {
-  width: 64px;
-  height: 64px;
-  border-radius: var(--radius);
-  background: linear-gradient(135deg, var(--accent-dim), rgba(110, 231, 183, 0.15));
-  border: 1px solid var(--glass-border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 24px;
-  font-weight: 800;
-  color: var(--accent-strong);
-  flex-shrink: 0;
-  box-shadow: 0 4px 16px rgba(110, 231, 183, 0.15);
+.header-grid {
+  position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background:
+    radial-gradient(circle at 1px 1px, var(--border) 1px, transparent 0) calc(100% - 8px) 8px / 22px 22px,
+    linear-gradient(115deg, transparent 62%, var(--accent-dim) 100%);
+  -webkit-mask-image: linear-gradient(100deg, transparent 55%, #000 100%);
+  mask-image: linear-gradient(100deg, transparent 55%, #000 100%);
 }
-
-.header-info h1 {
-  font-size: 28px;
-  font-weight: 750;
-  color: var(--text-primary);
-  margin-bottom: 6px;
-  letter-spacing: -0.5px;
+.header-info { position: relative; display: flex; gap: 24px; align-items: flex-start; min-width: 0; }
+.plugin-tile {
+  position: relative; flex: none;
+  width: 88px; height: 88px; border-radius: 20px;
+  border: 1.5px solid var(--text-primary);
+  box-shadow: 3px 3px 0 var(--text-primary);
+  display: grid; place-items: center;
 }
-
-.tagline {
-  font-size: var(--fs-body);
-  color: var(--text-secondary);
-  margin-bottom: 12px;
+.tile-letter { font-size: 38px; font-weight: 850; line-height: 1; letter-spacing: -.02em; }
+.tile-badge {
+  position: absolute; right: -9px; bottom: -9px;
+  width: 34px; height: 34px; display: grid; place-items: center;
+  background: var(--brand-bg); color: var(--brand-fg);
+  clip-path: polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
 }
-
-.meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+.header-main { min-width: 0; }
+.header-main h1 {
+  margin: 8px 0 8px; font-size: clamp(28px, 4vw, 40px); font-weight: 800;
+  line-height: 1.15; letter-spacing: -.02em; color: var(--text-primary); overflow-wrap: anywhere;
 }
-
-.meta-link { text-decoration: none; transition: all .2s var(--ease-standard); }
-.meta-link:hover { border-color: var(--accent); color: var(--accent-strong); background: var(--accent-dim); }
+.tagline { max-width: 46rem; margin: 0 0 16px; font-size: var(--fs-body); line-height: 1.75; color: var(--text-secondary); }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; }
 .meta-item {
-  font-size: 11px;
-  color: var(--text-muted);
-  background: var(--surface);
-  border: 1px solid var(--glass-border);
-  padding: 4px 12px;
-  border-radius: var(--radius-full);
-  backdrop-filter: blur(8px);
+  display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
+  padding: 5px 12px; border: 1.5px solid var(--border-strong); border-radius: var(--radius-full);
+  background: var(--bg-secondary); color: var(--text-secondary);
+  font-size: 12px; font-weight: 600; overflow-wrap: anywhere;
+}
+.meta-version { font-family: var(--font-mono); font-size: 11.5px; background: var(--accent-dim); border-color: var(--accent); color: var(--accent-strong); }
+.meta-category { background: var(--text-primary); border-color: var(--text-primary); color: var(--bg-primary); }
+.meta-link { text-decoration: none; transition: all .16s var(--ease-standard); }
+.meta-link:hover { border-color: var(--text-primary); color: var(--accent-strong); box-shadow: 2px 2px 0 var(--border-strong); transform: translate(-1px,-1px); }
+.meta-category:hover { color: var(--brand-fg); box-shadow: 2px 2px 0 var(--accent); }
+
+/* ---------- Tabs ---------- */
+.plugin-tabs {
+  position: sticky; top: 64px; z-index: 10;
+  margin: 18px 0 26px; padding: 6px;
+  background: var(--glass-bg); backdrop-filter: blur(var(--blur-amount));
+  -webkit-backdrop-filter: blur(var(--blur-amount));
+  border: 1.5px solid var(--border-strong); border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.plugin-tabs .tab { border: 1.5px solid transparent; border-bottom: 1.5px solid transparent; border-radius: var(--radius-sm); min-height: 40px; }
+.plugin-tabs .tab.active {
+  background: var(--accent); border-color: var(--text-primary); color: var(--button-text);
+  box-shadow: 2px 2px 0 var(--text-primary);
 }
 
-.tab-content {
-  margin-bottom: 40px;
-  min-height: 300px;
-  /* 插件文档正文宽度上限（表格/配置项较多，比教程略宽） */
-  max-width: var(--measure-plugin);
-}
+/* ---------- 正文区 ---------- */
+.tab-content { margin-bottom: 8px; min-height: 300px; max-width: var(--measure-plugin); min-width: 0; }
 .tab-content .markdown-body { max-width: var(--measure-plugin); }
+.doc-panel {
+  padding: 8px 30px 26px;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow);
+}
+.empty-state.is-error .icon { background: var(--danger-dim); color: var(--danger); }
+.spin-slow { animation: spin 2.4s linear infinite; }
 
 .section-desc {
-  margin-bottom: 18px;
-  padding: 20px;
-  background: var(--surface);
-  border-radius: var(--radius);
-  border: 1px solid var(--glass-border);
+  display: flex; gap: 16px; align-items: flex-start;
+  margin-bottom: 16px; padding: 20px 22px;
+  background: var(--surface-accent); border: 1.5px solid var(--border-strong);
+  border-left: 5px solid var(--accent); border-radius: var(--radius);
 }
-
-.section-desc h3 {
-  font-size: 16px;
-  font-weight: 650;
-  margin-bottom: 8px;
-  color: var(--text-primary);
-}
-
-.section-desc p {
-  font-size: 13px;
-  color: var(--text-secondary);
-  line-height: 1.7;
-}
-
+.section-desc h3 { margin: 2px 0 6px; font-size: 16px; font-weight: 750; color: var(--text-primary); }
+.section-desc p { margin: 0; font-size: 13px; line-height: 1.75; color: var(--text-secondary); overflow-wrap: anywhere; }
 .file-toolbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
-  padding: 10px 14px;
-  background: var(--surface);
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--glass-border);
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+  margin-bottom: 0; padding: 10px 12px 10px 16px;
+  background: #292219; border: 1.5px solid #37302a; border-bottom: 0;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
 }
+.file-name { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: #fbbf24; overflow-wrap: anywhere; }
+.copy-btn { min-height: 34px; padding: 6px 14px; }
+.file-content { padding: 16px 18px; border-radius: 0 0 var(--radius-sm) var(--radius-sm); margin-bottom: 0; }
 
-.file-name {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--accent-strong);
-  font-weight: 500;
+/* ---------- 上/下一篇 ---------- */
+.plugin-pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 36px; }
+.pager-card {
+  display: flex; flex-direction: column; gap: 12px; min-width: 0;
+  padding: 18px; background: var(--bg-card);
+  border: 1.5px solid var(--border-strong); border-radius: var(--radius);
+  color: inherit; text-decoration: none;
+  transition: all .18s var(--ease-standard);
 }
+.pager-card:hover { border-color: var(--text-primary); box-shadow: 3px 3px 0 var(--accent); transform: translate(-1px,-1px); }
+.pager-dir { display: inline-flex; align-items: center; gap: 7px; color: var(--accent-strong); font: 700 11px var(--font-mono); letter-spacing: .14em; text-transform: uppercase; }
+.pager-next { align-items: flex-end; text-align: right; }
+.pager-main { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.pager-tile {
+  flex: none; width: 46px; height: 46px; display: grid; place-items: center;
+  border: 1.5px solid var(--text-primary); border-radius: 12px; box-shadow: 2px 2px 0 var(--text-primary);
+}
+.pager-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pager-text b { font-size: 15px; color: var(--text-primary); overflow-wrap: anywhere; }
+.pager-text small { color: var(--text-muted); font-size: 11.5px; font-weight: 600; }
 
-.file-content {
-  padding: 16px 20px;
-  background: var(--bg-secondary);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-sm);
-  white-space: pre;
+/* ---------- 相关插件 ---------- */
+.related-plugins { margin-top: 44px; padding-top: 28px; border-top: 2px dashed var(--border-strong); }
+.related-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.related-head h2 { margin: 6px 0 0; font-size: 22px; font-weight: 800; color: var(--text-primary); }
+.related-all {
+  display: inline-flex; align-items: center; gap: 7px; flex: none;
+  padding: 8px 14px; border: 1.5px solid var(--border-strong); border-radius: var(--radius-full);
+  background: var(--bg-card); color: var(--accent-strong); font-size: 12.5px; font-weight: 700; text-decoration: none;
+  transition: all .16s var(--ease-standard);
 }
+.related-all:hover { border-color: var(--text-primary); box-shadow: 2px 2px 0 var(--accent); transform: translate(-1px,-1px); }
+.related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.related-card {
+  position: relative; display: flex; gap: 14px; min-width: 0;
+  padding: 18px; background: var(--bg-card);
+  border: 1.5px solid var(--border); border-radius: var(--radius);
+  text-decoration: none; transition: all .18s var(--ease-standard);
+}
+.related-card:hover { border-color: var(--text-primary); box-shadow: 3px 3px 0 var(--accent); transform: translate(-1px,-1px); }
+.related-tile {
+  position: relative; flex: none; width: 52px; height: 52px;
+  display: grid; place-items: center;
+  border: 1.5px solid var(--text-primary); border-radius: 14px; box-shadow: 2px 2px 0 var(--text-primary);
+}
+.related-tile .tile-letter { font-size: 22px; }
+.related-tile .tile-badge { right: -7px; bottom: -7px; width: 25px; height: 25px; }
+.related-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.related-cat {
+  display: inline-flex; align-items: center; gap: 5px;
+  color: var(--accent-strong); font: 700 10px var(--font-mono); letter-spacing: .12em; text-transform: uppercase;
+}
+.related-body b { color: var(--text-primary); font-size: 14.5px; overflow-wrap: anywhere; }
+.related-body small {
+  color: var(--text-muted); font-size: 12px; line-height: 1.6;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.related-arrow { margin-left: auto; color: var(--text-muted); transition: all .18s; }
+.related-card:hover .related-arrow { color: var(--accent-strong); transform: translate(2px,-2px); }
 
-.plugin-pager {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 36px;
-}
-.plugin-pager a {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 16px;
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius);
-  background: var(--glass-bg);
-  color: inherit;
-  text-decoration: none;
-  transition: all .25s var(--ease-standard);
-}
-.plugin-pager a:hover { border-color: var(--accent); transform: translateY(-2px); }
-.plugin-pager span { color: var(--accent-strong); font-size: 11px; font-weight: 650; }
-.plugin-pager b { font-size: 14px; }
-.plugin-pager small { color: var(--text-muted); font-size: 11px; }
-.plugin-pager .pager-next { text-align: right; align-items: flex-end; }
-.related-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
-.related-head a { color: var(--accent-strong); font-size: 12px; text-decoration: none; white-space: nowrap; }
-.related-plugins {
-  padding-top: 28px;
-  margin-top: 40px;
-  border-top: 1px solid var(--glass-border);
-}
-.related-plugins h2 {
-  margin-bottom: 14px;
-  font-size: 15px;
-  font-weight: 650;
-}
-.related-plugins > div {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-.related-plugins a {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 14px 16px;
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius);
-  text-decoration: none;
-  transition: all 0.3s var(--ease-standard);
-  backdrop-filter: blur(8px);
-}
-.related-plugins a:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow), inset 0 1px 0 var(--glass-highlight);
-}
-.related-plugins a span {
-  color: var(--accent-strong);
-  font-size: 9px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-.related-plugins a b { color: var(--text-primary); font-size: 12px; font-weight: 600; }
-.related-plugins a small {
-  overflow: hidden;
-  color: var(--text-muted);
-  font-size: 11px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.related-plugins a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.tabs {
-  position: sticky;
-  top: 64px;
-  z-index: 10;
-  padding: 6px 0;
-  background: var(--glass-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  margin-inline: -8px;
-  padding-inline: 8px;
-  border-bottom: 1px solid var(--glass-border);
-}
-
-@media (max-width: 768px) {
-  .plugin-detail { width: 100%; padding: 18px; }
-  .breadcrumb { margin-bottom: 24px; flex-wrap: wrap; }
-  .header-info { flex-direction: column; gap: 14px; }
-  .plugin-icon-lg { width: 52px; height: 52px; font-size: 20px; }
-  .related-plugins > div { grid-template-columns: 1fr; }
-  .plugin-pager { grid-template-columns: 1fr; }
-  .pager-placeholder { display: none; }
-}
-
+@media (max-width: 900px) { .related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 700px) {
-  .plugin-detail { width: 100%; overflow: hidden; }
-  .detail-header { padding: 20px; }
-  .header-info h1 { font-size: 24px; }
-  .tabs { top: 56px; margin-inline: -18px; padding-inline: 18px; }
-  .meta { gap: 6px; }
-  .meta-link { text-decoration: none; transition: all .2s var(--ease-standard); }
-.meta-link:hover { border-color: var(--accent); color: var(--accent-strong); background: var(--accent-dim); }
-.meta-item { max-width: 100%; overflow-wrap: anywhere; }
+  .plugin-detail { width: calc(100% - 32px); padding: 18px 0 44px; }
+  .detail-header { padding: 22px 18px 22px 24px; }
+  .header-info { flex-direction: column; gap: 18px; }
+  .plugin-tile { width: 68px; height: 68px; border-radius: 16px; }
+  .plugin-tile .tile-letter { font-size: 30px; }
+  .plugin-tabs { top: 56px; }
+  .doc-panel { padding: 4px 18px 20px; }
+  .related-grid, .plugin-pager { grid-template-columns: minmax(0, 1fr); }
+  .pager-placeholder { display: none; }
+  .pager-next { align-items: flex-start; text-align: left; }
+  .pager-next .pager-main { flex-direction: row-reverse; }
+  .related-head { align-items: flex-start; flex-direction: column; }
 }
 </style>

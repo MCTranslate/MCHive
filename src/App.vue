@@ -2,6 +2,8 @@
 import { computed, onMounted, nextTick, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { searchContent } from './data/content.js'
+import AppIcon from './components/AppIcon.vue'
+import BrandMark from './components/BrandMark.vue'
 
 const themeModes = ['system', 'light', 'dark']
 const theme = ref('system')
@@ -105,7 +107,7 @@ function themeLabel(value) {
 }
 
 function themeIcon(mode) {
-  return { system: '💻', light: '☀️', dark: '🌙' }[mode]
+  return { system: 'monitor', light: 'sun', dark: 'moon' }[mode]
 }
 
 onMounted(() => {
@@ -123,10 +125,10 @@ const activeSearchIndex = ref(0)
 const recentSearches = ref([])
 
 const navigation = [
-  { label: '开始开服', to: '/guides' },
-  { label: '知识库', to: '/tutorials' },
-  { label: '插件', to: '/plugins' },
-  { label: '贡献', to: '/contribute' }
+  { label: '开始开服', to: '/guides', icon: 'rocket' },
+  { label: '知识库', to: '/tutorials', icon: 'book-open' },
+  { label: '插件', to: '/plugins', icon: 'puzzle' },
+  { label: '贡献', to: '/contribute', icon: 'users' }
 ]
 
 const searchItems = computed(() => searchContent(query.value).slice(0, query.value.trim() ? 8 : 6))
@@ -251,63 +253,63 @@ watch(() => route.fullPath, () => {
     <header class="site-header">
       <div class="header-inner">
         <RouterLink class="brand" to="/" aria-label="MCHive 首页">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="var(--button-text)"><path d="M4 2h16l-2 5H6L4 2zm1 6h14l-1.5 14H6.5L5 8zm3 2v10h2v-3h6v3h2V10h-2v5h-6v-5H8z"/></svg>
+          <BrandMark :size="42" />
+          <span class="brand-text">
+            <span class="brand-word">MCHive</span>
+            <span class="brand-sub">SERVER KNOWLEDGE</span>
           </span>
-          <span class="brand-word">MCHive</span>
         </RouterLink>
 
         <nav class="primary-nav" aria-label="主导航">
           <RouterLink v-for="item in navigation" :key="item.to" :to="item.to" active-class="active">
+            <span class="nav-marker" aria-hidden="true"></span>
             <span>{{ item.label }}</span>
           </RouterLink>
         </nav>
 
         <div class="header-actions">
           <button class="search-trigger" aria-label="搜索 MCHive" @click="openSearch">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+            <AppIcon name="search" :size="16" />
             <span>搜索教程、插件、配置</span>
             <kbd>⌘ K</kbd>
           </button>
 
           <div class="theme-control">
             <button ref="themeTriggerRef" class="theme-trigger" type="button" :aria-label="`当前主题：${themeLabel(theme)}`" :aria-expanded="themeOpen" @click.stop="themeOpen = !themeOpen">
-              <svg v-if="theme === 'dark'" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.7 15.4A8.9 8.9 0 0 1 8.6 3.3 9 9 0 1 0 20.7 15.4Z"/></svg>
-              <svg v-else-if="theme === 'light'" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-              <svg v-else viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 20v-2M16 20v-2M8 8h8M8 12h5"/></svg>
+              <AppIcon :name="themeIcon(theme)" :size="18" />
             </button>
             <div v-if="themeOpen" class="theme-menu" role="menu">
               <button v-for="mode in themeModes" :key="mode" type="button" :class="{ active: theme === mode }" role="menuitem" @click="applyTheme(mode, { event: $event })">
-                <span class="menu-icon" aria-hidden="true">{{ themeIcon(mode) }}</span>
+                <AppIcon :name="themeIcon(mode)" :size="16" />
                 {{ themeLabel(mode) }}
+                <AppIcon v-if="theme === mode" class="menu-check" name="check" :size="14" />
               </button>
             </div>
           </div>
 
-          <a class="github-link" href="https://github.com/MCTranslate/MCHive" target="_blank" rel="noreferrer" aria-label="在 GitHub 查看 MCHive">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.1-6-2.5M15 21v-3.9a3.4 3.4 0 0 0-.9-2.7c3-.3 6.1-1.5 6.1-6.7a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6S17.5.2 15 2.3a13.4 13.4 0 0 0-7 0C5.5.2 4.3.5 4.3.5a4.8 4.8 0 0 0-.1 3.6 5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.1 6.4 6.1 6.7A3.4 3.4 0 0 0 8 17.1V21"/></svg>
+          <a class="icon-button github-link" href="https://github.com/MCTranslate/MCHive" target="_blank" rel="noreferrer" aria-label="在 GitHub 查看 MCHive">
+            <AppIcon name="github" :size="19" />
           </a>
 
-          <button class="menu-trigger" aria-label="打开导航菜单" :aria-expanded="menuOpen" @click="menuOpen = !menuOpen">
-            <svg v-if="!menuOpen" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-            <svg v-else viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          <button class="icon-button menu-trigger" aria-label="打开导航菜单" :aria-expanded="menuOpen" @click="menuOpen = !menuOpen">
+            <AppIcon :name="menuOpen ? 'x' : 'menu'" :size="19" />
           </button>
         </div>
       </div>
 
       <Transition name="mobile-nav">
         <nav v-if="menuOpen" class="mobile-nav" aria-label="移动主导航">
-          <RouterLink v-for="item in navigation" :key="item.to" :to="item.to" class="mobile-nav-item">
-            <span>{{ item.label }}</span>
-            <small aria-hidden="true">→</small>
+          <RouterLink v-for="item in navigation" :key="item.to" :to="item.to" class="mobile-nav-item" active-class="active">
+            <span class="mobile-nav-label"><AppIcon :name="item.icon" :size="17" />{{ item.label }}</span>
+            <AppIcon name="arrow-right" :size="16" />
           </RouterLink>
           <a href="https://github.com/MCTranslate/MCHive" target="_blank" rel="noreferrer" class="mobile-nav-item">
-            <span>GitHub</span>
-            <small aria-hidden="true">↗</small>
+            <span class="mobile-nav-label"><AppIcon name="github" :size="17" />GitHub</span>
+            <AppIcon name="arrow-up-right" :size="16" />
           </a>
           <button class="mobile-theme" type="button" @click="cycleTheme($event)">
-            <span>切换主题</span>
-            <small>{{ themeLabel(theme) }} ↻</small>
+            <span class="mobile-nav-label"><AppIcon :name="themeIcon(theme)" :size="17" />切换主题</span>
+            <small>{{ themeLabel(theme) }}<AppIcon name="refresh" :size="13" /></small>
           </button>
         </nav>
       </Transition>
@@ -324,34 +326,40 @@ watch(() => route.fullPath, () => {
 
     <!-- ===== Footer ===== -->
     <footer class="site-footer">
+      <div class="footer-hexes" aria-hidden="true">
+        <span class="hex-clip"></span><span class="hex-clip"></span><span class="hex-clip"></span>
+        <span class="hex-clip"></span><span class="hex-clip"></span><span class="hex-clip"></span>
+      </div>
       <div class="footer-inner">
         <div class="footer-brand">
-          <RouterLink class="brand" to="/">
-            <span class="brand-mark">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="var(--button-text)"><path d="M4 2h16l-2 5H6L4 2zm1 6h14l-1.5 14H6.5L5 8zm3 2v10h2v-3h6v3h2V10h-2v5h-6v-5H8z"/></svg>
+          <RouterLink class="brand footer-brand-link" to="/">
+            <BrandMark :size="46" />
+            <span class="brand-text">
+              <span class="brand-word">MCHive</span>
+              <span class="brand-sub">SERVER KNOWLEDGE</span>
             </span>
-            <span class="brand-word">MCHive</span>
           </RouterLink>
           <p>让每一位服主，都能把服务器搭建好。</p>
+          <span class="footer-chip"><AppIcon name="hexagon" :size="13" />GPL-3.0 开源许可</span>
         </div>
         <div class="footer-links">
           <span class="footer-label">探索</span>
-          <RouterLink to="/guides">开服指南</RouterLink>
-          <RouterLink to="/tutorials">教程中心</RouterLink>
-          <RouterLink to="/plugins">插件中心</RouterLink>
-          <RouterLink to="/contribute">贡献指南</RouterLink>
+          <RouterLink to="/guides"><AppIcon name="rocket" :size="15" />开服指南</RouterLink>
+          <RouterLink to="/tutorials"><AppIcon name="book-open" :size="15" />教程中心</RouterLink>
+          <RouterLink to="/plugins"><AppIcon name="puzzle" :size="15" />插件中心</RouterLink>
+          <RouterLink to="/contribute"><AppIcon name="users" :size="15" />贡献指南</RouterLink>
         </div>
         <div class="footer-links">
           <span class="footer-label">社区</span>
-          <a href="https://github.com/MCTranslate/MCHive" target="_blank" rel="noreferrer">GitHub 项目</a>
-          <RouterLink to="/contribute">贡献指南</RouterLink>
-          <a href="https://github.com/MCTranslate/MCHive/issues" target="_blank" rel="noreferrer">反馈与贡献</a>
-          <span>GPL-3.0 开源许可</span>
+          <a href="https://github.com/MCTranslate/MCHive" target="_blank" rel="noreferrer"><AppIcon name="github" :size="15" />GitHub 项目</a>
+          <RouterLink to="/contribute"><AppIcon name="hammer" :size="15" />贡献指南</RouterLink>
+          <a href="https://github.com/MCTranslate/MCHive/issues" target="_blank" rel="noreferrer"><AppIcon name="message" :size="15" />反馈与贡献</a>
+          <span class="footer-note"><AppIcon name="shield" :size="15" />GPL-3.0 开源许可</span>
         </div>
       </div>
       <div class="footer-bottom">
         <span>© MCHive · Minecraft Server Knowledge Platform</span>
-        <span>由社区持续维护</span>
+        <span class="footer-bottom-note"><AppIcon name="hive" :size="14" />由社区持续维护</span>
       </div>
     </footer>
 
@@ -360,19 +368,19 @@ watch(() => route.fullPath, () => {
       <div v-if="searchOpen" class="search-backdrop" @click.self="searchOpen = false">
         <section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
           <div class="search-dialog-head">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+            <span class="search-head-icon"><AppIcon name="search" :size="18" /></span>
             <label id="search-title" class="sr-only" for="global-search">搜索 MCHive</label>
             <input id="global-search" ref="searchInputRef" v-model="query" placeholder="搜索教程、插件、关键词..." role="combobox" aria-expanded="true" aria-controls="global-search-results" :aria-activedescendant="searchItems[activeSearchIndex] ? `search-option-${activeSearchIndex}` : undefined" @keydown="onSearchKeydown" />
             <button class="close-search" aria-label="关闭搜索" @click="searchOpen = false">Esc</button>
           </div>
           <div id="global-search-results" class="search-results" role="listbox" aria-label="搜索建议">
             <div v-if="!query && recentSearches.length" class="recent-searches">
-              <p class="search-caption">最近搜索</p>
+              <p class="search-caption"><AppIcon name="clock" :size="13" />最近搜索</p>
               <div>
                 <button v-for="keyword in recentSearches" :key="keyword" type="button" @click="query = keyword">{{ keyword }}</button>
               </div>
             </div>
-            <p class="search-caption">{{ query ? '匹配内容' : '快速访问' }}</p>
+            <p class="search-caption"><AppIcon :name="query ? 'target' : 'zap'" :size="13" />{{ query ? '匹配内容' : '快速访问' }}</p>
             <button
               v-for="(item, index) in searchItems"
               :id="`search-option-${index}`"
@@ -389,13 +397,20 @@ watch(() => route.fullPath, () => {
                 <strong><template v-for="(part, partIndex) in highlightedParts(item.name)" :key="partIndex"><mark v-if="part.match">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template></strong>
                 <small><template v-for="(part, partIndex) in highlightedParts(item.description)" :key="partIndex"><mark v-if="part.match">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template></small>
               </span>
-              <span class="result-arrow" aria-hidden="true">↗</span>
+              <span class="result-arrow" aria-hidden="true"><AppIcon name="arrow-up-right" :size="16" /></span>
             </button>
-            <div v-if="!searchItems.length" class="search-empty">没有找到相关内容，试试插件名、关键词或问题描述。</div>
+            <div v-if="!searchItems.length" class="search-empty">
+              <span class="search-empty-icon"><AppIcon name="compass" :size="24" /></span>
+              没有找到相关内容，试试插件名、关键词或问题描述。
+            </div>
           </div>
           <div class="search-dialog-foot">
-            <span>↑↓ 选择 · Enter 打开 · Esc 关闭</span>
-            <button @click="submitSearch">查看全部结果 <span aria-hidden="true">→</span></button>
+            <span class="search-hints">
+              <span><AppIcon name="arrow-up" :size="12" /><AppIcon name="arrow-down" :size="12" /> 选择</span>
+              <span><kbd>Enter</kbd> 打开</span>
+              <span><kbd>Esc</kbd> 关闭</span>
+            </span>
+            <button @click="submitSearch">查看全部结果 <AppIcon name="arrow-right" :size="14" /></button>
           </div>
         </section>
       </div>
@@ -408,375 +423,491 @@ watch(() => route.fullPath, () => {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: var(--bg-primary);
   transition: background-color .4s var(--ease-smooth);
 }
 
-/* ---------- Header ---------- */
+/* ---------- Header：羊皮纸 + 底部双线 ---------- */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 50;
-  height: 64px;
-  border-bottom: 1px solid var(--glass-border);
+  height: 68px;
   background: var(--glass-bg);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  box-shadow: 0 1px 0 var(--glass-highlight);
-  transition: background-color .4s var(--ease-smooth), border-color .4s var(--ease-smooth);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border-bottom: 1.5px solid var(--text-primary);
+  box-shadow: 0 3px 0 -1px var(--bg-primary), 0 5px 0 -1px var(--accent);
+  transition: background-color .4s var(--ease-smooth);
 }
-
 .header-inner {
-  width: min(1200px, calc(100% - 48px));
+  width: min(var(--page-width), calc(100% - 48px));
   height: 100%;
   margin: 0 auto;
   display: flex;
   align-items: center;
-  gap: 36px;
+  gap: 34px;
 }
 
 /* ---------- Brand ---------- */
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   color: var(--text-primary);
   text-decoration: none;
   flex: none;
-  transition: transform .25s var(--ease-spring);
 }
-.brand:hover { transform: scale(1.03); }
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-hover));
-  color: var(--button-text);
-  border-radius: 10px;
-  box-shadow: 0 2px 12px rgba(16,185,129,.25);
-  transition: all .3s var(--ease-standard);
-}
-[data-theme='dark'] .brand-mark,
-:root[data-theme='system'] .brand-mark {
-  box-shadow: 0 2px 12px rgba(110,231,183,.3);
-}
-.brand:hover .brand-mark { box-shadow: 0 4px 20px rgba(16,185,129,.35); transform: rotate(-3deg); }
-.brand-mark svg { width: 18px; height: 18px; }
-.brand-word {
-  font-size: 18px;
-  line-height: 1;
-  font-weight: 750;
-  letter-spacing: -.5px;
-  background: linear-gradient(135deg, var(--text-primary) 30%, var(--accent));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.brand :deep(.brand-mark) { transition: transform .3s var(--ease-spring); }
+.brand:hover :deep(.brand-mark) { transform: rotate(-6deg) scale(1.05); }
+.brand-text { display: flex; flex-direction: column; gap: 2px; line-height: 1; }
+.brand-word { font-size: 20px; font-weight: 800; letter-spacing: -.02em; }
+.brand-sub {
+  font: 700 8.5px/1 var(--font-mono);
+  letter-spacing: .24em;
+  color: var(--accent-strong);
 }
 
-/* ---------- Navigation ---------- */
-.primary-nav {
-  display: flex;
-  align-items: center;
-  height: 100%;
-  flex: 1;
-}
+/* ---------- Navigation：方块标记 active ---------- */
+.primary-nav { display: flex; align-items: center; gap: 4px; flex: 1; }
 .primary-nav a {
-  position: relative;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  height: 100%;
-  padding: 0 18px;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1.5px solid transparent;
+  border-radius: 10px;
   color: var(--text-secondary);
   text-decoration: none;
-  font-size: 13px;
-  font-weight: 500;
-  transition: color .2s var(--ease-standard);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: all .18s var(--ease-standard);
 }
-.primary-nav a::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 18px;
-  right: 18px;
-  height: 2px;
-  background: var(--accent);
-  border-radius: 1px;
-  transform: scaleX(0);
-  transition: transform .3s var(--ease-spring);
+.nav-marker {
+  width: 7px; height: 7px; flex: none;
+  border: 1.5px solid var(--border-strong);
+  transform: rotate(45deg);
+  transition: all .18s var(--ease-standard);
 }
-.primary-nav a:hover { color: var(--text-primary); }
-.primary-nav a.active { color: var(--accent-strong); }
-.primary-nav a.active::after { transform: scaleX(1); }
+.primary-nav a:hover { color: var(--text-primary); background: var(--surface-accent); }
+.primary-nav a:hover .nav-marker { border-color: var(--accent); }
+.primary-nav a.active {
+  color: var(--text-primary);
+  background: var(--bg-card);
+  border-color: var(--text-primary);
+  box-shadow: 2.5px 2.5px 0 var(--accent);
+}
+.primary-nav a.active .nav-marker { background: var(--accent); border-color: var(--accent); }
 
-/* ---------- Header Actions ---------- */
+/* ---------- Header actions ---------- */
 .header-actions { display: flex; align-items: center; gap: 10px; }
-
 .search-trigger {
-  width: 220px;
-  height: 38px;
-  border: 1px solid var(--glass-border);
-  border-radius: 10px;
+  width: 226px;
+  height: 42px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 11px;
   color: var(--text-muted);
-  background: var(--glass-bg);
+  background: var(--bg-card);
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 0 12px;
+  gap: 9px;
+  padding: 0 8px 0 13px;
   text-align: left;
-  font: inherit;
   cursor: pointer;
-  backdrop-filter: blur(12px);
-  transition: all .25s var(--ease-standard);
+  transition: all .18s var(--ease-standard);
 }
 .search-trigger:hover {
-  border-color: var(--accent);
-  background: var(--surface-hover);
-  box-shadow: 0 2px 12px rgba(16,185,125,.1);
+  border-color: var(--text-primary);
+  color: var(--text-secondary);
+  box-shadow: 3px 3px 0 var(--border-strong);
+  transform: translate(-1px, -1px);
 }
-.search-trigger svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; flex: none; }
-.search-trigger span { flex: 1; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.search-trigger span { flex: 1; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 kbd {
   padding: 3px 6px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
   border-radius: 5px;
-  font: 10px var(--font-mono);
+  font: 600 10px var(--font-mono);
   color: var(--text-muted);
-  background: var(--surface);
+  background: var(--bg-tertiary);
 }
-
-.github-link {
-  width: 38px;
-  height: 38px;
+.theme-trigger, .icon-button {
+  width: 42px;
+  height: 42px;
   display: grid;
   place-items: center;
-  border-radius: 10px;
-  border: 1px solid var(--glass-border);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 11px;
+  background: var(--bg-card);
   color: var(--text-secondary);
-  background: var(--glass-bg);
-  transition: all .25s var(--ease-spring);
-  backdrop-filter: blur(12px);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all .18s var(--ease-standard);
 }
-.github-link:hover { border-color: var(--accent); color: var(--accent-strong); background: var(--accent-dim); transform: translateY(-2px); }
-.github-link svg { width: 18px; height: 18px; fill: currentColor; }
+.theme-trigger:hover, .icon-button:hover {
+  border-color: var(--text-primary);
+  color: var(--accent-strong);
+  box-shadow: 2.5px 2.5px 0 var(--border-strong);
+  transform: translate(-1px, -1px);
+}
+.theme-menu button { min-height: 42px; }
+.menu-check { margin-left: auto; color: var(--accent); }
+.menu-trigger { display: none; }
 
-.menu-trigger { display: none; width: 38px; height: 38px; place-items: center; border: 1px solid var(--glass-border); border-radius: 10px; color: var(--text-secondary); background: var(--glass-bg); cursor: pointer; transition: all .2s; }
-.menu-trigger:hover { border-color: var(--accent); color: var(--accent-strong); }
-.menu-trigger svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
-
-/* ---------- Mobile Nav ---------- */
+/* ---------- Mobile nav ---------- */
 .mobile-nav {
   display: none;
   position: absolute;
-  top: 63px;
-  left: 0;
-  right: 0;
+  top: calc(100% + 10px);
+  left: 14px;
+  right: 14px;
   flex-direction: column;
-  padding: 8px 16px 16px;
+  padding: 8px;
   background: var(--bg-secondary);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border-bottom: 1px solid var(--glass-border);
-  box-shadow: 0 12px 40px rgba(0,0,0,.1);
-}
-[data-theme='dark'] .mobile-nav,
-:root[data-theme='system'] .mobile-nav {
-  box-shadow: 0 12px 40px rgba(0,0,0,.4);
+  border: 1.5px solid var(--text-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-hard);
 }
 .mobile-nav-item, .mobile-theme {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 14px 4px;
+  min-height: 50px;
+  padding: 0 14px;
   border: 0;
-  border-bottom: 1px solid var(--border);
+  border-radius: 10px;
   background: transparent;
   color: var(--text-secondary);
   text-decoration: none;
   font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
+  text-align: left;
 }
-.mobile-nav-item:last-child, .mobile-theme { border-bottom: 0; }
-.mobile-nav-item:hover { color: var(--accent-strong); }
-.mobile-theme small { font-size: 11px; color: var(--text-muted); }
-
-/* Mobile nav transition */
-.mobile-nav-enter-active { transition: all .3s var(--ease-spring); }
-.mobile-nav-leave-active { transition: all .2s ease; }
+.mobile-nav-label { display: inline-flex; align-items: center; gap: 11px; }
+.mobile-nav-label :deep(.app-icon) { color: var(--accent-strong); }
+.mobile-nav-item:hover, .mobile-nav-item.active, .mobile-theme:hover {
+  background: var(--accent-dim);
+  color: var(--text-primary);
+}
+.mobile-theme { width: 100%; }
+.mobile-theme small {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11.5px; color: var(--text-muted);
+}
+.mobile-nav-enter-active { transition: all .28s var(--ease-spring); }
+.mobile-nav-leave-active { transition: all .18s ease; }
 .mobile-nav-enter-from, .mobile-nav-leave-to { opacity: 0; transform: translateY(-8px); }
 
-/* ---------- Main Content ---------- */
-.main-content { flex: 1; width: 100%; }
+/* ---------- Main ---------- */
+.main-content { flex: 1; width: 100%; min-width: 0; }
 
-/* ---------- Footer ---------- */
+/* ---------- Footer：深墨底 + 蜂巢装饰 ---------- */
 .site-footer {
-  margin-top: 80px;
-  border-top: 1px solid var(--glass-border);
-  background: var(--bg-secondary);
-  backdrop-filter: blur(20px);
-  transition: background-color .4s var(--ease-smooth);
+  position: relative;
+  overflow: hidden;
+  margin-top: 88px;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(251,191,36,.16) 1px, transparent 0) 0 0 / 26px 26px,
+    linear-gradient(160deg, #292018 0%, #1c1917 55%, #14110d 100%);
+  color: #e7ddcb;
+  border-top: 3px solid var(--accent);
 }
-.footer-inner, .footer-bottom { width: min(1200px, calc(100% - 48px)); margin: auto; }
+.footer-hexes { position: absolute; inset: 0; pointer-events: none; }
+.footer-hexes span {
+  position: absolute;
+  display: block;
+  background: rgba(245,158,11,.09);
+  border: 0;
+}
+.footer-hexes span:nth-child(1) { width: 150px; height: 168px; right: 4%; top: -70px; }
+.footer-hexes span:nth-child(2) { width: 92px; height: 104px; right: calc(4% + 128px); top: 26px; background: rgba(245,158,11,.13); }
+.footer-hexes span:nth-child(3) { width: 62px; height: 70px; right: calc(4% + 58px); top: 96px; }
+.footer-hexes span:nth-child(4) { width: 110px; height: 124px; left: -46px; bottom: -64px; }
+.footer-hexes span:nth-child(5) { width: 56px; height: 64px; left: 72px; bottom: 22px; background: rgba(163,230,53,.08); }
+.footer-hexes span:nth-child(6) { width: 40px; height: 46px; right: 34%; bottom: -18px; }
+.footer-inner, .footer-bottom {
+  position: relative;
+  width: min(var(--page-width), calc(100% - 48px));
+  margin: auto;
+}
 .footer-inner {
-  min-height: 180px;
-  padding: 44px 0;
+  padding: 52px 0 44px;
   display: grid;
-  grid-template-columns: 1fr 160px 180px;
-  gap: 40px;
+  grid-template-columns: 1fr 190px 210px;
+  gap: 44px;
 }
-.footer-brand p { margin-top: 14px; color: var(--text-muted); font-size: 13px; line-height: 1.7; }
-.footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; color: var(--text-muted); font-size: 12px; }
-.footer-links a { color: var(--text-secondary); text-decoration: none; transition: color .2s; }
-.footer-links a:hover { color: var(--accent-strong); }
-.footer-label { color: var(--text-primary); font-weight: 650; margin-bottom: 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .5px; }
+.footer-brand-link { color: #faf6ec; }
+.footer-brand-link .brand-sub { color: #fbbf24; }
+.footer-brand p { margin: 16px 0 0; color: #b8ab94; font-size: 13.5px; line-height: 1.75; }
+.footer-chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  margin-top: 18px; padding: 6px 12px;
+  border: 1.5px solid rgba(251,191,36,.45);
+  border-radius: var(--radius-full);
+  color: #fbbf24;
+  font: 700 10.5px var(--font-mono);
+  letter-spacing: .08em;
+}
+.footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; font-size: 13px; }
+.footer-label {
+  margin-bottom: 12px;
+  color: #fbbf24;
+  font: 700 11px var(--font-mono);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.footer-links a, .footer-note {
+  display: inline-flex; align-items: center; gap: 9px;
+  min-height: 40px;
+  color: #d6cbb8;
+  text-decoration: none;
+  transition: color .18s, transform .18s var(--ease-standard);
+}
+.footer-links a :deep(.app-icon), .footer-note :deep(.app-icon) { color: rgba(251,191,36,.75); }
+.footer-links a:hover { color: #fffbeb; transform: translateX(3px); }
 .footer-bottom {
-  min-height: 48px;
+  min-height: 54px;
   padding: 14px 0;
-  border-top: 1px solid var(--glass-border);
+  border-top: 1px solid rgba(251,191,36,.18);
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 16px;
-  color: var(--text-muted);
-  font-size: 11px;
+  color: #a89a85;
+  font-size: 11.5px;
 }
+.footer-bottom-note { display: inline-flex; align-items: center; gap: 7px; color: #d6cbb8; }
+.footer-bottom-note :deep(.app-icon) { color: #f59e0b; }
 
-/* ---------- Search Dialog ---------- */
+/* ---------- Search dialog：硬阴影大圆角 ---------- */
 .search-backdrop {
-  animation: fadeIn .2s ease-out;
   position: fixed;
   inset: 0;
   z-index: 100;
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding: min(18vh, 150px) 20px 24px;
-  background: rgba(0,0,0,.4);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-[data-theme='dark'] .search-backdrop,
-:root[data-theme='system'] .search-backdrop {
-  background: rgba(0,0,0,.65);
+  padding: min(15vh, 132px) 20px 24px;
+  background: rgba(28,25,23,.52);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 .search-dialog {
-  animation: dialog-in .3s var(--ease-spring);
-  width: min(600px, 100%);
+  width: min(620px, 100%);
   background: var(--bg-secondary);
-  border: 1px solid var(--glass-border);
+  border: 1.5px solid var(--text-primary);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg), inset 0 1px 0 var(--glass-highlight);
+  box-shadow: 7px 7px 0 rgba(28,25,23,.9);
   overflow: hidden;
-  backdrop-filter: blur(40px) saturate(180%);
-  -webkit-backdrop-filter: blur(40px) saturate(180%);
 }
 .search-dialog-head {
-  height: 58px;
+  min-height: 64px;
   display: flex;
   align-items: center;
-  padding: 0 18px;
+  padding: 10px 14px 10px 16px;
   gap: 12px;
-  border-bottom: 1px solid var(--glass-border);
+  border-bottom: 1.5px solid var(--border);
+  background: var(--surface-accent);
   color: var(--text-muted);
 }
-.search-dialog-head svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; flex: none; }
+.search-head-icon {
+  display: grid; place-items: center;
+  width: 38px; height: 38px; flex: none;
+  border: 1.5px solid var(--text-primary);
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--button-text);
+  box-shadow: 2px 2px 0 var(--text-primary);
+}
 .search-dialog-head input {
   min-width: 0;
   flex: 1;
+  height: 44px;
   border: 0;
   outline: 0;
   background: transparent;
   color: var(--text-primary);
-  font: 15px var(--font-sans);
+  font-size: 16px;
 }
+.search-dialog-head input::placeholder { color: var(--text-muted); }
 .close-search {
-  border: 1px solid var(--glass-border);
-  background: var(--glass-bg);
+  min-height: 40px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-card);
   color: var(--text-muted);
-  padding: 4px 8px;
-  border-radius: 6px;
-  font: 11px var(--font-mono);
+  padding: 0 11px;
+  border-radius: 8px;
+  font: 600 11px var(--font-mono);
   cursor: pointer;
-  transition: all .2s;
+  transition: all .18s;
 }
-.close-search:hover { border-color: var(--accent); color: var(--accent-strong); }
-.search-results { max-height: min(440px, 56vh); overflow-y: auto; padding: 10px 12px; }
-.search-caption { padding: 4px 10px 10px; color: var(--text-muted); font-size: 11px; font-weight: 500; }
+.close-search:hover { border-color: var(--text-primary); color: var(--accent-strong); }
+.search-results { max-height: min(452px, 56vh); overflow-y: auto; padding: 12px; }
+.search-caption {
+  display: flex; align-items: center; gap: 7px;
+  margin: 0;
+  padding: 6px 10px 10px;
+  color: var(--accent-strong);
+  font: 700 10.5px var(--font-mono);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
 .search-result {
+  position: relative;
   width: 100%;
+  min-height: 58px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 10px;
-  border: 0;
-  border-radius: var(--radius-sm);
+  gap: 13px;
+  padding: 10px 12px;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius);
   background: transparent;
   text-align: left;
   color: inherit;
   cursor: pointer;
-  transition: all .18s var(--ease-standard);
+  transition: all .16s var(--ease-standard);
 }
-.search-result:hover, .search-result.active { background: var(--surface-hover); transform: translateX(4px); }
-.search-result mark { padding: 0 1px; border-radius: 3px; background: var(--accent-dim); color: var(--accent-strong); }
-.recent-searches { padding-bottom: 8px; }
-.recent-searches > div { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 10px 8px; }
-.recent-searches button { padding: 5px 10px; border: 1px solid var(--glass-border); border-radius: var(--radius-full); background: var(--surface); color: var(--text-secondary); font: inherit; font-size: 11px; cursor: pointer; }
-.recent-searches button:hover { border-color: var(--accent); color: var(--accent-strong); }
-.result-type { width: 48px; color: var(--accent-strong); font-size: 10px; font-weight: 600; flex: none; text-transform: uppercase; letter-spacing: .5px; }
-.result-copy { display: flex; min-width: 0; flex-direction: column; gap: 3px; flex: 1; }
-.result-copy strong { font-size: 13px; font-weight: 600; }
-.result-copy small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); font-size: 11px; }
-.result-arrow { color: var(--text-muted); transition: transform .18s; }
-.search-result:hover .result-arrow { transform: translateX(3px); }
-.search-empty { padding: 36px 20px; text-align: center; color: var(--text-muted); font-size: 13px; }
-.search-dialog-foot {
-  border-top: 1px solid var(--glass-border);
-  padding: 10px 16px;
-  display: flex;
-  justify-content: space-between;
-  color: var(--text-muted);
-  font-size: 11px;
+.search-result:hover, .search-result.active {
+  background: var(--bg-card);
+  border-color: var(--text-primary);
+  box-shadow: 3px 3px 0 var(--accent);
 }
-.search-dialog-foot button {
-  border: 0;
-  background: transparent;
+.search-result mark {
+  padding: 0 2px;
+  border-radius: 3px;
+  background: var(--accent-dim);
   color: var(--accent-strong);
-  font: inherit;
-  cursor: pointer;
-  transition: color .18s;
 }
-.search-dialog-foot button:hover { color: var(--accent-hover); }
-
-/* Search dialog transition */
+.recent-searches { padding-bottom: 10px; }
+.recent-searches > div { display: flex; flex-wrap: wrap; gap: 7px; padding: 0 10px 6px; }
+.recent-searches button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-full);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .16s;
+}
+.recent-searches button:hover {
+  border-color: var(--text-primary);
+  color: var(--accent-strong);
+  box-shadow: 2px 2px 0 var(--border-strong);
+  transform: translate(-1px, -1px);
+}
+.result-type {
+  flex: none;
+  min-width: 52px;
+  padding: 4px 7px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--accent-dim);
+  color: var(--accent-strong);
+  font: 700 10px var(--font-mono);
+  text-align: center;
+  letter-spacing: .06em;
+}
+.result-copy { display: flex; min-width: 0; flex-direction: column; gap: 3px; flex: 1; }
+.result-copy strong { font-size: 13.5px; font-weight: 650; }
+.result-copy small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+.result-arrow { display: grid; place-items: center; color: var(--text-muted); transition: all .18s var(--ease-spring); }
+.search-result.active .result-arrow, .search-result:hover .result-arrow {
+  color: var(--accent-strong);
+  transform: translate(2px, -2px);
+}
+.search-empty {
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  padding: 38px 20px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.search-empty-icon {
+  display: grid; place-items: center;
+  width: 54px; height: 54px;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 14px;
+  background: var(--accent-dim);
+  color: var(--accent-strong);
+}
+.search-dialog-foot {
+  border-top: 1.5px solid var(--border);
+  background: var(--surface-accent);
+  padding: 8px 12px 8px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+.search-hints { display: inline-flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.search-hints > span { display: inline-flex; align-items: center; gap: 5px; }
+.search-dialog-foot button {
+  display: inline-flex; align-items: center; gap: 7px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1.5px solid var(--text-primary);
+  border-radius: 9px;
+  background: var(--accent);
+  color: var(--button-text);
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 2.5px 2.5px 0 var(--text-primary);
+  transition: all .16s var(--ease-standard);
+}
+.search-dialog-foot button:hover {
+  background: var(--accent-hover);
+  transform: translate(-1px, -1px);
+  box-shadow: 3.5px 3.5px 0 var(--text-primary);
+}
 .search-dialog-enter-active { transition: all .3s var(--ease-spring); }
 .search-dialog-leave-active { transition: all .2s ease; }
 .search-dialog-enter-from, .search-dialog-leave-to { opacity: 0; transform: translateY(-12px) scale(.97); }
 
-/* Theme menu icon */
-.menu-icon { margin-right: 6px; }
-
-/* ---------- Keyframe ---------- */
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
 /* ---------- Responsive ---------- */
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .header-inner { gap: 20px; }
-  .search-trigger { width: 160px; }
+  .search-trigger { width: 178px; }
+  .primary-nav a { padding: 0 10px; }
 }
-@media (max-width: 700px) {
-  .site-header { height: 56px; }
+@media (max-width: 760px) {
+  .site-header { height: 62px; }
   .header-inner { width: calc(100% - 28px); justify-content: space-between; gap: 8px; }
   .primary-nav, .github-link { display: none; }
-  .search-trigger { width: 38px; height: 38px; justify-content: center; padding: 0; }
+  .brand-sub { display: none; }
+  .brand-word { font-size: 19px; }
+  .search-trigger { width: 42px; justify-content: center; padding: 0; }
   .search-trigger span, .search-trigger kbd { display: none; }
   .menu-trigger { display: grid; }
   .mobile-nav { display: flex; }
-  .footer-inner, .footer-bottom { width: calc(100% - 28px); }
-  .footer-inner { grid-template-columns: 1fr 1fr; gap: 24px; padding: 28px 0; }
+  .site-footer { margin-top: 56px; }
+  .footer-inner, .footer-bottom { width: calc(100% - 36px); }
+  .footer-inner { grid-template-columns: 1fr 1fr; gap: 28px 20px; padding: 40px 0 32px; }
   .footer-brand { grid-column: 1 / -1; }
-  .footer-bottom { flex-direction: column; gap: 4px; }
-  .site-footer { margin-top: 48px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 5px; }
   .search-backdrop { padding: 12px; }
-  .search-dialog { margin-top: 48px; max-height: calc(100dvh - 72px); display: flex; flex-direction: column; }
+  .search-dialog {
+    margin-top: 40px;
+    max-height: calc(100dvh - 64px);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 5px 5px 0 rgba(28,25,23,.9);
+  }
   .search-results { max-height: none; }
+  .search-hints > span:first-child { display: none; }
+  .result-type { min-width: 46px; }
 }
 </style>

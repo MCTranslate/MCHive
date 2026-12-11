@@ -1,5 +1,6 @@
 <script setup>
 import { ref, computed } from 'vue'
+import AppIcon from '../components/AppIcon.vue'
 
 // ═══════════ 输入状态 ═══════════
 
@@ -33,6 +34,8 @@ const gcModes = [
     desc: '低停顿收集器，Red Hat 主导开发。与 ZGC 目标类似但实现不同。部分 JDK 发行版可能不包含。'
   }
 ]
+
+const gcIcons = { g1: 'gauge', zgc: 'rocket', shenandoah: 'sparkles' }
 
 // ═══════════ GC 模式标签 ═══════════
 
@@ -212,63 +215,84 @@ const flagExplanations = computed(() => {
   <div class="script-generator">
     <!-- 头部 -->
     <header class="sg-header">
-      <span class="sg-kicker">TOOL / JVM STARTUP SCRIPT</span>
-      <h1>JVM 启动脚本生成器</h1>
-      <p>根据你的 Java 版本、内存大小和 GC 模式，自动生成 Windows 与 Linux 的优化启动脚本。所有参数均经官方文档核实。</p>
+      <div class="header-grid" aria-hidden="true"></div>
+      <div class="sg-header-main">
+        <span class="sg-tile"><AppIcon name="terminal" :size="34" :stroke-width="1.7" /></span>
+        <div class="sg-header-text">
+          <span class="eyebrow">Tool / JVM Startup Script</span>
+          <h1>JVM 启动脚本生成器</h1>
+          <p>根据你的 Java 版本、内存大小和 GC 模式，自动生成 Windows 与 Linux 的优化启动脚本。所有参数均经官方文档核实。</p>
+          <div class="sg-summary" aria-label="当前配置摘要">
+            <span><AppIcon name="coffee" :size="13" />Java {{ javaVersion }}</span>
+            <span><AppIcon name="database" :size="13" />{{ memoryGB }} GB 内存</span>
+            <span><AppIcon :name="gcIcons[gcMode]" :size="13" />{{ gcLabel }}</span>
+            <span><AppIcon name="file" :size="13" />{{ jarName || 'server.jar' }}</span>
+          </div>
+        </div>
+      </div>
     </header>
 
     <div class="sg-layout">
       <!-- ═══ 配置面板 ═══ -->
-      <section class="sg-form glass-card" aria-label="配置选项">
-        <h2>配置</h2>
+      <section class="sg-form" aria-label="配置选项">
+        <h2><span class="icon-tile sg-h2-tile"><AppIcon name="sliders" :size="17" /></span>配置</h2>
 
         <!-- JAR 文件名 -->
         <div class="sg-field">
-          <label for="sg-jar">JAR 文件名</label>
-          <input id="sg-jar" type="text" v-model="jarName" placeholder="server.jar" />
+          <label for="sg-jar"><AppIcon name="file" :size="14" />JAR 文件名</label>
+          <input id="sg-jar" type="text" v-model="jarName" placeholder="server.jar" spellcheck="false" />
           <small>你下载的服务端 jar 文件名</small>
         </div>
 
         <!-- 内存 -->
         <div class="sg-field">
-          <label for="sg-mem">内存分配</label>
+          <label for="sg-mem"><AppIcon name="database" :size="14" />内存分配</label>
           <div class="sg-mem-row">
             <input id="sg-mem" type="range" v-model.number="memoryGB" min="2" max="32" step="1" />
-            <output class="sg-mem-value">{{ memoryGB }} GB</output>
+            <output class="sg-mem-value">{{ memoryGB }}<small>GB</small></output>
           </div>
+          <div class="sg-mem-scale" aria-hidden="true"><span>2G</span><span>12G</span><span>32G</span></div>
           <small>建议：10 人以内 4-6 GB，10-30 人 8-12 GB，30+ 人 12-16 GB</small>
         </div>
 
         <!-- Java 版本 -->
         <div class="sg-field">
-          <label for="sg-java">Java 版本</label>
-          <select id="sg-java" v-model.number="javaVersion">
-            <option v-for="jv in javaVersions" :key="jv.value" :value="jv.value">{{ jv.label }}</option>
-          </select>
+          <label for="sg-java"><AppIcon name="coffee" :size="14" />Java 版本</label>
+          <div class="sg-select-wrap">
+            <select id="sg-java" v-model.number="javaVersion">
+              <option v-for="jv in javaVersions" :key="jv.value" :value="jv.value">{{ jv.label }}</option>
+            </select>
+            <AppIcon name="chevron-down" :size="16" class="sg-select-chevron" />
+          </div>
           <small>Paper 26.x 需要 Java 25+；1.21.x 需要 Java 21+</small>
         </div>
 
         <!-- GC 模式 -->
         <div class="sg-field">
-          <label>GC 模式</label>
+          <label><AppIcon name="gauge" :size="14" />GC 模式</label>
           <div class="sg-gc-options" role="radiogroup" aria-label="GC 模式">
             <label v-for="mode in gcModes" :key="mode.value" class="sg-gc-option" :class="{ selected: gcMode === mode.value }">
               <input type="radio" v-model="gcMode" :value="mode.value" name="gc-mode" />
-              <div>
+              <span class="sg-gc-icon"><AppIcon :name="gcIcons[mode.value]" :size="19" /></span>
+              <span class="sg-gc-text">
                 <b>{{ mode.label }}</b>
                 <small>{{ mode.desc }}</small>
-              </div>
+              </span>
+              <span class="sg-gc-check" aria-hidden="true"><AppIcon name="check" :size="13" /></span>
             </label>
           </div>
         </div>
 
         <!-- nogui -->
-        <div class="sg-field sg-field-inline">
+        <div class="sg-field sg-nogui">
           <label class="sg-checkbox">
             <input type="checkbox" v-model="useNogui" />
-            <span>添加 <code>--nogui</code> 参数（不启动图形界面）</span>
+            <span class="sg-check-box" aria-hidden="true"><AppIcon name="check" :size="13" /></span>
+            <span class="sg-checkbox-text">
+              <b><AppIcon name="terminal" :size="14" />添加 <code>--nogui</code> 参数</b>
+              <small>不启动图形界面，服务器 / 面板环境推荐勾选</small>
+            </span>
           </label>
-          <small>服务器/面板环境推荐勾选</small>
         </div>
       </section>
 
@@ -277,12 +301,10 @@ const flagExplanations = computed(() => {
         <!-- Windows -->
         <div class="sg-script-block">
           <div class="sg-script-head">
-            <span class="sg-script-title">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg>
-              Windows · start.bat
-            </span>
+            <span class="sg-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="sg-script-title"><AppIcon name="grid" :size="15" />Windows · start.bat</span>
             <button class="sg-copy-btn" :class="{ copied: copiedType === 'bat' }" @click="copyScript('bat')" type="button">
-              {{ copiedType === 'bat' ? '✓ 已复制' : '复制' }}
+              <AppIcon :name="copiedType === 'bat' ? 'check' : 'copy'" :size="13" />{{ copiedType === 'bat' ? '已复制' : '复制' }}
             </button>
           </div>
           <pre class="sg-code"><code>{{ batScript }}</code></pre>
@@ -291,12 +313,10 @@ const flagExplanations = computed(() => {
         <!-- Linux -->
         <div class="sg-script-block">
           <div class="sg-script-head">
-            <span class="sg-script-title">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
-              Linux · start.sh
-            </span>
+            <span class="sg-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="sg-script-title"><AppIcon name="terminal" :size="15" />Linux · start.sh</span>
             <button class="sg-copy-btn" :class="{ copied: copiedType === 'sh' }" @click="copyScript('sh')" type="button">
-              {{ copiedType === 'sh' ? '✓ 已复制' : '复制' }}
+              <AppIcon :name="copiedType === 'sh' ? 'check' : 'copy'" :size="13" />{{ copiedType === 'sh' ? '已复制' : '复制' }}
             </button>
           </div>
           <pre class="sg-code"><code>{{ shScript }}</code></pre>
@@ -305,8 +325,8 @@ const flagExplanations = computed(() => {
     </div>
 
     <!-- ═══ 参数说明 ═══ -->
-    <section class="sg-explanations glass-card" aria-label="参数说明">
-      <h2>参数说明</h2>
+    <section class="sg-explanations" aria-label="参数说明">
+      <h2><span class="icon-tile sg-h2-tile"><AppIcon name="book-open" :size="17" /></span>参数说明</h2>
       <p>下面列出当前配置生成的每个参数及其含义。了解它们的作用有助于你根据服务器实际情况微调。</p>
 
       <div class="sg-flag-table">
@@ -317,7 +337,7 @@ const flagExplanations = computed(() => {
       </div>
 
       <div class="sg-notes">
-        <h3>使用提示</h3>
+        <h3><AppIcon name="info" :size="16" />使用提示</h3>
         <ul>
           <li><b>-Xms 与 -Xmx 设为相同值</b>可避免运行时堆扩展造成的卡顿</li>
           <li>改完参数后需要<b>重启服务器</b>才能生效（JVM 参数只在启动时读取）</li>
@@ -331,103 +351,262 @@ const flagExplanations = computed(() => {
 
 <style scoped>
 .script-generator {
-  width: min(1080px, calc(100% - 48px));
+  width: min(var(--page-width), calc(100% - 48px));
   margin: 0 auto;
-  padding: 28px 0 72px;
+  padding: 28px 0 64px;
+  min-width: 0;
 }
 
-/* ── 头部 ── */
-.sg-header { margin-bottom: 28px; }
-.sg-kicker { color: var(--accent-strong); font: 10px var(--font-mono); letter-spacing: 1.5px; text-transform: uppercase; }
-.sg-header h1 { margin-top: 10px; font-size: clamp(24px, 4vw, 36px); font-weight: 700; letter-spacing: -.5px; color: var(--text-primary); }
-.sg-header p { max-width: 680px; margin-top: 8px; color: var(--text-muted); font-size: 13px; line-height: 1.8; }
+/* ---------- 头部 ---------- */
+.sg-header {
+  position: relative; overflow: hidden;
+  margin-bottom: 26px; padding: 30px;
+  background: var(--hero-bg); color: var(--hero-text);
+  border: 1.5px solid var(--text-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-hard);
+}
+.sg-header::before {
+  content: ''; position: absolute; inset: 0 auto 0 0; width: 8px;
+  background: repeating-linear-gradient(180deg, var(--accent) 0 16px, var(--accent-2) 16px 32px);
+}
+.header-grid {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(circle at 1px 1px, var(--hero-grid) 1px, transparent 0) 0 0 / 24px 24px,
+    linear-gradient(115deg, transparent 55%, rgba(245,158,11,.14) 100%);
+  -webkit-mask-image: linear-gradient(100deg, transparent 40%, #000 100%);
+  mask-image: linear-gradient(100deg, transparent 40%, #000 100%);
+}
+.sg-header-main { position: relative; display: flex; gap: 24px; align-items: flex-start; min-width: 0; }
+.sg-tile {
+  flex: none; width: 76px; height: 76px; display: grid; place-items: center;
+  background: var(--accent); color: var(--button-text);
+  border: 1.5px solid #000; border-radius: 18px;
+  box-shadow: 3px 3px 0 rgba(0,0,0,.85);
+}
+.sg-header-text { min-width: 0; }
+.sg-header .eyebrow { color: #fbbf24; }
+.sg-header h1 {
+  margin: 8px 0; font-size: clamp(26px, 3.8vw, 38px); font-weight: 800;
+  line-height: 1.2; letter-spacing: -.02em; color: var(--hero-text);
+}
+.sg-header p { max-width: 680px; margin: 0; color: #d6cbb8; font-size: var(--fs-body); line-height: 1.75; }
+.sg-summary { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.sg-summary span {
+  display: inline-flex; align-items: center; gap: 7px; max-width: 100%;
+  padding: 6px 13px; border: 1.5px solid rgba(251,191,36,.45); border-radius: var(--radius-full);
+  background: rgba(251,191,36,.1); color: #fde68a;
+  font-size: 12px; font-weight: 700; overflow-wrap: anywhere;
+}
 
-/* ── 布局 ── */
-.sg-layout { display: grid; grid-template-columns: 340px 1fr; gap: 24px; align-items: start; }
-@media (max-width: 860px) { .sg-layout { grid-template-columns: 1fr; } }
+/* ---------- 布局 ---------- */
+.sg-layout { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 24px; align-items: start; }
+.sg-h2-tile { width: 36px; height: 36px; border-radius: 10px; border: 1.5px solid var(--text-primary); box-shadow: 2px 2px 0 var(--text-primary); }
 
-/* ── 表单 ── */
-.sg-form { padding: 20px 22px; border-radius: var(--radius); }
-.sg-form h2 { margin: 0 0 16px; font-size: 15px; font-weight: 650; color: var(--text-primary); }
-.sg-field { margin-bottom: 18px; }
+/* ---------- 表单 ---------- */
+.sg-form {
+  padding: 24px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--text-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-hard);
+}
+.sg-form h2, .sg-explanations h2 {
+  display: flex; align-items: center; gap: 12px;
+  margin: 0 0 20px; font-size: 17px; font-weight: 800; color: var(--text-primary);
+}
+.sg-field { margin-bottom: 22px; }
 .sg-field:last-child { margin-bottom: 0; }
-.sg-field > label { display: block; margin-bottom: 6px; color: var(--text-secondary); font-size: 12px; font-weight: 600; }
-.sg-field input[type="text"], .sg-field select {
-  width: 100%; padding: 9px 12px;
-  border: 1px solid var(--border); border-radius: var(--radius-sm);
-  background: var(--surface); color: var(--text-primary);
-  font-size: 13px; outline: none; transition: border-color .2s;
+.sg-field > label {
+  display: flex; align-items: center; gap: 7px;
+  margin-bottom: 9px; color: var(--text-primary); font-size: 13px; font-weight: 750;
 }
-.sg-field input[type="text"]:focus, .sg-field select:focus { border-color: var(--accent); }
-.sg-field small { display: block; margin-top: 5px; color: var(--text-muted); font-size: 11px; line-height: 1.5; }
-.sg-field-inline { display: flex; flex-direction: column; gap: 4px; }
+.sg-field > label .app-icon { color: var(--accent-strong); }
+.sg-field input[type="text"], .sg-field select {
+  width: 100%; min-height: 44px; padding: 10px 14px;
+  border: 1.5px solid var(--border-strong); border-radius: var(--radius-sm);
+  background: var(--bg-secondary); color: var(--text-primary);
+  font-size: 13.5px; outline: none;
+  transition: border-color .16s, box-shadow .16s;
+}
+.sg-field input[type="text"] { font-family: var(--font-mono); }
+.sg-field input[type="text"]:focus, .sg-field select:focus {
+  border-color: var(--text-primary); box-shadow: 3px 3px 0 var(--accent);
+}
+.sg-field small { display: block; margin-top: 7px; color: var(--text-muted); font-size: 11.5px; line-height: 1.6; }
+.sg-select-wrap { position: relative; }
+.sg-select-wrap select { appearance: none; -webkit-appearance: none; padding-right: 42px; cursor: pointer; }
+.sg-select-chevron { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; }
 
 /* 内存滑块 */
-.sg-mem-row { display: flex; align-items: center; gap: 12px; }
-.sg-mem-row input[type="range"] { flex: 1; accent-color: var(--accent); }
-.sg-mem-value { min-width: 52px; text-align: right; font: 14px var(--font-mono); font-weight: 600; color: var(--accent-strong); }
-
-/* GC 选项 */
-.sg-gc-options { display: flex; flex-direction: column; gap: 8px; }
-.sg-gc-option {
-  display: flex; align-items: flex-start; gap: 10px;
-  padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm);
-  background: var(--surface); cursor: pointer; transition: all .18s;
+.sg-mem-row { display: flex; align-items: center; gap: 14px; }
+.sg-mem-row input[type="range"] {
+  flex: 1; min-width: 0; height: 8px; appearance: none; -webkit-appearance: none;
+  border: 1.5px solid var(--text-primary); border-radius: var(--radius-full);
+  background: linear-gradient(90deg, var(--accent-2), var(--accent));
+  cursor: pointer;
 }
-.sg-gc-option:hover { border-color: var(--accent); }
-.sg-gc-option.selected { border-color: var(--accent); background: var(--accent-dim); }
-.sg-gc-option input { margin-top: 3px; accent-color: var(--accent); }
-.sg-gc-option b { display: block; color: var(--text-primary); font-size: 13px; }
-.sg-gc-option small { display: block; margin-top: 3px; color: var(--text-muted); font-size: 11px; line-height: 1.5; }
+.sg-mem-row input[type="range"]::-webkit-slider-thumb {
+  appearance: none; -webkit-appearance: none;
+  width: 24px; height: 24px; border-radius: 8px;
+  background: var(--bg-card); border: 2px solid var(--text-primary);
+  box-shadow: 2px 2px 0 var(--text-primary); cursor: grab;
+}
+.sg-mem-row input[type="range"]::-moz-range-thumb {
+  width: 20px; height: 20px; border-radius: 8px;
+  background: var(--bg-card); border: 2px solid var(--text-primary);
+  box-shadow: 2px 2px 0 var(--text-primary); cursor: grab;
+}
+.sg-mem-value {
+  flex: none; min-width: 74px; padding: 7px 10px; text-align: center;
+  background: var(--accent-dim); border: 1.5px solid var(--accent); border-radius: var(--radius-sm);
+  font: 800 17px var(--font-mono); color: var(--accent-strong);
+}
+.sg-mem-value small { display: inline; margin: 0 0 0 3px; font-size: 10px; color: var(--accent-strong); }
+.sg-mem-scale { display: flex; justify-content: space-between; margin-top: 6px; font: 700 10px var(--font-mono); color: var(--text-muted); }
 
-/* 复选框 */
-.sg-checkbox { display: flex; align-items: center; gap: 8px; cursor: pointer; }
-.sg-checkbox input { accent-color: var(--accent); }
-.sg-checkbox span { color: var(--text-secondary); font-size: 12px; }
-.sg-checkbox code { padding: 1px 5px; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); color: var(--accent-strong); font: 11px var(--font-mono); }
+/* GC 选项卡 */
+.sg-gc-options { display: flex; flex-direction: column; gap: 10px; }
+.sg-gc-option {
+  position: relative; display: flex; align-items: flex-start; gap: 13px;
+  padding: 15px; cursor: pointer;
+  background: var(--bg-secondary);
+  border: 1.5px solid var(--border-strong); border-radius: var(--radius);
+  transition: all .16s var(--ease-standard);
+}
+.sg-gc-option:hover { border-color: var(--text-primary); transform: translate(-1px,-1px); box-shadow: 3px 3px 0 var(--border-strong); }
+.sg-gc-option.selected {
+  border-color: var(--text-primary); background: var(--accent-dim);
+  box-shadow: 3px 3px 0 var(--accent);
+}
+.sg-gc-option input { position: absolute; opacity: 0; pointer-events: none; }
+.sg-gc-option:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sg-gc-icon {
+  flex: none; width: 42px; height: 42px; display: grid; place-items: center;
+  border: 1.5px solid var(--border-strong); border-radius: 12px;
+  background: var(--bg-card); color: var(--text-muted);
+  transition: all .16s;
+}
+.sg-gc-option.selected .sg-gc-icon {
+  background: var(--accent); border-color: var(--text-primary); color: var(--button-text);
+  box-shadow: 2px 2px 0 var(--text-primary);
+}
+.sg-gc-text { flex: 1; min-width: 0; }
+.sg-gc-text b { display: block; color: var(--text-primary); font-size: 13.5px; }
+.sg-gc-text small { display: block; margin-top: 4px; color: var(--text-muted); font-size: 11.5px; line-height: 1.65; }
+.sg-gc-check {
+  flex: none; width: 22px; height: 22px; display: grid; place-items: center;
+  border: 1.5px solid var(--border-strong); border-radius: 50%;
+  color: transparent; transition: all .16s;
+}
+.sg-gc-option.selected .sg-gc-check { background: var(--accent-2); border-color: var(--text-primary); color: #fff; }
 
-/* ── 输出面板 ── */
-.sg-output { display: flex; flex-direction: column; gap: 16px; }
+/* nogui 开关卡 */
+.sg-nogui {
+  padding: 15px;
+  background: var(--surface-accent);
+  border: 1.5px dashed var(--border-strong); border-radius: var(--radius);
+}
+.sg-checkbox { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; }
+.sg-checkbox input { position: absolute; opacity: 0; pointer-events: none; }
+.sg-checkbox:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.sg-check-box {
+  flex: none; width: 24px; height: 24px; margin-top: 1px; display: grid; place-items: center;
+  border: 1.5px solid var(--border-strong); border-radius: 7px;
+  background: var(--bg-card); color: transparent; transition: all .16s;
+}
+.sg-checkbox input:checked + .sg-check-box {
+  background: var(--accent); border-color: var(--text-primary); color: var(--button-text);
+  box-shadow: 2px 2px 0 var(--text-primary);
+}
+.sg-checkbox-text { min-width: 0; }
+.sg-checkbox-text b { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; color: var(--text-primary); font-size: 13.5px; }
+.sg-checkbox-text b .app-icon { color: var(--accent-strong); }
+.sg-checkbox-text small { display: block; margin-top: 4px; }
+.sg-checkbox code, .sg-notes code {
+  padding: 2px 7px; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--bg-tertiary); color: var(--accent-strong); font: 11.5px var(--font-mono);
+}
+
+/* ---------- 脚本输出（深色控制台） ---------- */
+.sg-output { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
 .sg-script-block {
-  border: 1px solid var(--glass-border); border-radius: var(--radius);
-  overflow: hidden; background: var(--bg-secondary);
-  box-shadow: var(--shadow);
+  overflow: hidden; min-width: 0;
+  background: #1c1917;
+  border: 1.5px solid var(--text-primary); border-radius: var(--radius);
+  box-shadow: var(--shadow-hard);
 }
 .sg-script-head {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 10px 14px; border-bottom: 1px solid var(--border);
-  background: var(--surface);
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 14px;
+  background: #292219; border-bottom: 1px solid #37302a;
 }
-.sg-script-title { display: flex; align-items: center; gap: 8px; color: var(--text-primary); font-size: 12px; font-weight: 600; }
-.sg-script-title svg { color: var(--accent-strong); }
+.sg-dots { display: inline-flex; gap: 6px; flex: none; }
+.sg-dots i { width: 10px; height: 10px; border-radius: 3px; background: #52463a; }
+.sg-dots i:first-child { background: var(--accent); }
+.sg-dots i:nth-child(2) { background: var(--accent-2); }
+.sg-script-title {
+  display: inline-flex; align-items: center; gap: 8px; min-width: 0;
+  color: #fde68a; font: 700 12px var(--font-mono); letter-spacing: .04em;
+  overflow-wrap: anywhere;
+}
 .sg-copy-btn {
-  padding: 4px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm);
-  background: var(--surface-hover); color: var(--text-secondary);
-  font-size: 11px; cursor: pointer; transition: all .15s;
+  margin-left: auto; flex: none;
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 32px; padding: 5px 13px;
+  border: 1.5px solid #52463a; border-radius: var(--radius-sm);
+  background: transparent; color: #fbbf24;
+  font-size: 12px; font-weight: 700; cursor: pointer;
+  transition: all .15s;
 }
-.sg-copy-btn:hover { border-color: var(--accent); color: var(--accent-strong); }
-.sg-copy-btn.copied { border-color: var(--accent); color: var(--accent-strong); background: var(--accent-dim); }
-.sg-code { margin: 0; padding: 14px 16px; overflow-x: auto; background: var(--bg-primary); }
-.sg-code code { font: 12px/1.7 var(--font-mono); color: var(--text-primary); white-space: pre; }
+.sg-copy-btn:hover { border-color: var(--accent); background: rgba(245,158,11,.14); }
+.sg-copy-btn.copied { border-color: var(--accent-2); color: #a3e635; background: rgba(163,230,53,.12); }
+.sg-code { margin: 0; padding: 16px 18px; overflow-x: auto; }
+.sg-code code { font: 12.5px/1.75 var(--font-mono); color: #fde68a; white-space: pre; }
 
-/* ── 参数说明 ── */
-.sg-explanations { margin-top: 32px; padding: 20px 22px; border-radius: var(--radius); }
-.sg-explanations h2 { margin: 0 0 8px; font-size: 15px; font-weight: 650; color: var(--text-primary); }
-.sg-explanations > p { margin: 0 0 16px; color: var(--text-muted); font-size: 12px; }
-.sg-flag-table { display: flex; flex-direction: column; gap: 6px; }
+/* ---------- 参数说明 ---------- */
+.sg-explanations {
+  margin-top: 28px; padding: 26px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-strong); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+.sg-explanations > p { margin: -8px 0 20px; color: var(--text-muted); font-size: 13px; line-height: 1.75; }
+.sg-flag-table { display: flex; flex-direction: column; gap: 8px; }
 .sg-flag-row {
-  display: grid; grid-template-columns: 280px 1fr; gap: 12px;
-  padding: 7px 10px; border-radius: var(--radius-sm); background: var(--surface);
+  display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 16px; align-items: center;
+  padding: 10px 14px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+  transition: all .15s;
 }
-.sg-flag-name { font: 12px var(--font-mono); color: var(--accent-strong); word-break: break-all; }
-.sg-flag-desc { color: var(--text-secondary); font-size: 12px; line-height: 1.6; }
-.sg-notes { margin-top: 16px; }
-.sg-notes h3 { margin: 0 0 8px; font-size: 13px; font-weight: 650; color: var(--text-primary); }
-.sg-notes ul { margin: 0; padding-left: 18px; color: var(--text-secondary); font-size: 12px; line-height: 1.9; }
-.sg-notes code { padding: 1px 5px; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); color: var(--accent-strong); font: 11px var(--font-mono); }
+.sg-flag-row:hover { border-color: var(--border-strong); border-left-color: var(--accent); background: var(--surface-accent); }
+.sg-flag-name { font: 700 12px var(--font-mono); color: var(--accent-strong); overflow-wrap: anywhere; }
+.sg-flag-desc { color: var(--text-secondary); font-size: 12.5px; line-height: 1.65; }
+.sg-notes {
+  margin-top: 22px; padding: 18px 20px;
+  background: var(--warning-dim);
+  border: 1.5px solid var(--border-strong); border-left: 5px solid var(--warning);
+  border-radius: var(--radius);
+}
+.sg-notes h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 14px; font-weight: 750; color: var(--text-primary); }
+.sg-notes h3 .app-icon { color: var(--warning); }
+.sg-notes ul { margin: 0; padding-left: 20px; color: var(--text-secondary); font-size: 12.5px; line-height: 1.95; }
+.sg-notes li::marker { color: var(--accent); font-weight: 700; }
 
-@media (max-width: 700px) {
-  .sg-flag-row { grid-template-columns: 1fr; gap: 4px; }
-  .sg-layout { gap: 16px; }
+@media (max-width: 900px) {
+  .sg-layout { grid-template-columns: minmax(0, 1fr); }
+  .sg-form { box-shadow: 3px 3px 0 var(--text-primary); }
+}
+@media (max-width: 640px) {
+  .script-generator { width: calc(100% - 32px); padding: 18px 0 48px; }
+  .sg-header { padding: 22px 18px 22px 24px; }
+  .sg-header-main { flex-direction: column; gap: 18px; }
+  .sg-tile { width: 62px; height: 62px; border-radius: 15px; }
+  .sg-form, .sg-explanations { padding: 20px 18px; }
+  .sg-flag-row { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+  .sg-dots { display: none; }
 }
 </style>
