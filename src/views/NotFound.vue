@@ -34,9 +34,9 @@ const router = useRouter()
 <style scoped>
 .not-found {
   position: relative; overflow: hidden;
-  width: min(var(--page-width), calc(100% - 48px)); margin: auto;
+  width: min(var(--page-width), calc(100% - 2 * var(--gutter))); margin: auto;
   min-height: 66vh; display: grid; place-items: center;
-  padding: 64px 0 88px;
+  padding: 64px 0 var(--page-bottom);
   background:
     radial-gradient(34rem 22rem at 18% 12%, var(--accent-dim), transparent 65%),
     radial-gradient(30rem 20rem at 84% 20%, rgba(127,168,207,.16), transparent 65%),
@@ -67,7 +67,7 @@ const router = useRouter()
 .error-actions .btn { min-height: 44px; padding-inline: 22px; }
 
 @media (max-width: 700px) {
-  .not-found { width: calc(100% - 32px); min-height: 60vh; padding: 44px 0 60px; border-radius: 22px; }
+  .not-found { width: calc(100% - 2 * var(--gutter-mobile)); min-height: 60vh; padding: 44px 0 60px; border-radius: 22px; }
   .not-found-card { padding: 16px 8px; }
   .error-actions { width: 100%; flex-direction: column; }
   .error-actions .btn { width: 100%; }

@@ -352,6 +352,14 @@ watch(() => route.fullPath, () => {
           <a href="https://github.com/MCTranslate/MCHive/issues" target="_blank" rel="noreferrer"><AppIcon name="message" :size="15" />反馈与贡献</a>
           <span class="footer-note"><AppIcon name="shield" :size="15" />GPL-3.0 开源许可</span>
         </div>
+        <div class="footer-links footer-refs">
+          <span class="footer-label">参考来源</span>
+          <a href="https://www.minebbs.com/" target="_blank" rel="noreferrer"><AppIcon name="users" :size="15" />MineBBS<span class="footer-ref-note">中文 Minecraft 社区</span></a>
+          <a href="https://docs.papermc.io/" target="_blank" rel="noreferrer"><AppIcon name="book-open" :size="15" />PaperMC 文档</a>
+          <a href="https://modrinth.com/" target="_blank" rel="noreferrer"><AppIcon name="download" :size="15" />Modrinth</a>
+          <a href="https://www.spigotmc.org/" target="_blank" rel="noreferrer"><AppIcon name="puzzle" :size="15" />SpigotMC</a>
+          <span class="footer-note footer-ref-disclaimer">引用外部资料时注明来源；付费插件特别声明。</span>
+        </div>
       </div>
       <div class="footer-bottom">
         <span>© MCHive · Minecraft Server Knowledge Platform</span>
@@ -426,7 +434,7 @@ watch(() => route.fullPath, () => {
   border-bottom: 1px solid var(--border);
 }
 .header-inner {
-  width: min(var(--page-width), calc(100% - 48px));
+  width: min(var(--page-width), calc(100% - 2 * var(--gutter)));
   height: 100%; margin: 0 auto;
   display: flex; align-items: center; gap: 36px;
 }
@@ -517,10 +525,12 @@ kbd {
   border-top: 1px solid var(--border);
   color: var(--text-secondary);
 }
-.footer-inner, .footer-bottom { width: min(var(--page-width), calc(100% - 48px)); margin: auto; }
+.footer-inner, .footer-bottom { width: min(var(--page-width), calc(100% - 2 * var(--gutter))); margin: auto; }
+.footer-ref-note { color: var(--text-muted); font-size: 11.5px; }
+.footer-ref-disclaimer { align-items: flex-start; min-height: 0; margin-top: 6px; color: var(--text-muted); font-size: 11.5px; line-height: 1.7; }
 .footer-inner {
   padding: 56px 0 44px;
-  display: grid; grid-template-columns: 1fr 180px 200px; gap: 48px;
+  display: grid; grid-template-columns: 1.2fr 150px 170px 210px; gap: 44px;
 }
 .footer-brand p { margin: 16px 0 0; max-width: 320px; color: var(--text-muted); font-size: 13.5px; line-height: 1.8; }
 .footer-chip {
@@ -673,7 +683,7 @@ kbd {
 }
 @media (max-width: 760px) {
   .site-header { height: 62px; }
-  .header-inner { width: calc(100% - 28px); justify-content: space-between; gap: 8px; }
+  .header-inner { width: calc(100% - 2 * var(--gutter-mobile)); justify-content: space-between; gap: 8px; }
   .primary-nav, .github-link { display: none; }
   .brand-sub { display: none; }
   .search-trigger { width: 42px; justify-content: center; padding: 0; }
@@ -681,9 +691,12 @@ kbd {
   .menu-trigger { display: grid; }
   .mobile-nav { display: flex; }
   .site-footer { margin-top: 64px; }
-  .footer-inner, .footer-bottom { width: calc(100% - 36px); }
+  .footer-inner, .footer-bottom { width: calc(100% - 2 * var(--gutter-mobile)); }
   .footer-inner { grid-template-columns: 1fr 1fr; gap: 32px 20px; padding: 44px 0 34px; }
   .footer-brand { grid-column: 1 / -1; }
+  .footer-refs { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 22px; }
+  .footer-refs .footer-label { width: 100%; margin-bottom: 4px; }
+  .footer-ref-disclaimer { width: 100%; }
   .footer-bottom { flex-direction: column; align-items: flex-start; gap: 5px; }
   .search-backdrop { padding: 12px; }
   .search-dialog { margin-top: 40px; max-height: calc(100dvh - 64px); display: flex; flex-direction: column; }
@@ -694,5 +707,5 @@ kbd {
 </style>
 
 <style scoped>
-.result-pricing{display:block;font-style:normal;background:#b3261e;color:#fff;border-radius:999px;padding:1px 7px;font-size:10.5px;font-weight:800;margin-top:3px;text-align:center}
+.result-pricing{display:block;font-style:normal;background:var(--pricing-paid-bg);color:#fff;border-radius:999px;padding:1px 7px;font-size:10.5px;font-weight:800;margin-top:3px;text-align:center}
 </style>

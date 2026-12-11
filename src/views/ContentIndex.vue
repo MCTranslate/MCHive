@@ -379,7 +379,7 @@ const categoryCounts = computed(() => {
 </template>
 
 <style scoped>
-.index-page { width: min(var(--page-width), calc(100% - 48px)); margin: auto; padding: 36px 0 80px; }
+.index-page { width: min(var(--page-width), calc(100% - 2 * var(--gutter))); margin: auto; padding: var(--page-top) 0 var(--page-bottom); }
 .breadcrumb { display: flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: 12.5px; }
 .breadcrumb a { color: var(--text-muted); text-decoration: none; }
 .breadcrumb a:hover { color: var(--accent-strong); }
@@ -387,13 +387,13 @@ const categoryCounts = computed(() => {
 /* 轻量页头：留白与衬线标题，不再用深色面板 */
 .index-header {
   display: flex; justify-content: space-between; align-items: flex-end; gap: 32px;
-  padding: 30px 0 28px;
+  padding: 32px 0 30px;
   border-bottom: 1px solid var(--border);
 }
 .header-copy { min-width: 0; }
 .index-header h1 {
   margin: 14px 0 0; font-family: var(--font-display);
-  font-size: clamp(34px, 4.6vw, 48px); line-height: 1.18; font-weight: 600; letter-spacing: .01em;
+  font-size: clamp(32px, 4.4vw, 44px); line-height: 1.18; font-weight: 600; letter-spacing: .01em;
 }
 .index-header p { max-width: 600px; margin: 14px 0 0; color: var(--text-muted); font-size: 14.5px; line-height: 1.9; }
 .index-count { flex: none; text-align: right; padding-bottom: 4px; }
@@ -407,7 +407,7 @@ const categoryCounts = computed(() => {
 /* 筛选：整合为一条柔和毛玻璃条 */
 .filter-panel {
   position: sticky; top: 72px; z-index: 20;
-  margin: 24px 0 22px; padding: 14px 18px;
+  margin: 26px 0 24px; padding: 18px 20px;
   border: 1px solid var(--border); border-radius: 20px;
   background: var(--glass-bg);
   backdrop-filter: blur(16px) saturate(160%);
@@ -453,9 +453,9 @@ const categoryCounts = computed(() => {
 .index-search button:hover { background: var(--accent-dim); color: var(--accent-strong); }
 
 /* 卡片：淡边框、大留白、柔影 */
-.resource-list { display: flex; flex-direction: column; gap: 12px; }
+.resource-list { display: flex; flex-direction: column; gap: 14px; }
 .resource-row {
-  display: flex; align-items: center; min-height: 104px; gap: 20px; padding: 22px 24px;
+  display: flex; align-items: center; min-height: 104px; gap: 20px; padding: var(--card-pad) 26px;
   border: 1px solid var(--border); border-radius: 18px;
   background: var(--bg-card); color: inherit; text-decoration: none;
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
@@ -501,8 +501,8 @@ const categoryCounts = computed(() => {
   background: var(--surface-accent); color: var(--text-muted); font-size: 11.5px; font-weight: 600; white-space: nowrap;
 }
 
-.resource-list.grid-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.resource-list.grid-list .resource-row { min-height: 200px; align-items: flex-start; padding: 24px; }
+.resource-list.grid-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); }
+.resource-list.grid-list .resource-row { min-height: 200px; align-items: flex-start; padding: var(--card-pad); }
 .resource-list.grid-list .resource-main small {
   display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3;
 }
@@ -540,7 +540,7 @@ const categoryCounts = computed(() => {
   .index-search { flex: 1 1 220px; width: auto; }
 }
 @media (max-width: 700px) {
-  .index-page { width: calc(100% - 32px); padding-top: 24px; }
+  .index-page { width: calc(100% - 2 * var(--gutter-mobile)); padding-top: var(--page-top); }
   .index-header { padding: 22px 0; }
   .index-count { display: none; }
   .filter-panel { top: 62px; padding: 12px 14px; border-radius: 18px; }
@@ -556,5 +556,5 @@ const categoryCounts = computed(() => {
 </style>
 
 <style scoped>
-.resource-badges i.badge-pricing{background:#b3261e;color:#fff;font-weight:700}
+.resource-badges i.badge-pricing{background:var(--pricing-paid-bg);color:#fff;font-weight:700}
 </style>

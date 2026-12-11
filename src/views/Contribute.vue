@@ -91,6 +91,14 @@ const checklist = [
       </ol>
     </section>
 
+    <section class="citation-note" aria-label="引用规范">
+      <span class="icon-tile"><AppIcon name="book-open" :size="19" /></span>
+      <div>
+        <h2>引用规范</h2>
+        <p>引用外部社区或官方文档资料时，请注明来源并链接原文，例如中文社区 <a href="https://www.minebbs.com/" target="_blank" rel="noreferrer">MineBBS</a>、<a href="https://docs.papermc.io/" target="_blank" rel="noreferrer">PaperMC 文档</a>、<a href="https://modrinth.com/" target="_blank" rel="noreferrer">Modrinth</a> 与 <a href="https://www.spigotmc.org/" target="_blank" rel="noreferrer">SpigotMC</a>；不要整段转载他人内容。推荐付费插件时仍须特别声明其付费性质，禁止隐瞒。</p>
+      </div>
+    </section>
+
     <footer class="contribute-footer">
       <span class="footer-note">
         <span class="icon-tile footer-tile"><AppIcon name="users" :size="19" /></span>
@@ -104,7 +112,7 @@ const checklist = [
 </template>
 
 <style scoped>
-.contribute-page { width: min(var(--page-width), calc(100% - 48px)); margin: auto; padding: 36px 0 88px; }
+.contribute-page { width: min(var(--page-width), calc(100% - 2 * var(--gutter))); margin: auto; padding: var(--page-top) 0 var(--page-bottom); }
 .breadcrumb { display: flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: 12.5px; }
 .breadcrumb a { color: var(--text-muted); text-decoration: none; }
 .breadcrumb a:hover { color: var(--accent-strong); }
@@ -112,13 +120,13 @@ const checklist = [
 /* 轻量页头：衬线大标题 + 留白，右侧仅留品牌标记 */
 .page-heading {
   display: flex; justify-content: space-between; align-items: center; gap: 40px;
-  padding: 34px 0 36px;
+  padding: 32px 0 34px;
   border-bottom: 1px solid var(--border);
 }
 .heading-copy { max-width: 680px; min-width: 0; }
 .page-heading h1 {
   margin: 16px 0 0; font-family: var(--font-display);
-  font-size: clamp(34px, 4.6vw, 50px); line-height: 1.22; font-weight: 600; letter-spacing: .01em;
+  font-size: clamp(32px, 4.4vw, 44px); line-height: 1.22; font-weight: 600; letter-spacing: .01em;
 }
 .page-heading p { max-width: 600px; margin: 16px 0 0; color: var(--text-muted); font-size: 15px; line-height: 1.9; }
 .heading-action { margin-top: 28px; min-height: 44px; padding-inline: 22px; }
@@ -133,7 +141,7 @@ const checklist = [
 /* 三种贡献方式：柔和分栏，衬线大序号 */
 .contribution-types { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 40px; }
 .contribution-card {
-  display: flex; flex-direction: column; min-width: 0; padding: 30px 28px;
+  display: flex; flex-direction: column; min-width: 0; padding: 28px;
   border: 1px solid var(--border); border-radius: 20px;
   background: var(--bg-card);
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
@@ -181,6 +189,15 @@ const checklist = [
   font-size: 16px; font-weight: 600; color: var(--accent); opacity: .75;
 }
 
+.citation-note {
+  display: flex; align-items: flex-start; gap: 18px;
+  margin-top: 56px; padding: 26px 28px;
+  border: 1px solid var(--border); border-radius: 20px;
+  background: linear-gradient(120deg, var(--accent-2-dim), var(--surface) 70%);
+}
+.citation-note h2 { margin: 2px 0 8px; font-family: var(--font-display); font-size: 19px; font-weight: 600; }
+.citation-note p { margin: 0; max-width: 44rem; color: var(--text-secondary); font-size: 13.5px; line-height: 1.9; }
+.citation-note a { font-weight: 650; }
 .contribute-footer {
   display: flex; align-items: center; justify-content: space-between; gap: 20px;
   margin-top: 56px; padding: 24px 28px;
@@ -197,11 +214,12 @@ const checklist = [
   .workflow { grid-template-columns: 1fr; gap: 28px; }
 }
 @media (max-width: 700px) {
-  .contribute-page { width: calc(100% - 32px); padding-top: 24px; }
+  .contribute-page { width: calc(100% - 2 * var(--gutter-mobile)); padding-top: var(--page-top); }
   .page-heading { padding: 24px 0 28px; }
   .heading-mark { display: none; }
   .contribution-types { margin-top: 28px; }
-  .contribution-card { padding: 24px 22px; }
+  .contribution-card { padding: var(--card-pad); }
+  .citation-note { padding: 20px; }
   .workflow { margin-top: 44px; padding-top: 36px; }
   .contribute-footer { flex-direction: column; align-items: flex-start; padding: 20px 22px; }
   .contribute-footer .btn { width: 100%; }

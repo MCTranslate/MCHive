@@ -99,16 +99,16 @@ function typeCount(type) {
 </template>
 
 <style scoped>
-.search-page { width: min(var(--page-width), calc(100% - 48px)); margin: auto; padding: 36px 0 80px; }
+.search-page { width: min(var(--page-width), calc(100% - 2 * var(--gutter))); margin: auto; padding: var(--page-top) 0 var(--page-bottom); }
 .breadcrumb { display: flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: 12.5px; }
 .breadcrumb a { color: var(--text-muted); text-decoration: none; }
 .breadcrumb a:hover { color: var(--accent-strong); }
 
 /* 轻量页头，与索引页同一规格 */
-.search-header { padding: 30px 0 28px; border-bottom: 1px solid var(--border); }
+.search-header { padding: 32px 0 30px; border-bottom: 1px solid var(--border); }
 .search-header h1 {
   margin: 14px 0 0; font-family: var(--font-display);
-  font-size: clamp(34px, 4.6vw, 48px); line-height: 1.18; font-weight: 600; letter-spacing: .01em;
+  font-size: clamp(32px, 4.4vw, 44px); line-height: 1.18; font-weight: 600; letter-spacing: .01em;
 }
 .search-header p {
   display: flex; align-items: center; gap: 8px;
@@ -158,7 +158,7 @@ function typeCount(type) {
 .search-empty .btn { margin-top: 24px; }
 
 @media (max-width: 700px) {
-  .search-page { width: calc(100% - 32px); padding-top: 24px; }
+  .search-page { width: calc(100% - 2 * var(--gutter-mobile)); padding-top: 24px; }
   .search-header { padding: 22px 0; }
   .result-row { min-height: 96px; gap: 14px; padding: 18px; border-radius: 16px; }
   .result-tile { width: 46px; height: 46px; border-radius: 14px; }
@@ -167,5 +167,5 @@ function typeCount(type) {
 </style>
 
 <style scoped>
-.result-pricing{font-style:normal;background:#b3261e;color:#fff;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:800;letter-spacing:0}
+.result-pricing{font-style:normal;background:var(--pricing-paid-bg);color:#fff;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:800;letter-spacing:0}
 </style>

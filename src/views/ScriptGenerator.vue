@@ -349,7 +349,7 @@ const flagExplanations = computed(() => {
 </template>
 
 <style scoped>
-.script-generator{width:min(var(--page-width),calc(100% - 48px));margin:0 auto;padding:36px 0 68px;min-width:0}
+.script-generator{width:min(var(--page-width),calc(100% - 2 * var(--gutter)));margin:0 auto;padding:var(--page-top) 0 72px;min-width:0}
 /* 轻页头 */
 .sg-header{position:relative;margin-bottom:30px;padding:30px 32px;border-radius:var(--radius-lg);background:var(--hero-bg);color:var(--hero-text)}
 .sg-header-main{position:relative;display:flex;gap:22px;align-items:flex-start;min-width:0}
@@ -437,7 +437,7 @@ const flagExplanations = computed(() => {
 .sg-notes li::marker{color:var(--accent)}
 @media(max-width:900px){.sg-layout{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){
- .script-generator{width:calc(100% - 32px);padding:22px 0 52px}
+ .script-generator{width:calc(100% - 2 * var(--gutter-mobile));padding:22px 0 52px}
  .sg-header{padding:24px 20px}
  .sg-header-main{flex-direction:column;gap:16px}
  .sg-form,.sg-explanations{padding:22px 18px}

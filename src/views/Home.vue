@@ -234,10 +234,10 @@ function submitSearch() {
 
 <style scoped>
 .home-page { color: var(--text-primary); overflow-x: clip; }
-.content-width { width: min(var(--page-width), calc(100% - 48px)); margin-inline: auto; }
-.section { padding-top: 88px; }
-.section-heading { max-width: 640px; margin-bottom: 36px; }
-.section-heading h2 { margin: 14px 0 0; font-size: clamp(28px, 4vw, 38px); font-weight: 700; line-height: 1.3; }
+.content-width { width: min(var(--page-width), calc(100% - 2 * var(--gutter))); margin-inline: auto; }
+.section { padding-top: var(--section-gap); }
+.section-heading { max-width: 640px; margin-bottom: 34px; }
+.section-heading h2 { margin: 14px 0 0; font-size: clamp(27px, 3.8vw, 36px); font-weight: 700; line-height: 1.3; }
 .section-lead { margin: 14px 0 0; color: var(--text-secondary); font-size: 15px; line-height: 1.8; }
 .heading-row { max-width: none; display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; }
 .heading-row > div { max-width: 640px; }
@@ -262,7 +262,7 @@ function submitSearch() {
 .hero::after { width: 520px; height: 520px; right: -180px; bottom: -300px; background: rgba(127,168,207,.45); }
 .hero-inner {
   position: relative; z-index: 1;
-  width: min(780px, calc(100% - 48px));
+  width: min(780px, calc(100% - 2 * var(--gutter)));
   margin-inline: auto;
   padding: 104px 0 92px;
   text-align: center;
@@ -310,10 +310,10 @@ function submitSearch() {
 .hero-stats .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--blush); }
 
 /* ---------- 受众 + 步骤 ---------- */
-.audience-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.audience-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--grid-gap); }
 .audience-item {
   display: flex; align-items: center; gap: 14px;
-  padding: 20px;
+  padding: var(--card-pad);
   background: var(--bg-card);
   backdrop-filter: blur(12px);
   border: 1px solid var(--border); border-radius: var(--radius);
@@ -329,11 +329,11 @@ function submitSearch() {
 
 .steps-grid {
   list-style: none; margin: 20px 0 0; padding: 0;
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--grid-gap);
 }
 .step-card {
   display: flex; flex-direction: column; gap: 6px; height: 100%;
-  padding: 22px;
+  padding: var(--card-pad);
   background: var(--surface);
   border: 1px solid transparent; border-radius: var(--radius);
   color: inherit; text-decoration: none;
@@ -346,10 +346,10 @@ function submitSearch() {
 .step-card small { color: var(--text-muted); font-size: 12.5px; line-height: 1.65; }
 
 /* ---------- 知识地图 + 最新 ---------- */
-.category-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.category-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--grid-gap); }
 .category-card {
   display: flex; flex-direction: column; gap: 7px;
-  padding: 24px 22px;
+  padding: var(--card-pad);
   background: var(--bg-card);
   backdrop-filter: blur(12px);
   border: 1px solid var(--border); border-radius: var(--radius);
@@ -361,7 +361,7 @@ function submitSearch() {
 .category-card b { font-size: 15.5px; }
 .category-card small { color: var(--text-muted); font-size: 12.5px; line-height: 1.65; }
 
-.latest-block { margin-top: 44px; }
+.latest-block { margin-top: 48px; }
 .latest-block h3 { margin: 0 0 16px; font-size: 19px; font-weight: 700; }
 .latest-list { display: flex; flex-direction: column; }
 .latest-row {
@@ -386,7 +386,7 @@ function submitSearch() {
 
 /* ---------- 插件精选 ---------- */
 .plugins-panel {
-  padding: 52px;
+  padding: 48px;
   background: linear-gradient(150deg, var(--surface-accent), var(--surface) 55%, var(--accent-2-dim));
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -395,10 +395,10 @@ function submitSearch() {
 .plugin-tabs .category-chip { min-height: 38px; }
 .plugin-panel-note { margin: 0 0 22px; color: var(--text-muted); font-size: 13px; }
 .plugin-panel-note a { margin-left: 10px; font-weight: 650; text-decoration: none; }
-.plugin-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.plugin-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--grid-gap); }
 .plugin-card {
   display: flex; gap: 16px; align-items: flex-start;
-  padding: 20px 22px;
+  padding: var(--card-pad);
   background: var(--bg-card);
   backdrop-filter: blur(12px);
   border: 1px solid var(--border); border-radius: var(--radius);
@@ -427,7 +427,7 @@ function submitSearch() {
 .contribute-wrap { padding-bottom: 8px; }
 .contribute-panel {
   text-align: center;
-  padding: 64px 40px;
+  padding: 56px 40px;
   background: linear-gradient(140deg, var(--accent-dim), var(--surface) 50%, var(--accent-2-dim));
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -442,9 +442,9 @@ function submitSearch() {
   .audience-grid, .steps-grid, .category-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 760px) {
-  .content-width { width: calc(100% - 36px); }
-  .section { padding-top: 64px; }
-  .hero-inner { padding: 72px 0 64px; width: calc(100% - 36px); }
+  .content-width { width: calc(100% - 2 * var(--gutter-mobile)); }
+  .section { padding-top: var(--section-gap); }
+  .hero-inner { padding: 72px 0 64px; width: calc(100% - 2 * var(--gutter-mobile)); }
   .hero-search { padding-left: 16px; }
   .hero-search button { padding: 0 20px; }
   .heading-row { flex-direction: column; align-items: flex-start; gap: 8px; }
@@ -460,6 +460,6 @@ function submitSearch() {
 </style>
 
 <style scoped>
-.plugin-badges i.badge-pricing{color:#b3261e;font-weight:800}
-.plugin-badges i.badge-pricing::before{background:#b3261e}
+.plugin-badges i.badge-pricing{color:var(--pricing-paid-bg);font-weight:800}
+.plugin-badges i.badge-pricing::before{background:var(--pricing-paid-bg)}
 </style>
