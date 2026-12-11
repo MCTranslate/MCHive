@@ -1,11 +1,16 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { searchContent } from '../data/content.js'
 
 const route = useRoute()
 const query = computed(() => String(route.query.q || '').trim())
-const results = computed(() => searchContent(query.value))
+const allResults = computed(() => searchContent(query.value))
+const activeType = ref('全部')
+const resultTypes = computed(() => ['全部', ...new Set(allResults.value.map(item => item.type))])
+const results = computed(() => activeType.value === '全部'
+  ? allResults.value
+  : allResults.value.filter(item => item.type === activeType.value))
 </script>
 
 <template>
@@ -16,9 +21,22 @@ const results = computed(() => searchContent(query.value))
     <header class="search-header">
       <span class="section-kicker">SEARCH THE KNOWLEDGE BASE</span>
       <h1>搜索结果</h1>
-      <p v-if="query">“{{ query }}” 找到 {{ results.length }} 条相关内容</p>
+      <p v-if="query">“{{ query }}” 找到 {{ allResults.length }} 条相关内容</p>
       <p v-else>输入教程名称、插件或遇到的问题。</p>
     </header>
+
+    <div v-if="allResults.length" class="type-filters" aria-label="按内容类型筛选">
+      <button
+        v-for="type in resultTypes"
+        :key="type"
+        type="button"
+        :class="{ active: activeType === type }"
+        :aria-pressed="activeType === type"
+        @click="activeType = type"
+      >
+        {{ type }}<span>{{ type === '全部' ? allResults.length : allResults.filter(item => item.type === type).length }}</span>
+      </button>
+    </div>
 
     <div v-if="results.length" class="results-list">
       <RouterLink
@@ -26,7 +44,7 @@ const results = computed(() => searchContent(query.value))
         :key="item.type + item.id"
         :to="item.to"
         class="result-row"
-        :style="{ animationDelay: index * 50 + 'ms' }"
+        :style="{ animationDelay: Math.min(index, 12) * 35 + 'ms' }"
       >
         <span class="result-type">{{ item.type }}</span>
         <span class="result-copy">
@@ -58,6 +76,15 @@ const results = computed(() => searchContent(query.value))
 .search-header h1 { margin-top: 10px; font-size: 32px; font-weight: 700; letter-spacing: -.5px; }
 .search-header p { margin-top: 10px; color: var(--text-muted); font-size: 13px; }
 
+.type-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.type-filters button {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 12px;
+  border: 1px solid var(--glass-border); border-radius: var(--radius-full);
+  background: var(--glass-bg); color: var(--text-secondary); font: inherit; font-size: 12px; cursor: pointer;
+}
+.type-filters button span { color: var(--text-muted); font: 10px var(--font-mono); }
+.type-filters button:hover { border-color: var(--accent); }
+.type-filters button.active { border-color: var(--accent); background: var(--accent-dim); color: var(--accent-strong); font-weight: 650; }
 .results-list { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
 .result-row {
   display: flex; align-items: center; min-height: 88px; gap: 18px; padding: 16px;

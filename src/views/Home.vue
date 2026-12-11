@@ -31,16 +31,42 @@ const categories = [
   { name: '性能与安全', detail: '调优 · 加固 · 排错', icon: '08', guide: 'performance-tuning' }
 ]
 
-// 整合插件分类：把插件按 category 分组
+// 首页只做发现入口：按分类切换并限制首屏数量，完整列表交给插件中心筛选。
 const pluginsByCategory = computed(() => {
   const groups = {}
-  pluginIndex.forEach(p => {
-    const cat = p.category || '其他'
-    if (!groups[cat]) groups[cat] = []
-    groups[cat].push(p)
+  pluginIndex.forEach(plugin => {
+    const category = plugin.category || '其他'
+    if (!groups[category]) groups[category] = []
+    groups[category].push(plugin)
   })
-  return Object.entries(groups).map(([name, items]) => ({ name, items, count: items.length }))
+  return Object.entries(groups)
+    .map(([name, items]) => ({
+      name,
+      items: [...items].sort((a, b) => materialScore(b) - materialScore(a) || a.name.localeCompare(b.name, 'zh-CN')),
+      count: items.length
+    }))
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'zh-CN'))
 })
+
+function materialScore(plugin) {
+  const sections = plugin.sections || []
+  return sections.length * 2 + (plugin.downloads?.length ? 3 : 0)
+}
+
+const activePluginCategory = ref('')
+const activePluginGroup = computed(() =>
+  pluginsByCategory.value.find(group => group.name === activePluginCategory.value) || pluginsByCategory.value[0]
+)
+const featuredPlugins = computed(() => activePluginGroup.value?.items.slice(0, 8) || [])
+
+function pluginBadges(plugin) {
+  const sectionIds = new Set((plugin.sections || []).map(section => section.id))
+  return [
+    sectionIds.has('lang') ? 'Lang 汉化' : null,
+    sectionIds.has('config') ? 'Config 说明' : null,
+    plugin.downloads?.length ? '可下载文件' : null
+  ].filter(Boolean)
+}
 
 function submitSearch() {
   if (search.value.trim()) router.push({ path: '/search', query: { q: search.value.trim() } })
@@ -206,20 +232,38 @@ function submitSearch() {
           <RouterLink to="/plugins" class="button-outline">浏览插件中心 <span>→</span></RouterLink>
         </div>
 
-        <!-- 按分类展示 -->
-        <div class="plugin-categories">
-          <div v-for="group in pluginsByCategory" :key="group.name" class="plugin-category-group">
-            <div class="plugin-category-head">
-              <h3>{{ group.name }}</h3>
-              <span>{{ group.count }} 个插件</span>
-            </div>
-            <div class="plugin-preview-list glass-card">
-              <RouterLink v-for="plugin in group.items" :key="plugin.id" :to="`/plugin/${plugin.id}`" class="plugin-preview">
-                <span class="plugin-monogram">{{ plugin.name.slice(0, 1) }}</span>
-                <span class="plugin-preview-copy"><b>{{ plugin.name }}</b><small>{{ plugin.description }}</small></span>
-                <span class="plugin-preview-arrow">↗</span>
-              </RouterLink>
-            </div>
+        <div class="plugin-category-tabs" role="tablist" aria-label="按分类浏览插件">
+          <button
+            v-for="group in pluginsByCategory"
+            :key="group.name"
+            type="button"
+            role="tab"
+            :aria-selected="activePluginGroup?.name === group.name"
+            :class="{ active: activePluginGroup?.name === group.name }"
+            @click="activePluginCategory = group.name"
+          >
+            {{ group.name }}<span>{{ group.count }}</span>
+          </button>
+        </div>
+
+        <div v-if="activePluginGroup" class="plugin-category-panel">
+          <div class="plugin-category-head">
+            <h3>{{ activePluginGroup.name }}</h3>
+            <span>优先展示资料较完整的 {{ featuredPlugins.length }} / {{ activePluginGroup.count }} 个</span>
+            <RouterLink :to="{ path: '/plugins', query: { category: activePluginGroup.name } }">查看该分类全部 →</RouterLink>
+          </div>
+          <div class="plugin-preview-grid">
+            <RouterLink v-for="plugin in featuredPlugins" :key="plugin.id" :to="`/plugin/${plugin.id}`" class="plugin-preview glass-card">
+              <span class="plugin-monogram">{{ plugin.name.slice(0, 1) }}</span>
+              <span class="plugin-preview-copy">
+                <b>{{ plugin.name }}</b>
+                <small>{{ plugin.description }}</small>
+                <span v-if="pluginBadges(plugin).length" class="plugin-badges">
+                  <i v-for="badge in pluginBadges(plugin)" :key="badge">{{ badge }}</i>
+                </span>
+              </span>
+              <span class="plugin-preview-arrow">↗</span>
+            </RouterLink>
           </div>
         </div>
       </div>
@@ -641,32 +685,96 @@ function submitSearch() {
 }
 .plugin-heading .button-outline:hover { background: var(--accent-dim); border-color: var(--accent); transform: translateY(-1px); }
 
-/* Plugin categories grouped */
-.plugin-categories { display: flex; flex-direction: column; gap: 24px; }
-.plugin-category-group { display: flex; flex-direction: column; gap: 12px; }
-.plugin-category-head { display: flex; align-items: baseline; gap: 12px; }
-.plugin-category-head h3 { font-size: 14px; font-weight: 650; color: var(--text-primary); }
-.plugin-category-head span { color: var(--text-muted); font-size: 10px; font-family: var(--font-mono); }
-.plugin-preview-list { padding: 8px 16px; }
+/* Plugin category discovery */
+.plugin-category-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 2px 10px;
+  scrollbar-width: thin;
+}
+.plugin-category-tabs button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-full);
+  background: var(--glass-bg);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all .22s var(--ease-standard);
+}
+.plugin-category-tabs button span {
+  color: var(--text-muted);
+  font: 10px var(--font-mono);
+}
+.plugin-category-tabs button:hover { border-color: var(--accent); color: var(--text-primary); transform: translateY(-1px); }
+.plugin-category-tabs button.active {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+  color: var(--accent-strong);
+  font-weight: 650;
+}
+.plugin-category-panel { display: flex; flex-direction: column; gap: 14px; }
+.plugin-category-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.plugin-category-head h3 { font-size: 15px; font-weight: 680; color: var(--text-primary); }
+.plugin-category-head span { color: var(--text-muted); font-size: 11px; }
+.plugin-category-head a { margin-left: auto; color: var(--accent-strong); font-size: 12px; text-decoration: none; }
+.plugin-category-head a:hover { text-decoration: underline; }
+.plugin-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
 .plugin-preview {
-  min-height: 58px; display: flex; align-items: center; gap: 12px;
-  padding: 12px 8px; border-bottom: 1px solid var(--glass-border);
-  text-decoration: none; color: inherit; transition: all .2s var(--ease-standard);
-  border-radius: var(--radius-sm);
+  min-height: 104px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  text-decoration: none;
+  color: inherit;
+  transition: all .28s var(--ease-spring);
 }
-.plugin-preview:last-child { border-bottom: 0; }
-.plugin-preview:hover { background: var(--surface); }
+.plugin-preview:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg), inset 0 1px 0 var(--glass-highlight);
+}
 .plugin-monogram {
-  display: grid; place-items: center; width: 32px; height: 32px;
-  border: 1px solid var(--glass-border); border-radius: 8px;
+  display: grid; place-items: center; width: 36px; height: 36px; flex: none;
+  border: 1px solid var(--glass-border); border-radius: 9px;
   background: var(--accent-dim); color: var(--accent-strong);
-  font: 12px var(--font-mono); font-weight: 600;
+  font: 13px var(--font-mono); font-weight: 700;
 }
-.plugin-preview-copy { display: flex; flex: 1; flex-direction: column; gap: 3px; }
-.plugin-preview-copy b { font-size: 12px; font-weight: 600; }
-.plugin-preview-copy small { color: var(--text-muted); font-size: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.plugin-preview-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 5px; }
+.plugin-preview-copy b { font-size: 13px; font-weight: 650; }
+.plugin-preview-copy small {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 1.65;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.plugin-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 3px; }
+.plugin-badges i {
+  padding: 2px 7px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-full);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 9px;
+  font-style: normal;
+}
 .plugin-preview-arrow { color: var(--text-muted); transition: transform .2s var(--ease-spring); }
-.plugin-preview:hover .plugin-preview-arrow { transform: translateX(4px); color: var(--accent-strong); }
+.plugin-preview:hover .plugin-preview-arrow { transform: translate(3px,-3px); color: var(--accent-strong); }
 
 /* ---------- Contribute ---------- */
 .contribute-section {
@@ -756,9 +864,9 @@ function submitSearch() {
   .plugin-heading h2 { font-size: 20px; }
   .plugin-heading p { font-size: 11px; }
   .plugin-heading .button-outline { margin-top: 14px; }
-  .plugin-preview-list { padding: 6px 12px; }
-  .plugin-category-group { gap: 8px; }
-  .plugin-category-head h3 { font-size: 13px; }
+  .plugin-preview-grid { grid-template-columns: 1fr; }
+  .plugin-category-head h3 { font-size: 14px; }
+  .plugin-category-head a { margin-left: 0; }
 
   .contribute-section { min-height: auto; display: block; padding: 28px; margin: 40px auto; }
   .contribute-section h2 { font-size: 22px; }

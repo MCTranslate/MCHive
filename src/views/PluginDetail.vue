@@ -85,7 +85,10 @@ function loadSections() {
     if (pending === 0) {
       loading.value = false
       if (!activeTab.value && sections.length > 0) {
-        activeTab.value = sections[0].id
+        const requestedTab = String(route.query.tab || '')
+        activeTab.value = sections.some(function(section) { return section.id === requestedTab })
+          ? requestedTab
+          : sections[0].id
       }
     }
   }
@@ -163,8 +166,54 @@ function copyCode(event) {
 }
 
 const relatedPlugins = computed(function() {
-  return pluginIndex.filter(function(item) { return item.id !== route.params.id })
+  if (!plugin.value) return []
+  const currentTags = new Set(plugin.value.tags || [])
+  return pluginIndex
+    .filter(function(item) { return item.id !== route.params.id })
+    .map(function(item) {
+      const sharedTags = (item.tags || []).filter(function(tag) { return currentTags.has(tag) }).length
+      const score = (item.category === plugin.value.category ? 10 : 0) + sharedTags * 3 +
+        (item.sections || []).length + (item.downloads?.length ? 2 : 0)
+      return { item, score }
+    })
+    .sort(function(a, b) { return b.score - a.score || a.item.name.localeCompare(b.item.name, 'zh-CN') })
+    .slice(0, 6)
+    .map(function(entry) { return entry.item })
 })
+
+const sortedPlugins = computed(function() {
+  return [...pluginIndex].sort(function(a, b) {
+    return String(a.category || '').localeCompare(String(b.category || ''), 'zh-CN') ||
+      a.name.localeCompare(b.name, 'zh-CN')
+  })
+})
+const currentPluginIndex = computed(function() {
+  return sortedPlugins.value.findIndex(function(item) { return item.id === route.params.id })
+})
+const previousPlugin = computed(function() {
+  return currentPluginIndex.value > 0 ? sortedPlugins.value[currentPluginIndex.value - 1] : null
+})
+const nextPlugin = computed(function() {
+  return currentPluginIndex.value >= 0 && currentPluginIndex.value < sortedPlugins.value.length - 1
+    ? sortedPlugins.value[currentPluginIndex.value + 1]
+    : null
+})
+
+function selectTab(tabId) {
+  activeTab.value = tabId
+  router.replace({ path: route.path, query: tabId === 'tutorial' ? {} : { tab: tabId } })
+}
+
+function onTabKeydown(event, index) {
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+  event.preventDefault()
+  const direction = event.key === 'ArrowRight' ? 1 : -1
+  const nextIndex = (index + direction + tabs.value.length) % tabs.value.length
+  selectTab(tabs.value[nextIndex].id)
+  window.requestAnimationFrame(function() {
+    document.querySelectorAll('.tabs .tab')[nextIndex]?.focus()
+  })
+}
 </script>
 
 <template>
@@ -178,22 +227,31 @@ const relatedPlugins = computed(function() {
           <p class="tagline">{{ plugin.description }}</p>
           <div class="meta">
             <span class="meta-item" v-if="plugin.version">版本: {{ plugin.version }}</span>
-            <span class="meta-item" v-if="plugin.category">分类: {{ plugin.category }}</span>
-            <span class="meta-item" v-if="plugin.tags && plugin.tags.length">
-              标签: {{ plugin.tags.join(', ') }}
-            </span>
+            <RouterLink class="meta-item meta-link" v-if="plugin.category" :to="{ path: '/plugins', query: { category: plugin.category } }">
+              分类: {{ plugin.category }}
+            </RouterLink>
+            <RouterLink
+              v-for="tag in plugin.tags || []"
+              :key="tag"
+              class="meta-item meta-link"
+              :to="{ path: '/plugins', query: { q: tag } }"
+            >#{{ tag }}</RouterLink>
           </div>
         </div>
       </div>
     </header>
 
-    <nav class="tabs">
+    <nav class="tabs" role="tablist" aria-label="插件资料">
       <button
-        v-for="tab in tabs"
+        v-for="(tab, index) in tabs"
         :key="tab.id"
         class="tab"
         :class="{ active: activeTab === tab.id }"
-        @click="activeTab = tab.id"
+        role="tab"
+        :aria-selected="activeTab === tab.id"
+        :tabindex="activeTab === tab.id ? 0 : -1"
+        @click="selectTab(tab.id)"
+        @keydown="onTabKeydown($event, index)"
       >
         {{ tab.name }}
       </button>
@@ -263,8 +321,21 @@ const relatedPlugins = computed(function() {
       :plugin-id="plugin.id"
       :plugin-name="plugin.name"
     />
+    <nav class="plugin-pager" aria-label="相邻插件">
+      <RouterLink v-if="previousPlugin" :to="`/plugin/${previousPlugin.id}`">
+        <span>← 上一个</span><b>{{ previousPlugin.name }}</b><small>{{ previousPlugin.category }}</small>
+      </RouterLink>
+      <span v-else class="pager-placeholder"></span>
+      <RouterLink v-if="nextPlugin" class="pager-next" :to="`/plugin/${nextPlugin.id}`">
+        <span>下一个 →</span><b>{{ nextPlugin.name }}</b><small>{{ nextPlugin.category }}</small>
+      </RouterLink>
+    </nav>
+
     <section class="related-plugins" v-if="relatedPlugins.length">
-      <h2>更多插件资料</h2>
+      <div class="related-head">
+        <h2>相关插件</h2>
+        <RouterLink :to="{ path: '/plugins', query: { category: plugin.category } }">查看同分类全部 →</RouterLink>
+      </div>
       <div><RouterLink v-for="item in relatedPlugins" :key="item.id" :to="`/plugin/${item.id}`"><span>{{ item.category }}</span><b>{{ item.name }}</b><small>{{ item.description }}</small></RouterLink></div>
     </section>
   </div>
@@ -273,7 +344,7 @@ const relatedPlugins = computed(function() {
     <div class="empty-state">
       <span class="icon">&#128230;</span>
       <h3>未找到该插件</h3>
-      <p>左侧导航栏选择你想查看的插件</p>
+      <p>这个插件可能尚未收录，或链接已经失效。</p>
       <button class="btn btn-primary" @click="router.push('/')">返回首页</button>
     </div>
   </div>
@@ -343,6 +414,8 @@ const relatedPlugins = computed(function() {
   gap: 8px;
 }
 
+.meta-link { text-decoration: none; transition: all .2s var(--ease-standard); }
+.meta-link:hover { border-color: var(--accent); color: var(--accent-strong); background: var(--accent-dim); }
 .meta-item {
   font-size: 11px;
   color: var(--text-muted);
@@ -408,6 +481,31 @@ const relatedPlugins = computed(function() {
   white-space: pre;
 }
 
+.plugin-pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 36px;
+}
+.plugin-pager a {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  background: var(--glass-bg);
+  color: inherit;
+  text-decoration: none;
+  transition: all .25s var(--ease-standard);
+}
+.plugin-pager a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.plugin-pager span { color: var(--accent-strong); font-size: 11px; font-weight: 650; }
+.plugin-pager b { font-size: 14px; }
+.plugin-pager small { color: var(--text-muted); font-size: 11px; }
+.plugin-pager .pager-next { text-align: right; align-items: flex-end; }
+.related-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.related-head a { color: var(--accent-strong); font-size: 12px; text-decoration: none; white-space: nowrap; }
 .related-plugins {
   padding-top: 28px;
   margin-top: 40px;
@@ -420,7 +518,7 @@ const relatedPlugins = computed(function() {
 }
 .related-plugins > div {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 .related-plugins a {
@@ -480,6 +578,8 @@ const relatedPlugins = computed(function() {
   .header-info { flex-direction: column; gap: 14px; }
   .plugin-icon-lg { width: 52px; height: 52px; font-size: 20px; }
   .related-plugins > div { grid-template-columns: 1fr; }
+  .plugin-pager { grid-template-columns: 1fr; }
+  .pager-placeholder { display: none; }
 }
 
 @media (max-width: 700px) {
@@ -488,6 +588,8 @@ const relatedPlugins = computed(function() {
   .header-info h1 { font-size: 24px; }
   .tabs { top: 56px; margin-inline: -18px; padding-inline: 18px; }
   .meta { gap: 6px; }
-  .meta-item { max-width: 100%; overflow-wrap: anywhere; }
+  .meta-link { text-decoration: none; transition: all .2s var(--ease-standard); }
+.meta-link:hover { border-color: var(--accent); color: var(--accent-strong); background: var(--accent-dim); }
+.meta-item { max-width: 100%; overflow-wrap: anywhere; }
 }
 </style>

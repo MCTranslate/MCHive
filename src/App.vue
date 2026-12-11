@@ -118,6 +118,9 @@ const router = useRouter()
 const searchOpen = ref(false)
 const menuOpen = ref(false)
 const query = ref('')
+const searchInputRef = ref(null)
+const activeSearchIndex = ref(0)
+const recentSearches = ref([])
 
 const navigation = [
   { label: '开始开服', to: '/guides' },
@@ -128,12 +131,38 @@ const navigation = [
 
 const searchItems = computed(() => searchContent(query.value).slice(0, query.value.trim() ? 8 : 6))
 
-function openSearch() {
+function readRecentSearches() {
+  try {
+    const parsed = JSON.parse(window.localStorage.getItem('mchive-recent-searches') || '[]')
+    return Array.isArray(parsed) ? parsed.filter(item => typeof item === 'string').slice(0, 5) : []
+  } catch (error) {
+    return []
+  }
+}
+
+function rememberSearch(value) {
+  const keyword = String(value || '').trim()
+  if (!keyword) return
+  recentSearches.value = [keyword, ...recentSearches.value.filter(item => item !== keyword)].slice(0, 5)
+  try {
+    window.localStorage.setItem('mchive-recent-searches', JSON.stringify(recentSearches.value))
+  } catch (error) {
+    // 本地存储不可用时只保留当前会话内的最近搜索
+  }
+}
+
+async function openSearch() {
   searchOpen.value = true
   menuOpen.value = false
+  activeSearchIndex.value = 0
+  recentSearches.value = readRecentSearches()
+  await nextTick()
+  searchInputRef.value?.focus()
+  searchInputRef.value?.select()
 }
 
 function go(path) {
+  if (query.value.trim()) rememberSearch(query.value)
   router.push(path)
   searchOpen.value = false
   menuOpen.value = false
@@ -143,6 +172,54 @@ function go(path) {
 function submitSearch() {
   if (query.value.trim()) go({ path: '/search', query: { q: query.value.trim() } })
 }
+
+function onSearchKeydown(event) {
+  if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+    event.preventDefault()
+    if (!searchItems.value.length) return
+    const direction = event.key === 'ArrowDown' ? 1 : -1
+    activeSearchIndex.value = (activeSearchIndex.value + direction + searchItems.value.length) % searchItems.value.length
+  }
+  if (event.key === 'Enter') {
+    event.preventDefault()
+    const item = searchItems.value[activeSearchIndex.value]
+    if (item && query.value.trim()) go(item.to)
+    else submitSearch()
+  }
+}
+
+function highlightedParts(text) {
+  const source = String(text || '')
+  const tokens = query.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean)
+  if (!tokens.length) return [{ text: source, match: false }]
+  const lower = source.toLocaleLowerCase()
+  const ranges = []
+  tokens.forEach(token => {
+    let from = 0
+    while (from < lower.length) {
+      const index = lower.indexOf(token, from)
+      if (index === -1) break
+      ranges.push([index, index + token.length])
+      from = index + token.length
+    }
+  })
+  if (!ranges.length) return [{ text: source, match: false }]
+  ranges.sort((a, b) => a[0] - b[0])
+  const parts = []
+  let cursor = 0
+  ranges.forEach(([start, end]) => {
+    if (start < cursor) return
+    if (start > cursor) parts.push({ text: source.slice(cursor, start), match: false })
+    parts.push({ text: source.slice(start, end), match: true })
+    cursor = end
+  })
+  if (cursor < source.length) parts.push({ text: source.slice(cursor), match: false })
+  return parts
+}
+
+watch(query, () => {
+  activeSearchIndex.value = 0
+})
 
 function onKeydown(event) {
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
@@ -285,20 +362,39 @@ watch(() => route.fullPath, () => {
           <div class="search-dialog-head">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
             <label id="search-title" class="sr-only" for="global-search">搜索 MCHive</label>
-            <input id="global-search" v-model="query" autofocus placeholder="搜索教程、插件、关键词..." @keydown.enter="submitSearch" />
+            <input id="global-search" ref="searchInputRef" v-model="query" placeholder="搜索教程、插件、关键词..." role="combobox" aria-expanded="true" aria-controls="global-search-results" :aria-activedescendant="searchItems[activeSearchIndex] ? `search-option-${activeSearchIndex}` : undefined" @keydown="onSearchKeydown" />
             <button class="close-search" aria-label="关闭搜索" @click="searchOpen = false">Esc</button>
           </div>
-          <div class="search-results">
+          <div id="global-search-results" class="search-results" role="listbox" aria-label="搜索建议">
+            <div v-if="!query && recentSearches.length" class="recent-searches">
+              <p class="search-caption">最近搜索</p>
+              <div>
+                <button v-for="keyword in recentSearches" :key="keyword" type="button" @click="query = keyword">{{ keyword }}</button>
+              </div>
+            </div>
             <p class="search-caption">{{ query ? '匹配内容' : '快速访问' }}</p>
-            <button v-for="item in searchItems" :key="item.type + item.id" class="search-result" @click="go(item.to)">
+            <button
+              v-for="(item, index) in searchItems"
+              :id="`search-option-${index}`"
+              :key="item.type + item.id"
+              class="search-result"
+              :class="{ active: index === activeSearchIndex }"
+              role="option"
+              :aria-selected="index === activeSearchIndex"
+              @mouseenter="activeSearchIndex = index"
+              @click="go(item.to)"
+            >
               <span class="result-type">{{ item.type }}</span>
-              <span class="result-copy"><strong>{{ item.name }}</strong><small>{{ item.description }}</small></span>
+              <span class="result-copy">
+                <strong><template v-for="(part, partIndex) in highlightedParts(item.name)" :key="partIndex"><mark v-if="part.match">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template></strong>
+                <small><template v-for="(part, partIndex) in highlightedParts(item.description)" :key="partIndex"><mark v-if="part.match">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template></small>
+              </span>
               <span class="result-arrow" aria-hidden="true">↗</span>
             </button>
             <div v-if="!searchItems.length" class="search-empty">没有找到相关内容，试试插件名、关键词或问题描述。</div>
           </div>
           <div class="search-dialog-foot">
-            <span>按 Enter 搜索全部内容</span>
+            <span>↑↓ 选择 · Enter 打开 · Esc 关闭</span>
             <button @click="submitSearch">查看全部结果 <span aria-hidden="true">→</span></button>
           </div>
         </section>
@@ -619,7 +715,12 @@ kbd {
   cursor: pointer;
   transition: all .18s var(--ease-standard);
 }
-.search-result:hover { background: var(--surface-hover); transform: translateX(4px); }
+.search-result:hover, .search-result.active { background: var(--surface-hover); transform: translateX(4px); }
+.search-result mark { padding: 0 1px; border-radius: 3px; background: var(--accent-dim); color: var(--accent-strong); }
+.recent-searches { padding-bottom: 8px; }
+.recent-searches > div { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 10px 8px; }
+.recent-searches button { padding: 5px 10px; border: 1px solid var(--glass-border); border-radius: var(--radius-full); background: var(--surface); color: var(--text-secondary); font: inherit; font-size: 11px; cursor: pointer; }
+.recent-searches button:hover { border-color: var(--accent); color: var(--accent-strong); }
 .result-type { width: 48px; color: var(--accent-strong); font-size: 10px; font-weight: 600; flex: none; text-transform: uppercase; letter-spacing: .5px; }
 .result-copy { display: flex; min-width: 0; flex-direction: column; gap: 3px; flex: 1; }
 .result-copy strong { font-size: 13px; font-weight: 600; }
