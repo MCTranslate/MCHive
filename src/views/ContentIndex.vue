@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import pluginIndex from '../../data/plugins.json'
 import guideIndex from '../../data/guides.json'
@@ -134,6 +134,40 @@ const filteredItems = computed(() => {
 const visibleItems = computed(() => filteredItems.value.slice(0, visibleCount.value))
 const hasMore = computed(() => visibleCount.value < filteredItems.value.length)
 
+// 移动端滚动浮层：筛选栏滚出视野后收起为悬浮按钮，点击以底部浮层展开
+const filterPanelRef = ref(null)
+const panelVisible = ref(true)
+const overlayOpen = ref(false)
+let panelObserver = null
+const activeFilterCount = computed(() => [
+  activeCategory.value !== 'all',
+  material.value !== 'all',
+  pricing.value !== 'all',
+  sortMode.value !== 'recommended',
+  Boolean(query.value.trim())
+].filter(Boolean).length)
+function onOverlayKeydown(event) {
+  if (event.key === 'Escape') overlayOpen.value = false
+}
+watch(overlayOpen, open => {
+  document.body.style.overflow = open ? 'hidden' : ''
+})
+onMounted(() => {
+  if (filterPanelRef.value && 'IntersectionObserver' in window) {
+    panelObserver = new IntersectionObserver(
+      entries => { panelVisible.value = entries[0].isIntersecting },
+      { rootMargin: '-70px 0px 0px 0px' }
+    )
+    panelObserver.observe(filterPanelRef.value)
+  }
+  window.addEventListener('keydown', onOverlayKeydown)
+})
+onBeforeUnmount(() => {
+  panelObserver?.disconnect()
+  window.removeEventListener('keydown', onOverlayKeydown)
+  document.body.style.overflow = ''
+})
+
 function clearFilters() {
   query.value = ''
   activeCategory.value = 'all'
@@ -250,7 +284,7 @@ const categoryCounts = computed(() => {
       </div>
     </header>
 
-    <section class="filter-panel" :class="{ 'plugin-filters': kind === 'plugins' }" aria-label="内容筛选">
+    <section ref="filterPanelRef" class="filter-panel" :class="{ 'plugin-filters': kind === 'plugins' }" aria-label="内容筛选">
       <div class="category-chips" v-if="kind === 'plugins' && pluginCategories.length > 2">
         <button
           v-for="cat in pluginCategories"
@@ -319,6 +353,92 @@ const categoryCounts = computed(() => {
         </div>
       </div>
     </section>
+
+
+    <button
+      v-if="!isTools"
+      type="button"
+      class="filter-fab"
+      :class="{ 'is-visible': !panelVisible && !overlayOpen }"
+      :aria-expanded="overlayOpen"
+      aria-label="打开筛选"
+      @click="overlayOpen = true"
+    >
+      <AppIcon name="sliders" :size="16" />筛选
+      <b v-if="activeFilterCount" class="filter-fab-count">{{ activeFilterCount }}</b>
+    </button>
+
+    <div v-if="overlayOpen" class="filter-overlay" role="dialog" aria-modal="true" aria-label="筛选">
+      <div class="filter-overlay-backdrop" @click="overlayOpen = false"></div>
+      <div class="filter-sheet">
+        <div class="filter-sheet-head">
+          <strong><AppIcon name="sliders" :size="15" />筛选 · {{ filteredItems.length }} 个结果</strong>
+          <button type="button" class="filter-sheet-close" aria-label="关闭筛选" @click="overlayOpen = false">
+            <AppIcon name="x" :size="16" />
+          </button>
+        </div>
+        <label class="index-search filter-sheet-search">
+          <AppIcon name="search" :size="15" />
+          <input v-model="query" :placeholder="kind === 'plugins' ? '搜索插件、功能或标签' : '搜索标题或关键词'" />
+          <button v-if="query" type="button" aria-label="清除搜索" @click="query = ''"><AppIcon name="x" :size="14" /></button>
+        </label>
+        <div class="category-chips" v-if="kind === 'plugins' && pluginCategories.length > 2">
+          <button
+            v-for="cat in pluginCategories"
+            :key="cat"
+            class="category-chip"
+            :class="{ active: activeCategory === cat }"
+            :aria-pressed="activeCategory === cat"
+            @click="activeCategory = cat"
+          >
+            <AppIcon :name="cat === 'all' ? 'layers' : categoryIcon(cat)" :size="13" />
+            {{ cat === 'all' ? '全部' : cat }}
+            <span class="chip-count">{{ categoryCounts[cat] || 0 }}</span>
+          </button>
+        </div>
+        <div class="filter-sheet-controls">
+          <label v-if="kind === 'plugins'" class="select-control">
+            <AppIcon name="folder" :size="14" /><span>资料</span>
+            <select v-model="material" aria-label="按资料类型筛选">
+              <option value="all">全部资料</option>
+              <option value="lang">有 Lang 汉化</option>
+              <option value="config">有 Config 说明</option>
+              <option value="downloads">有可下载文件</option>
+            </select>
+          </label>
+          <label v-if="kind === 'plugins'" class="select-control">
+            <AppIcon name="alert" :size="14" /><span>价格</span>
+            <select v-model="pricing" aria-label="按付费属性筛选">
+              <option value="all">全部价格</option>
+              <option value="free">免费</option>
+              <option value="paid">付费插件</option>
+              <option value="freemium">含付费版</option>
+              <option value="unknown">价格未核实</option>
+            </select>
+          </label>
+          <label class="select-control">
+            <AppIcon name="list" :size="14" /><span>排序</span>
+            <select v-model="sortMode" aria-label="排序方式">
+              <option value="recommended">资料完整度</option>
+              <option value="name">名称</option>
+              <option value="category">分类</option>
+            </select>
+          </label>
+          <div v-if="kind === 'plugins'" class="view-toggle" aria-label="切换显示方式">
+            <button type="button" :class="{ active: viewMode === 'list' }" :aria-pressed="viewMode === 'list'" @click="viewMode = 'list'">
+              <AppIcon name="list" :size="14" />列表
+            </button>
+            <button type="button" :class="{ active: viewMode === 'grid' }" :aria-pressed="viewMode === 'grid'" @click="viewMode = 'grid'">
+              <AppIcon name="grid" :size="14" />网格
+            </button>
+          </div>
+        </div>
+        <div class="filter-sheet-actions">
+          <button type="button" class="btn btn-secondary" @click="clearFilters">清除筛选</button>
+          <button type="button" class="btn btn-primary" @click="overlayOpen = false">查看 {{ filteredItems.length }} 个结果</button>
+        </div>
+      </div>
+    </div>
 
     <div class="resource-list" :class="{ 'tool-list': isTools, 'grid-list': kind === 'plugins' && viewMode === 'grid' }">
       <component
@@ -543,7 +663,7 @@ const categoryCounts = computed(() => {
   .index-page { width: calc(100% - 2 * var(--gutter-mobile)); padding-top: var(--page-top); }
   .index-header { padding: 22px 0; }
   .index-count { display: none; }
-  .filter-panel { top: 62px; padding: 12px 14px; border-radius: 18px; }
+  .filter-panel { position: static; padding: 12px 14px; border-radius: 18px; }
   .resource-list.grid-list { grid-template-columns: 1fr; }
   .select-control { flex: 1 1 150px; }
   .select-control select { flex: 1; max-width: none; }
@@ -557,4 +677,53 @@ const categoryCounts = computed(() => {
 
 <style scoped>
 .resource-badges i.badge-pricing{background:var(--pricing-paid-bg);color:#fff;font-weight:700}
+
+/* 移动端滚动浮层：桌面不显示，筛选栏滚出后以悬浮按钮+底部浮层代替 sticky 栏 */
+.filter-fab, .filter-overlay { display: none; }
+@media (max-width: 700px) {
+  .filter-fab {
+    position: fixed; left: 16px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 56;
+    display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 18px;
+    border: 1px solid var(--border-strong); border-radius: var(--radius-full);
+    background: var(--glass-bg); color: var(--text-primary);
+    backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%);
+    box-shadow: var(--shadow-lg); font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
+    opacity: 0; pointer-events: none; transform: translateY(10px);
+    transition: opacity .22s var(--ease-standard), transform .22s var(--ease-standard);
+  }
+  .filter-fab.is-visible { opacity: 1; pointer-events: auto; transform: none; }
+  .filter-fab-count {
+    display: grid; place-items: center; min-width: 19px; height: 19px; padding: 0 5px;
+    border-radius: 999px; background: var(--pricing-paid-bg, #8e2434); color: #fff;
+    font-size: 11px; font-weight: 800;
+  }
+  .filter-overlay { display: block; position: fixed; inset: 0; z-index: 90; }
+  .filter-overlay-backdrop {
+    position: absolute; inset: 0; background: rgba(24, 18, 38, .44);
+    backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+    animation: fadeIn .2s var(--ease-standard) both;
+  }
+  .filter-sheet {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    max-height: 84dvh; overflow-y: auto; overscroll-behavior: contain;
+    padding: 18px 18px calc(18px + env(safe-area-inset-bottom));
+    border-radius: 24px 24px 0 0; border-top: 1px solid var(--border);
+    background: var(--bg-card); box-shadow: var(--shadow-lg);
+    animation: sheetUp .26s var(--ease-spring) both;
+  }
+  .filter-sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .filter-sheet-head strong { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; }
+  .filter-sheet-close {
+    display: grid; place-items: center; width: 34px; height: 34px;
+    border: 1px solid var(--border); border-radius: 50%;
+    background: var(--surface); color: var(--text-muted); cursor: pointer;
+  }
+  .filter-sheet-search { width: 100%; margin-bottom: 14px; }
+  .filter-sheet .category-chips { margin: 0 0 14px; gap: 7px; }
+  .filter-sheet-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filter-sheet-actions { display: flex; gap: 10px; margin-top: 18px; }
+  .filter-sheet-actions .btn { flex: 1; justify-content: center; min-height: 44px; }
+  @keyframes sheetUp { from { transform: translateY(28px); opacity: .4; } to { transform: none; opacity: 1; } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+}
 </style>
