@@ -53,7 +53,7 @@ function downloadName(item) {
           </div>
         </div>
         <a
-          class="btn btn-tonal download-btn"
+          class="btn btn-primary download-btn"
           :class="{ loading: downloading === index }"
           :href="downloadHref(item.path)"
           :download="downloadName(item)"
@@ -84,46 +84,34 @@ function downloadName(item) {
 </template>
 
 <style scoped>
-.download-section{margin-top:48px;padding-top:30px;border-top:1px solid var(--md-outline-variant);max-width:var(--measure-plugin);min-width:0;color:var(--md-on-surface)}
+.download-section{margin-top:48px;padding-top:30px;border-top:1px solid var(--border);max-width:var(--measure-plugin);min-width:0}
 .download-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}
-.download-section .eyebrow{color:var(--md-primary);font-size:12px;font-weight:600;letter-spacing:.14em}
-.download-section .eyebrow::before{background:var(--md-primary)}
-.download-title{margin:6px 0 0;font-size:21px;font-weight:600;color:var(--md-on-surface)}
-.download-count{display:inline-flex;align-items:center;gap:7px;flex:none;padding:6px 12px;border:1px solid var(--md-outline-variant);border-radius:var(--md-shape-sm);background:var(--md-surface-container-lowest);color:var(--md-on-surface-variant);font-size:12px;font-weight:600}
-.download-count .app-icon{color:var(--md-primary)}
+.download-title{margin:6px 0 0;font-size:21px;font-weight:700;color:var(--text-primary)}
+.download-count{display:inline-flex;align-items:center;gap:7px;flex:none;color:var(--text-muted);font-size:12px}
+.download-count .app-icon{color:var(--accent)}
 .download-list{display:flex;flex-direction:column;gap:12px}
-/* 文件行：elevated 卡 */
-.download-item{display:flex;align-items:center;justify-content:space-between;gap:16px;min-width:0;padding:16px 18px;background:var(--md-surface-container-low);border-radius:var(--md-shape-lg);box-shadow:var(--md-elevation-1);transition:transform .25s var(--md-motion-emphasized),box-shadow .25s var(--md-motion-emphasized)}
-.download-item:hover{transform:translateY(-2px);box-shadow:var(--md-elevation-2)}
+.download-item{display:flex;align-items:center;justify-content:space-between;gap:16px;min-width:0;padding:17px 19px;background:var(--bg-card);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--radius-lg);transition:transform .2s var(--ease-standard),box-shadow .2s}
+.download-item:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
 .download-info{display:flex;align-items:center;gap:14px;min-width:0}
-.download-section .download-icon{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:var(--md-shape-md);background:var(--md-primary-container);color:var(--md-on-primary-container)}
-.download-section .download-icon.is-empty{background:var(--md-surface-container-high);color:var(--md-on-surface-variant)}
+.download-icon{width:44px;height:44px;border-radius:14px}
+.download-icon.is-empty{background:var(--bg-tertiary);color:var(--text-muted)}
 .download-text{display:flex;flex-direction:column;gap:2px;min-width:0}
-.download-name{font-size:14.5px;font-weight:650;color:var(--md-on-surface);overflow-wrap:anywhere}
-.download-desc{font-size:12.5px;color:var(--md-on-surface-variant);line-height:1.6;overflow-wrap:anywhere}
-.download-path{font:11px var(--font-mono);color:var(--md-primary);overflow-wrap:anywhere}
-/* 下载按钮：tonal */
-.download-btn{flex:none;background:var(--md-secondary-container);color:var(--md-on-secondary-container);border-color:transparent;box-shadow:none}
-.download-btn:hover{box-shadow:var(--md-elevation-1)}
+.download-name{font-size:14.5px;font-weight:650;color:var(--text-primary);overflow-wrap:anywhere}
+.download-desc{font-size:12.5px;color:var(--text-muted);line-height:1.6;overflow-wrap:anywhere}
+.download-path{font:11px var(--font-mono);color:var(--accent-strong);overflow-wrap:anywhere}
+.download-btn{flex:none}
 .download-btn.loading{opacity:.65;pointer-events:none}
 .spin{animation:spin .9s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-/* 提示 callout：secondary tonal 容器 */
-.download-tip{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:16px 18px;background:var(--md-secondary-container);color:var(--md-on-secondary-container);border-radius:var(--md-shape-md);font-size:12.5px;line-height:1.8}
-.tip-icon{flex:none;margin-top:2px;color:var(--md-on-secondary-container)}
+.download-tip{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:16px 18px;background:linear-gradient(120deg,var(--info-dim),transparent 85%);border-left:3px solid var(--info);border-radius:0 var(--radius) var(--radius) 0;font-size:12.5px;color:var(--text-secondary);line-height:1.8}
+.tip-icon{flex:none;margin-top:2px;color:var(--info)}
 .download-tip p{margin:0;min-width:0;overflow-wrap:anywhere}
-.download-tip code{padding:2px 8px;border-radius:var(--md-shape-xs);background:var(--md-surface-container-lowest);color:var(--md-primary);font:11.5px var(--font-mono);overflow-wrap:anywhere}
-.empty-download{display:flex;align-items:center;gap:15px;padding:20px 22px;color:var(--md-on-surface-variant);background:var(--md-surface-container-low);border:1px dashed var(--md-outline);border-radius:var(--md-shape-lg)}
-.empty-download p{margin:0 0 3px;font-size:14.5px;font-weight:650;color:var(--md-on-surface)}
+.download-tip code{padding:2px 7px;border-radius:6px;background:var(--accent-dim);color:var(--accent-strong);font:11.5px var(--font-mono);overflow-wrap:anywhere}
+.empty-download{display:flex;align-items:center;gap:15px;padding:20px 22px;color:var(--text-muted);background:var(--surface);border:1px dashed var(--border-strong);border-radius:var(--radius-lg)}
+.empty-download p{margin:0 0 3px;font-size:14.5px;font-weight:650;color:var(--text-secondary)}
 .empty-download .note{font-size:12.5px}
 @media(max-width:560px){
  .download-item{align-items:flex-start;flex-direction:column}
  .download-btn{width:100%}
  .download-head{align-items:flex-start;flex-direction:column}
-}
-@media(prefers-reduced-motion:reduce){
- .download-item{transition:none}
- .download-item:hover{transform:none}
- .spin{animation:none}
 }
 </style>

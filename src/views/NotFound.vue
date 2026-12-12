@@ -20,10 +20,10 @@ const router = useRouter()
         <button class="btn btn-primary" type="button" @click="router.push('/')">
           <AppIcon name="home" :size="16" />返回首页
         </button>
-        <button class="btn btn-secondary btn-tonal" type="button" @click="router.push('/tutorials')">
+        <button class="btn btn-secondary" type="button" @click="router.push('/tutorials')">
           <AppIcon name="book-open" :size="16" />浏览教程
         </button>
-        <button class="btn btn-secondary btn-tonal" type="button" @click="router.push('/plugins')">
+        <button class="btn btn-secondary" type="button" @click="router.push('/plugins')">
           <AppIcon name="puzzle" :size="16" />插件中心
         </button>
       </div>
@@ -33,48 +33,43 @@ const router = useRouter()
 
 <style scoped>
 .not-found {
+  position: relative; overflow: hidden;
   width: min(var(--page-width), calc(100% - 2 * var(--gutter))); margin: auto;
   min-height: 66vh; display: grid; place-items: center;
-  padding: 64px 24px var(--page-bottom);
-  border-radius: var(--md-shape-xl);
-  background: var(--md-surface-container-low);
-  color: var(--md-on-surface);
+  padding: 64px 0 var(--page-bottom);
+  background:
+    radial-gradient(34rem 22rem at 18% 12%, var(--accent-dim), transparent 65%),
+    radial-gradient(30rem 20rem at 84% 20%, rgba(127,168,207,.16), transparent 65%),
+    radial-gradient(28rem 20rem at 55% 96%, rgba(207,143,171,.15), transparent 65%);
+  border-radius: 28px;
 }
+
 .not-found-card {
+  position: relative; z-index: 1;
   display: flex; flex-direction: column; align-items: center;
   max-width: 640px; width: 100%; padding: 24px;
   text-align: center;
 }
-.mark-row {
-  display: grid; place-items: center; margin-bottom: 28px; padding: 22px;
-  border-radius: var(--md-shape-full);
-  background: var(--md-primary-container);
-}
-.not-found .eyebrow { color: var(--md-primary); font-size: 12px; font-weight: 600; letter-spacing: .14em; }
-.not-found .eyebrow::before { background: var(--md-primary); }
+.mark-row { margin-bottom: 26px; opacity: .94; }
 .error-glyph {
-  margin: 18px 0 0;
-  font-size: clamp(104px, 17vw, 176px); line-height: 1; font-weight: 500; letter-spacing: -.02em;
-  color: var(--md-primary);
+  margin: 22px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(104px, 17vw, 176px); line-height: 1; font-weight: 600; letter-spacing: .02em;
+  background: linear-gradient(120deg, var(--accent), var(--sky) 52%, var(--blush));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .not-found h1 {
-  margin: 24px 0 0;
-  font-size: clamp(25px, 4vw, 36px); line-height: 1.35; font-weight: 500;
-  color: var(--md-on-surface);
+  margin: 26px 0 0; font-family: var(--font-display);
+  font-size: clamp(25px, 4vw, 36px); line-height: 1.35; font-weight: 600;
 }
-.error-copy { max-width: 470px; margin: 16px 0 0; color: var(--md-on-surface-variant); font-size: 14.5px; line-height: 1.9; }
+.error-copy { max-width: 470px; margin: 16px 0 0; color: var(--text-muted); font-size: 14.5px; line-height: 1.9; }
 .error-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 34px; }
-.error-actions .btn { min-height: 44px; padding-inline: 24px; }
-.error-actions .btn-tonal { background: var(--md-secondary-container); color: var(--md-on-secondary-container); border-color: transparent; box-shadow: none; }
-.error-actions .btn-tonal:hover { box-shadow: var(--md-elevation-1); }
+.error-actions .btn { min-height: 44px; padding-inline: 22px; }
 
 @media (max-width: 700px) {
-  .not-found { width: calc(100% - 2 * var(--gutter-mobile)); min-height: 60vh; padding: 44px 16px 60px; border-radius: var(--md-shape-lg); }
+  .not-found { width: calc(100% - 2 * var(--gutter-mobile)); min-height: 60vh; padding: 44px 0 60px; border-radius: 22px; }
   .not-found-card { padding: 16px 8px; }
   .error-actions { width: 100%; flex-direction: column; }
   .error-actions .btn { width: 100%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .error-actions .btn { transition: none; }
 }
 </style>
