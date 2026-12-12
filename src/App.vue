@@ -6,6 +6,7 @@ import AppIcon from './components/AppIcon.vue'
 import BrandMark from './components/BrandMark.vue'
 import { pricingLabel } from './composables/icons.js'
 import { initReveal } from './composables/reveal.js'
+import { initEffects } from './composables/effects.js'
 
 const themeModes = ['system', 'light', 'dark']
 const theme = ref('system')
@@ -114,6 +115,7 @@ function themeIcon(mode) {
 
 onMounted(() => {
   initReveal()
+  initEffects()
   // 首屏沿用内联脚本已设好的主题，不播放切换动画
   applyTheme(readStoredTheme(), { animate: false })
 })

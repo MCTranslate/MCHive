@@ -896,3 +896,217 @@ html.js-reveal .rv-done {
 @media (prefers-reduced-motion: reduce) {
   html.js-reveal .rv { opacity: 1; transform: none; transition: none; }
 }
+
+/* ============================================================
+   v8 — 视觉体验精致化：页面过渡 / 色晕漂移呼吸 / 指针光晕 /
+   按钮与链接微交互 / 滚动条选区焦点 / 加载微光
+   红线：只用 transform/opacity/filter/background-position，
+   不新增大面积 backdrop-filter，移动端与 reduced-motion 降级。
+   ============================================================ */
+:root {
+  --selection-bg: rgba(183,166,227,.45);
+  --glow-wash: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(207,143,171,.16), rgba(150,130,205,.10) 45%, transparent 68%);
+}
+[data-theme='dark'] {
+  --selection-bg: rgba(150,130,205,.5);
+  --glow-wash: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(227,174,196,.14), rgba(150,130,205,.12) 45%, transparent 68%);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='system'] {
+    --selection-bg: rgba(150,130,205,.5);
+    --glow-wash: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(227,174,196,.14), rgba(150,130,205,.12) 45%, transparent 68%);
+  }
+}
+
+/* ---------- 页面切换过渡（与 reveal 分工：整页只做轻淡入，
+   逐层浮现交给 reveal，避免双重位移） ---------- */
+.page-enter-active {
+  transition: opacity .34s var(--ease-reveal), transform .34s var(--ease-reveal);
+}
+.page-leave-active {
+  transition: opacity .16s var(--ease-smooth), transform .16s var(--ease-smooth);
+}
+.page-enter-from { opacity: 0; transform: translateY(8px); }
+.page-leave-to { opacity: 0; transform: translateY(-4px); }
+
+/* ---------- 背景色晕：双层固定色雾 ----------
+   ::before 缓慢漂移（transform），::after 呼吸 + 滚动视差（--wash-y）。
+   body 本体只留底色，色晕移到伪元素才能动起来。 */
+body { background: var(--bg-primary); }
+body::before, body::after {
+  content: ''; position: fixed; inset: -12%; z-index: -1;
+  pointer-events: none; will-change: transform, opacity;
+}
+body::before {
+  background:
+    radial-gradient(62rem 36rem at 6% 2%, var(--wash-blush), transparent 62%),
+    radial-gradient(56rem 34rem at 98% 10%, var(--wash-sky), transparent 62%),
+    radial-gradient(50rem 32rem at 82% 68%, var(--wash-lavender), transparent 64%),
+    radial-gradient(48rem 30rem at 12% 100%, var(--wash-sage), transparent 62%);
+  animation: wash-drift 42s ease-in-out infinite alternate;
+}
+body::after {
+  background:
+    radial-gradient(44rem 28rem at 52% 42%, var(--wash-lavender), transparent 66%),
+    radial-gradient(38rem 24rem at 22% 78%, var(--wash-blush), transparent 64%),
+    radial-gradient(40rem 26rem at 88% 30%, var(--wash-sage), transparent 64%);
+  transform: translate3d(0, var(--wash-y, 0px), 0);
+  animation: wash-breathe 16s ease-in-out infinite alternate;
+}
+@keyframes wash-drift {
+  from { transform: translate3d(-1.6%, -1%, 0) scale(1); }
+  to   { transform: translate3d(1.8%, 1.4%, 0) scale(1.06); }
+}
+@keyframes wash-breathe {
+  from { opacity: .55; }
+  to   { opacity: 1; }
+}
+
+/* ---------- 卡片指针光晕 + 图标砖微动效（桌面 hover） ---------- */
+.audience-item, .step-card, .category-card, .latest-row, .plugin-card,
+.resource-row, .result-row, .related-card, .contribution-card,
+.sequence-item, .download-item { position: relative; }
+@media (hover: hover) and (pointer: fine) {
+  .audience-item::after, .step-card::after, .category-card::after,
+  .latest-row::after, .plugin-card::after, .resource-row::after,
+  .result-row::after, .related-card::after, .contribution-card::after,
+  .sequence-item::after, .download-item::after {
+    content: ''; position: absolute; inset: 0; border-radius: inherit;
+    background: var(--glow-wash); opacity: 0; pointer-events: none;
+    transition: opacity .35s var(--ease-standard);
+  }
+  .audience-item:hover::after, .step-card:hover::after, .category-card:hover::after,
+  .latest-row:hover::after, .plugin-card:hover::after, .resource-row:hover::after,
+  .result-row:hover::after, .related-card:hover::after,
+  .contribution-card:hover::after, .sequence-item:hover::after,
+  .download-item:hover::after { opacity: 1; }
+  .icon-tile, .plugin-tile, .resource-tile, .result-tile, .guide-tile,
+  .related-tile, .seq-tile, .pager-tile {
+    transition: transform .34s var(--ease-spring);
+  }
+  a:hover .icon-tile, a:hover .plugin-tile, a:hover .resource-tile,
+  a:hover .result-tile, a:hover .guide-tile, a:hover .related-tile,
+  a:hover .seq-tile, a:hover .pager-tile {
+    transform: translateY(-2px) rotate(-3deg) scale(1.06);
+  }
+  .brand:hover .brand-mark { transform: rotate(-6deg) scale(1.05); }
+}
+
+/* ---------- 按钮按压 / 主按钮流光 / chips 反馈 ---------- */
+.btn { position: relative; overflow: hidden; }
+.btn:active, .category-chip:active, .tab:active { transform: scale(.97); }
+.btn-primary::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 32%, rgba(255,255,255,.38) 50%, transparent 68%);
+  transform: translateX(-130%);
+  transition: transform .65s var(--ease-standard);
+}
+@media (hover: hover) {
+  .btn-primary:hover::after { transform: translateX(130%); }
+}
+.category-chip, .tab { transition: transform .16s var(--ease-standard), background-color .18s, color .18s, border-color .18s; }
+.hero-stats strong { font-variant-numeric: tabular-nums; }
+
+/* ---------- 链接下划线生长 ---------- */
+.markdown-body a {
+  text-decoration: none;
+  background-image:
+    linear-gradient(90deg, var(--accent), var(--blush)),
+    linear-gradient(var(--border-strong), var(--border-strong));
+  background-repeat: no-repeat;
+  background-position: 0 100%, 0 100%;
+  background-size: 0% 2px, 100% 1px;
+  transition: background-size .32s var(--ease-standard), color .18s;
+}
+.markdown-body a:hover { background-size: 100% 2px, 100% 1px; }
+.site-footer a, .breadcrumb a {
+  background-image: linear-gradient(90deg, var(--accent), var(--blush));
+  background-repeat: no-repeat; background-position: 0 100%;
+  background-size: 0% 1.5px;
+  transition: background-size .3s var(--ease-standard), color .18s;
+}
+.site-footer a:hover, .breadcrumb a:hover { background-size: 100% 1.5px; }
+
+/* ---------- 滚动条 / 选区 / 焦点环（莫奈色） ---------- */
+html { scrollbar-width: thin; scrollbar-color: rgba(150,130,205,.55) transparent; }
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(150,130,205,.65), rgba(207,143,171,.6));
+  border-radius: 999px; border: 2px solid transparent; background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(124,107,176,.9), rgba(190,110,150,.85));
+  background-clip: padding-box;
+}
+::selection { background: var(--selection-bg); color: var(--text-primary); }
+button:focus-visible, a:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--bg-primary), 0 0 0 4.5px var(--accent);
+}
+
+/* ---------- 正文细节：图片/代码/表格柔影，分隔线水波点 ---------- */
+.markdown-body img, .markdown-body table, pre.code-block, .file-content {
+  box-shadow: var(--card-highlight), var(--shadow-card);
+}
+.markdown-body img { transition: transform .4s var(--ease-reveal), box-shadow .4s var(--ease-standard); }
+@media (hover: hover) {
+  .markdown-body img:hover { transform: scale(1.012); box-shadow: var(--card-highlight), var(--shadow-card-hover); }
+}
+.markdown-body hr {
+  height: 7px; border: 0; border-image: none;
+  background:
+    radial-gradient(circle at center, var(--blush) 0 2.6px, transparent 3.2px) center / 100% 100% no-repeat,
+    linear-gradient(90deg, transparent, var(--accent) 30%, var(--sky) 55%, var(--blush) 78%, transparent)
+      center / 100% 1.5px no-repeat;
+}
+
+/* ---------- 阅读进度条流光 / 回到顶部 ---------- */
+.reading-progress__bar {
+  background: linear-gradient(90deg, var(--accent), var(--sky), var(--accent-2), var(--blush), var(--accent));
+  background-size: 220% 100%;
+  animation: progress-flow 5s linear infinite;
+}
+@keyframes progress-flow { to { background-position: 220% 0; } }
+.back-to-top:active { transform: translateY(0) scale(.94); }
+
+/* ---------- 加载态微光（详情页 empty-state + 旋转图标） ---------- */
+.empty-state { position: relative; overflow: hidden; }
+.empty-state:has(.spin-slow)::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 38%,
+    rgba(183,166,227,.16) 50%, rgba(227,174,196,.14) 56%, transparent 68%);
+  background-size: 240% 100%;
+  animation: shimmer 1.7s ease-in-out infinite;
+}
+@keyframes shimmer {
+  from { background-position: 130% 0; }
+  to   { background-position: -110% 0; }
+}
+.empty-state .icon:has(.spin-slow) { animation: loading-pulse 1.7s ease-in-out infinite; }
+@keyframes loading-pulse {
+  0%, 100% { transform: scale(1); opacity: .85; }
+  50% { transform: scale(1.07); opacity: 1; }
+}
+
+/* ---------- 降级：移动端停漂移、缩短过渡；reduced-motion 全停 ---------- */
+@media (max-width: 700px) {
+  body::before { animation: none; }
+  body::after { animation-duration: 22s; }
+  .page-enter-active { transition-duration: .24s; }
+  .page-enter-from { transform: translateY(5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after, .reading-progress__bar,
+  .empty-state:has(.spin-slow)::after, .empty-state .icon:has(.spin-slow) {
+    animation: none !important;
+  }
+  .page-enter-active, .page-leave-active { transition: none; }
+  .page-enter-from, .page-leave-to { opacity: 1; transform: none; }
+  .btn-primary::after { display: none; }
+  .markdown-body a, .site-footer a, .breadcrumb a { transition: none; }
+}
