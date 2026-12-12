@@ -266,8 +266,8 @@ function submitSearch() {
 .hero::before, .hero::after {
   content: ''; position: absolute; border-radius: 50%; filter: blur(60px); pointer-events: none;
 }
-.hero::before { width: 480px; height: 480px; left: -140px; top: -220px; background: rgba(207,143,171,.45); }
-.hero::after { width: 520px; height: 520px; right: -180px; bottom: -300px; background: rgba(127,168,207,.45); }
+.hero::before { width: 480px; height: 480px; left: -140px; top: -220px; background: rgba(166,124,82,.06); }
+.hero::after { width: 520px; height: 520px; right: -180px; bottom: -300px; background: rgba(92,84,120,.06); }
 .hero-inner {
   position: relative; z-index: 1;
   width: min(780px, calc(100% - 2 * var(--gutter)));
@@ -287,8 +287,6 @@ function submitSearch() {
   display: flex; align-items: center; gap: 10px;
   max-width: 580px; margin: 38px auto 0; padding: 6px 6px 6px 20px;
   background: var(--glass-bg);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
   border: 1px solid var(--border);
   border-radius: var(--radius-full);
   box-shadow: var(--shadow-lg);
@@ -303,11 +301,11 @@ function submitSearch() {
 .hero-search button {
   flex: none; min-height: 44px; padding: 0 26px;
   border: 0; border-radius: var(--radius-full);
-  background: linear-gradient(120deg, var(--accent), var(--sky));
-  color: #fff; font-weight: 650; cursor: pointer;
+  background: var(--accent);
+  color: var(--button-text); font-weight: 650; cursor: pointer;
   transition: transform .18s var(--ease-standard), box-shadow .18s;
 }
-.hero-search button:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(124,107,176,.35); }
+.hero-search button:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
 .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
 .hero-actions .btn { min-height: 48px; padding: 12px 28px; font-size: 14.5px; text-decoration: none; }
 .hero-stats {
@@ -323,13 +321,12 @@ function submitSearch() {
   display: flex; align-items: center; gap: 14px;
   padding: var(--card-pad);
   background: var(--bg-card);
-  backdrop-filter: blur(12px);
   border: 1px solid var(--border); border-radius: var(--radius);
   color: inherit; text-decoration: none;
   transition: transform .2s var(--ease-standard), box-shadow .2s, border-color .2s;
 }
 .audience-item:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--border-strong); }
-.core-entry { margin-top: var(--grid-gap); border-radius: var(--radius-card, 24px); corner-shape: squircle; background: linear-gradient(120deg, var(--wash-lavender), var(--wash-sky) 55%, var(--wash-blush)), var(--bg-card); }
+.core-entry { margin-top: var(--grid-gap); border-radius: var(--radius-card, 24px); corner-shape: squircle; background: var(--bg-card); }
 .audience-copy { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
 .audience-copy b { font-size: 15px; }
 .audience-copy small { color: var(--text-muted); font-size: 12.5px; line-height: 1.6; }
@@ -360,7 +357,6 @@ function submitSearch() {
   display: flex; flex-direction: column; gap: 7px;
   padding: var(--card-pad);
   background: var(--bg-card);
-  backdrop-filter: blur(12px);
   border: 1px solid var(--border); border-radius: var(--radius);
   color: inherit; text-decoration: none;
   transition: transform .2s var(--ease-standard), box-shadow .2s, border-color .2s;
@@ -396,7 +392,7 @@ function submitSearch() {
 /* ---------- 插件精选 ---------- */
 .plugins-panel {
   padding: 48px;
-  background: linear-gradient(150deg, var(--surface-accent), var(--surface) 55%, var(--accent-2-dim));
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
 }
@@ -409,7 +405,6 @@ function submitSearch() {
   display: flex; gap: 16px; align-items: flex-start;
   padding: var(--card-pad);
   background: var(--bg-card);
-  backdrop-filter: blur(12px);
   border: 1px solid var(--border); border-radius: var(--radius);
   color: inherit; text-decoration: none;
   transition: transform .2s var(--ease-standard), box-shadow .2s, border-color .2s;
@@ -437,7 +432,7 @@ function submitSearch() {
 .contribute-panel {
   text-align: center;
   padding: 56px 40px;
-  background: linear-gradient(140deg, var(--accent-dim), var(--surface) 50%, var(--accent-2-dim));
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
 }

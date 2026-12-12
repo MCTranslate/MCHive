@@ -129,7 +129,6 @@ function typeCount(type) {
   display: flex; align-items: center; min-height: 104px; gap: 20px; padding: 22px 24px;
   border: 1px solid var(--border); border-radius: 18px;
   background: var(--bg-card); color: inherit; text-decoration: none;
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   transition: transform .2s var(--ease-standard), box-shadow .2s var(--ease-standard), border-color .2s;
   animation: fadeInUp .5s var(--ease-spring) both;
 }
@@ -138,7 +137,7 @@ function typeCount(type) {
   display: grid; place-items: center; flex: none;
   width: 52px; height: 52px; border-radius: 16px;
 }
-.result-tile.is-guide { background: linear-gradient(145deg, var(--accent-2-dim), var(--accent-dim)); color: var(--accent-2); }
+.result-tile.is-guide { background: var(--accent-2-dim); color: var(--accent-2); }
 .result-copy { min-width: 0; flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 .result-type { display: inline-flex; align-items: center; gap: 5px; color: var(--text-muted); font-size: 11px; font-weight: 650; letter-spacing: .14em; }
 .result-type svg { opacity: .6; }

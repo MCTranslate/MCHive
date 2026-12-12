@@ -519,7 +519,7 @@ const categoryCounts = computed(() => {
 .index-count { flex: none; text-align: right; padding-bottom: 4px; }
 .index-count strong {
   display: block; font-family: var(--font-display); font-size: 44px; line-height: 1; font-weight: 600;
-  background: linear-gradient(120deg, var(--accent), var(--sky), var(--blush));
+  background: var(--accent);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .index-count small { display: block; margin-top: 8px; color: var(--text-muted); font-size: 12px; letter-spacing: .14em; }
@@ -530,8 +530,6 @@ const categoryCounts = computed(() => {
   margin: 26px 0 24px; padding: 18px 20px;
   border: 1px solid var(--border); border-radius: 20px;
   background: var(--glass-bg);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
   box-shadow: var(--shadow);
 }
 .filter-panel .category-chips { margin: 0 0 12px; gap: 7px; }
@@ -578,7 +576,6 @@ const categoryCounts = computed(() => {
   display: flex; align-items: center; min-height: 104px; gap: 20px; padding: var(--card-pad) 26px;
   border: 1px solid var(--border); border-radius: 18px;
   background: var(--bg-card); color: inherit; text-decoration: none;
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   transition: transform .2s var(--ease-standard), box-shadow .2s var(--ease-standard), border-color .2s;
   animation: fadeInUp .5s var(--ease-spring) both;
 }
@@ -587,7 +584,7 @@ const categoryCounts = computed(() => {
   position: relative; display: grid; place-items: center; flex: none;
   width: 52px; height: 52px; border-radius: 16px;
 }
-.resource-tile.is-guide { background: linear-gradient(145deg, var(--accent-2-dim), var(--accent-dim)); color: var(--accent-2); }
+.resource-tile.is-guide { background: var(--accent-2-dim); color: var(--accent-2); }
 .tile-initial {
   position: absolute; right: -5px; bottom: -5px;
   display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px;
@@ -635,7 +632,6 @@ const categoryCounts = computed(() => {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 24px;
   border: 1px solid var(--border); border-radius: var(--radius-full);
   background: var(--surface); color: var(--text-secondary);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   font: inherit; font-size: 13px; font-weight: 650; cursor: pointer;
   transition: all .18s var(--ease-standard);
 }
@@ -646,7 +642,6 @@ const categoryCounts = computed(() => {
   display: flex; gap: 18px; margin-top: 32px; padding: 26px 28px;
   border: 1px solid var(--border); border-radius: 20px;
   background: var(--surface);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 }
 .tools-note b { font-size: 14.5px; font-weight: 650; }
 .tools-note p { margin: 6px 0 0; color: var(--text-muted); font-size: 13px; line-height: 1.85; }
@@ -686,7 +681,6 @@ const categoryCounts = computed(() => {
     display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 18px;
     border: 1px solid var(--border-strong); border-radius: var(--radius-full);
     background: var(--glass-bg); color: var(--text-primary);
-    backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%);
     box-shadow: var(--shadow-lg); font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
     opacity: 0; pointer-events: none; transform: translateY(10px);
     transition: opacity .22s var(--ease-standard), transform .22s var(--ease-standard);
@@ -700,7 +694,6 @@ const categoryCounts = computed(() => {
   .filter-overlay { display: block; position: fixed; inset: 0; z-index: 90; }
   .filter-overlay-backdrop {
     position: absolute; inset: 0; background: rgba(24, 18, 38, .44);
-    backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
     animation: fadeIn .2s var(--ease-standard) both;
   }
   .filter-sheet {

@@ -144,14 +144,13 @@ const checklist = [
   display: flex; flex-direction: column; min-width: 0; padding: 28px;
   border: 1px solid var(--border); border-radius: 20px;
   background: var(--bg-card);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   transition: transform .2s var(--ease-standard), box-shadow .2s var(--ease-standard), border-color .2s;
 }
 .contribution-card:hover { border-color: var(--border-strong); transform: translateY(-3px); box-shadow: var(--shadow-lg); }
 .card-top { display: flex; align-items: flex-start; justify-content: space-between; }
 .step {
   font-family: var(--font-display); font-size: 38px; line-height: 1; font-weight: 600;
-  background: linear-gradient(140deg, var(--accent), var(--blush));
+  background: var(--accent);
   -webkit-background-clip: text; background-clip: text; color: transparent; opacity: .55;
 }
 .contribution-card h2 { margin: 22px 0 0; font-family: var(--font-display); font-size: 20px; font-weight: 600; }
@@ -175,13 +174,12 @@ const checklist = [
   display: flex; align-items: flex-start; gap: 16px; padding: 18px 20px;
   border: 1px solid var(--border); border-radius: 16px;
   background: var(--surface); color: var(--text-secondary);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   font-size: 13.5px; line-height: 1.85;
 }
 .check-mark {
   display: grid; place-items: center; flex: none; width: 32px; height: 32px; margin-top: 1px;
   border-radius: 50%;
-  background: linear-gradient(145deg, var(--accent-dim), var(--accent-2-dim));
+  background: var(--accent-dim);
   color: var(--accent-strong);
 }
 .check-index {
@@ -193,7 +191,7 @@ const checklist = [
   display: flex; align-items: flex-start; gap: 18px;
   margin-top: 56px; padding: 26px 28px;
   border: 1px solid var(--border); border-radius: 20px;
-  background: linear-gradient(120deg, var(--accent-2-dim), var(--surface) 70%);
+  background: var(--surface);
 }
 .citation-note h2 { margin: 2px 0 8px; font-family: var(--font-display); font-size: 19px; font-weight: 600; }
 .citation-note p { margin: 0; max-width: 44rem; color: var(--text-secondary); font-size: 13.5px; line-height: 1.9; }
@@ -202,7 +200,7 @@ const checklist = [
   display: flex; align-items: center; justify-content: space-between; gap: 20px;
   margin-top: 56px; padding: 24px 28px;
   border: 1px solid var(--border); border-radius: 20px;
-  background: linear-gradient(120deg, var(--surface-accent), var(--surface));
+  background: var(--surface);
   color: var(--text-secondary); font-size: 13.5px; font-weight: 550;
 }
 .footer-note { display: flex; align-items: center; gap: 16px; min-width: 0; }

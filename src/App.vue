@@ -435,8 +435,6 @@ watch(() => route.fullPath, () => {
 .site-header {
   position: sticky; top: 0; z-index: 50; height: 68px;
   background: var(--glass-bg);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
   border-bottom: 1px solid var(--border);
 }
 .header-inner {
@@ -501,8 +499,6 @@ kbd {
   position: absolute; top: calc(100% + 10px); left: 14px; right: 14px;
   flex-direction: column; padding: 8px;
   background: var(--glass-bg);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
   border: 1px solid var(--border); border-radius: var(--radius);
   box-shadow: var(--shadow-lg);
 }
@@ -527,7 +523,7 @@ kbd {
 /* ---------- Footer：浅色柔和渐变 ---------- */
 .site-footer {
   margin-top: 96px;
-  background: linear-gradient(160deg, var(--surface-accent), var(--surface) 55%, var(--accent-2-dim));
+  background: var(--bg-secondary);
   border-top: 1px solid var(--border);
   color: var(--text-secondary);
 }
@@ -573,8 +569,6 @@ kbd {
   display: flex; align-items: flex-start; justify-content: center;
   padding: min(14vh, 128px) 20px 24px;
   background: rgba(51,47,74,.38);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
 }
 .search-dialog {
   width: min(620px, 100%);
@@ -595,7 +589,7 @@ kbd {
   display: grid; place-items: center;
   width: 38px; height: 38px; flex: none;
   border-radius: 50%;
-  background: linear-gradient(145deg, var(--accent-dim), var(--accent-2-dim));
+  background: var(--accent-dim);
   color: var(--accent-strong);
 }
 .search-dialog-head input {
@@ -657,7 +651,7 @@ kbd {
 .search-empty-icon {
   display: grid; place-items: center;
   width: 54px; height: 54px; border-radius: 50%;
-  background: linear-gradient(145deg, var(--accent-dim), var(--accent-2-dim));
+  background: var(--accent-dim);
   color: var(--accent-strong);
 }
 .search-dialog-foot {
@@ -672,11 +666,11 @@ kbd {
   display: inline-flex; align-items: center; gap: 7px;
   min-height: 40px; padding: 0 18px;
   border: 0; border-radius: var(--radius-full);
-  background: linear-gradient(120deg, var(--accent), var(--sky));
-  color: #fff; font-weight: 650; cursor: pointer;
+  background: var(--accent);
+  color: var(--button-text); font-weight: 650; cursor: pointer;
   transition: transform .16s, box-shadow .16s;
 }
-.search-dialog-foot button:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(124,107,176,.32); }
+.search-dialog-foot button:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
 .search-dialog-enter-active { transition: all .3s var(--ease-spring); }
 .search-dialog-leave-active { transition: all .2s ease; }
 .search-dialog-enter-from, .search-dialog-leave-to { opacity: 0; transform: translateY(-10px) scale(.98); }
@@ -713,5 +707,5 @@ kbd {
 </style>
 
 <style scoped>
-.result-pricing{display:block;font-style:normal;background:var(--pricing-paid-bg);color:#fff;border-radius:999px;padding:1px 7px;font-size:10.5px;font-weight:800;margin-top:3px;text-align:center}
+.result-pricing{display:block;font-style:normal;background:var(--pricing-paid-bg);color:var(--button-text);border-radius:999px;padding:1px 7px;font-size:10.5px;font-weight:800;margin-top:3px;text-align:center}
 </style>

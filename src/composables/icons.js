@@ -71,20 +71,13 @@ export function guideIcon(id) {
   return guideIcons[id] || 'book'
 }
 
-// Deterministic warm palette for plugin tiles, keyed by category so the
-// same category always reads as the same color family across pages.
-const tileHues = [38, 24, 96, 160, 200, 262, 330, 12, 52, 128, 186, 222, 286, 348, 70, 110, 176, 240, 300]
-const categoryOrder = Object.keys(categoryIcons)
-
-export function tileStyle(category, seed = '') {
-  const idx = Math.max(0, categoryOrder.indexOf(category))
-  let hash = 0
-  for (const ch of String(seed)) hash = (hash * 31 + ch.codePointAt(0)) % 997
-  const hue = (tileHues[idx % tileHues.length] + (hash % 17) - 8 + 360) % 360
+// Icon tiles: one quiet ink-on-paper treatment for every category.
+// Restraint over rainbow coding — the glyph carries the meaning.
+export function tileStyle() {
   return {
-    '--tile-hue': hue,
-    background: `linear-gradient(145deg, hsl(${hue} 55% 90%), hsl(${(hue + 36) % 360} 48% 82%))`,
-    color: `hsl(${hue} 38% 38%)`
+    background: 'var(--accent-dim)',
+    color: 'var(--accent-strong)',
+    border: '1px solid var(--border)'
   }
 }
 

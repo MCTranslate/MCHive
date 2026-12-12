@@ -1,12 +1,5 @@
-// 视觉微效果：卡片指针光晕、首页数字计数、背景色晕滚动视差。
-// 全部轻量（rAF 节流、只写 CSS 变量 / textContent），尊重
-// prefers-reduced-motion；指针光晕仅桌面精细指针，移动端自动降级。
-
-const GLOW_SELECTOR = [
-  '.audience-item', '.step-card', '.category-card', '.latest-row',
-  '.plugin-card', '.resource-row', '.result-row', '.related-card',
-  '.contribution-card', '.sequence-item', '.download-item'
-].join(',')
+// 视觉微效果：只保留首页数字计数（素雅、一次）。
+// 指针光晕与背景视差已按克制原则移除；尊重 prefers-reduced-motion。
 
 let started = false
 
@@ -17,33 +10,7 @@ export function initEffects() {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   if (reduced) return
 
-  initPointerGlow()
   initCountUp()
-  initWashParallax()
-}
-
-// 卡片 hover 光晕跟随指针：把指针在卡片内的百分比位置写进 --mx/--my，
-// CSS 侧用径向渐变画柔光。事件委托 + rAF 合并，滚动时不触发。
-function initPointerGlow() {
-  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
-  let frame = 0
-  let pending = null
-  document.addEventListener('pointermove', event => {
-    const card = event.target.closest?.(GLOW_SELECTOR)
-    if (!card) return
-    pending = { card, x: event.clientX, y: event.clientY }
-    if (frame) return
-    frame = requestAnimationFrame(() => {
-      frame = 0
-      if (!pending) return
-      const rect = pending.card.getBoundingClientRect()
-      if (rect.width && rect.height) {
-        pending.card.style.setProperty('--mx', `${((pending.x - rect.left) / rect.width) * 100}%`)
-        pending.card.style.setProperty('--my', `${((pending.y - rect.top) / rect.height) * 100}%`)
-      }
-      pending = null
-    })
-  }, { passive: true })
 }
 
 // 首页 hero 统计数字进入视野时从 0 计数到真实值，只跑一次。
@@ -54,7 +21,7 @@ function initCountUp() {
   const animate = el => {
     const target = Number.parseInt(el.textContent, 10)
     if (!Number.isFinite(target) || target <= 0) return
-    const duration = 950
+    const duration = 700
     const start = performance.now()
     const tick = now => {
       const progress = Math.min((now - start) / duration, 1)
@@ -91,18 +58,3 @@ function initCountUp() {
 }
 
 // 背景色晕随滚动极轻微反向漂移（视差），幅度封顶避免晕眩。
-// 只写一个 CSS 变量，transform 在合成层完成。
-function initWashParallax() {
-  if (window.matchMedia('(max-width: 700px)').matches) return
-  const root = document.documentElement
-  let frame = 0
-  const update = () => {
-    frame = 0
-    const shift = Math.max(-46, Math.min(0, window.scrollY * -0.035))
-    root.style.setProperty('--wash-y', `${shift.toFixed(1)}px`)
-  }
-  window.addEventListener('scroll', () => {
-    if (!frame) frame = requestAnimationFrame(update)
-  }, { passive: true })
-  update()
-}

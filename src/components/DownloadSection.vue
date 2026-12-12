@@ -90,7 +90,7 @@ function downloadName(item) {
 .download-count{display:inline-flex;align-items:center;gap:7px;flex:none;color:var(--text-muted);font-size:12px}
 .download-count .app-icon{color:var(--accent)}
 .download-list{display:flex;flex-direction:column;gap:12px}
-.download-item{display:flex;align-items:center;justify-content:space-between;gap:16px;min-width:0;padding:17px 19px;background:var(--bg-card);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--radius-lg);transition:transform .2s var(--ease-standard),box-shadow .2s}
+.download-item{display:flex;align-items:center;justify-content:space-between;gap:16px;min-width:0;padding:17px 19px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);transition:transform .2s var(--ease-standard),box-shadow .2s}
 .download-item:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
 .download-info{display:flex;align-items:center;gap:14px;min-width:0}
 .download-icon{width:44px;height:44px;border-radius:14px}
@@ -102,7 +102,7 @@ function downloadName(item) {
 .download-btn{flex:none}
 .download-btn.loading{opacity:.65;pointer-events:none}
 .spin{animation:spin .9s linear infinite}
-.download-tip{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:16px 18px;background:linear-gradient(120deg,var(--info-dim),transparent 85%);border-left:3px solid var(--info);border-radius:0 var(--radius) var(--radius) 0;font-size:12.5px;color:var(--text-secondary);line-height:1.8}
+.download-tip{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:16px 18px;background:var(--info-dim);border-left:3px solid var(--info);border-radius:0 var(--radius) var(--radius) 0;font-size:12.5px;color:var(--text-secondary);line-height:1.8}
 .tip-icon{flex:none;margin-top:2px;color:var(--info)}
 .download-tip p{margin:0;min-width:0;overflow-wrap:anywhere}
 .download-tip code{padding:2px 7px;border-radius:6px;background:var(--accent-dim);color:var(--accent-strong);font:11.5px var(--font-mono);overflow-wrap:anywhere}
