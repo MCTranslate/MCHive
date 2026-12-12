@@ -104,7 +104,7 @@ const checklist = [
         <span class="icon-tile footer-tile"><AppIcon name="users" :size="19" /></span>
         内容维护以准确、可复现和来源清晰为优先。
       </span>
-      <a class="btn btn-secondary" :href="repository + '/blob/master/CONTRIBUTING.md'" target="_blank" rel="noreferrer">
+      <a class="btn btn-secondary btn-tonal" :href="repository + '/blob/master/CONTRIBUTING.md'" target="_blank" rel="noreferrer">
         <AppIcon name="file" :size="15" />阅读仓库贡献规范<AppIcon name="arrow-up-right" :size="14" />
       </a>
     </footer>
@@ -112,102 +112,115 @@ const checklist = [
 </template>
 
 <style scoped>
-.contribute-page { width: min(var(--page-width), calc(100% - 2 * var(--gutter))); margin: auto; padding: var(--page-top) 0 var(--page-bottom); }
-.breadcrumb { display: flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: 12.5px; }
-.breadcrumb a { color: var(--text-muted); text-decoration: none; }
-.breadcrumb a:hover { color: var(--accent-strong); }
+.contribute-page { width: min(var(--page-width), calc(100% - 2 * var(--gutter))); margin: auto; padding: var(--page-top) 0 var(--page-bottom); color: var(--md-on-surface); }
+.breadcrumb { display: flex; align-items: center; gap: 6px; color: var(--md-on-surface-variant); font-size: 12.5px; }
+.breadcrumb a { color: var(--md-on-surface-variant); text-decoration: none; }
+.breadcrumb a:hover { color: var(--md-primary); }
+.contribute-page .eyebrow { color: var(--md-primary); font-size: 12px; font-weight: 600; letter-spacing: .14em; }
+.contribute-page .eyebrow::before { background: var(--md-primary); }
+.contribute-page .icon-tile {
+  display: grid; place-items: center; flex: none; width: 44px; height: 44px;
+  border-radius: var(--md-shape-md);
+  background: var(--md-primary-container); color: var(--md-on-primary-container);
+}
 
-/* 轻量页头：衬线大标题 + 留白，右侧仅留品牌标记 */
+/* 页头：tonal 容器 + headline */
 .page-heading {
   display: flex; justify-content: space-between; align-items: center; gap: 40px;
-  padding: 32px 0 34px;
-  border-bottom: 1px solid var(--border);
+  margin-top: 20px; padding: 40px;
+  border-radius: var(--md-shape-xl);
+  background: var(--md-surface-container-low);
 }
 .heading-copy { max-width: 680px; min-width: 0; }
 .page-heading h1 {
-  margin: 16px 0 0; font-family: var(--font-display);
-  font-size: clamp(32px, 4.4vw, 44px); line-height: 1.22; font-weight: 600; letter-spacing: .01em;
+  margin: 14px 0 0;
+  font-size: clamp(32px, 4.4vw, 44px); line-height: 1.2; font-weight: 500; letter-spacing: -.01em;
+  color: var(--md-on-surface);
 }
-.page-heading p { max-width: 600px; margin: 16px 0 0; color: var(--text-muted); font-size: 15px; line-height: 1.9; }
-.heading-action { margin-top: 28px; min-height: 44px; padding-inline: 22px; }
-.heading-mark { flex: none; opacity: .92; }
+.page-heading p { max-width: 600px; margin: 16px 0 0; color: var(--md-on-surface-variant); font-size: 15px; line-height: 1.85; }
+.heading-action { margin-top: 28px; min-height: 44px; padding-inline: 24px; }
+.heading-mark {
+  flex: none; display: grid; place-items: center; padding: 28px;
+  border-radius: var(--md-shape-full);
+  background: var(--md-primary-container);
+}
 
+/* 代码/命令：inverse-surface 深色块 */
 .contribute-page code {
-  padding: 2px 7px; border-radius: 6px;
-  background: var(--accent-dim); color: var(--accent-strong);
+  padding: 2px 8px; border-radius: var(--md-shape-xs);
+  background: var(--md-inverse-surface, #322f35); color: var(--md-inverse-on-surface, #f5eff7);
   font: 11.5px var(--font-mono); overflow-wrap: anywhere;
 }
 
-/* 三种贡献方式：柔和分栏，衬线大序号 */
-.contribution-types { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 40px; }
+/* 三种贡献方式：elevated / filled 分层卡 */
+.contribution-types { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
 .contribution-card {
-  display: flex; flex-direction: column; min-width: 0; padding: 28px;
-  border: 1px solid var(--border); border-radius: 20px;
-  background: var(--bg-card);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  transition: transform .2s var(--ease-standard), box-shadow .2s var(--ease-standard), border-color .2s;
+  display: flex; flex-direction: column; min-width: 0; padding: 24px;
+  border-radius: var(--md-shape-lg);
+  background: var(--md-surface-container-low); color: var(--md-on-surface);
+  box-shadow: var(--md-elevation-1);
+  transition: box-shadow .25s var(--md-motion-emphasized), transform .25s var(--md-motion-emphasized);
 }
-.contribution-card:hover { border-color: var(--border-strong); transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.contribution-card:nth-child(2) { background: var(--md-surface-container-high); box-shadow: none; }
+.contribution-card:hover { transform: translateY(-2px); box-shadow: var(--md-elevation-2); }
 .card-top { display: flex; align-items: flex-start; justify-content: space-between; }
-.step {
-  font-family: var(--font-display); font-size: 38px; line-height: 1; font-weight: 600;
-  background: linear-gradient(140deg, var(--accent), var(--blush));
-  -webkit-background-clip: text; background-clip: text; color: transparent; opacity: .55;
-}
-.contribution-card h2 { margin: 22px 0 0; font-family: var(--font-display); font-size: 20px; font-weight: 600; }
-.contribution-card p { flex: 1; margin: 12px 0 0; color: var(--text-muted); font-size: 13.5px; line-height: 1.9; }
+.contribution-card:nth-child(2) .icon-tile { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+.contribution-card:nth-child(3) .icon-tile { background: var(--md-tertiary-container); color: var(--md-on-tertiary-container, var(--md-on-surface)); }
+.step { font-size: 36px; line-height: 1; font-weight: 500; color: var(--md-primary); opacity: .3; }
+.contribution-card h2 { margin: 20px 0 0; font-size: 20px; line-height: 1.4; font-weight: 600; }
+.contribution-card p { flex: 1; margin: 10px 0 0; color: var(--md-on-surface-variant); font-size: 13.5px; line-height: 1.9; }
 .contribution-card a {
-  display: inline-flex; align-items: center; gap: 6px; margin-top: 22px;
-  color: var(--accent-strong); font-size: 13px; font-weight: 650; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 20px;
+  color: var(--md-primary); font-size: 13.5px; font-weight: 600; text-decoration: none;
 }
-.contribution-card a:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 3px; }
+.contribution-card a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-/* PR 流程：左说明、右清单的柔和分栏 */
+/* PR 流程：filled 清单行 */
 .workflow {
   display: grid; grid-template-columns: .75fr 1.25fr; gap: 56px;
   margin-top: 64px; padding-top: 48px;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--md-outline-variant);
 }
-.workflow h2 { margin: 14px 0 0; font-family: var(--font-display); font-size: 28px; font-weight: 600; line-height: 1.35; }
-.workflow-intro p { margin: 14px 0 0; color: var(--text-muted); font-size: 14px; line-height: 1.9; }
-.workflow-list { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.workflow h2 { margin: 12px 0 0; font-size: 28px; font-weight: 500; line-height: 1.35; color: var(--md-on-surface); }
+.workflow-intro p { margin: 14px 0 0; color: var(--md-on-surface-variant); font-size: 14px; line-height: 1.9; }
+.workflow-list { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .workflow-list li {
   display: flex; align-items: flex-start; gap: 16px; padding: 18px 20px;
-  border: 1px solid var(--border); border-radius: 16px;
-  background: var(--surface); color: var(--text-secondary);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-radius: var(--md-shape-md);
+  background: var(--md-surface-container); color: var(--md-on-surface-variant);
   font-size: 13.5px; line-height: 1.85;
 }
 .check-mark {
   display: grid; place-items: center; flex: none; width: 32px; height: 32px; margin-top: 1px;
-  border-radius: 50%;
-  background: linear-gradient(145deg, var(--accent-dim), var(--accent-2-dim));
-  color: var(--accent-strong);
+  border-radius: var(--md-shape-full);
+  background: var(--md-primary-container); color: var(--md-on-primary-container);
 }
-.check-index {
-  margin-right: 10px; font-family: var(--font-display);
-  font-size: 16px; font-weight: 600; color: var(--accent); opacity: .75;
-}
+.check-index { margin-right: 10px; font-size: 15px; font-weight: 600; color: var(--md-primary); }
 
+/* 引用规范：tertiary tonal 容器 */
 .citation-note {
   display: flex; align-items: flex-start; gap: 18px;
-  margin-top: 56px; padding: 26px 28px;
-  border: 1px solid var(--border); border-radius: 20px;
-  background: linear-gradient(120deg, var(--accent-2-dim), var(--surface) 70%);
+  margin-top: 48px; padding: 26px 28px;
+  border-radius: var(--md-shape-lg);
+  background: var(--md-tertiary-container); color: var(--md-on-tertiary-container, var(--md-on-surface));
 }
-.citation-note h2 { margin: 2px 0 8px; font-family: var(--font-display); font-size: 19px; font-weight: 600; }
-.citation-note p { margin: 0; max-width: 44rem; color: var(--text-secondary); font-size: 13.5px; line-height: 1.9; }
-.citation-note a { font-weight: 650; }
+.citation-note .icon-tile { background: var(--md-surface-container-lowest); color: var(--md-primary); }
+.citation-note h2 { margin: 2px 0 8px; font-size: 19px; font-weight: 600; }
+.citation-note p { margin: 0; max-width: 44rem; font-size: 13.5px; line-height: 1.9; }
+.citation-note a { color: var(--md-primary); font-weight: 650; text-underline-offset: 3px; }
+
 .contribute-footer {
   display: flex; align-items: center; justify-content: space-between; gap: 20px;
-  margin-top: 56px; padding: 24px 28px;
-  border: 1px solid var(--border); border-radius: 20px;
-  background: linear-gradient(120deg, var(--surface-accent), var(--surface));
-  color: var(--text-secondary); font-size: 13.5px; font-weight: 550;
+  margin-top: 24px; padding: 22px 28px;
+  border-radius: var(--md-shape-lg);
+  background: var(--md-surface-container);
+  color: var(--md-on-surface-variant); font-size: 13.5px; font-weight: 550;
 }
 .footer-note { display: flex; align-items: center; gap: 16px; min-width: 0; }
-.footer-tile { width: 42px; height: 42px; border-radius: 50%; }
+.contribute-footer .footer-tile { width: 42px; height: 42px; border-radius: var(--md-shape-full); background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
 .contribute-footer .btn { flex: none; }
+.contribute-footer .btn-tonal { background: var(--md-secondary-container); color: var(--md-on-secondary-container); border-color: transparent; box-shadow: none; }
+.contribute-footer .btn-tonal:hover { box-shadow: var(--md-elevation-1); }
 
 @media (max-width: 900px) {
   .contribution-types { grid-template-columns: 1fr; }
@@ -215,13 +228,17 @@ const checklist = [
 }
 @media (max-width: 700px) {
   .contribute-page { width: calc(100% - 2 * var(--gutter-mobile)); padding-top: var(--page-top); }
-  .page-heading { padding: 24px 0 28px; }
+  .page-heading { padding: 28px 22px; border-radius: var(--md-shape-lg); }
   .heading-mark { display: none; }
-  .contribution-types { margin-top: 28px; }
-  .contribution-card { padding: var(--card-pad); }
+  .contribution-types { margin-top: 16px; }
+  .contribution-card { padding: 20px; }
   .citation-note { padding: 20px; }
   .workflow { margin-top: 44px; padding-top: 36px; }
   .contribute-footer { flex-direction: column; align-items: flex-start; padding: 20px 22px; }
   .contribute-footer .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contribution-card { transition: none; }
+  .contribution-card:hover { transform: none; }
 }
 </style>
