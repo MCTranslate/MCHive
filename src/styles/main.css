@@ -59,6 +59,15 @@
   --md-elevation-1: 0 1px 2px rgb(48 38 80 / .10), 0 1px 3px 1px rgb(48 38 80 / .06);
   --md-elevation-2: 0 1px 2px rgb(48 38 80 / .12), 0 2px 6px 2px rgb(48 38 80 / .08);
   --md-elevation-3: 0 1px 3px rgb(48 38 80 / .14), 0 4px 8px 3px rgb(48 38 80 / .10);
+
+  /* 液态玻璃 + 莫奈色场（浅色）：睡莲色谱与镜面高光 */
+  --monet-lavender: #9B7EDE; --monet-iris: #7C6BD9; --monet-sky: #7FA8D9;
+  --monet-blush: #E8A2BF; --monet-rose: #D98CB3; --monet-sage: #9DBE9C;
+  --monet-lily: #F2C6D8; --monet-water: #8FC1C9;
+  --glass-specular: rgb(255 255 255 / .72);
+  --glass-specular-soft: rgb(255 255 255 / .36);
+  --glass-edge-light: rgb(255 255 255 / .62);
+  --glass-edge-shade: rgb(96 84 142 / .16);
 }
 
 /* ---------- 2. 颜色令牌：深色（显式） ---------- */
@@ -112,6 +121,15 @@
   --md-elevation-1: 0 1px 2px rgb(6 4 14 / .45), 0 1px 3px 1px rgb(6 4 14 / .35);
   --md-elevation-2: 0 1px 2px rgb(6 4 14 / .5), 0 2px 6px 2px rgb(6 4 14 / .4);
   --md-elevation-3: 0 1px 3px rgb(6 4 14 / .55), 0 4px 8px 3px rgb(6 4 14 / .45);
+
+  /* 液态玻璃 + 莫奈色场（深色）：深紫/深蓝/暗粉，高光减弱 */
+  --monet-lavender: #6E5AA8; --monet-iris: #57489E; --monet-sky: #3E5F8F;
+  --monet-blush: #9C5F7E; --monet-rose: #8A4E70; --monet-sage: #4E7355;
+  --monet-lily: #B07A96; --monet-water: #3F6E78;
+  --glass-specular: rgb(255 255 255 / .16);
+  --glass-specular-soft: rgb(255 255 255 / .07);
+  --glass-edge-light: rgb(255 255 255 / .22);
+  --glass-edge-shade: rgb(0 0 0 / .32);
 }
 
 /* ---------- 3. 颜色令牌：深色（跟随系统，写全防遗漏） ---------- */
@@ -166,6 +184,15 @@
     --md-elevation-1: 0 1px 2px rgb(6 4 14 / .45), 0 1px 3px 1px rgb(6 4 14 / .35);
     --md-elevation-2: 0 1px 2px rgb(6 4 14 / .5), 0 2px 6px 2px rgb(6 4 14 / .4);
     --md-elevation-3: 0 1px 3px rgb(6 4 14 / .55), 0 4px 8px 3px rgb(6 4 14 / .45);
+
+  /* 液态玻璃 + 莫奈色场（深色）：深紫/深蓝/暗粉，高光减弱 */
+  --monet-lavender: #6E5AA8; --monet-iris: #57489E; --monet-sky: #3E5F8F;
+  --monet-blush: #9C5F7E; --monet-rose: #8A4E70; --monet-sage: #4E7355;
+  --monet-lily: #B07A96; --monet-water: #3F6E78;
+  --glass-specular: rgb(255 255 255 / .16);
+  --glass-specular-soft: rgb(255 255 255 / .07);
+  --glass-edge-light: rgb(255 255 255 / .22);
+  --glass-edge-shade: rgb(0 0 0 / .32);
   }
 }
 
@@ -305,16 +332,39 @@
   --shadow-hard: var(--md-elevation-2);
   --shadow-card: var(--md-elevation-1);
   --shadow-card-hover: var(--md-elevation-2);
-  --glass-bg: color-mix(in srgb, var(--md-surface-container-low) 84%, transparent);
-  --glass-border: var(--md-outline-variant);
-  --glass-highlight: color-mix(in srgb, var(--md-surface-container-lowest) 65%, transparent);
-  --glass-iridescent: color-mix(in srgb, var(--md-tertiary) 7%, transparent);
-  --blur-amount: 12px;
+  /* 液态玻璃令牌：填充分三档（装饰更透 / 正文更实），真模糊只给导航浮层 */
+  --glass-blur: 20px;
+  --glass-blur-sm: 12px;
+  --glass-saturate: 185%;
+  --glass-surface: color-mix(in srgb, var(--md-surface-container-lowest) 54%, transparent);
+  --glass-surface-strong: color-mix(in srgb, var(--md-surface-container-lowest) 76%, transparent);
+  --glass-surface-soft: color-mix(in srgb, var(--md-surface-container-lowest) 36%, transparent);
+  --glass-nav: color-mix(in srgb, var(--md-surface) 52%, transparent);
+  --glass-border: color-mix(in srgb, var(--glass-edge-light) 55%, var(--md-outline-variant));
+  --glass-highlight: var(--glass-specular);
+  --glass-iridescent: color-mix(in srgb, var(--monet-blush) 16%, transparent);
+  --glass-bg: var(--glass-surface);
+  --blur-amount: var(--glass-blur);
+  --glass-shadow: inset 0 1px 0 var(--glass-specular),
+    inset 0 -1px 0 var(--glass-edge-shade),
+    inset 1px 0 0 color-mix(in srgb, var(--monet-blush) 22%, transparent),
+    inset -1px 0 0 color-mix(in srgb, var(--monet-sky) 22%, transparent),
+    var(--md-elevation-1);
+  --glass-shadow-lg: inset 0 1px 0 var(--glass-specular),
+    inset 0 -1px 0 var(--glass-edge-shade),
+    inset 1px 0 0 color-mix(in srgb, var(--monet-blush) 26%, transparent),
+    inset -1px 0 0 color-mix(in srgb, var(--monet-sky) 26%, transparent),
+    var(--md-elevation-3);
   /* tonal 色晕（极淡，Material tonal 而非花哨渐变） */
-  --wash-lavender: color-mix(in srgb, var(--md-primary) 10%, transparent);
-  --wash-sky: color-mix(in srgb, var(--md-secondary) 10%, transparent);
-  --wash-blush: color-mix(in srgb, var(--md-tertiary) 10%, transparent);
-  --wash-sage: color-mix(in srgb, var(--md-success) 8%, transparent);
+  /* 混合连续性调色：色晕由莫奈色谱直接调制，浓度足以透过玻璃 */
+  --wash-lavender: color-mix(in srgb, var(--monet-lavender) 34%, transparent);
+  --wash-iris: color-mix(in srgb, var(--monet-iris) 28%, transparent);
+  --wash-sky: color-mix(in srgb, var(--monet-sky) 32%, transparent);
+  --wash-blush: color-mix(in srgb, var(--monet-blush) 36%, transparent);
+  --wash-rose: color-mix(in srgb, var(--monet-rose) 28%, transparent);
+  --wash-sage: color-mix(in srgb, var(--monet-sage) 30%, transparent);
+  --wash-lily: color-mix(in srgb, var(--monet-lily) 38%, transparent);
+  --wash-water: color-mix(in srgb, var(--monet-water) 30%, transparent);
   --card-face: var(--md-surface-container-low);
   --card-edge: linear-gradient(140deg, var(--md-outline-variant),
     color-mix(in srgb, var(--md-primary) 35%, var(--md-outline-variant)));
@@ -1385,4 +1435,444 @@ html.js-reveal .rv-done {
   .page-enter-active, .page-leave-active { transition: none; }
   .page-enter-from, .page-leave-to { opacity: 1; transform: none; }
   .site-footer a, .breadcrumb a, .markdown-body a { transition: none; }
+}
+
+/* ============================================================
+   20. 液态玻璃 + 莫奈混合连续性调色
+   结构不变（Material 令牌/组件），表面换成半透明玻璃：
+   真 backdrop-filter 只给导航/浮层/弹窗/FAB/页头面板；
+   大面积列表卡片用半透明莫奈 tint + 镜面高光（无真模糊，保滚动性能）。
+   scoped 样式特异性更高，玻璃 background/border/shadow 用 !important 压过。
+   ============================================================ */
+
+/* ---------- 20.1 连续莫奈色场背景：三层 mesh 相互渗透缓慢流动 ---------- */
+html {
+  background:
+    linear-gradient(158deg,
+      color-mix(in srgb, var(--monet-lily) 26%, var(--md-surface)) 0%,
+      color-mix(in srgb, var(--monet-sky) 20%, var(--md-surface)) 34%,
+      color-mix(in srgb, var(--monet-lavender) 24%, var(--md-surface)) 62%,
+      color-mix(in srgb, var(--monet-sage) 20%, var(--md-surface)) 100%);
+  background-attachment: fixed;
+}
+body { background: transparent; }
+html::before {
+  content: '';
+  position: fixed;
+  inset: -22%;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(46rem 32rem at 18% 22%, var(--wash-lavender), transparent 66%),
+    radial-gradient(42rem 30rem at 84% 16%, var(--wash-blush), transparent 66%),
+    radial-gradient(44rem 32rem at 72% 82%, var(--wash-water), transparent 66%),
+    radial-gradient(40rem 28rem at 24% 88%, var(--wash-sage), transparent 66%);
+  animation: monet-flow-a 44s ease-in-out infinite alternate;
+  will-change: transform;
+}
+body::before {
+  inset: -16%;
+  background:
+    radial-gradient(58rem 38rem at 4% 0%, var(--wash-blush), transparent 64%),
+    radial-gradient(54rem 36rem at 100% 8%, var(--wash-sky), transparent 64%),
+    radial-gradient(52rem 36rem at 86% 66%, var(--wash-iris), transparent 66%),
+    radial-gradient(50rem 34rem at 8% 102%, var(--wash-sage), transparent 64%),
+    radial-gradient(38rem 26rem at 48% 46%, var(--wash-lily), transparent 68%);
+  animation: monet-flow-b 36s ease-in-out infinite alternate;
+}
+body::after {
+  inset: -16%;
+  background:
+    radial-gradient(46rem 30rem at 56% 38%, var(--wash-lavender), transparent 68%),
+    radial-gradient(40rem 26rem at 18% 76%, var(--wash-rose), transparent 66%),
+    radial-gradient(42rem 28rem at 92% 32%, var(--wash-water), transparent 66%),
+    radial-gradient(36rem 24rem at 38% 96%, var(--wash-sky), transparent 66%);
+  animation: monet-flow-c 28s ease-in-out infinite alternate;
+}
+@keyframes monet-flow-a {
+  from { transform: translate3d(-2.5%, -1.5%, 0) scale(1) rotate(0deg); }
+  to   { transform: translate3d(2.5%, 2%, 0) scale(1.09) rotate(2deg); }
+}
+@keyframes monet-flow-b {
+  from { transform: translate3d(1.8%, 1%, 0) scale(1.06); }
+  to   { transform: translate3d(-2%, -1.4%, 0) scale(1); }
+}
+@keyframes monet-flow-c {
+  from { opacity: .55; transform: translate3d(0, var(--wash-y, 0px), 0) scale(1); }
+  to   { opacity: .95; transform: translate3d(-1.6%, calc(var(--wash-y, 0px) - 1.2%), 0) scale(1.07); }
+}
+/* 页面容器透明，让色场贯穿全页连续过渡 */
+.home-page { background: transparent !important; }
+
+/* ---------- 20.2 玻璃表面分级 ---------- */
+/* A. 真玻璃（backdrop-filter）：导航 / 浮层 / 弹窗 / FAB / 页头面板 */
+.site-header, .bottom-nav, .theme-menu, .search-dialog,
+.filter-panel, .core-filters, .filter-sheet,
+.hero, .plugins-panel, .contribute-panel, .core-wizard,
+.detail-header, .guide-header, .doc-panel,
+.filter-fab, .back-to-top, .site-footer {
+  background:
+    linear-gradient(135deg, var(--glass-specular-soft), transparent 46%),
+    linear-gradient(160deg,
+      color-mix(in srgb, var(--glass-tint, var(--md-primary-container)) 30%, transparent),
+      var(--glass-surface) 58%,
+      color-mix(in srgb, var(--glass-tint-2, var(--md-tertiary-container)) 24%, transparent)) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: var(--glass-shadow-lg) !important;
+}
+.site-header, .bottom-nav {
+  background:
+    linear-gradient(180deg, var(--glass-specular-soft), transparent 55%),
+    linear-gradient(100deg,
+      color-mix(in srgb, var(--monet-lavender) 16%, transparent),
+      var(--glass-nav) 42%,
+      color-mix(in srgb, var(--monet-blush) 14%, transparent) 78%,
+      color-mix(in srgb, var(--monet-sky) 14%, transparent)) !important;
+  box-shadow: inset 0 1px 0 var(--glass-specular),
+    inset 0 -1px 0 var(--glass-edge-shade), var(--md-elevation-1) !important;
+}
+.site-header.is-scrolled {
+  background:
+    linear-gradient(180deg, var(--glass-specular-soft), transparent 55%),
+    linear-gradient(100deg,
+      color-mix(in srgb, var(--monet-lavender) 22%, transparent),
+      color-mix(in srgb, var(--md-surface) 66%, transparent) 42%,
+      color-mix(in srgb, var(--monet-blush) 20%, transparent) 78%,
+      color-mix(in srgb, var(--monet-sky) 20%, transparent)) !important;
+}
+.bottom-nav {
+  box-shadow: inset 0 1px 0 var(--glass-specular),
+    inset 0 1px 0 color-mix(in srgb, var(--monet-lavender) 30%, transparent),
+    var(--md-elevation-2) !important;
+}
+.site-footer {
+  --glass-tint: var(--md-secondary-container);
+  --glass-tint-2: var(--md-tertiary-container);
+  border-left: 0 !important; border-right: 0 !important; border-bottom: 0 !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur-sm)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur-sm)) saturate(var(--glass-saturate));
+}
+.hero { --glass-tint: var(--monet-lily); --glass-tint-2: var(--monet-sky); }
+.plugins-panel { --glass-tint: var(--monet-sky); --glass-tint-2: var(--monet-lavender); }
+.contribute-panel { --glass-tint: var(--monet-blush); --glass-tint-2: var(--monet-sage); }
+.core-wizard { --glass-tint: var(--md-primary-container); --glass-tint-2: var(--monet-blush); }
+.detail-header, .guide-header { --glass-tint: var(--md-primary-container); --glass-tint-2: var(--monet-water); }
+.filter-fab, .back-to-top {
+  background:
+    linear-gradient(140deg, var(--glass-specular-soft), transparent 50%),
+    color-mix(in srgb, var(--md-primary-container) 62%, transparent) !important;
+}
+.search-backdrop, .filter-overlay-backdrop {
+  background: color-mix(in srgb, var(--monet-iris) 26%, rgb(0 0 0 / .26)) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(160%);
+  backdrop-filter: blur(10px) saturate(160%);
+}
+
+/* B. 卡片玻璃（半透明 tint + 高光，无真模糊保性能） */
+.resource-row, .result-row, .core-card, .plugin-card, .related-card,
+.audience-item, .step-card, .category-card, .latest-row, .sequence-item,
+.download-item, .contribution-card, .md-card-elevated, .md-card-filled,
+.md-card-outlined, .glass-card, .empty-state, .wizard-option,
+.wizard-result, .tools-note, .citation-note, .not-found-card,
+.sg-form, .sg-explanations, .guide-sidebar, .pager-card {
+  background:
+    linear-gradient(135deg, var(--glass-specular-soft), transparent 44%),
+    linear-gradient(158deg,
+      color-mix(in srgb, var(--glass-tint, var(--md-primary-container)) 32%, transparent),
+      var(--glass-surface-strong) 56%,
+      color-mix(in srgb, var(--glass-tint-2, var(--md-secondary-container)) 26%, transparent)) !important;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: var(--glass-shadow) !important;
+}
+/* 首页/详情少量卡片可承受低模糊，透出色晕流动 */
+.plugin-card, .audience-item, .step-card, .category-card,
+.related-card, .contribution-card, .wizard-result {
+  -webkit-backdrop-filter: blur(8px) saturate(165%);
+  backdrop-filter: blur(8px) saturate(165%);
+}
+.core-card.is-archived {
+  background: var(--glass-surface-soft) !important;
+  box-shadow: inset 0 1px 0 var(--glass-specular-soft) !important;
+}
+/* 混合连续性调色：列表卡片 tint 按位置在莫奈色谱间轮转过渡 */
+.resource-list > :nth-child(4n+1), .core-grid > :nth-child(4n+1),
+.plugin-grid > :nth-child(4n+1), .results-list > :nth-child(4n+1),
+.category-grid > :nth-child(4n+1), .audience-grid > :nth-child(4n+1),
+.steps-grid > :nth-child(4n+1), .related-grid > :nth-child(4n+1),
+.related-list > :nth-child(4n+1), .latest-list > :nth-child(4n+1) {
+  --glass-tint: var(--monet-lavender); --glass-tint-2: var(--monet-blush);
+}
+.resource-list > :nth-child(4n+2), .core-grid > :nth-child(4n+2),
+.plugin-grid > :nth-child(4n+2), .results-list > :nth-child(4n+2),
+.category-grid > :nth-child(4n+2), .audience-grid > :nth-child(4n+2),
+.steps-grid > :nth-child(4n+2), .related-grid > :nth-child(4n+2),
+.related-list > :nth-child(4n+2), .latest-list > :nth-child(4n+2) {
+  --glass-tint: var(--monet-sky); --glass-tint-2: var(--monet-water);
+}
+.resource-list > :nth-child(4n+3), .core-grid > :nth-child(4n+3),
+.plugin-grid > :nth-child(4n+3), .results-list > :nth-child(4n+3),
+.category-grid > :nth-child(4n+3), .audience-grid > :nth-child(4n+3),
+.steps-grid > :nth-child(4n+3), .related-grid > :nth-child(4n+3),
+.related-list > :nth-child(4n+3), .latest-list > :nth-child(4n+3) {
+  --glass-tint: var(--monet-blush); --glass-tint-2: var(--monet-lily);
+}
+.resource-list > :nth-child(4n), .core-grid > :nth-child(4n),
+.plugin-grid > :nth-child(4n), .results-list > :nth-child(4n),
+.category-grid > :nth-child(4n), .audience-grid > :nth-child(4n),
+.steps-grid > :nth-child(4n), .related-grid > :nth-child(4n),
+.related-list > :nth-child(4n), .latest-list > :nth-child(4n) {
+  --glass-tint: var(--monet-sage); --glass-tint-2: var(--monet-lavender);
+}
+/* hover：色晕在玻璃下晕开 + 镜面增强 */
+@media (hover: hover) and (pointer: fine) {
+  .resource-row:hover, .result-row:hover, .core-card:hover, .plugin-card:hover,
+  .related-card:hover, .audience-item:hover, .step-card:hover,
+  .category-card:hover, .latest-row:hover, .contribution-card:hover {
+    background:
+      linear-gradient(135deg, var(--glass-specular), transparent 48%),
+      linear-gradient(158deg,
+        color-mix(in srgb, var(--glass-tint, var(--md-primary-container)) 48%, transparent),
+        color-mix(in srgb, var(--md-surface-container-lowest) 62%, transparent) 56%,
+        color-mix(in srgb, var(--glass-tint-2, var(--md-secondary-container)) 40%, transparent)) !important;
+    box-shadow: var(--glass-shadow-lg) !important;
+  }
+}
+
+/* C. 控件玻璃：搜索栏 / chips / tabs / 按钮 / 输入 */
+.index-search, .hero-search, .core-search, .select-control, .view-toggle,
+.search-trigger {
+  background:
+    linear-gradient(135deg, var(--glass-specular-soft), transparent 52%),
+    color-mix(in srgb, var(--md-surface-container-lowest) 48%, transparent) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur-sm)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur-sm)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: inset 0 1px 0 var(--glass-specular),
+    inset 0 -1px 0 var(--glass-edge-shade) !important;
+}
+.index-search:focus-within, .hero-search:focus-within, .core-search:focus-within,
+.select-control:focus-within {
+  background:
+    linear-gradient(135deg, var(--glass-specular-soft), transparent 52%),
+    color-mix(in srgb, var(--md-surface-container-lowest) 68%, transparent) !important;
+  box-shadow: inset 0 1px 0 var(--glass-specular),
+    0 0 0 2px var(--md-primary) !important;
+}
+.category-chip, .tag, .reading-time, .footer-chip {
+  background:
+    linear-gradient(135deg, var(--glass-specular-soft), transparent 55%),
+    color-mix(in srgb, var(--md-surface-container-lowest) 42%, transparent) !important;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: inset 0 1px 0 var(--glass-specular-soft) !important;
+}
+.category-chip:hover {
+  background:
+    linear-gradient(135deg, var(--glass-specular-soft), transparent 55%),
+    color-mix(in srgb, var(--monet-lavender) 24%, transparent) !important;
+}
+.category-chip.active {
+  background:
+    linear-gradient(135deg, var(--glass-specular-soft), transparent 55%),
+    color-mix(in srgb, var(--md-secondary-container) 78%, transparent) !important;
+  border-color: transparent !important;
+}
+.tabs {
+  background:
+    linear-gradient(100deg,
+      color-mix(in srgb, var(--monet-lavender) 14%, transparent),
+      var(--glass-surface-soft) 50%,
+      color-mix(in srgb, var(--monet-blush) 14%, transparent));
+  -webkit-backdrop-filter: blur(var(--glass-blur-sm)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur-sm)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--md-shape-lg);
+  box-shadow: inset 0 1px 0 var(--glass-specular-soft);
+  padding: 4px 6px 0;
+}
+.btn-tonal, .btn-secondary, .btn-outlined {
+  background:
+    linear-gradient(135deg, var(--glass-specular-soft), transparent 55%),
+    color-mix(in srgb, var(--md-secondary-container) 66%, transparent) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(170%);
+  backdrop-filter: blur(8px) saturate(170%);
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: inset 0 1px 0 var(--glass-specular) !important;
+}
+.btn-primary {
+  background:
+    linear-gradient(140deg,
+      color-mix(in srgb, var(--monet-lavender) 55%, var(--md-primary)),
+      var(--md-primary) 52%,
+      color-mix(in srgb, var(--monet-rose) 38%, var(--md-primary))) !important;
+  box-shadow: inset 0 1px 0 var(--glass-specular-soft),
+    var(--md-elevation-1) !important;
+}
+.icon-button, .theme-trigger, .close-search, .filter-sheet-close {
+  background:
+    linear-gradient(140deg, var(--glass-specular-soft), transparent 55%),
+    color-mix(in srgb, var(--md-surface-container-lowest) 40%, transparent) !important;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: inset 0 1px 0 var(--glass-specular-soft) !important;
+}
+:where(input:not([type='checkbox'], [type='radio'], [type='range'],
+  [type='file'], [type='color'], [type='submit'], [type='button']),
+  select, textarea) {
+  background:
+    linear-gradient(135deg, var(--glass-specular-soft), transparent 52%),
+    color-mix(in srgb, var(--md-surface-container-lowest) 56%, transparent);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-specular-soft);
+}
+:where(.index-search, .hero-search, .core-search, .search-dialog, .select-control)
+  :where(input, select) {
+  background: transparent; border: 0; box-shadow: none;
+}
+/* 导航选中 pill / 底栏 indicator：玻璃 tint */
+.primary-nav a.active, .bottom-nav-item.active .bottom-nav-indicator,
+.theme-menu button.active, .search-result.active, .toc-item.is-active,
+.guide-sidebar a.active {
+  background:
+    linear-gradient(135deg, var(--glass-specular-soft), transparent 55%),
+    color-mix(in srgb, var(--md-secondary-container) 76%, transparent) !important;
+  box-shadow: inset 0 1px 0 var(--glass-specular) !important;
+}
+/* 图标砖：莫奈 tint 玻璃 */
+.icon-tile, .plugin-tile, .resource-tile, .result-tile, .guide-tile,
+.related-tile, .seq-tile, .pager-tile, .sg-tile {
+  background:
+    linear-gradient(140deg, var(--glass-specular), transparent 52%),
+    linear-gradient(155deg,
+      color-mix(in srgb, var(--glass-tint, var(--md-primary-container)) 62%, transparent),
+      color-mix(in srgb, var(--glass-tint-2, var(--md-tertiary-container)) 52%, transparent)) !important;
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: inset 0 1px 0 var(--glass-specular),
+    inset 0 -1px 0 var(--glass-edge-shade) !important;
+}
+
+/* D. 正文区更实保对比：引用/callout/表格/代码/付费声明 */
+.markdown-body blockquote, .callout {
+  background:
+    linear-gradient(135deg, var(--glass-specular-soft), transparent 46%),
+    color-mix(in srgb, var(--md-tertiary-container) 68%, transparent);
+  -webkit-backdrop-filter: blur(8px) saturate(165%);
+  backdrop-filter: blur(8px) saturate(165%);
+  border: 1px solid var(--glass-border);
+  border-left: 4px solid var(--md-tertiary);
+  box-shadow: inset 0 1px 0 var(--glass-specular-soft);
+}
+.callout--warning { background: linear-gradient(135deg, var(--glass-specular-soft), transparent 46%), color-mix(in srgb, var(--md-warning-container) 78%, transparent); }
+.callout--danger { background: linear-gradient(135deg, var(--glass-specular-soft), transparent 46%), color-mix(in srgb, var(--md-error-container) 82%, transparent); }
+.callout--success { background: linear-gradient(135deg, var(--glass-specular-soft), transparent 46%), color-mix(in srgb, var(--md-success-container) 78%, transparent); }
+.markdown-body table {
+  background: color-mix(in srgb, var(--md-surface-container-lowest) 72%, transparent);
+  -webkit-backdrop-filter: blur(8px) saturate(160%);
+  backdrop-filter: blur(8px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-specular-soft), var(--md-elevation-1);
+}
+.markdown-body th { background: color-mix(in srgb, var(--md-primary-container) 66%, transparent); }
+.markdown-body tr:nth-child(even) td { background: color-mix(in srgb, var(--md-surface-container-low) 62%, transparent); }
+pre.code-block, .file-content, .sg-script-block {
+  background:
+    linear-gradient(150deg,
+      color-mix(in srgb, var(--monet-iris) 34%, transparent),
+      transparent 46%,
+      color-mix(in srgb, var(--monet-rose) 22%, transparent)),
+    color-mix(in srgb, var(--md-inverse-surface) 90%, transparent) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(170%);
+  backdrop-filter: blur(10px) saturate(170%);
+  border: 1px solid var(--glass-border) !important;
+  box-shadow: inset 0 1px 0 var(--glass-specular-soft), var(--md-elevation-1) !important;
+}
+/* 付费声明：玻璃化但颜色强度不降 */
+.pricing-banner {
+  -webkit-backdrop-filter: blur(10px) saturate(175%);
+  backdrop-filter: blur(10px) saturate(175%);
+  box-shadow: inset 0 1px 0 var(--glass-specular), var(--md-elevation-1) !important;
+}
+.pricing-banner-paid {
+  background: linear-gradient(135deg, var(--glass-specular-soft), transparent 46%),
+    color-mix(in srgb, var(--md-error-container) 86%, transparent) !important;
+}
+.pricing-banner-freemium {
+  background: linear-gradient(135deg, var(--glass-specular-soft), transparent 46%),
+    color-mix(in srgb, var(--md-warning-container) 86%, transparent) !important;
+}
+.pricing-banner-unknown {
+  background: linear-gradient(135deg, var(--glass-specular-soft), transparent 46%),
+    color-mix(in srgb, var(--md-surface-container-high) 86%, transparent) !important;
+}
+.pricing-badge, .badge-pricing, .result-pricing, .filter-fab-count {
+  box-shadow: inset 0 1px 0 var(--glass-specular-soft), var(--md-elevation-1) !important;
+}
+.wizard-option.active {
+  background:
+    linear-gradient(135deg, var(--glass-specular-soft), transparent 50%),
+    color-mix(in srgb, var(--md-secondary-container) 82%, transparent) !important;
+  border-color: transparent !important;
+  box-shadow: inset 0 1px 0 var(--glass-specular), var(--md-elevation-1) !important;
+}
+/* 首页 tonal 区块改连续玻璃色带，区块间不再硬切 */
+.tonal-low, .tonal-tertiary {
+  background:
+    linear-gradient(120deg,
+      color-mix(in srgb, var(--monet-lavender) 18%, transparent),
+      color-mix(in srgb, var(--md-surface-container-lowest) 34%, transparent) 48%,
+      color-mix(in srgb, var(--monet-blush) 18%, transparent)) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(165%);
+  backdrop-filter: blur(8px) saturate(165%);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-specular-soft);
+}
+
+/* ---------- 20.3 移动端：降低模糊半径保帧率，色场流动放慢 ---------- */
+@media (max-width: 700px) {
+  :root { --glass-blur: 16px; --glass-blur-sm: 10px; }
+  html::before { animation-duration: 60s; }
+  body::before { animation: monet-flow-b 52s ease-in-out infinite alternate; }
+  body::after { animation-duration: 40s; }
+  .plugin-card, .audience-item, .step-card, .category-card,
+  .related-card, .contribution-card, .wizard-result {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* ---------- 20.4 降级：减少透明度 / 不支持 backdrop-filter ---------- */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-surface: var(--md-surface-container-low);
+    --glass-surface-strong: var(--md-surface-container-low);
+    --glass-surface-soft: var(--md-surface-container-low);
+    --glass-nav: var(--md-surface);
+  }
+  html { background: var(--md-surface); background-attachment: scroll; }
+  html::before, body::before, body::after { display: none; }
+  *, *::before, *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .site-header, .bottom-nav, .theme-menu, .search-dialog, .filter-panel,
+  .core-filters, .filter-sheet, .hero, .plugins-panel, .contribute-panel,
+  .core-wizard, .detail-header, .guide-header, .doc-panel, .site-footer,
+  .resource-row, .result-row, .core-card, .plugin-card, .related-card,
+  .audience-item, .step-card, .category-card, .latest-row, .sequence-item,
+  .download-item, .contribution-card, .glass-card, .empty-state,
+  .index-search, .hero-search, .core-search, .select-control,
+  .category-chip, .tag, .tabs, .tonal-low, .tonal-tertiary {
+    background: var(--md-surface-container-low) !important;
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --glass-surface: color-mix(in srgb, var(--md-surface-container-low) 92%, transparent);
+    --glass-surface-strong: color-mix(in srgb, var(--md-surface-container-low) 94%, transparent);
+    --glass-surface-soft: color-mix(in srgb, var(--md-surface-container-low) 88%, transparent);
+    --glass-nav: color-mix(in srgb, var(--md-surface) 94%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html::before, body::before, body::after { animation: none !important; }
 }
