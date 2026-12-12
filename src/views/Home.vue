@@ -5,6 +5,7 @@ import pluginIndex from '../../data/plugins.json'
 import guideIndex from '../../data/guides.json'
 import AppIcon from '../components/AppIcon.vue'
 import { categoryIcon, guideIcon, tileStyle, pricingLabel } from '../composables/icons.js'
+import { cores } from '../data/cores.js'
 
 const router = useRouter()
 const search = ref('')
@@ -104,6 +105,8 @@ function submitSearch() {
           <span class="dot" aria-hidden="true"></span>
           <span><strong>{{ pluginIndex.length }}</strong> 个插件资料</span>
           <span class="dot" aria-hidden="true"></span>
+          <span><strong>{{ cores.length }}</strong> 个服务器核心</span>
+          <span class="dot" aria-hidden="true"></span>
           <span><strong>{{ totalDownloads }}</strong> 个可用文件</span>
         </p>
       </div>
@@ -123,6 +126,11 @@ function submitSearch() {
           <AppIcon class="audience-arrow" name="arrow-right" :size="17" />
         </RouterLink>
       </div>
+      <RouterLink class="audience-item core-entry" to="/cores">
+        <span class="icon-tile"><AppIcon name="server" :size="20" /></span>
+        <span class="audience-copy"><b>服务器核心选择</b><small>{{ cores.length }} 个核心逐个核对 GitHub：插件端、混合端、模组端、代理与基岩端，三问向导帮你锁定</small></span>
+        <AppIcon class="audience-arrow" name="arrow-right" :size="17" />
+      </RouterLink>
       <ol class="steps-grid">
         <li v-for="step in launchSteps" :key="step.number">
           <RouterLink class="step-card" :to="`/guide/${step.guide}`">
@@ -321,6 +329,7 @@ function submitSearch() {
   transition: transform .2s var(--ease-standard), box-shadow .2s, border-color .2s;
 }
 .audience-item:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--border-strong); }
+.core-entry { margin-top: var(--grid-gap); border-radius: var(--radius-card, 24px); corner-shape: squircle; background: linear-gradient(120deg, var(--wash-lavender), var(--wash-sky) 55%, var(--wash-blush)), var(--bg-card); }
 .audience-copy { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
 .audience-copy b { font-size: 15px; }
 .audience-copy small { color: var(--text-muted); font-size: 12.5px; line-height: 1.6; }

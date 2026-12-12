@@ -4,6 +4,6 @@ dist
 *.log
 .vscode
 .idea
-data
+/data
 .workbuddy
 vite.config.js.timestamp-*.mjs

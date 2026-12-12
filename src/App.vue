@@ -133,6 +133,7 @@ const navigation = [
   { label: '开始开服', to: '/guides', icon: 'rocket' },
   { label: '知识库', to: '/tutorials', icon: 'book-open' },
   { label: '插件', to: '/plugins', icon: 'puzzle' },
+  { label: '核心选择', to: '/cores', icon: 'server' },
   { label: '贡献', to: '/contribute', icon: 'users' }
 ]
 
@@ -347,6 +348,7 @@ watch(() => route.fullPath, () => {
           <RouterLink to="/guides"><AppIcon name="rocket" :size="15" />开服指南</RouterLink>
           <RouterLink to="/tutorials"><AppIcon name="book-open" :size="15" />教程中心</RouterLink>
           <RouterLink to="/plugins"><AppIcon name="puzzle" :size="15" />插件中心</RouterLink>
+          <RouterLink to="/cores"><AppIcon name="server" :size="15" />核心选择</RouterLink>
           <RouterLink to="/contribute"><AppIcon name="users" :size="15" />贡献指南</RouterLink>
         </div>
         <div class="footer-links">

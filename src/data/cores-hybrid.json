@@ -1,0 +1,356 @@
+[
+  {
+    "id": "youer",
+    "name": "Youer",
+    "type": "hybrid",
+    "upstream": "NeoForge+Paper/Purpur",
+    "repo": "MohistMC/Youer",
+    "url": "https://github.com/MohistMC/Youer",
+    "stars": 237,
+    "lastPush": "2026-12",
+    "status": "active",
+    "mc": "NeoForge 混合端，当前分支 26.3（1.21+ 起）",
+    "suitable": "想在新版本同时跑 NeoForge 模组和 Paper 插件的人",
+    "caution": "混合端通病：插件与模组改同一机制时易冲突，Paper 插件不保证全兼容，先在测试服逐个验证",
+    "tags": [
+      "NeoForge",
+      "Paper",
+      "新版本",
+      "MohistMC"
+    ]
+  },
+  {
+    "id": "arclight",
+    "name": "Arclight",
+    "type": "hybrid",
+    "upstream": "Forge/NeoForge/Fabric+Paper",
+    "repo": "IzzelAliz/Arclight",
+    "url": "https://github.com/IzzelAliz/Arclight",
+    "stars": 2084,
+    "lastPush": "2026-12",
+    "status": "active",
+    "mc": "Mixin 混合端，仓库描述为 Paper(26.1)，有 Forge/NeoForge/Fabric 变体",
+    "suitable": "想用 Mixin 路线在模组环境里跑 Paper 插件的人",
+    "caution": "issue 量很大（400+），选与模组加载器严格对应的构建，跨变体 jar 不能混用",
+    "tags": [
+      "Mixin",
+      "多加载器",
+      "Paper"
+    ]
+  },
+  {
+    "id": "mohist",
+    "name": "Mohist（现 Tenet）",
+    "type": "hybrid",
+    "upstream": "Forge+Bukkit/Spigot",
+    "repo": "TiangongCraft/Tenet",
+    "url": "https://github.com/TiangongCraft/Tenet",
+    "stars": 1505,
+    "lastPush": "2026-11",
+    "status": "active",
+    "mc": "Forge 混合端，当前分支 1.20.1；原 Mohist 已 EOL、仓库迁至 Tenet",
+    "suitable": "存量 Mohist 1.20.1 服或 Forge 模组+插件的老整合包",
+    "caution": "Mohist 本体 2025 年已售出并停更，不要再从旧渠道下 Mohist jar；新服优先 Youer/Arclight",
+    "tags": [
+      "Forge",
+      "EOL",
+      "继任"
+    ]
+  },
+  {
+    "id": "silkard",
+    "name": "Silkard（原 Banner）",
+    "type": "hybrid",
+    "upstream": "Fabric+Spigot",
+    "repo": "MohistMC/Silkard",
+    "url": "https://github.com/MohistMC/Silkard",
+    "stars": 23,
+    "lastPush": "2026-12",
+    "status": "active",
+    "mc": "Fabric 混合端，当前分支 26.4",
+    "suitable": "想在 Fabric 模组服上补 Bukkit 插件的人",
+    "caution": "项目很新（23 stars），Fabric+Bukkit 兼容面窄，插件逐个实测再上生产",
+    "tags": [
+      "Fabric",
+      "Banner",
+      "新项目"
+    ]
+  },
+  {
+    "id": "catserver",
+    "name": "CatServer",
+    "type": "hybrid",
+    "upstream": "Forge+Bukkit/Spigot",
+    "repo": "Luohuayu/CatServer",
+    "url": "https://github.com/Luohuayu/CatServer",
+    "stars": 2052,
+    "lastPush": "2024-04",
+    "status": "stale",
+    "mc": "Forge 混合端，1.12.2/1.16.5/1.18.2",
+    "suitable": "国内 1.12.2/1.16.5 模组插件服存量维护",
+    "caution": "2024-04 后无提交，新版本无支持；只适合锁定旧版本的存量服",
+    "tags": [
+      "Forge",
+      "旧版本",
+      "国产"
+    ]
+  },
+  {
+    "id": "magma-neo",
+    "name": "Magma-Neo",
+    "type": "hybrid",
+    "upstream": "NeoForge+Spigot",
+    "repo": "magmafoundation/Magma-Neo",
+    "url": "https://github.com/magmafoundation/Magma-Neo",
+    "stars": 47,
+    "lastPush": "2026-04",
+    "status": "active",
+    "mc": "NeoForge 混合端，1.21.1",
+    "suitable": "1.21.1 NeoForge 模组+Spigot 插件",
+    "caution": "只有 Spigot API 不是 Paper，Paper 专属插件用不了；更新节奏慢",
+    "tags": [
+      "NeoForge",
+      "Spigot"
+    ]
+  },
+  {
+    "id": "magma-forge",
+    "name": "Magma-Forge",
+    "type": "hybrid",
+    "upstream": "Forge+Spigot",
+    "repo": "magmafoundation/Magma-Forge",
+    "url": "https://github.com/magmafoundation/Magma-Forge",
+    "stars": 78,
+    "lastPush": "2026-04",
+    "status": "active",
+    "mc": "Forge 混合端，1.12.2（Cauldron 路线）",
+    "suitable": "1.12.2 老模组整合包加 Bukkit 插件",
+    "caution": "版本锁死 1.12.2，老 Java/老插件生态，安全补丁靠社区维护",
+    "tags": [
+      "Forge",
+      "1.12.2",
+      "Cauldron"
+    ]
+  },
+  {
+    "id": "ketting",
+    "name": "Ketting",
+    "type": "hybrid",
+    "upstream": "Forge+Bukkit/Spigot",
+    "repo": "kettingpowered/Ketting-1-20-x",
+    "url": "https://github.com/kettingpowered/Ketting-1-20-x",
+    "stars": 131,
+    "lastPush": "2026-11",
+    "status": "active",
+    "mc": "Forge 混合端，1.20.1（1.20.x 分支）",
+    "suitable": "1.20.1 Forge 模组包想加 Spigot 插件",
+    "caution": "官方自称 beta、未就绪生产；用 Spigot 基底而非 Paper，Paper 插件不兼容",
+    "tags": [
+      "Forge",
+      "1.20.1",
+      "beta"
+    ]
+  },
+  {
+    "id": "cardboard",
+    "name": "Cardboard",
+    "type": "hybrid",
+    "upstream": "Fabric+Bukkit/Spigot/Paper API",
+    "repo": "CardboardPowered/cardboard",
+    "url": "https://github.com/CardboardPowered/cardboard",
+    "stars": 1177,
+    "lastPush": "2026-10",
+    "status": "active",
+    "mc": "Fabric 上的 Bukkit API 实现，当前分支 ver/26.1",
+    "suitable": "Fabric 服想跑少量 Bukkit 插件",
+    "caution": "API 实现不完整，复杂插件（NMS/数据包类）大概率不兼容，只适合简单插件",
+    "tags": [
+      "Fabric",
+      "Bukkit API"
+    ]
+  },
+  {
+    "id": "sponge",
+    "name": "Sponge",
+    "type": "hybrid",
+    "upstream": "Vanilla/第三方平台+SpongeAPI",
+    "repo": "SpongePowered/Sponge",
+    "url": "https://github.com/SpongePowered/Sponge",
+    "stars": 444,
+    "lastPush": "2026-12",
+    "status": "active",
+    "mc": "SpongeAPI 实现，当前分支 api-12，面向原版与第三方平台",
+    "suitable": "想用 Sponge 插件生态、或模组+Sponge 插件组合的人",
+    "caution": "Sponge 插件与 Bukkit 插件不互通，生态比 Paper 小得多，先确认需要的插件都有 Sponge 版",
+    "tags": [
+      "SpongeAPI",
+      "插件"
+    ]
+  },
+  {
+    "id": "spongeforge",
+    "name": "SpongeForge（已归档）",
+    "type": "hybrid",
+    "upstream": "Forge+SpongeAPI",
+    "repo": "SpongePowered/SpongeForge",
+    "url": "https://github.com/SpongePowered/SpongeForge",
+    "stars": 1135,
+    "lastPush": "2024-02",
+    "status": "archived",
+    "mc": "Forge 模组形式的 SpongeAPI 实现，仓库已归档弃用",
+    "suitable": "仅存量老服查阅",
+    "caution": "仓库已 archived 并标注弃用，新项目看 Sponge 本体",
+    "tags": [
+      "Forge",
+      "SpongeAPI",
+      "归档"
+    ]
+  },
+  {
+    "id": "spongevanilla",
+    "name": "SpongeVanilla（已归档）",
+    "type": "hybrid",
+    "upstream": "Vanilla+SpongeAPI",
+    "repo": "SpongePowered/SpongeVanilla",
+    "url": "https://github.com/SpongePowered/SpongeVanilla",
+    "stars": 250,
+    "lastPush": "2024-02",
+    "status": "archived",
+    "mc": "原版上的 SpongeAPI 实现，仓库已归档弃用",
+    "suitable": "仅存量老服查阅",
+    "caution": "仓库已 archived，新项目看 Sponge 本体",
+    "tags": [
+      "SpongeAPI",
+      "归档"
+    ]
+  },
+  {
+    "id": "crucible",
+    "name": "Crucible",
+    "type": "hybrid",
+    "upstream": "Forge+CraftBukkit",
+    "repo": "CrucibleMC/Crucible",
+    "url": "https://github.com/CrucibleMC/Crucible",
+    "stars": 246,
+    "lastPush": "2026-11",
+    "status": "active",
+    "mc": "Thermos 的 fork，1.7.10 Forge+Bukkit",
+    "suitable": "1.7.10 老模组包（如工业/神秘时代）加插件",
+    "caution": "只支持 1.7.10+Java 8，老漏洞靠社区补丁，公网服做好隔离与备份",
+    "tags": [
+      "1.7.10",
+      "Forge",
+      "Thermos"
+    ]
+  },
+  {
+    "id": "uranium",
+    "name": "Uranium",
+    "type": "hybrid",
+    "upstream": "Forge+Bukkit/Spigot",
+    "repo": "UraniumMC/Uranium",
+    "url": "https://github.com/UraniumMC/Uranium",
+    "stars": 105,
+    "lastPush": "2020-08",
+    "status": "stale",
+    "mc": "KCauldron 的 fork，1.7.10",
+    "suitable": "仅 1.7.10 存量服",
+    "caution": "2020 年后无提交，同类优先 Crucible（仍在维护）",
+    "tags": [
+      "1.7.10",
+      "历史"
+    ]
+  },
+  {
+    "id": "thermos",
+    "name": "Thermos（已归档）",
+    "type": "hybrid",
+    "upstream": "Forge+Spigot/Bukkit",
+    "repo": "CyberdyneCC/Thermos",
+    "url": "https://github.com/CyberdyneCC/Thermos",
+    "stars": 260,
+    "lastPush": "2017-01",
+    "status": "archived",
+    "mc": "Cauldron/MCPC 后继，1.7.10，仓库已归档",
+    "suitable": "仅历史查阅",
+    "caution": "2017 年停更且已 archived，1.7.10 用 Crucible 代替",
+    "tags": [
+      "1.7.10",
+      "Cauldron",
+      "归档"
+    ]
+  },
+  {
+    "id": "forge",
+    "name": "Minecraft Forge",
+    "type": "mod",
+    "upstream": "Forge",
+    "repo": "MinecraftForge/MinecraftForge",
+    "url": "https://github.com/MinecraftForge/MinecraftForge",
+    "stars": 7889,
+    "lastPush": "2026-12",
+    "status": "active",
+    "mc": "老牌模组加载器，当前分支 26.4",
+    "suitable": "大型 Forge 模组整合包",
+    "caution": "纯模组端不能装 Bukkit 插件；新模组生态重心已转向 NeoForge，选包先看模组支持",
+    "tags": [
+      "模组",
+      "整合包"
+    ]
+  },
+  {
+    "id": "neoforge",
+    "name": "NeoForge",
+    "type": "mod",
+    "upstream": "NeoForge",
+    "repo": "neoforged/NeoForge",
+    "url": "https://github.com/neoforged/NeoForge",
+    "stars": 2173,
+    "lastPush": "2026-12",
+    "status": "active",
+    "mc": "Forge 的社区分支，当前分支 26.4.x",
+    "suitable": "新版本大型模组整合包的主流选择",
+    "caution": "与 Forge 模组不完全互通，整合包按加载器选，混装前看模组标注",
+    "tags": [
+      "模组",
+      "整合包",
+      "主流"
+    ]
+  },
+  {
+    "id": "fabric",
+    "name": "Fabric",
+    "type": "mod",
+    "upstream": "Fabric Loader",
+    "repo": "FabricMC/fabric-loader",
+    "url": "https://github.com/FabricMC/fabric-loader",
+    "stars": 911,
+    "lastPush": "2026-10",
+    "status": "active",
+    "mc": "轻量模组加载器，基本与 MC 版本无关、跟版快",
+    "suitable": "轻量模组、优化类模组、快速跟新版本",
+    "caution": "纯模组端无 Bukkit 插件；服务端模组与客户端模组要分清，别把客户端模组塞进服务端",
+    "tags": [
+      "模组",
+      "轻量"
+    ]
+  },
+  {
+    "id": "quilt",
+    "name": "Quilt",
+    "type": "mod",
+    "upstream": "Quilt Loader",
+    "repo": "QuiltMC/quilt-loader",
+    "url": "https://github.com/QuiltMC/quilt-loader",
+    "stars": 518,
+    "lastPush": "2026-11",
+    "status": "active",
+    "mc": "Fabric 的社区分支加载器",
+    "suitable": "Quilt 专属模组或认同其生态的人",
+    "caution": "生态小于 Fabric，多数情况 Fabric 本体更稳妥；兼容 Fabric 模组但非百分百",
+    "tags": [
+      "模组",
+      "Fabric 分支"
+    ]
+  }
+]

@@ -20,6 +20,11 @@ const SELECTOR = [
   '.search-header',
   '.result-row',
   '.tools-note',
+  // 核心选择页
+  '.core-header',
+  '.core-wizard',
+  '.core-filters',
+  '.core-card',
   '.empty-state',
   // 详情页
   '.detail-header',
