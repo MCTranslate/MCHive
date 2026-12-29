@@ -160,6 +160,32 @@ export function initIndexPage() {
   root.querySelectorAll('[data-close-overlay]').forEach((el) => el.addEventListener('click', () => setOverlay(false)))
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setOverlay(false) })
 
+  // 桌面端筛选栏吸顶后，向下滚动收起分类候选栏；向上滚动或回到顶部展开。
+  // 焦点在栏内时不收起，避免键盘操作时控件消失。
+  if (panel) {
+    let lastY = window.scrollY
+    let ticking = false
+    const onScroll = () => {
+      if (ticking) return
+      ticking = true
+      requestAnimationFrame(() => {
+        ticking = false
+        const y = window.scrollY
+        const delta = y - lastY
+        if (Math.abs(delta) < 8) return
+        lastY = y
+        if (panel.contains(document.activeElement)) {
+          panel.classList.remove('is-compact')
+          return
+        }
+        if (delta > 0 && y > 420) panel.classList.add('is-compact')
+        else if (delta < 0 || y < 260) panel.classList.remove('is-compact')
+      })
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    panel.addEventListener('focusin', () => panel.classList.remove('is-compact'))
+  }
+
   if (panel && fab && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries) => {
       const visible = entries[0].isIntersecting

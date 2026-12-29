@@ -31,8 +31,21 @@
   border: 1px solid var(--border); border-radius: 20px;
   background: var(--glass-bg);
   box-shadow: var(--shadow);
+  transition: padding .24s var(--ease-standard);
 }
-.filter-panel .category-chips { margin: 0 0 12px; gap: 7px; }
+.filter-panel .category-chips {
+  margin: 0 0 12px; gap: 7px;
+  max-height: 220px; overflow: hidden; opacity: 1;
+  transition: max-height .24s var(--ease-standard), margin .24s var(--ease-standard), opacity .18s var(--ease-standard);
+}
+/* 向下滚动时收起分类候选栏，只留搜索与筛选工具条；向上滚或回到顶部展开 */
+.filter-panel.is-compact { padding-top: 12px; padding-bottom: 12px; }
+.filter-panel.is-compact .category-chips {
+  max-height: 0; margin-bottom: 0; opacity: 0; pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .filter-panel, .filter-panel .category-chips { transition: none; }
+}
 .filter-panel .category-chip { min-height: 32px; padding: 0 12px; font-size: 12px; font-weight: 550; color: var(--text-secondary); }
 .filter-panel .category-chip svg { opacity: .6; }
 .filter-panel .category-chip.active svg { opacity: .9; }
