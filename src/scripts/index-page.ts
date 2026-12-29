@@ -199,8 +199,8 @@ export function initIndexPage() {
   })
 
   // 桌面端筛选栏吸顶后，向下滚动收起分类候选栏；向上滚动或回到顶部展开。
-  // 防抽搐：方向必须累计滚动一段距离才切换（向下 >70 收起、向上 >90 展开），
-  // 切换后锁定 400ms，快速上下切换/触控板抖动不会让候选栏反复展开收起。
+  // 防抽搐：方向累计一小段就切换（向下 >12 收起、向上 >40 展开），
+  // 切换后锁定 220ms，快速上下切换/触控板抖动不会让候选栏反复展开收起。
   //
   // 回归修复（9c98448）：上一版用 :focus-visible 判断“键盘焦点”来阻止收起，
   // 但鼠标/自动化点击后 chip 在部分浏览器仍匹配 :focus-visible，滚动处理每次
@@ -210,6 +210,8 @@ export function initIndexPage() {
   // 且焦点在 panel 内才阻止收起；鼠标点选分类后主动 blur，滚动必然能收起。
   let inputModality: 'mouse' | 'keyboard' = 'mouse'
   document.addEventListener('pointerdown', () => { inputModality = 'mouse' }, { capture: true, passive: true })
+  document.addEventListener('wheel', () => { inputModality = 'mouse' }, { capture: true, passive: true })
+  document.addEventListener('touchstart', () => { inputModality = 'mouse' }, { capture: true, passive: true })
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Tab') inputModality = 'keyboard'
   }, { capture: true })
@@ -230,7 +232,7 @@ export function initIndexPage() {
       // 键盘 Tab 进工具条时 focusin 会先展开，chip 随即恢复可达。
       if (chipsEl) chipsEl.inert = compact
       travel = 0
-      lockedUntil = performance.now() + 400
+      lockedUntil = performance.now() + 220
     }
     const onScroll = () => {
       if (ticking) return
@@ -240,7 +242,7 @@ export function initIndexPage() {
         const y = window.scrollY
         const delta = y - lastY
         lastY = y
-        if (y < 260) { setCompact(false); return }
+        if (y < 180) { setCompact(false); return }
         if (performance.now() < lockedUntil) return
         if (Math.abs(delta) < 2) return
         const focused = document.activeElement as HTMLElement | null
@@ -252,11 +254,12 @@ export function initIndexPage() {
           return
         }
         travel = Math.sign(delta) === Math.sign(travel) ? travel + delta : delta
-        const stuck = panel.getBoundingClientRect().top <= 73
-        if (travel > 70 && stuck) {
+        // 判定放宽：吸顶或已滚过页头区，任一成立即可收起，不再卡单一条件。
+        const stuck = panel.getBoundingClientRect().top <= 96 || y > 240
+        if (travel > 12 && stuck) {
           if (focused && panel.contains(focused)) focused.blur()
           setCompact(true)
-        } else if (travel < -90) {
+        } else if (travel < -40) {
           setCompact(false)
         }
       })
