@@ -301,7 +301,7 @@ CSS 变量（`src/styles/main.css`）与 JS 常量
   skip-link 到主内容；结果数变化 aria-live 播报完整短语。
 - 插件页候选栏（2026-12-29 修复版判定，不要改）：向下
   travel >12 且面板吸顶（top ≤96）或 y >240 时收起，
-  向上 travel <−40 展开，y <180 回顶展开，切换锁定 220ms；
+  向上 travel <−90 展开，y <180 回顶展开，切换锁定 220ms；
   wheel/touch/pointerdown 记 mouse 模态、Tab 记 keyboard
   模态，只有键盘模态且焦点在面板内阻止收起，鼠标点选
   分类后 blur。验收：不选分类下滑收起、点分类下滑收起、

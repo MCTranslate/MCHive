@@ -228,7 +228,7 @@ export function initIndexPage() {
   })
 
   // 桌面端筛选栏吸顶后，向下滚动收起分类候选栏；向上滚动或回到顶部展开。
-  // 防抽搐：方向累计一小段就切换（向下 >12 收起、向上 >40 展开），
+  // 防抽搐：方向累计一小段就切换（向下 >12 收起、向上 >90 展开），
   // 切换后锁定 220ms，快速上下切换/触控板抖动不会让候选栏反复展开收起。
   //
   // 回归修复（9c98448）：上一版用 :focus-visible 判断“键盘焦点”来阻止收起，
@@ -353,7 +353,7 @@ export function initIndexPage() {
         if (travel > 12 && stuck) {
           if (focused && panel.contains(focused)) focused.blur()
           setCompact(true)
-        } else if (travel < -40) {
+        } else if (travel < -90) {
           setCompact(false)
         }
       })
