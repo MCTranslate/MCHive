@@ -1,0 +1,43 @@
+/* Astro migration adjustments only. Design tokens live in main.css (DESIGN.md v9). */
+[hidden] { display: none !important; }
+.app-icon { flex: none; display: inline-block; vertical-align: -0.18em; }
+.brand-mark { flex: none; display: block; }
+
+/* Astro/Shiki code blocks: keep the editorial code surface, add copy affordance. */
+.markdown-body pre.astro-code {
+  position: relative;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #211d18 !important; color: #ece6da;
+  font: 13px/1.75 var(--font-mono);
+}
+.markdown-body pre.astro-code code { background: none; padding: 0; }
+.code-copy-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+}
+.code-copy-btn:hover { color: var(--accent-strong); border-color: var(--border-strong); }
+.markdown-body h2, .markdown-body h3, .markdown-body h4 { scroll-margin-top: 96px; }
+
+/* Icon tiles previously received this treatment via inline style. */
+.plugin-tile, .resource-tile, .guide-tile, .related-tile, .pager-tile, .seq-tile, .result-tile {
+  background: var(--accent-dim);
+  color: var(--accent-strong);
+  border: 1px solid var(--border);
+}
+.resource-tile.is-guide, .result-tile.is-guide {
+  background: var(--accent-2-dim);
+  color: var(--accent-2);
+}

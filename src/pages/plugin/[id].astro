@@ -1,0 +1,295 @@
+---
+import { render } from 'astro:content'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import Icon from '../../components/Icon.astro'
+import '../../styles/pages/plugin.css'
+import '../../styles/pages/download.css'
+import { getPlugins, pluginSections, relatedPlugins, type PluginEntry } from '../../lib/content'
+import { categoryIcon, pricingLabel } from '../../lib/icons'
+import { href, asset } from '../../lib/site'
+
+export async function getStaticPaths() {
+  const plugins = await getPlugins()
+  return plugins.map((plugin) => ({ params: { id: plugin.data.id }, props: { plugin, plugins } }))
+}
+
+interface Props { plugin: PluginEntry; plugins: PluginEntry[] }
+const { plugin, plugins } = Astro.props
+const data = plugin.data
+const { Content } = await render(plugin)
+const sections = pluginSections(plugin)
+const related = relatedPlugins(plugin, plugins)
+const index = plugins.findIndex((p) => p.data.id === data.id)
+const previous = index > 0 ? plugins[index - 1] : null
+const next = index >= 0 && index < plugins.length - 1 ? plugins[index + 1] : null
+const downloads = data.downloads ?? []
+
+function tabIcon(id: string) {
+  if (id === 'tutorial') return 'book-open'
+  if (id === 'lang') return 'languages'
+  if (id === 'config') return 'settings'
+  return 'file'
+}
+function sectionTitle(section: (typeof sections)[number]) {
+  if (section.id === 'lang') return '语言文件说明'
+  if (section.id === 'config') return '配置文件说明'
+  return section.name
+}
+function downloadName(item: (typeof downloads)[number]) {
+  return item.name || item.path.split('/').pop() || 'download'
+}
+---
+<BaseLayout title={`${data.name} — MCHive 插件资料`} description={data.description} current="/plugins">
+  <div class="plugin-detail">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href={href('/')}><Icon name="home" size={13} />首页</a>
+      <Icon name="chevron-right" size={12} class="crumb-sep" />
+      <a href={href('/plugins')}>插件中心</a>
+      <Icon name="chevron-right" size={12} class="crumb-sep" />
+      <span aria-current="page">{data.name}</span>
+    </nav>
+
+    <div data-pagefind-body>
+      <header class="detail-header">
+        <div class="header-info">
+          <div class="plugin-tile">
+            <span class="tile-letter">{data.name[0]}</span>
+            <span class="tile-badge"><Icon name={categoryIcon(data.category)} size={17} /></span>
+          </div>
+          <div class="header-main">
+            <span class="eyebrow">Plugin / {data.id}</span>
+            <h1 data-pagefind-meta="title">{data.name}</h1>
+            <p class="tagline" data-pagefind-meta="description">{data.description}</p>
+            <span hidden data-pagefind-meta="type">插件</span>
+            <span hidden data-pagefind-meta="category">{data.category}</span>
+            <span hidden data-pagefind-meta="pricing">{pricingLabel(data.pricing)}</span>
+            <div class="meta">
+              {data.pricing !== 'free' && (
+                <span class:list={['pricing-badge', `pricing-${data.pricing}`]}>{pricingLabel(data.pricing)}</span>
+              )}
+              {data.version && (
+                <span class="meta-item meta-version"><Icon name="package" size={13} />{data.version}</span>
+              )}
+              <a class="meta-item meta-link meta-category" href={href(`/plugins?category=${encodeURIComponent(data.category)}`)}>
+                <Icon name={categoryIcon(data.category)} size={13} />{data.category}
+              </a>
+              {(data.tags ?? []).map((tag) => (
+                <a class="meta-item meta-link" href={href(`/plugins?q=${encodeURIComponent(tag)}`)}>{tag}</a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {data.pricing === 'paid' && (
+        <div class="pricing-banner pricing-banner-paid" role="note">
+          <strong>付费声明</strong>：{data.name} 为付费插件，需通过官方渠道购买后使用。本站仅提供文档说明，不提供 jar 下载，也不链接非官方/盗版来源。
+        </div>
+      )}
+      {data.pricing === 'freemium' && (
+        <div class="pricing-banner pricing-banner-freemium" role="note">
+          <strong>付费声明</strong>：{data.name} 含付费版/付费扩展，免费版与付费部分的差异见教程开头的声明。本站不提供付费版 jar，也不链接非官方/盗版来源。
+        </div>
+      )}
+      {data.pricing === 'unknown' && (
+        <div class="pricing-banner pricing-banner-unknown" role="note">
+          <strong>价格未核实</strong>：本站尚未核实 {data.name} 的官方发布渠道与免费/付费属性，下载前请先认准官方来源并确认是否收费。
+        </div>
+      )}
+
+      <nav class="tabs plugin-tabs" role="tablist" aria-label="插件资料">
+        {sections.map((section, i) => (
+          <button
+            type="button"
+            class:list={['tab', { active: i === 0 }]}
+            role="tab"
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+            data-tab={section.id}
+          >
+            <Icon name={tabIcon(section.id)} size={15} />{section.name}
+          </button>
+        ))}
+      </nav>
+
+      <div class="tab-content">
+        {sections.map((section, i) => (
+          <div data-tab-panel={section.id} hidden={i !== 0}>
+            {section.id === 'tutorial' ? (
+              <div class="doc-panel"><div class="markdown-body"><Content /></div></div>
+            ) : (
+              <section>
+                <div class="section-desc">
+                  <span class="icon-tile"><Icon name={tabIcon(section.id)} size={20} /></span>
+                  <div>
+                    <h3>{sectionTitle(section)}</h3>
+                    {section.description && <p>{section.description}</p>}
+                  </div>
+                </div>
+                <div class="file-toolbar">
+                  <span class="file-name"><Icon name="file" size={14} />{section.file}</span>
+                  <button type="button" class="btn btn-secondary copy-btn" data-copy-section={section.id}>
+                    <Icon name="copy" size={14} /><span>复制内容</span>
+                  </button>
+                </div>
+                <pre class="file-content" data-section-body={section.id}><code>{section.body}</code></pre>
+              </section>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    {downloads.length > 0 ? (
+      <footer class="download-section" data-pagefind-ignore>
+        <div class="download-head">
+          <div>
+            <span class="eyebrow">Downloads</span>
+            <h3 class="download-title">可用文件</h3>
+          </div>
+          <span class="download-count"><Icon name="folder" size={14} />{downloads.length} 个文件</span>
+        </div>
+        <div class="download-list">
+          {downloads.map((item) => (
+            <div class="download-item">
+              <div class="download-info">
+                <span class="icon-tile download-icon"><Icon name="file" size={20} /></span>
+                <div class="download-text">
+                  <span class="download-name">{item.name}</span>
+                  {item.description && <span class="download-desc">{item.description}</span>}
+                  <span class="download-path">{item.path}</span>
+                </div>
+              </div>
+              <a class="btn btn-primary download-btn" href={asset(item.path)} download={downloadName(item)} data-download>
+                <Icon name="download" size={15} /><span>下载</span>
+              </a>
+            </div>
+          ))}
+        </div>
+        <div class="download-tip">
+          <Icon name="info" size={17} class="tip-icon" />
+          <p>下载后请将文件放入插件对应目录（通常是 <code>plugins/{data.name}/</code> 或 <code>plugins/{data.id}/</code>），然后重启服务器即可生效。</p>
+        </div>
+      </footer>
+    ) : (
+      <footer class="download-section empty" data-pagefind-ignore>
+        <div class="empty-download">
+          <span class="icon-tile download-icon is-empty"><Icon name="folder" size={20} /></span>
+          <div>
+            <p>暂无可下载文件</p>
+            <span class="note">可在上方的 Lang / Config 标签页中直接复制内容使用</span>
+          </div>
+        </div>
+      </footer>
+    )}
+
+    <nav class="plugin-pager" aria-label="相邻插件" data-pagefind-ignore>
+      {previous ? (
+        <a href={href(`/plugin/${previous.data.id}`)} class="pager-card">
+          <span class="pager-dir"><Icon name="arrow-left" size={14} />上一个插件</span>
+          <span class="pager-main">
+            <span class="pager-tile"><Icon name={categoryIcon(previous.data.category)} size={18} /></span>
+            <span class="pager-text"><b>{previous.data.name}</b><small>{previous.data.category}</small></span>
+          </span>
+        </a>
+      ) : <span class="pager-placeholder"></span>}
+      {next && (
+        <a href={href(`/plugin/${next.data.id}`)} class="pager-card pager-next">
+          <span class="pager-dir">下一个插件<Icon name="arrow-right" size={14} /></span>
+          <span class="pager-main">
+            <span class="pager-text"><b>{next.data.name}</b><small>{next.data.category}</small></span>
+            <span class="pager-tile"><Icon name={categoryIcon(next.data.category)} size={18} /></span>
+          </span>
+        </a>
+      )}
+    </nav>
+
+    {related.length > 0 && (
+      <section class="related-plugins" data-pagefind-ignore>
+        <div class="related-head">
+          <div>
+            <span class="eyebrow">Related</span>
+            <h2>相关插件</h2>
+          </div>
+          <a class="related-all" href={href(`/plugins?category=${encodeURIComponent(data.category)}`)}>
+            查看同分类全部<Icon name="arrow-right" size={14} />
+          </a>
+        </div>
+        <div class="related-grid">
+          {related.map((item) => (
+            <a class="related-card" href={href(`/plugin/${item.data.id}`)}>
+              <span class="related-tile">
+                <span class="tile-letter">{item.data.name[0]}</span>
+                <span class="tile-badge"><Icon name={categoryIcon(item.data.category)} size={13} /></span>
+              </span>
+              <span class="related-body">
+                <span class="related-cat"><Icon name={categoryIcon(item.data.category)} size={11} />{item.data.category}</span>
+                <b>{item.data.name}</b>
+                <small>{item.data.description}</small>
+                {item.data.pricing !== 'free' && (
+                  <span class:list={['pricing-badge', `pricing-${item.data.pricing}`]}>{pricingLabel(item.data.pricing)}</span>
+                )}
+              </span>
+              <Icon name="arrow-up-right" size={15} class="related-arrow" />
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+  <script>
+    const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-tab]')]
+    const panels = [...document.querySelectorAll<HTMLElement>('[data-tab-panel]')]
+    function selectTab(id: string, focus = false) {
+      tabs.forEach((tab) => {
+        const active = tab.dataset.tab === id
+        tab.classList.toggle('active', active)
+        tab.setAttribute('aria-selected', String(active))
+        tab.tabIndex = active ? 0 : -1
+        if (active && focus) tab.focus()
+      })
+      panels.forEach((panel) => { panel.hidden = panel.dataset.tabPanel !== id })
+      const url = new URL(window.location.href)
+      if (id === 'tutorial') url.searchParams.delete('tab')
+      else url.searchParams.set('tab', id)
+      window.history.replaceState(null, '', url)
+    }
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectTab(tab.dataset.tab || 'tutorial'))
+      tab.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+        event.preventDefault()
+        const dir = event.key === 'ArrowRight' ? 1 : -1
+        const next = tabs[(index + dir + tabs.length) % tabs.length]
+        selectTab(next.dataset.tab || 'tutorial', true)
+      })
+    })
+    const requested = new URLSearchParams(window.location.search).get('tab')
+    if (requested && tabs.some((t) => t.dataset.tab === requested)) selectTab(requested)
+
+    document.querySelectorAll<HTMLButtonElement>('[data-copy-section]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const body = document.querySelector(`[data-section-body="${button.dataset.copySection}"] code`)?.textContent || ''
+        const label = button.querySelector('span')
+        try {
+          await navigator.clipboard.writeText(body)
+          if (label) label.textContent = '已复制'
+        } catch {
+          if (label) label.textContent = '复制失败'
+        }
+        window.setTimeout(() => { if (label) label.textContent = '复制内容' }, 1400)
+      })
+    })
+    document.querySelectorAll<HTMLAnchorElement>('[data-download]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const label = link.querySelector('span')
+        link.classList.add('loading')
+        if (label) label.textContent = '下载中…'
+        window.setTimeout(() => {
+          link.classList.remove('loading')
+          if (label) label.textContent = '下载'
+        }, 1500)
+      })
+    })
+  </script>
+</BaseLayout>

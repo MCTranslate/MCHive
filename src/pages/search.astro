@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import Icon from '../components/Icon.astro'
+import '../styles/pages/search.css'
+import { href } from '../lib/site'
+---
+<BaseLayout title="搜索 — MCHive" description="搜索 MCHive 的教程、插件资料、配置说明和常见问题。" current="/search">
+  <div class="search-page">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href={href('/')}>首页</a>
+      <Icon name="chevron-right" size={12} />
+      <span aria-current="page">搜索</span>
+    </nav>
+
+    <header class="search-header">
+      <div class="header-copy">
+        <span class="eyebrow">SEARCH THE KNOWLEDGE BASE</span>
+        <h1>搜索结果</h1>
+        <p data-search-summary><Icon name="search" size={14} /><span>输入教程名称、插件或遇到的问题。</span></p>
+      </div>
+    </header>
+
+    <div class="type-filters" aria-label="按内容类型筛选" data-type-filters hidden></div>
+    <div class="results-list" data-results hidden></div>
+
+    <div class="empty-state search-empty" data-search-empty>
+      <span class="icon"><Icon name="search" size={26} /></span>
+      <span class="eyebrow empty-kicker" data-empty-kicker>SEARCH MCHIVE</span>
+      <h2 data-empty-title>这里可以找到什么？</h2>
+      <p data-empty-copy>教程、插件资料、配置说明和常见问题都可以从顶部搜索。</p>
+      <a href={href('/tutorials')} class="btn btn-primary">浏览全部教程 <Icon name="arrow-right" size={15} /></a>
+    </div>
+  </div>
+  <script>
+    import { searchContent, escapeHtml, type SearchEntry } from '../scripts/search'
+
+    const query = (new URLSearchParams(window.location.search).get('q') || '').trim()
+    const summary = document.querySelector('[data-search-summary] span')!
+    const filtersEl = document.querySelector<HTMLElement>('[data-type-filters]')!
+    const resultsEl = document.querySelector<HTMLElement>('[data-results]')!
+    const emptyEl = document.querySelector<HTMLElement>('[data-search-empty]')!
+    let activeType = '全部'
+    let all: SearchEntry[] = []
+
+    function render() {
+      const types = ['全部', ...new Set(all.map((item) => item.type))]
+      filtersEl.hidden = all.length === 0
+      filtersEl.innerHTML = types.map((type) => {
+        const count = type === '全部' ? all.length : all.filter((i) => i.type === type).length
+        return `<button type="button" class="category-chip${type === activeType ? ' active' : ''}" aria-pressed="${type === activeType}" data-type="${escapeHtml(type)}">${escapeHtml(type)}<span class="chip-count">${count}</span></button>`
+      }).join('')
+      filtersEl.querySelectorAll<HTMLButtonElement>('[data-type]').forEach((btn) => {
+        btn.addEventListener('click', () => { activeType = btn.dataset.type || '全部'; render() })
+      })
+
+      const results = activeType === '全部' ? all : all.filter((i) => i.type === activeType)
+      resultsEl.hidden = results.length === 0
+      emptyEl.hidden = results.length > 0
+      resultsEl.innerHTML = results.map((item, index) => `
+        <a class="result-row" href="${escapeHtml(item.url)}" style="animation-delay:${Math.min(index, 12) * 35}ms">
+          <span class="result-tile${item.type !== '插件' ? ' is-guide' : ''}" aria-hidden="true">${item.type === '插件' ? '◆' : '▤'}</span>
+          <span class="result-copy">
+            <span class="result-type">${escapeHtml(item.type)}${item.category ? ` · ${escapeHtml(item.category)}` : ''}${item.pricingLabel ? `<em class="result-pricing">${escapeHtml(item.pricingLabel)}</em>` : ''}</span>
+            <b>${escapeHtml(item.name)}</b>
+            <small>${escapeHtml(item.excerpt || item.description)}</small>
+          </span>
+          <span class="result-arrow" aria-hidden="true">↗</span>
+        </a>`).join('')
+    }
+
+    async function run() {
+      if (!query) { render(); return }
+      summary.innerHTML = `“${escapeHtml(query)}” 正在搜索…`
+      all = await searchContent(query, 80)
+      summary.innerHTML = `“${escapeHtml(query)}” 找到 <b>${all.length}</b> 条相关内容`
+      if (!all.length) {
+        document.querySelector('[data-empty-kicker]')!.textContent = 'NO RESULTS'
+        document.querySelector('[data-empty-title]')!.textContent = '暂时没有找到匹配内容。'
+        document.querySelector('[data-empty-copy]')!.textContent = '可以尝试缩短关键词，或使用插件名、配置项和问题中的核心词语。'
+      }
+      render()
+    }
+    void run()
+  </script>
+</BaseLayout>

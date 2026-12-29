@@ -1,0 +1,1 @@
+{"exclude":["dist","node_modules","content"],"extends":"astro/tsconfigs/strict","include":[".astro/types.d.ts","**/*"]}
