@@ -30,7 +30,6 @@
   border: 1px solid var(--border); border-radius: var(--radius-lg);
   background: var(--bg-card); color: inherit; text-decoration: none;
   transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), border-color var(--dur-base);
-  animation: fadeInUp var(--dur-slow) var(--ease-out) both;
 }
 .result-row:hover { border-color: var(--border-strong); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
 .result-tile {
@@ -94,6 +93,5 @@
  .breadcrumb a{min-height:var(--control-lg)}
 }
 @media (prefers-reduced-motion:reduce){
- .result-row{animation:none}
  .result-row:hover{transform:none}
 }

@@ -401,7 +401,7 @@ java -Xms512M -Xmx512M -jar velocity.jar
 | 子服里玩家显示为**离线模式 / UUID 不一致** | 子服 | 转发密钥不匹配或转发模式错 | 三方（代理模式、子服密钥、`online-mode`）逐一比对 |
 | 跨越子服后**权限 / 金钱不同步** | 子服 | 每个子服独享数据库 | 见第七步「跨服数据同步」 |
 
-> 「secret mismatch」类问题九成是**空格或换行**：`forwarding.secret` 是单行文本，复制时别带首尾空格，`paper-global.yml` 里用引号包住即可。
+> 「secret mismatch」类问题多半是**空格或换行**：`forwarding.secret` 是单行文本，复制时别带首尾空格，`paper-global.yml` 里用引号包住即可。
 
 ---
 

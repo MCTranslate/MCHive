@@ -2,7 +2,7 @@
 
 > 给 coding agent 的设计规格。改 MCHive 界面之前，先读本文件，再读
 > `src/styles/main.css`。`main.css` 已于 2026-12-29 完成 CSS 收敛：
-> v4–v8 的历史覆盖层已删除，只留现行编辑风的最终生效规则。
+> v4–v8 的历史覆盖层已删除，只留现行编辑风下最终生效的规则。
 > 不要重新引入琥珀 Hive Console、莫奈色晕、液态玻璃、渐变字、
 > 指针光晕或流光效果。
 > 框架注记（2026-12-29）：站点已从 Vue SPA 重构为 Astro 静态站
@@ -195,15 +195,53 @@
 - Paid / Freemium / Unknown 用语义色实心徽章或浅底 banner，
   文案直接写状态，不用含糊的“高级版”“Pro”代替付费声明。
 
-## 8. Motion
+## 8. Motion（2026-12-29 动效库重写）
 
-- 动效 token：--dur-fast 150ms / --dur-base 240ms / --dur-slow 420ms，
-  --ease-out 入场、--ease-in-out 状态切换。只动 opacity 和 transform
-  （插件页候选栏高度收起是既有例外，带滞回防抽搐）。
-  页面切换淡入约 300ms，列表浮现位移不超过 12px。
-- hover 位移不超过 2px。不要背景漂移、流光、呼吸光晕。
-- `prefers-reduced-motion: reduce` 时取消位移和循环动画，
-  内容必须直接可见。
+动效统一走 Motion + NumberFlow，参数只有一套 token，
+CSS 变量（`src/styles/main.css`）与 JS 常量
+（`src/scripts/motion.ts`）同步，改一处改两处：
+
+| Token | 值 | 用途 |
+| --- | --- | --- |
+| `--dur-fast` | 150ms | 悬停、按下、退场 |
+| `--dur-base` | 240ms | 卡片、菜单、折叠、筛选结果 |
+| `--dur-slow` | 420ms | 页面级、主题色过渡 |
+| `--dur-enter` | 480ms | reveal 入场 |
+| `--dur-number` | 700ms | 首页统计数字滚动 |
+| `--ease-out` | cubic-bezier(.22,1,.36,1) | 入场、展开 |
+| `--ease-in-out` | cubic-bezier(.65,0,.35,1) | 状态切换、候选栏高度 |
+| `--ease-spring-ish` | cubic-bezier(.34,1.56,.64,1) | 小元素弹性，慎用 |
+| 弹簧（JS） | stiffness 380 / damping 32 | 弹窗、复制反馈、选中勾 |
+| 交错 | 每项 50ms，最多错开 8–12 项 | reveal、筛选结果、tabs |
+
+- 分工：原生脚本用 Motion 官方 mini 入口 `motion/mini` 的
+  `animate()`（WAAPI 混合引擎，动态 import，实测 chunk
+  8.8 kB raw / 3.7 kB gzip）。完整版 `motion` 的
+  animate/inView/stagger 实测 82.5 kB raw / 31.5 kB gzip，
+  进每页首屏明显膨胀，不用；inView 语义用
+  IntersectionObserver、stagger 语义用 delay 阶梯实现。
+  React 岛用 `motion/react` 的 LazyMotion + `m` +
+  AnimatePresence + MotionConfig（岛本身意图/可见懒加载）。
+  首页统计数字用原生 `number-flow`（可见时动态 import，
+  不为四个数字引入 React 运行时）；脚本生成器内存数字用
+  `@number-flow/react`。
+- 只动画 transform / opacity。唯一例外是插件页候选栏高度
+  （Motion 200ms ease-in-out，短于 220ms 切换锁定，不重叠）。
+  入场位移 ≤12px，hover 上浮 2px，弹窗位移 ≤8px。
+  不要背景漂移、流光、呼吸光晕、粒子、渐变字；
+  gradient / backdrop-filter 保持 0。
+- 筛选结果只在离散切换（分类/控件/视图/加载更多）时交错淡入；
+  文本输入逐字触发时不做动画。加载更多只对新出现的行做动画。
+- 主题切换保留 View Transition 圆形展开（560ms ease-out）：
+  Motion mini 不能动画 `::view-transition-new(root)` 伪元素，
+  这是唯一不走 Motion 的动画，时长/缓动仍用 token。
+- `prefers-reduced-motion: reduce`：位移/缩放/数字滚动全关，
+  只剩即时切换或淡入淡出；内容直接可见，不依赖动画。
+  React 岛 MotionConfig reducedMotion="user"，
+  NumberFlow respectMotionPreference 默认开。
+- 无 CLS：入场只动 transform/opacity；统计数字预留最终位数
+  宽度；弹窗/浮层 fixed 定位。Motion chunk 加载失败时
+  所有动画落终态，内容不卡在透明状态。
 
 ## 9. Responsive Behavior
 
@@ -244,20 +282,32 @@
 快速颜色参考：纸 `#faf8f3`，墨 `#26221c`，鸢尾 `#5c5478`，
 线 `#d8cdbb`；深色底 `#171512`，深色字 `#ece6da`，深色鸢尾 `#a79cc4`。
 
-## 12. React 岛与无障碍（2026-12-29 UI/UX 重构）
+## 12. React 岛、动效库与无障碍（2026-12-29 重构）
 
-- React 只用在状态复杂的交互岛：全局搜索弹窗（client:idle，
-  触发器 SSR 为搜索页链接，no-JS 可达）与脚本生成器
-  （client:visible，SSR 输出默认脚本）。内容页、插件索引筛选、
-  核心筛选保持 Astro 静态 HTML + 原生 DOM，不为用 React 而用。
-- 不引入 Motion/NumberFlow/dnd-kit/Animate UI/React Bits/Magic UI/
-  affectUI：本站无拖拽、数字动画用原生 count-up、组件库与编辑风
-  冲突或带 Commons Clause/付费边界，CSS transition 已够。
+- React 只用在状态复杂的交互岛：全局搜索弹窗（意图懒加载：
+  hover/focus 预加载、点击/⌘K 才 mount，触发器 SSR 为搜索页
+  链接，no-JS 可达）与脚本生成器（client:visible，SSR 输出
+  默认脚本）。内容页、插件索引筛选、核心筛选保持 Astro 静态
+  HTML + 原生 DOM，不为用 React 而用。首页统计不用 React 岛
+  （见 §8 原生 number-flow 取舍）。
+- 动效库只用 Motion + NumberFlow（均为 MIT）。不用
+  Animate UI（需 shadcn/Radix 体系，本站没有，且
+  MIT + Commons Clause）、React Bits / Magic UI（炫光/粒子/
+  渐变与编辑风冲突，React Bits 同为 Commons Clause）、
+  affectUI（React 19 组件且大件 Pro 付费）、dnd-kit
+  （本站无拖拽）、GSAP（Motion 已覆盖，无强理由）、
+  liquid-glass-react（用户已拒绝液态玻璃）。
 - 键盘：弹窗焦点陷阱 + Esc + 焦点归还；tabs 方向键/Home/End；
   skip-link 到主内容；结果数变化 aria-live 播报完整短语。
-- 插件页候选栏：向下累计 >70px 收起、向上累计 >90px 展开、
-  切换锁定 400ms；用输入模态区分键盘/鼠标，只有键盘模态
-  阻止收起，鼠标点选分类后 blur。不要改回单靠 :focus-visible
-  判断（自动化/部分浏览器点击后仍匹配，会永不收起）。
+- 插件页候选栏（2026-12-29 修复版判定，不要改）：向下
+  travel >12 且面板吸顶（top ≤96）或 y >240 时收起，
+  向上 travel <−40 展开，y <180 回顶展开，切换锁定 220ms；
+  wheel/touch/pointerdown 记 mouse 模态、Tab 记 keyboard
+  模态，只有键盘模态且焦点在面板内阻止收起，鼠标点选
+  分类后 blur。验收：不选分类下滑收起、点分类下滑收起、
+  快速小幅交替不抽搐、回顶展开。不要改回单靠
+  :focus-visible 判断（自动化/部分浏览器点击后仍匹配，
+  会永不收起）。高度动画机制可换（现为 Motion 200ms），
+  判定参数不可动。
 - 对比度：正文/小字双模式逐对计算 ≥4.5:1；accent-2 浅色
   已加深到 #526347（原 #6b7a5e 在纸面上只有约 4.3:1）。

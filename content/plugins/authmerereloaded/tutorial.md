@@ -16,8 +16,6 @@ sections:
 
 ### 1. ⚠️ 先搞清楚：这是 AuthMe 的 fork，不是原版
 
-先分清这一点，再看后面的安装步骤。
-
 `AuthMeReReloaded` **不是** `AuthMe` 的下载页，**也不是**「AuthMe 的中文版」。
 
 它是一个**第三方 fork**：从 AuthMe Reloaded 的代码分出分支，由 fork 作者自行修改和维护。
@@ -33,8 +31,6 @@ sections:
 **看到版本号里的 `-FORK` 后缀，就该意识到这是别人维护的分支。**
 
 ### 2. 为什么会产生 fork
-
-先看 fork 的产生原因，再判断能不能用。
 
 AuthMe 使用时间长、依赖它的服多，上游更新较慢。
 

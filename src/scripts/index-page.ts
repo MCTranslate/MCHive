@@ -1,3 +1,7 @@
+import {
+  EASE_IN_OUT, fadeSlideIn, peekMotion, popIn, popOut, preloadMotion, reducedMotion, stopMotion,
+} from './motion'
+
 const PAGE_SIZE = 24
 
 export function initIndexPage() {
@@ -70,7 +74,7 @@ export function initIndexPage() {
     window.history.replaceState(null, '', query ? `${window.location.pathname}?${query}` : window.location.pathname)
   }
 
-  function apply() {
+  function apply(animateMode: 'none' | 'filter' | 'more' | 'view' = 'none', previousVisible = 0) {
     const tokens = state.q.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean)
     const matched = rows.filter((row) => {
       if (kind === 'plugins' && state.category !== 'all' && row.dataset.category !== state.category) return false
@@ -124,15 +128,22 @@ export function initIndexPage() {
     }
     syncControls()
     syncUrl()
+    // 筛选结果变化：离散切换（分类/控件/视图）交错淡入；
+    // 文本输入逐字触发不动画，避免打字时列表抽搐。
+    if (animateMode === 'filter' || animateMode === 'view') {
+      fadeSlideIn(sorted.slice(0, state.visible), { y: 8 })
+    } else if (animateMode === 'more') {
+      fadeSlideIn(sorted.slice(previousVisible, state.visible), { y: 8 })
+    }
   }
 
-  function resetVisibleAndApply() {
+  function resetVisibleAndApply(animateMode: 'none' | 'filter' = 'filter') {
     state.visible = PAGE_SIZE
-    apply()
+    apply(animateMode)
   }
 
   root.querySelectorAll<HTMLInputElement>('[data-filter="q"]').forEach((el) => {
-    el.addEventListener('input', () => { state.q = el.value; resetVisibleAndApply() })
+    el.addEventListener('input', () => { state.q = el.value; resetVisibleAndApply('none') })
   })
   root.querySelectorAll<HTMLButtonElement>('[data-clear-query]').forEach((btn) => {
     btn.addEventListener('click', () => { state.q = ''; resetVisibleAndApply() })
@@ -150,7 +161,7 @@ export function initIndexPage() {
     btn.addEventListener('click', () => { state.category = btn.dataset.category || 'all'; resetVisibleAndApply() })
   })
   root.querySelectorAll<HTMLButtonElement>('[data-view]').forEach((btn) => {
-    btn.addEventListener('click', () => { state.view = btn.dataset.view || 'list'; apply() })
+    btn.addEventListener('click', () => { state.view = btn.dataset.view || 'list'; apply('view') })
   })
   root.querySelectorAll<HTMLButtonElement>('[data-clear-filters]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -162,21 +173,39 @@ export function initIndexPage() {
     })
   })
   loadMoreBtn?.addEventListener('click', () => {
+    const previousVisible = state.visible
     state.visible += PAGE_SIZE
-    apply()
+    apply('more', previousVisible)
     if (loadMoreWrap?.hidden) summaryEl?.focus()
   })
 
   const sheetClose = overlay?.querySelector<HTMLButtonElement>('.filter-sheet-close')
   const setOverlay = (open: boolean, returnFocus = true) => {
     if (!overlay || overlay.hidden === !open) return
-    overlay.hidden = !open
     fab?.setAttribute('aria-expanded', String(open))
-    document.body.style.overflow = open ? 'hidden' : ''
     fab?.classList.toggle('is-visible', !open && panel ? panel.getBoundingClientRect().bottom < 70 : false)
-    // 打开时焦点进浮层（关闭按钮，不弹键盘）；关闭时回到 FAB。
-    if (open) sheetClose?.focus()
-    else if (returnFocus) fab?.focus()
+    const backdrop = overlay.querySelector<HTMLElement>('.filter-overlay-backdrop')
+    const sheet = overlay.querySelector<HTMLElement>('.filter-sheet')
+    if (open) {
+      overlay.hidden = false
+      document.body.style.overflow = 'hidden'
+      if (backdrop) popIn(backdrop, 0)
+      if (sheet) popIn(sheet, 28)
+      // 打开时焦点进浮层（关闭按钮，不弹键盘）。
+      sheetClose?.focus()
+    } else {
+      if (returnFocus) fab?.focus()
+      const finish = () => {
+        overlay.hidden = true
+        document.body.style.overflow = ''
+      }
+      if (sheet && backdrop) {
+        popOut(backdrop, 0, () => {})
+        popOut(sheet, 28, finish)
+      } else {
+        finish()
+      }
+    }
   }
   fab?.addEventListener('click', () => setOverlay(true))
   root.querySelectorAll('[data-close-overlay]').forEach((el) => el.addEventListener('click', () => setOverlay(false)))
@@ -225,15 +254,80 @@ export function initIndexPage() {
     let ticking = false
     let travel = 0
     let lockedUntil = 0
+    // 候选栏高度动画由 Motion 驱动（200ms < 220ms 锁定，不重叠抽搐）；
+    // 判定逻辑（travel/模态/stuck/锁定）与修复版逐字一致，只换动画机制。
+    // Motion 未加载或 reduced-motion 时瞬时落终态，绝不等异步 chunk。
+    const animateCompact = (compact: boolean) => {
+      if (!chipsEl) return
+      const animate = peekMotion()
+      stopMotion(chipsEl)
+      stopMotion(panel)
+      const startHeight = chipsEl.offsetHeight
+      const startMargin = Number.parseFloat(getComputedStyle(chipsEl).marginBottom) || 0
+      const startPadTop = Number.parseFloat(getComputedStyle(panel).paddingTop) || 0
+      const startPadBottom = Number.parseFloat(getComputedStyle(panel).paddingBottom) || 0
+      // 先切 class 读终态尺寸，再用内联样式从当前值动画过去。
+      panel.classList.toggle('is-compact', compact)
+      if (!animate || reducedMotion()) {
+        chipsEl.style.height = compact ? '0px' : ''
+        chipsEl.style.marginBottom = compact ? '0px' : ''
+        chipsEl.style.opacity = compact ? '0' : ''
+        panel.style.removeProperty('padding-top')
+        panel.style.removeProperty('padding-bottom')
+        return
+      }
+      chipsEl.style.height = ''
+      chipsEl.style.marginBottom = ''
+      const endHeight = compact ? 0 : chipsEl.scrollHeight
+      const endMargin = compact ? 0 : Number.parseFloat(getComputedStyle(chipsEl).marginBottom) || 0
+      const endPadTop = Number.parseFloat(getComputedStyle(panel).paddingTop) || 0
+      const endPadBottom = Number.parseFloat(getComputedStyle(panel).paddingBottom) || 0
+      const options = { duration: 0.2, ease: EASE_IN_OUT }
+      const chipsControls = animate(
+        chipsEl,
+        {
+          height: [`${startHeight}px`, `${endHeight}px`],
+          marginBottom: [`${startMargin}px`, `${endMargin}px`],
+          opacity: compact ? [1, 0] : [0, 1],
+        },
+        options,
+      )
+      chipsControls.then(
+        () => {
+          chipsEl.style.height = compact ? '0px' : ''
+          chipsEl.style.marginBottom = compact ? '0px' : ''
+          chipsEl.style.opacity = compact ? '0' : ''
+        },
+        () => {},
+      )
+      const panelControls = animate(
+        panel,
+        {
+          paddingTop: [`${startPadTop}px`, `${endPadTop}px`],
+          paddingBottom: [`${startPadBottom}px`, `${endPadBottom}px`],
+        },
+        options,
+      )
+      panelControls.then(
+        () => {
+          panel.style.removeProperty('padding-top')
+          panel.style.removeProperty('padding-bottom')
+        },
+        () => {},
+      )
+    }
     const setCompact = (compact: boolean) => {
       if (panel.classList.contains('is-compact') === compact) return
-      panel.classList.toggle('is-compact', compact)
       // 收起时移出 Tab 顺序与指针命中，避免焦点落在不可见 chip 上；
       // 键盘 Tab 进工具条时 focusin 会先展开，chip 随即恢复可达。
       if (chipsEl) chipsEl.inert = compact
+      animateCompact(compact)
+      // animateCompact 内部已切 class；无 chips 时在这里切。
+      if (!chipsEl) panel.classList.toggle('is-compact', compact)
       travel = 0
       lockedUntil = performance.now() + 220
     }
+    preloadMotion()
     const onScroll = () => {
       if (ticking) return
       ticking = true

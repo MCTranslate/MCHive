@@ -48,7 +48,7 @@ PacketEvents 不是功能插件，是库。 它自己不给你任何玩家能感
 
 还有一堆非本站收录的：Vulcan 系生态、部分反作弊、连击记录类、经济反作弊插件。
 
-> 如果你是因为要装 Vulcan 才看到这一页，那不用纠结，**直接装上就行**。它的存在就是为了服务这类插件。
+> 如果你是因为要装 Vulcan 才看到这一页，**直接装上就行**。
 
 ### 3. 装哪个 jar
 
@@ -61,7 +61,7 @@ PacketEvents **同一个版本号下有多个平台构建**，选错了装上去
 | `-velocity` | Velocity 代理端 |
 | `-fabric` | Fabric 服务端 |
 
-你给定的当前版本就是 **`2.14.0+spigot`**，也就是 spigot 构建。`plugins/packetevents-spigot-2.14.0.jar` 这种文件名。
+当前版本是 **`2.14.0+spigot`**，也就是 spigot 构建。`plugins/packetevents-spigot-2.14.0.jar` 这种文件名。
 
 - 仓库：<https://github.com/retrooper/packetevents>
 - 官方站点：<https://packetevents.com>
@@ -77,7 +77,7 @@ PacketEvents **同一个版本号下有多个平台构建**，选错了装上去
 
 生成 `plugins/packetevents/` 目录，含 `config.yml`。
 
-没有额外前置，没有数据库，不占什么性能。 装完基本就可以忘了它。
+没有额外前置，没有数据库。
 
 ### 5. 常用命令
 

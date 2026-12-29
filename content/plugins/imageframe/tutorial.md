@@ -166,8 +166,6 @@ ImageFrame 的做法：**用一整面地图墙拼出图像**。
 | 动态展示（倒计时、活动） | hologram / 展示框 + 切换命令 |
 | 服务器 Logo | **一个牌子就够了**，别为了 logo 贴一百张地图 |
 
-ImageFrame 用于静态图片上墙。
-
 ## 下一步
 
 - 建筑区域怎么保护 → [领地保护](#/guide/region-protection)

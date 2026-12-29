@@ -30,7 +30,7 @@ Slimefun（ slimefun4 ）是一个**纯玩法插件**，它不加新方块、不
 - **武器与护甲**：三叉戟、忍者刀、护甲有耐久和等级
 - **传送器**：Slimefun 自己的传送网络，不依赖 WorldEdit
 
-它和 MythicMobs、ItemsAdder 那种「靠资源包加方块」的插件思路不同：**Slimefun 不需要资源包**，纯服务端逻辑，所以兼容性反而更好。
+它和 MythicMobs、ItemsAdder 那种「靠资源包加方块」的插件思路不同：**Slimefun 不需要资源包**，纯服务端逻辑。
 
 > ⚠️ 别把 Slimefun 看成「玩法插件随便加」。它的机器会持续加载区块、处理物品，**对性能的影响远大于它的存在感**。开服前先看一眼 [性能调优从入门到精通](#/guide/performance-tuning)。
 
@@ -132,5 +132,5 @@ Slimefun 本身不需要资源包，紫黑格子说明是**别的东西**（Item
 ## 下一步
 
 - [汉化机制](#/plugin/slimefun)，Slimefun 的 15 个中文语言文件实测
-- [性能调优从入门到精通](#/guide/performance-tuning)，Slimefun 吃性能的真相
+- [性能调优从入门到精通](#/guide/performance-tuning)，Slimefun 的性能开销
 - [插件组合：按服务器类型直接抄](#/guide/plugin-combos)，和哪些插件搭配

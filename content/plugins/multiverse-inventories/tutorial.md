@@ -158,8 +158,6 @@ group "creative"  ← world_build
 
 Multiverse-Inventories 自带中文语言文件 `multiverse-inventories_zh.properties`，**跟随玩家客户端语言自动切换**。
 
-和 Multiverse-Core 一样属于 Multiverse 官方系列，汉化是一等公民，这一批插件里算好的。
-
 需要改文案或确认当前加载了哪个语言文件，详见 [汉化机制](#/plugin/multiverse-inventories) 页。
 
 ## 下一步

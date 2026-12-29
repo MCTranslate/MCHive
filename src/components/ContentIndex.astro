@@ -271,13 +271,12 @@ function badgeIcon(badge: string) {
   )}
 
   <div class:list={['resource-list', { 'tool-list': isTools }]}>
-    {items.map((item, index) => {
+    {items.map((item) => {
       const Tag = item.to ? 'a' : 'article'
       return (
         <Tag
           class="resource-row"
           href={item.to ? href(item.to) : undefined}
-          style={`animation-delay:${Math.min(index, 12) * 35}ms`}
           data-search={item.searchable}
           data-category={item.category ?? ''}
           data-type={item.type}
@@ -314,7 +313,7 @@ function badgeIcon(badge: string) {
     <div class="empty-state index-empty" hidden>
       <span class="icon"><Icon name="search" size={26} /></span>
       <h3>{config.emptyText}</h3>
-      <p class="index-empty-hint">清除筛选后会显示全部内容，再换个关键词或分类查找。</p>
+      <p class="index-empty-hint">清除筛选可显示全部内容。</p>
       <button type="button" class="btn btn-secondary" data-clear-filters><Icon name="x" size={14} />清除筛选</button>
     </div>
   </div>
@@ -331,7 +330,7 @@ function badgeIcon(badge: string) {
       <span class="icon-tile"><Icon name="wrench" size={20} /></span>
       <div>
         <b>工具还在增加</b>
-        <p>JVM 启动脚本生成器已经能用，其余入口还在规划中。配置和使用说明先看教程与插件资料。</p>
+        <p>配置和使用说明先看教程与插件资料。</p>
         <a href={href('/tutorials')}>浏览已有教程 <Icon name="arrow-right" size={14} /></a>
       </div>
     </div>

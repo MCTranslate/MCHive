@@ -57,7 +57,7 @@ const coreLite = Object.fromEntries(cores.map((c) => [c.id, { id: c.id, name: c.
       <div class="header-copy">
         <span class="eyebrow">SERVER CORES</span>
         <h1>服务器核心选择</h1>
-        <p>这里收录 {cores.length} 个核心，包括插件端、混合端、模组端、代理端、基岩端和独立实现，每个都核对过 GitHub 仓库。可以先答三问缩小范围，再按类型和状态筛选。数据核对日期 {coresCheckedAt}，来源是 GitHub 仓库与官方页面；stars 与最近提交是核对时的快照。</p>
+        <p>收录 {cores.length} 个核心：插件端、混合端、模组端、代理端、基岩端和独立实现，每个都核对过 GitHub 仓库。可以先答三问缩小范围，再按类型和状态筛选。数据核对日期 {coresCheckedAt}，来源是 GitHub 仓库与官方页面；stars 与最近提交是核对时的快照。</p>
       </div>
       <div class="core-count">
         <strong>{cores.length}</strong>
@@ -183,7 +183,7 @@ const coreLite = Object.fromEntries(cores.map((c) => [c.id, { id: c.id, name: c.
     <div class="empty-state core-empty" hidden>
       <span class="icon"><Icon name="search" size={26} /></span>
       <h3>没有匹配的核心</h3>
-      <p>可以放宽类型或状态筛选，换个关键词，或直接清除筛选看全部 {cores.length} 个核心。</p>
+      <p>放宽类型或状态筛选、换个关键词，或清除筛选看全部 {cores.length} 个核心。</p>
       <button type="button" class="btn btn-secondary" data-clear-core-filters>清除筛选</button>
     </div>
 

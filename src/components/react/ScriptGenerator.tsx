@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { AnimatePresence, LazyMotion, MotionConfig, domAnimation, m, useReducedMotion } from 'motion/react'
+import NumberFlow from '@number-flow/react'
 import { iconPaths } from '../../lib/icons'
+import { DUR, EASE_OUT, SPRING } from '../../scripts/motion'
 
 /**
  * JVM 启动脚本生成器（React 岛）。
@@ -144,6 +147,7 @@ export default function ScriptGenerator() {
   const [copyState, setCopyState] = useState<{ kind: ScriptKind; ok: boolean } | null>(null)
   const [announcement, setAnnouncement] = useState('')
   const timer = useRef<number | undefined>(undefined)
+  const reduceMotion = useReducedMotion()
 
   useEffect(() => () => window.clearTimeout(timer.current), [])
 
@@ -186,15 +190,27 @@ export default function ScriptGenerator() {
         <div className="sg-script-head">
           <span className="sg-dots" aria-hidden="true"><i /><i /><i /></span>
           <h3 className="sg-script-title"><Icon name={icon} size={15} />{title}</h3>
-          <button
+          <m.button
             type="button"
             className={`sg-copy-btn${copied ? ' copied' : ''}${failed ? ' failed' : ''}`}
             onClick={() => void copyScript(kind)}
             aria-label={`复制 ${title}`}
+            whileTap={{ scale: 0.96 }}
           >
-            <Icon name={copied ? 'check' : 'copy'} size={13} />
-            <span>{copied ? '已复制' : failed ? '复制失败' : '复制'}</span>
-          </button>
+            <AnimatePresence mode="wait" initial={false}>
+              <m.span
+                key={copied ? 'copied' : failed ? 'failed' : 'idle'}
+                className="sg-copy-label"
+                initial={{ opacity: 0, y: reduceMotion ? 0 : 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: reduceMotion ? 0 : -4 }}
+                transition={{ duration: DUR.fast, ease: EASE_OUT }}
+              >
+                <Icon name={copied ? 'check' : 'copy'} size={13} />
+                <span>{copied ? '已复制' : failed ? '复制失败' : '复制'}</span>
+              </m.span>
+            </AnimatePresence>
+          </m.button>
         </div>
         <pre className="sg-code" tabIndex={0} aria-label={`${title} 内容，可横向滚动`}><code>{scripts[kind]}</code></pre>
       </div>
@@ -202,6 +218,8 @@ export default function ScriptGenerator() {
   }
 
   return (
+    <LazyMotion features={domAnimation} strict>
+    <MotionConfig reducedMotion="user" transition={{ duration: DUR.base, ease: EASE_OUT }}>
     <div className="script-generator">
       <header className="sg-header">
         <div className="sg-header-main">
@@ -240,7 +258,7 @@ export default function ScriptGenerator() {
             <small id="sg-jar-hint">你下载的服务端 jar 文件名；留空时脚本里用 server.jar</small>
             {jarHasSpace && (
               <small id="sg-jar-error" className="sg-field-error" role="alert">
-                文件名带空格，脚本里已自动加引号；更稳妥的做法是把 jar 改成不带空格的名字。
+                文件名带空格，脚本里已自动加引号；把 jar 改成不带空格的名字更稳妥。
               </small>
             )}
           </div>
@@ -259,7 +277,16 @@ export default function ScriptGenerator() {
                 aria-valuetext={`${memory} GB`}
                 onChange={(event) => setMemory(Number(event.target.value))}
               />
-              <output className="sg-mem-value" htmlFor="sg-mem">{memory}<small>GB</small></output>
+              <output className="sg-mem-value" htmlFor="sg-mem">
+                <NumberFlow
+                  value={memory}
+                  locales="zh-CN"
+                  transformTiming={{ duration: DUR.slow * 1000, easing: `cubic-bezier(${EASE_OUT.join(',')})` }}
+                  spinTiming={{ duration: DUR.slow * 1000, easing: `cubic-bezier(${EASE_OUT.join(',')})` }}
+                  opacityTiming={{ duration: DUR.fast * 1000, easing: 'ease-out' }}
+                />
+                <small>GB</small>
+              </output>
             </div>
             <div className="sg-mem-scale" aria-hidden="true"><span>2G</span><span>12G</span><span>32G</span></div>
             <small id="sg-mem-hint">建议：10 人以内 4-6 GB，10-30 人 8-12 GB，30+ 人 12-16 GB</small>
@@ -285,7 +312,12 @@ export default function ScriptGenerator() {
             <legend className="sg-field-label"><Icon name="gauge" size={14} />GC 模式</legend>
             <div className="sg-gc-options">
               {GC_MODES.map((mode) => (
-                <label key={mode.value} className={`sg-gc-option${gc === mode.value ? ' selected' : ''}`}>
+                <m.label
+                  key={mode.value}
+                  className={`sg-gc-option${gc === mode.value ? ' selected' : ''}`}
+                  whileHover={reduceMotion ? undefined : { y: -1 }}
+                  whileTap={reduceMotion ? undefined : { scale: 0.99 }}
+                >
                   <input
                     type="radio"
                     name="gc-mode"
@@ -295,8 +327,17 @@ export default function ScriptGenerator() {
                   />
                   <span className="sg-gc-icon" aria-hidden="true"><Icon name={mode.icon} size={19} /></span>
                   <span className="sg-gc-text"><b>{mode.label}</b><small>{mode.desc}</small></span>
-                  <span className="sg-gc-check" aria-hidden="true"><Icon name="check" size={13} /></span>
-                </label>
+                  <m.span
+                    key={String(gc === mode.value)}
+                    className="sg-gc-check"
+                    aria-hidden="true"
+                    initial={{ scale: reduceMotion ? 1 : 0.7 }}
+                    animate={{ scale: 1 }}
+                    transition={SPRING}
+                  >
+                    <Icon name="check" size={13} />
+                  </m.span>
+                </m.label>
               ))}
             </div>
           </fieldset>
@@ -313,7 +354,7 @@ export default function ScriptGenerator() {
               <span className="sg-check-box" aria-hidden="true"><Icon name="check" size={13} /></span>
               <span className="sg-checkbox-text">
                 <b><Icon name="terminal" size={14} />添加 <code>--nogui</code> 参数</b>
-                <small id="sg-nogui-hint">不启动图形界面。在服务器或面板环境中建议勾选。</small>
+                <small id="sg-nogui-hint">不启动图形界面，服务器或面板环境建议勾选。</small>
               </span>
             </label>
           </div>
@@ -329,7 +370,7 @@ export default function ScriptGenerator() {
 
       <section className="sg-explanations" aria-labelledby="sg-explain-title">
         <h2 id="sg-explain-title"><span className="icon-tile sg-h2-tile" aria-hidden="true"><Icon name="book-open" size={17} /></span>参数说明</h2>
-        <p>下面是当前配置生成的每个参数和它的作用。需要调整时可以对照这里改。</p>
+        <p>当前配置生成的参数及其作用。调整时对照这里改。</p>
         <div className="sg-flag-wrap">
           <table className="sg-flag-table">
             <caption className="sr-only">当前配置的参数说明</caption>
@@ -337,11 +378,21 @@ export default function ScriptGenerator() {
               <tr><th scope="col">参数</th><th scope="col">作用</th></tr>
             </thead>
             <tbody>
-              {rows.map(([flag, desc]) => (
-                <tr key={flag} className="sg-flag-row">
+              {rows.map(([flag, desc], index) => (
+                <m.tr
+                  key={`${gc}-${flag}`}
+                  className="sg-flag-row"
+                  initial={{ opacity: 0, y: reduceMotion ? 0 : 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: DUR.base,
+                    delay: Math.min(index, 8) * 0.04,
+                    ease: EASE_OUT,
+                  }}
+                >
                   <th scope="row"><code className="sg-flag-name">{flag}</code></th>
                   <td className="sg-flag-desc">{desc}</td>
-                </tr>
+                </m.tr>
               ))}
             </tbody>
           </table>
@@ -357,5 +408,7 @@ export default function ScriptGenerator() {
         </div>
       </section>
     </div>
+    </MotionConfig>
+    </LazyMotion>
   )
 }

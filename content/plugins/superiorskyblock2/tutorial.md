@@ -17,7 +17,7 @@ downloads: []
 
 ### 1. 它是什么
 
-SuperiorSkyblock2 是一套完整的空岛核心，不只是“生成一座岛”。它自带岛屿世界、团队与角色权限、岛屿等级、银行、任务、升级、刷石生成器、菜单、语言文件和 schematic 模板，装好后就能形成基础 SkyBlock 玩法。
+SuperiorSkyblock2 自带岛屿世界、团队与角色权限、岛屿等级、银行、任务、升级、刷石生成器、菜单、语言文件和 schematic 模板，装好后就能形成基础 SkyBlock 玩法。
 
 它与 BentoBox 的区别在于：
 

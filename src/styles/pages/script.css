@@ -151,3 +151,6 @@
 .sg-gc-options{clear:both}
 .sg-field small{font-size:var(--fs-caption)}
 .sg-mem-value small{font-size:var(--fs-badge)}
+
+.sg-copy-label{display:inline-flex;align-items:center;gap:var(--space-2)}
+.sg-mem-value number-flow{font-variant-numeric:tabular-nums;line-height:1}

@@ -1,3 +1,8 @@
+import {
+  DUR, EASE_OUT, STAGGER_CAP, STAGGER_MS,
+  initHoverLift, loadMotion, popIn, popOut, pressFeedback, reducedMotion,
+} from './motion'
+
 const themeModes = ['system', 'light', 'dark'] as const
 type ThemeMode = (typeof themeModes)[number]
 const themeLabels: Record<ThemeMode, string> = { system: '跟随系统', light: '浅色模式', dark: '深色模式' }
@@ -39,7 +44,7 @@ function applyTheme(value: ThemeMode, event?: Event) {
     closeThemeMenu()
     syncThemeUi()
   }
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const reduced = reducedMotion()
   const startViewTransition = (document as any).startViewTransition?.bind(document)
   if (!event || reduced || typeof startViewTransition !== 'function') {
     commit()
@@ -55,7 +60,7 @@ function applyTheme(value: ThemeMode, event?: Event) {
     transition.ready.then(() => {
       root.animate(
         { clipPath: [`circle(0px at ${origin.x}px ${origin.y}px)`, `circle(${radius}px at ${origin.x}px ${origin.y}px)`] },
-        { duration: 560, easing: 'cubic-bezier(.22,.61,.36,1)', pseudoElement: '::view-transition-new(root)' },
+        { duration: 560, easing: `cubic-bezier(${EASE_OUT.join(',')})`, pseudoElement: '::view-transition-new(root)' },
       )
     }).catch(() => {})
     transition.finished.catch(() => {})
@@ -67,48 +72,76 @@ function applyTheme(value: ThemeMode, event?: Event) {
 function closeThemeMenu() {
   const menu = document.querySelector<HTMLElement>('.theme-menu')
   const trigger = document.querySelector<HTMLButtonElement>('.theme-trigger')
-  if (menu) menu.hidden = true
   trigger?.setAttribute('aria-expanded', 'false')
+  if (menu && !menu.hidden) popOut(menu, -6, () => { menu.hidden = true })
 }
 
 function closeMenu() {
   const nav = document.querySelector<HTMLElement>('.mobile-nav')
   const trigger = document.querySelector<HTMLButtonElement>('.menu-trigger')
-  if (nav) nav.hidden = true
   trigger?.setAttribute('aria-expanded', 'false')
   trigger?.setAttribute('aria-label', '打开导航菜单')
   trigger?.querySelectorAll('[data-menu-icon]').forEach((el) => {
     ;(el as HTMLElement).hidden = (el as HTMLElement).dataset.menuIcon !== 'menu'
   })
+  if (nav && !nav.hidden) popOut(nav, -6, () => { nav.hidden = true })
 }
 
-// ---------- reveal + count-up (carried over, reduced-motion aware) ----------
+// ---------- reveal（Motion mini animate + 交错，reduced-motion 直接可见） ----------
 function initReveal() {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (reduced || !('IntersectionObserver' in window)) return
+  if (reducedMotion() || !('IntersectionObserver' in window)) return
   document.documentElement.classList.add('js-reveal')
   const selector = [
     '.hero-inner > *', '.section-heading', '.audience-item', '.step-card', '.category-card',
     '.latest-row', '.plugin-card', '.contribute-panel', '.index-header', '.filter-panel',
-    '.resource-row', '.search-header', '.result-row', '.tools-note', '.core-header',
+    '.resource-row', '.search-header', '.tools-note', '.core-header',
     '.core-wizard', '.core-filters', '.core-card', '.empty-state', '.detail-header',
     '.guide-header', '.pricing-banner', '.plugin-tabs', '.markdown-body > *', '.related-card',
     '.sequence-item', '.download-item', '.page-heading', '.contribution-card', '.workflow-intro',
     '.workflow-list > li', '.citation-note', '.contribute-footer', '.sg-header', '.sg-form',
     '.sg-output', '.not-found-card', '.footer-inner > *', '.footer-bottom',
   ].join(',')
+  const show = (els: HTMLElement[]) => {
+    els.forEach((el) => el.classList.add('rv-in', 'rv-done'))
+  }
   const observer = new IntersectionObserver((entries) => {
-    entries.filter((e) => e.isIntersecting)
+    const batch = entries.filter((e) => e.isIntersecting)
       .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
-      .forEach((entry, index) => {
-        const el = entry.target as HTMLElement
-        observer.unobserve(el)
-        const delay = Math.min(index, 8) * 70
-        el.style.setProperty('--rv-delay', `${delay}ms`)
-        void el.offsetHeight
-        el.classList.add('rv-in')
-        window.setTimeout(() => { el.classList.add('rv-done'); el.style.removeProperty('--rv-delay') }, delay + 820)
+      .map((entry) => entry.target as HTMLElement)
+    if (!batch.length) return
+    batch.forEach((el) => observer.unobserve(el))
+    // 先落终态类（opacity 由 Motion 内联动画接管），动画完清内联样式，
+    // 之后 hover 上浮不受 reveal 残留 transform 影响。
+    batch.forEach((el) => {
+      el.style.opacity = '0'
+      el.classList.add('rv-in', 'rv-done')
+    })
+    const fallback = window.setTimeout(() => {
+      batch.forEach((el) => { el.style.removeProperty('opacity'); el.style.removeProperty('transform') })
+    }, 1100)
+    void loadMotion().then((animate) => {
+      window.clearTimeout(fallback)
+      if (!animate) {
+        batch.forEach((el) => el.style.removeProperty('opacity'))
+        return
+      }
+      batch.forEach((el, index) => {
+        const controls = animate(
+          el,
+          { opacity: [0, 1], y: [12, 0] },
+          {
+            duration: DUR.enter,
+            delay: (Math.min(index, STAGGER_CAP) * STAGGER_MS) / 1000,
+            ease: EASE_OUT,
+          },
+        )
+        const clear = () => {
+          el.style.removeProperty('opacity')
+          el.style.removeProperty('transform')
+        }
+        controls.then(clear, clear)
       })
+    })
   }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 })
   const prepare = (el: Element) => {
     const node = el as HTMLElement
@@ -116,14 +149,6 @@ function initReveal() {
     node.dataset.rv = '1'
     node.classList.add('rv')
     observer.observe(node)
-    requestAnimationFrame(() => {
-      if (node.classList.contains('rv-in')) return
-      const rect = node.getBoundingClientRect()
-      if (rect.top < window.innerHeight && rect.bottom > 0) {
-        observer.unobserve(node)
-        node.classList.add('rv-in', 'rv-done')
-      }
-    })
   }
   document.querySelectorAll(selector).forEach(prepare)
   const mutation = new MutationObserver((records) => {
@@ -135,27 +160,48 @@ function initReveal() {
     })
   })
   mutation.observe(document.body, { childList: true, subtree: true })
+  // 兜底：Motion chunk 加载失败时 1.2s 后全部显形，不留透明内容。
+  window.setTimeout(() => {
+    if (document.querySelector('.rv:not(.rv-done)')) {
+      void loadMotion().then((animate) => {
+        if (!animate) show([...document.querySelectorAll<HTMLElement>('.rv:not(.rv-done)')])
+      })
+    }
+  }, 1200)
 }
 
-function initCountUp() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return
+// ---------- 首页统计数字（原生 NumberFlow，可见时懒加载） ----------
+// 首页不用 React 岛：React 运行时约 210 kB，为四个数字进首屏不值。
+// 原生 number-flow 实测 15.8 kB raw / 5.2 kB gzip，且只在统计区
+// 进入视口后动态 import；SSR 数字先可见，升级失败保持原样。
+// React 岛内的数字（脚本生成器内存）用 @number-flow/react。
+function initHeroStats() {
+  const stats = [...document.querySelectorAll<HTMLElement>('.hero-stats strong')]
+  if (!stats.length || reducedMotion() || !('IntersectionObserver' in window)) return
   const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue
-      const el = entry.target as HTMLElement
-      observer.unobserve(el)
-      const target = Number.parseInt(el.textContent || '', 10)
-      if (!Number.isFinite(target) || target <= 0) continue
-      const start = performance.now()
-      const tick = (now: number) => {
-        const p = Math.min((now - start) / 700, 1)
-        el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))))
-        if (p < 1) requestAnimationFrame(tick)
-      }
-      requestAnimationFrame(tick)
-    }
+    if (!entries.some((e) => e.isIntersecting)) return
+    observer.disconnect()
+    void Promise.all([import('number-flow'), import('number-flow/plugins')]).then(([, { continuous }]) => {
+      stats.forEach((el) => {
+        const target = Number.parseInt(el.textContent || '', 10)
+        if (!Number.isFinite(target) || target <= 0) return
+        const flow = document.createElement('number-flow')
+        flow.plugins = [continuous]
+        flow.transformTiming = { duration: DUR.number * 1000, easing: `cubic-bezier(${EASE_OUT.join(',')})` }
+        flow.spinTiming = flow.transformTiming
+        flow.opacityTiming = { duration: DUR.fast * 1000, easing: 'ease-out' }
+        flow.setAttribute('aria-hidden', 'true')
+        // 预留最终位数宽度，滚动过程不挤动后面的文字（无 CLS）。
+        el.style.display = 'inline-block'
+        el.style.minWidth = `${String(target).length}ch`
+        el.setAttribute('aria-label', String(target))
+        el.replaceChildren(flow)
+        flow.update(0)
+        requestAnimationFrame(() => flow.update(target))
+      })
+    }).catch(() => { /* SSR 数字保持可见 */ })
   }, { threshold: 0.4 })
-  document.querySelectorAll('.hero-stats strong').forEach((el) => observer.observe(el))
+  stats.forEach((el) => observer.observe(el))
 }
 
 function enhanceCodeBlocks() {
@@ -174,6 +220,7 @@ function enhanceCodeBlocks() {
       } catch {
         button.textContent = '复制失败'
       }
+      pressFeedback(button)
       window.setTimeout(() => { button.textContent = '复制' }, 1400)
     })
     pre.appendChild(button)
@@ -184,7 +231,8 @@ export function initLayout() {
   document.documentElement.dataset.theme = theme
   syncThemeUi()
   initReveal()
-  initCountUp()
+  initHeroStats()
+  initHoverLift()
   enhanceCodeBlocks()
 
   // 全局搜索 React 岛意图懒加载：hover/focus 预加载，点击/⌘K mount 并打开。
@@ -229,6 +277,7 @@ export function initLayout() {
     if (!themeMenu || !themeTrigger) return
     themeMenu.hidden = false
     themeTrigger.setAttribute('aria-expanded', 'true')
+    popIn(themeMenu, -6)
     if (focus) {
       const items = themeItems()
       const target =
@@ -239,7 +288,9 @@ export function initLayout() {
   themeTrigger?.addEventListener('click', (event) => {
     event.stopPropagation()
     if (!themeMenu) return
-    if (themeMenu.hidden) openThemeMenu(null)
+    // 用 aria-expanded 判断开关：退场动画期间 hidden 还没落下，
+    // 快速连点应重开而不是再次关闭。
+    if (themeTrigger.getAttribute('aria-expanded') !== 'true') openThemeMenu(null)
     else closeThemeMenu()
   })
   themeTrigger?.addEventListener('keydown', (event) => {
@@ -289,12 +340,18 @@ export function initLayout() {
   menuTrigger?.addEventListener('click', () => {
     const nav = document.querySelector<HTMLElement>('.mobile-nav')
     if (!nav) return
-    nav.hidden = !nav.hidden
-    menuTrigger.setAttribute('aria-expanded', String(!nav.hidden))
-    menuTrigger.setAttribute('aria-label', nav.hidden ? '打开导航菜单' : '关闭导航菜单')
+    const opening = menuTrigger.getAttribute('aria-expanded') !== 'true'
+    menuTrigger.setAttribute('aria-expanded', String(opening))
+    menuTrigger.setAttribute('aria-label', opening ? '关闭导航菜单' : '打开导航菜单')
     menuTrigger.querySelectorAll<HTMLElement>('[data-menu-icon]').forEach((el) => {
-      el.hidden = el.dataset.menuIcon !== (nav.hidden ? 'menu' : 'x')
+      el.hidden = el.dataset.menuIcon !== (opening ? 'x' : 'menu')
     })
+    if (opening) {
+      nav.hidden = false
+      popIn(nav, -6)
+    } else {
+      popOut(nav, -6, () => { nav.hidden = true })
+    }
   })
 
   document.addEventListener('keydown', (event) => {

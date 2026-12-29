@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { AnimatePresence, LazyMotion, MotionConfig, domAnimation, m, useReducedMotion } from 'motion/react'
 import { searchContent, type SearchEntry } from '../../scripts/search'
+import { DUR, EASE_OUT, SPRING } from '../../scripts/motion'
 
 /**
  * 全局搜索 React 岛（意图懒加载，见 layout.ts）。
@@ -133,6 +135,8 @@ export default function GlobalSearch({ searchHref, externalTriggerId, autoOpen =
   const dialogRef = useRef<HTMLElement>(null)
   const composingRef = useRef(false)
   const seqRef = useRef(0)
+  const prevOverflowRef = useRef<string | null>(null)
+  const reduceMotion = useReducedMotion()
 
   const close = useCallback(() => {
     setOpen(false)
@@ -176,20 +180,27 @@ export default function GlobalSearch({ searchHref, externalTriggerId, autoOpen =
     return () => trigger.removeEventListener('click', onClick)
   }, [externalTriggerId, open, openDialog])
 
-  // 打开时：锁滚动、焦点移入输入框；关闭时恢复滚动。
+  // 打开时：锁滚动、焦点移入输入框。滚动锁在退场动画结束
+  // （AnimatePresence onExitComplete）才恢复，避免弹窗还没消失页面先跳。
   useEffect(() => {
     if (!open) return
-    const prevOverflow = document.body.style.overflow
+    if (prevOverflowRef.current === null) {
+      prevOverflowRef.current = document.body.style.overflow
+    }
     document.body.style.overflow = 'hidden'
     const raf = requestAnimationFrame(() => {
       inputRef.current?.focus()
       inputRef.current?.select()
     })
-    return () => {
-      cancelAnimationFrame(raf)
-      document.body.style.overflow = prevOverflow
-    }
+    return () => cancelAnimationFrame(raf)
   }, [open])
+
+  const unlockScroll = useCallback(() => {
+    if (prevOverflowRef.current !== null) {
+      document.body.style.overflow = prevOverflowRef.current
+      prevOverflowRef.current = null
+    }
+  }, [])
 
   // 查询（空查询 = 快速访问 6 条，有查询 = 匹配 8 条，与旧逻辑一致）。
   useEffect(() => {
@@ -270,7 +281,8 @@ export default function GlobalSearch({ searchHref, externalTriggerId, autoOpen =
   const trimmed = query.trim()
 
   return (
-    <>
+    <LazyMotion features={domAnimation} strict>
+    <MotionConfig reducedMotion="user" transition={{ duration: DUR.base, ease: EASE_OUT }}>
       {!externalTriggerId && (
       <a
         ref={triggerRef}
@@ -291,21 +303,31 @@ export default function GlobalSearch({ searchHref, externalTriggerId, autoOpen =
       </a>
       )}
 
+      <AnimatePresence onExitComplete={unlockScroll}>
       {open && (
-        <div
+        <m.div
+          key="search-backdrop"
           className="search-backdrop"
           data-pagefind-ignore
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: DUR.fast, ease: EASE_OUT }}
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) close()
           }}
         >
-          <section
+          <m.section
             ref={dialogRef}
             className="search-dialog"
             role="dialog"
             aria-modal="true"
             aria-labelledby="search-title"
             onKeyDown={onDialogKeyDown}
+            initial={{ opacity: 0, y: reduceMotion ? 0 : -8, scale: reduceMotion ? 1 : 0.99 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: reduceMotion ? 0 : -6, scale: reduceMotion ? 1 : 0.99 }}
+            transition={SPRING}
           >
             <div className="search-dialog-head">
               <span className="search-head-icon">
@@ -317,7 +339,7 @@ export default function GlobalSearch({ searchHref, externalTriggerId, autoOpen =
               <input
                 ref={inputRef}
                 id="global-search"
-                placeholder="搜索教程、插件、关键词..."
+                placeholder="搜索教程、插件、关键词…"
                 role="combobox"
                 aria-expanded={true}
                 aria-controls="global-search-results"
@@ -336,14 +358,15 @@ export default function GlobalSearch({ searchHref, externalTriggerId, autoOpen =
                   composingRef.current = false
                 }}
               />
-              <button
+              <m.button
                 className="close-search"
                 type="button"
                 aria-label="关闭搜索"
                 onClick={close}
+                whileTap={{ scale: 0.96 }}
               >
                 Esc
-              </button>
+              </m.button>
             </div>
 
             <div
@@ -357,23 +380,27 @@ export default function GlobalSearch({ searchHref, externalTriggerId, autoOpen =
                   <p className="search-caption">最近搜索</p>
                   <div>
                     {recent.map((keyword) => (
-                      <button
+                      <m.button
                         key={keyword}
                         type="button"
+                        initial={{ opacity: 0, y: reduceMotion ? 0 : 4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: DUR.fast, ease: EASE_OUT }}
+                        whileTap={{ scale: 0.97 }}
                         onClick={() => {
                           setQuery(keyword)
                           inputRef.current?.focus()
                         }}
                       >
                         {keyword}
-                      </button>
+                      </m.button>
                     ))}
                   </div>
                 </div>
               )}
               <p className="search-caption">{trimmed ? '匹配内容' : '快速访问'}</p>
               {(items ?? []).map((item, index) => (
-                <button
+                <m.button
                   key={item.url}
                   type="button"
                   id={`search-option-${index}`}
@@ -381,6 +408,14 @@ export default function GlobalSearch({ searchHref, externalTriggerId, autoOpen =
                   role="option"
                   aria-selected={index === activeIndex}
                   tabIndex={-1}
+                  initial={{ opacity: 0, y: reduceMotion ? 0 : 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: DUR.base,
+                    delay: Math.min(index, 7) * 0.04,
+                    ease: EASE_OUT,
+                  }}
+                  whileTap={{ scale: 0.99 }}
                   onMouseEnter={() => setActiveIndex(index)}
                   onClick={() => goTo(item)}
                 >
@@ -401,13 +436,18 @@ export default function GlobalSearch({ searchHref, externalTriggerId, autoOpen =
                   <span className="result-arrow" aria-hidden="true">
                     ↗
                   </span>
-                </button>
+                </m.button>
               ))}
               {items !== null && items.length === 0 && (
-                <div className="search-empty">
+                <m.div
+                  className="search-empty"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: DUR.fast, ease: EASE_OUT }}
+                >
                   <span className="search-empty-icon">◎</span>
                   没有找到相关内容，试试插件名、关键词或问题描述。
-                </div>
+                </m.div>
               )}
             </div>
 
@@ -424,13 +464,21 @@ export default function GlobalSearch({ searchHref, externalTriggerId, autoOpen =
                   <kbd>Esc</kbd> 关闭
                 </span>
               </span>
-              <button type="button" onClick={submitAll} disabled={!trimmed}>
+              <m.button
+                type="button"
+                onClick={submitAll}
+                disabled={!trimmed}
+                whileHover={trimmed ? { y: -1 } : undefined}
+                whileTap={trimmed ? { scale: 0.97 } : undefined}
+              >
                 查看全部结果 <ArrowIcon dir="right" size={14} />
-              </button>
+              </m.button>
             </div>
-          </section>
-        </div>
+          </m.section>
+        </m.div>
       )}
-    </>
+      </AnimatePresence>
+    </MotionConfig>
+    </LazyMotion>
   )
 }

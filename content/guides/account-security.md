@@ -104,7 +104,7 @@ enforce-whitelist=false    # true = 重载名单时把不在名单上的在线�
 | Velocity / BungeeCord 代理 | 各自的代理插件（见 [群组服教程](#/guide/velocity-network)） |
 
 > **6.0.0 的两条破坏性变更**：
-> 1. **Spigot 1.21 / Paper / Folia 构建最低要求 Java 21**（Spigot Legacy 最低 Java 17）。本项目是 Paper 26.x + Java 25，满足要求。
+> 1. **Spigot 1.21 / Paper / Folia 构建最低要求 Java 21**（Spigot Legacy 最低 Java 17）。本文按 Paper 26.x + Java 25 写，满足要求。
 > 2. **用 PacketEvents 取代了 ProtocolLib**（背包保护、tab 补全屏蔽、premium 免密登录这些功能都依赖它）。如果你按老教程去装 ProtocolLib，会发现没用——需要装 [PacketEvents](https://modrinth.com/plugin/packetevents) 2.x。
 
 > **安全提醒**：官方在 6.0.1 的发布说明里明确写了，**Paper / Folia 离线服若启用了 pre-join 登录对话框，6.0.0 存在会话被劫持的漏洞**，并建议尽快升级。**正在用 6.0.0 的请立刻更新到 6.0.1。**

@@ -33,17 +33,17 @@
   border: 1px solid var(--border); border-radius: var(--radius-panel);
   background: var(--glass-bg);
   box-shadow: var(--shadow);
-  transition: padding var(--dur-base) var(--ease-in-out);
 }
 .filter-panel .category-chips {
   margin: 0 0 var(--space-3); gap: var(--space-2);
-  max-height: 160px; overflow: hidden; opacity: 1;
-  transition: max-height var(--dur-base) var(--ease-in-out), margin var(--dur-base) var(--ease-in-out), opacity var(--dur-fast) var(--ease-out);
+  overflow: hidden;
 }
-/* 向下滚动收起分类候选栏，只留工具条；向上滚或回顶部展开（逻辑见 index-page.ts）。 */
+/* 向下滚动收起分类候选栏，只留工具条；向上滚或回顶部展开（判定见
+   index-page.ts，高度/透明度/padding 由 Motion 200ms 动画到终态；
+   这里只声明终态尺寸，不写 CSS transition，避免与 Motion 打架）。 */
 .filter-panel.is-compact { padding-top: var(--space-3); padding-bottom: var(--space-3); }
 .filter-panel.is-compact .category-chips {
-  max-height: 0; margin-bottom: 0; opacity: 0; pointer-events: none;
+  margin-bottom: 0; pointer-events: none;
 }
 .filter-panel .category-chip {
   min-height: var(--control-sm); padding: 0 var(--space-3);
@@ -105,7 +105,6 @@
   border: 1px solid var(--border); border-radius: var(--radius-card);
   background: var(--bg-card); color: inherit; text-decoration: none;
   transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
-  animation: fadeInUp var(--dur-slow) var(--ease-out) both;
 }
 .resource-row:hover { border-color: var(--border-strong); transform: translateY(-2px); }
 .resource-tile {
@@ -232,7 +231,6 @@
   .filter-overlay[hidden] { display: none; }
   .filter-overlay-backdrop {
     position: absolute; inset: 0; background: rgba(24, 18, 38, .44);
-    animation: indexFadeIn var(--dur-fast) var(--ease-out) both;
   }
   .filter-sheet {
     position: absolute; left: 0; right: 0; bottom: 0;
@@ -240,7 +238,6 @@
     padding: var(--space-5) var(--space-5) calc(var(--space-5) + env(safe-area-inset-bottom));
     border-radius: var(--radius-lg) var(--radius-lg) 0 0; border-top: 1px solid var(--border);
     background: var(--bg-card); box-shadow: var(--shadow-lg);
-    animation: indexSheetUp var(--dur-base) var(--ease-out) both;
   }
   .filter-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); }
   .filter-sheet-head strong { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--fs-body-ui); font-variant-numeric: tabular-nums; }
@@ -259,16 +256,12 @@
   .filter-sheet-controls .view-toggle button { min-height: var(--control-lg); }
   .filter-sheet-actions { display: flex; gap: var(--space-3); margin-top: var(--space-5); }
   .filter-sheet-actions .btn { flex: 1; justify-content: center; min-height: var(--control-lg); font-size: var(--fs-ui); font-variant-numeric: tabular-nums; }
-  @keyframes indexSheetUp { from { transform: translateY(28px); opacity: .4; } to { transform: none; opacity: 1; } }
-  @keyframes indexFadeIn { from { opacity: 0; } to { opacity: 1; } }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .filter-panel, .filter-panel .category-chips,
   .resource-row, .resource-arrow, .view-toggle button,
   .index-search, .load-more button, .filter-fab { transition: none; }
-  .resource-row { animation: none; }
   .resource-row:hover, .load-more button:hover { transform: none; }
   .filter-fab { transform: none; }
-  .filter-overlay-backdrop, .filter-sheet { animation: none; }
 }

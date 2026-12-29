@@ -30,7 +30,7 @@ ViaBungee 就是来解决这个的，它是一个跑在 BungeeCord/Waterfall 插
 | **ViaBungee** | BungeeCord / Waterfall **代理端** | 加载器 / 适配层，让 Via 系能在代理端运行 |
 | ViaVersion | Paper / Spigot / Fabric **后端服** | 真正干活的协议转换实现 |
 
-> ⚠️ 本页最容易搞错的一点：ViaBungee 装在代理端。
+> ⚠️ ViaBungee 装在代理端。
 > 你的 Paper 子服里不需要它，需要它的是那个跑 BungeeCord/Waterfall 的 jar。
 
 ### 2. 什么时候需要它

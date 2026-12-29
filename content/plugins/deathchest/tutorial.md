@@ -17,8 +17,6 @@ downloads: []
 
 ### 1. ⚠️ 它的发布形态
 
-先确认形态，再找下载渠道。
-
 **我们核实到的 DeathChest 官方项目（ikafly144/DeathChests）发布形态是数据包（datapack）和模组（mod），不是 Bukkit/Paper 插件。**
 
 Modrinth 上它的发布记录长这样：

@@ -260,7 +260,7 @@ bukkit.yml + spigot.yml  # 传统兼容层（仍有效）
 >
 > `paper-world.yml` 默认只有 `_version`，**要改哪项就手动从 defaults 里复制哪项**——官方明确说不要把整个 defaults 文件复制进去。
 
-**新手只需要关注 `paper-world-defaults.yml` 这一个文件，就把性能优化了 80%。**
+**新手先关注 `paper-world-defaults.yml` 这一个文件。**
 
 ### 必调项目（按影响程度排序）
 
@@ -466,7 +466,7 @@ world-settings:
 
 ### 地图预生成
 
-**原理：** 玩家跑图卡顿的原因是「边跑边生成」，生成区块时要计算地形、结构、矿石、树木 — 全部是 CPU 密集型。生成完的区块存在硬盘里，读出来直接发给玩家，几乎 0 CPU 开销。
+**原理：** 玩家跑图卡顿的原因是「边跑边生成」，生成区块时要计算地形、结构、矿石、树木 — 全部是 CPU 密集型。生成完的区块存在硬盘里，读出来直接发给玩家，开销小得多。
 
 ```
 // 预生成命令（游戏执行）：
@@ -594,7 +594,7 @@ Get-Process java | ForEach-Object { $_.PriorityClass = 'High' }
 
 **Q：TPS 还是低，我是不是该加内存？**
 
-先花 5 分钟装个 spark 做 profile 分析，不要凭感觉加钱。5 人服 8GB 内存 TPS 低，95% 是配置问题（view-distance 太高 / activation-range 太宽）不是内存问题。反过来，20 人服给了 64GB 内存 TPS 照旧低，那是 G1 堆太大导致 Full GC 太长。
+先花 5 分钟装个 spark 做 profile 分析，不要凭感觉加钱。5 人服 8GB 内存 TPS 低，多半是配置问题（view-distance 太高 / activation-range 太宽）不是内存问题。反过来，20 人服给了 64GB 内存 TPS 照旧低，那是 G1 堆太大导致 Full GC 太长。
 
 **Q：Folia 要不要改这些配置？**
 
@@ -622,7 +622,7 @@ entities:
 
 **Q：装了优化插件后 TPS 没变化？**
 
-TMS「没问题就是有问题」。检查：
+检查：
 1. 插件有没有真正在跑（`/plugins` 是不是绿色？）
 2. TPS 真的是 20 / MSPT 真的是 50ms 以下？
 3. 玩家的「卡」是不是网络延迟而不是 TPS（/ ping 查看延迟）

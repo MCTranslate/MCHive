@@ -16,7 +16,7 @@ sections:
 
 ### 用途
 
-PlaceholderAPI 的现代同类：占位符直接产出 MiniMessage 组件，能带颜色、悬停、点击等原生文本效果，而不是拼字符串。支持 Paper、Velocity、Fabric、Sponge、Minestom，有一堆官方扩展（玩家、Vault、平台信息等）。
+PlaceholderAPI 的现代同类：占位符直接产出 MiniMessage 组件，能带颜色、悬停、点击等原生文本效果，而不是拼字符串。支持 Paper、Velocity、Fabric、Sponge、Minestom，有多个官方扩展（玩家、Vault、平台信息等）。
 
 ### 安装
 

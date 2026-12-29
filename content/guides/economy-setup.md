@@ -41,7 +41,7 @@ Vault        = 让别人也能用这笔钱的标准接口（自己没钱）
 
 ### 「只装 EssentialsX 能不能用经济系统？」——能，而且完全够用
 
-这是新手最容易走进的误区。答案是：**只装 EssentialsX，经济系统就已经能跑**。
+**只装 EssentialsX，经济系统就已经能跑**。
 
 - `/balance`、`/pay`、`/eco`、`/baltop`、`/sell`、`/worth` 全部由 EssentialsX 自己实现，**不依赖 Vault**；
 - 玩家之间转账、服主发钱、财富排行、把物品卖给系统，都不需要 Vault。

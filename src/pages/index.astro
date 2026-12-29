@@ -95,7 +95,7 @@ function badges(plugin: (typeof plugins)[number]) {
       <div class="section-heading">
         <p class="eyebrow">开服路线</p>
         <h2 id="route-heading">按现在的进度选入口</h2>
-        <p class="section-lead">选一个符合你现在情况的入口，或者按下面八个步骤依次读。</p>
+        <p class="section-lead">选符合当前情况的入口，或按下面八个步骤依次读。</p>
       </div>
       <div class="audience-grid">
         {audiences.map((item) => (
@@ -108,7 +108,7 @@ function badges(plugin: (typeof plugins)[number]) {
       </div>
       <a class="audience-item core-entry" href={href('/cores')}>
         <span class="icon-tile"><Icon name="server" size={20} /></span>
-        <span class="audience-copy"><b>服务器核心选择</b><small>{cores.length} 个核心，每个都核对过 GitHub 仓库。可以用三问向导筛选插件端、混合端、模组端、代理端和基岩端</small></span>
+        <span class="audience-copy"><b>服务器核心选择</b><small>{cores.length} 个核心，每个都核对过 GitHub 仓库。可以用三问向导筛选插件端、混合端、模组端、代理端和基岩端。</small></span>
         <Icon name="arrow-right" size={17} class="audience-arrow" />
       </a>
       <ol class="steps-grid">
@@ -132,7 +132,7 @@ function badges(plugin: (typeof plugins)[number]) {
         <div>
           <p class="eyebrow">知识地图</p>
           <h2 id="knowledge-heading">知识分类</h2>
-          <p class="section-lead">配置说明、插件资料和实际经验，按主题分类，可以直接查。</p>
+          <p class="section-lead">配置说明、插件资料和实际经验按主题分类。</p>
         </div>
         <a href={href('/tutorials')} class="inline-link">进入教程中心 <Icon name="arrow-right" size={15} /></a>
       </div>
@@ -222,7 +222,7 @@ function badges(plugin: (typeof plugins)[number]) {
       <div class="contribute-panel">
         <p class="eyebrow">社区共建</p>
         <h2>参与维护</h2>
-        <p>MCHive 是开放的社区项目。可以提交教程、补充配置说明，或者修正文档错误。</p>
+        <p>MCHive 是开放的社区项目，可以提交教程、补充配置说明，或修正文档错误。</p>
         <a class="btn btn-primary" href="https://github.com/MCTranslate/MCHive" target="_blank" rel="noreferrer">
           <Icon name="github" size={17} />参与 MCHive
         </a>
@@ -231,6 +231,7 @@ function badges(plugin: (typeof plugins)[number]) {
   </div>
   <noscript><style>.plugin-tabs{display:none}[data-home-panel]{display:block!important;margin-bottom:40px}</style></noscript>
   <script>
+    import { fadeSlideIn } from '../scripts/motion'
     const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-home-category]')]
     const panels = document.querySelectorAll<HTMLElement>('[data-home-panel]')
     const selectTab = (tab: HTMLButtonElement, focus = false) => {
@@ -240,7 +241,11 @@ function badges(plugin: (typeof plugins)[number]) {
         t.setAttribute('aria-selected', String(active))
         t.tabIndex = active ? 0 : -1
       })
-      panels.forEach((panel) => { panel.hidden = panel.dataset.homePanel !== tab.dataset.homeCategory })
+      panels.forEach((panel) => {
+        const show = panel.dataset.homePanel === tab.dataset.homeCategory
+        panel.hidden = !show
+        if (show) fadeSlideIn(panel.querySelectorAll<HTMLElement>('.plugin-card'), { y: 8 })
+      })
       if (focus) tab.focus()
     }
     tabs.forEach((tab, index) => {

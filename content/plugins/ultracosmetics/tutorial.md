@@ -1,7 +1,7 @@
 ---
 id: ultracosmetics
 name: UltraCosmetics
-description: 大厅装饰全家桶：小工具、宠物、坐骑、变身、帽子和粒子。
+description: 大厅装饰插件：小工具、宠物、坐骑、变身、帽子和粒子。
 category: 美化
 pricing: free
 version: v3.16（MC 1.17.1 - 26.2）

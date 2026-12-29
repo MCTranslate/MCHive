@@ -24,7 +24,7 @@ import { href } from '../lib/site'
           <input id="search-q" name="q" type="search" placeholder="例如：Paper、权限、报错信息" autocomplete="off" data-search-input />
           <button type="submit" class="btn btn-primary">搜索</button>
         </div>
-        <p class="search-form-hint">可以用插件名、配置项名称或遇到的问题搜；付费插件会在结果里标明。</p>
+        <p class="search-form-hint">按插件名、配置项名称或遇到的问题搜；付费插件会在结果里标明。</p>
       </form>
     </header>
 
@@ -45,6 +45,7 @@ import { href } from '../lib/site'
   </div>
   <script>
     import { searchContent, escapeHtml, type SearchEntry } from '../scripts/search'
+    import { fadeSlideIn } from '../scripts/motion'
 
     const query = (new URLSearchParams(window.location.search).get('q') || '').trim()
     const summary = document.querySelector('[data-search-summary] span')!
@@ -72,8 +73,8 @@ import { href } from '../lib/site'
       resultsEl.hidden = results.length === 0
       resultsTitle.hidden = results.length === 0
       emptyEl.hidden = results.length > 0
-      resultsEl.innerHTML = results.map((item, index) => `
-        <li><a class="result-row" href="${escapeHtml(item.url)}" style="animation-delay:${Math.min(index, 12) * 35}ms">
+      resultsEl.innerHTML = results.map((item) => `
+        <li><a class="result-row" href="${escapeHtml(item.url)}">
           <span class="result-tile${item.type !== '插件' ? ' is-guide' : ''}" aria-hidden="true">${item.type === '插件' ? '◆' : '▤'}</span>
           <span class="result-copy">
             <span class="result-type">${escapeHtml(item.type)}${item.category ? ` · ${escapeHtml(item.category)}` : ''}${item.pricingLabel ? `<em class="result-pricing result-pricing--${escapeHtml(item.pricing || 'paid')}">${escapeHtml(item.pricingLabel)}</em>` : ''}</span>
@@ -82,6 +83,7 @@ import { href } from '../lib/site'
           </span>
           <span class="result-arrow" aria-hidden="true">↗</span>
         </a></li>`).join('')
+      fadeSlideIn(resultsEl.querySelectorAll<HTMLElement>('.result-row'), { y: 8 })
     }
 
     async function run() {
@@ -93,7 +95,7 @@ import { href } from '../lib/site'
         summary.innerHTML = `“${escapeHtml(query)}” 搜索没完成`
         document.querySelector('[data-empty-kicker]')!.textContent = 'SEARCH FAILED'
         document.querySelector('[data-empty-title]')!.textContent = '搜索没完成。'
-        document.querySelector('[data-empty-copy]')!.textContent = '可能是网络问题。可以检查网络后在上方重新搜索，或先浏览全部教程和插件。'
+        document.querySelector('[data-empty-copy]')!.textContent = '可能是网络问题。检查网络后在上方重新搜索，或先浏览全部教程和插件。'
         render()
         return
       }
@@ -101,7 +103,7 @@ import { href } from '../lib/site'
       if (!all.length) {
         document.querySelector('[data-empty-kicker]')!.textContent = 'NO RESULTS'
         document.querySelector('[data-empty-title]')!.textContent = '没有找到匹配内容。'
-        document.querySelector('[data-empty-copy]')!.textContent = '可以把关键词写短一点，或改用插件名、配置项名称，在上方重新搜索；也可以先浏览全部教程和插件。'
+        document.querySelector('[data-empty-copy]')!.textContent = '把关键词写短一点，或改用插件名、配置项名称，在上方重新搜索；也可以先浏览全部教程和插件。'
       }
       render()
     }

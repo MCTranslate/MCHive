@@ -114,7 +114,7 @@ You need to agree to the EULA in order to run the server. Go to eula.txt for mor
 
 用文本编辑器打开生成的 `eula.txt`，把 `eula=false` 改成 `eula=true`，保存，重新启动。
 
-`eula` 就是 Minecraft 用户协议。**`eula=true` 代表你接受这份协议**——服务器对外运营就是你和玩家之间的约定，所以这一项由服主自己确认，不用问玩家。
+`eula` 就是 Minecraft 用户协议，**`eula=true` 代表你接受这份协议**。
 
 看到 `Done (6.554s)! For help, type "help"` 就说明开起来了。
 

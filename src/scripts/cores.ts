@@ -1,3 +1,5 @@
+import { fadeSlideIn, popIn, popOut, pressFeedback } from './motion'
+
 interface CoreLite { id: string; name: string; status: string }
 
 const STATUS_LABELS: Record<string, string> = { active: '活跃', stale: '放缓', archived: '已归档' }
@@ -54,7 +56,7 @@ export function initCores(coreById: Record<string, CoreLite>) {
     window.history.replaceState(null, '', query ? `${window.location.pathname}?${query}` : window.location.pathname)
   }
 
-  function apply() {
+  function apply(animate = false) {
     const tokens = state.q.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean)
     const matched = cards.filter((card) => {
       if (state.type !== 'all' && card.dataset.type !== state.type) return false
@@ -77,11 +79,13 @@ export function initCores(coreById: Record<string, CoreLite>) {
     if (countEl) countEl.textContent = String(matched.length)
     syncControls()
     syncUrl()
+    // 离散筛选切换交错淡入；文本输入逐字触发不动画。
+    if (animate) fadeSlideIn(sorted, { y: 8 })
   }
 
-  function clearFilters() {
+  function clearFilters(animate = false) {
     state.q = ''; state.type = 'all'; state.status = 'all'; state.sort = 'recommended'
-    apply()
+    apply(animate)
   }
 
   root.querySelector<HTMLInputElement>('[data-core-filter="q"]')?.addEventListener('input', (event) => {
@@ -89,23 +93,23 @@ export function initCores(coreById: Record<string, CoreLite>) {
     apply()
   })
   root.querySelector('[data-clear-core-query]')?.addEventListener('click', () => {
-    state.q = ''; apply()
+    state.q = ''; apply(true)
     // 清除按钮随即隐藏，把焦点还给搜索框，避免落到 body。
     root.querySelector<HTMLInputElement>('[data-core-filter="q"]')?.focus()
   })
   root.querySelector<HTMLSelectElement>('[data-core-filter="status"]')?.addEventListener('change', (event) => {
     state.status = (event.target as HTMLSelectElement).value
-    apply()
+    apply(true)
   })
   root.querySelector<HTMLSelectElement>('[data-core-filter="sort"]')?.addEventListener('change', (event) => {
     state.sort = (event.target as HTMLSelectElement).value
-    apply()
+    apply(true)
   })
   root.querySelectorAll<HTMLButtonElement>('[data-core-type]').forEach((btn) => {
-    btn.addEventListener('click', () => { state.type = btn.dataset.coreType || 'all'; apply() })
+    btn.addEventListener('click', () => { state.type = btn.dataset.coreType || 'all'; apply(true) })
   })
   root.querySelector('[data-clear-core-filters]')?.addEventListener('click', () => {
-    clearFilters()
+    clearFilters(true)
     // 空状态随即隐藏，焦点移到结果数（aria-live 会播报新数量）。
     root.querySelector<HTMLElement>('[data-result-summary]')?.focus()
   })
@@ -116,6 +120,7 @@ export function initCores(coreById: Record<string, CoreLite>) {
   const reopen = root.querySelector<HTMLButtonElement>('.wizard-reopen')
   const result = root.querySelector<HTMLElement>('.wizard-result')
   const hint = root.querySelector<HTMLElement>('.wizard-hint')
+  let lastRecId = ''
 
   function recommendation() {
     const { mod, play, scale } = answers
@@ -143,6 +148,7 @@ export function initCores(coreById: Record<string, CoreLite>) {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' })
     el.classList.add('is-highlighted')
+    pressFeedback(el)
     window.setTimeout(() => el.classList.remove('is-highlighted'), 2400)
     // 焦点跟到卡片，键盘用户不用从向导重新 Tab 一遍；preventScroll 避免打断上面的滚动。
     el.focus({ preventScroll: true })
@@ -165,7 +171,9 @@ export function initCores(coreById: Record<string, CoreLite>) {
       hint.textContent = `答完三问后显示首选和备选（已答 ${answered}/3）。`
     }
     if (!result) return
-    if (!rec || !rec.primary) { result.hidden = true; return }
+    if (!rec || !rec.primary) { result.hidden = true; lastRecId = ''; return }
+    const recChanged = lastRecId !== rec.primary.id
+    lastRecId = rec.primary.id
     result.hidden = false
     const coreButton = (core: CoreLite, alt = false) =>
       `<button type="button" class="result-core${alt ? ' alt' : ''}" data-jump-core="${core.id}">${core.name} <span class="status-badge status-${core.status}">${STATUS_LABELS[core.status] || core.status}</span></button>`
@@ -179,6 +187,8 @@ export function initCores(coreById: Record<string, CoreLite>) {
     result.querySelectorAll<HTMLButtonElement>('[data-jump-core]').forEach((btn) => {
       btn.addEventListener('click', () => jumpToCore(btn.dataset.jumpCore || ''))
     })
+    // 步骤切换导致首选变化时结果区淡入；同一首选只改理由不重播。
+    if (recChanged) fadeSlideIn([result], { y: 8 })
   }
 
   root.querySelectorAll<HTMLButtonElement>('[data-wizard]').forEach((btn) => {
@@ -206,16 +216,16 @@ export function initCores(coreById: Record<string, CoreLite>) {
   })
   root.querySelector('[data-wizard-reset]')?.addEventListener('click', () => {
     QUESTIONS.forEach((q) => { answers[q.key] = '' })
-    if (wizard) wizard.hidden = false
+    if (wizard) { wizard.hidden = false; popIn(wizard, 8) }
     if (reopen) reopen.hidden = true
     renderWizard()
   })
   root.querySelector('[data-wizard-skip]')?.addEventListener('click', () => {
-    if (wizard) wizard.hidden = true
-    if (reopen) { reopen.hidden = false; reopen.focus() }
+    if (reopen) { reopen.hidden = false; reopen.focus(); popIn(reopen, 6) }
+    if (wizard) popOut(wizard, -8, () => { wizard.hidden = true })
   })
   reopen?.addEventListener('click', () => {
-    if (wizard) wizard.hidden = false
+    if (wizard) { wizard.hidden = false; popIn(wizard, 8) }
     reopen.hidden = true
     root.querySelector<HTMLElement>('[data-wizard-title]')?.focus()
   })

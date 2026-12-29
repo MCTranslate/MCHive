@@ -16,7 +16,7 @@ sections:
 
 ### 1. 它解决什么问题
 
-原版游戏里一件钻石镐在物品栏里长一个样。用了两年还是新的，用了十分钟看不出区别。物品没有记忆。
+原版游戏里一件钻石镐在物品栏里长一个样。用了两年还是新的，用了十分钟看不出区别。
 
 ToolStats 给每个工具/护甲挂上数据，显示在物品描述（Lore）里：
 
@@ -27,7 +27,7 @@ ToolStats 给每个工具/护甲挂上数据，显示在物品描述（Lore）�
 经验来源: 合成
 ```
 
-**这里有一个设计上的关键点，也是它和 GearStats 这类插件的区别：**
+与 GearStats 这类插件不同：
 
 > **数据存在物品本身（NBT），不是存在数据库里。**
 
@@ -96,7 +96,7 @@ ToolStats 给每个工具/护甲挂上数据，显示在物品描述（Lore）�
 | 硬依赖 | 无 |
 | 可选 | **RoseStacker**（堆叠物品兼容）、PlaceholderAPI、OpenInv |
 
-注意它不支持 Bukkit/Spigot 吗？ 不，它列的是 Paper / Spigot / Purpur / Folia，**Spigot 在支持列表里**，但它是从 Paper 迁移过来的插件，**在纯 CraftBukkit 上不要指望**。
+它列出的支持平台是 Paper / Spigot / Purpur / Folia，**Spigot 在支持列表里**；但它是从 Paper 迁移过来的插件，**在纯 CraftBukkit 上不要指望**。
 
 ### 6. 安装
 

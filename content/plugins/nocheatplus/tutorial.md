@@ -1,7 +1,7 @@
 ---
 id: nocheatplus
 name: NoCheatPlus
-description: 最老牌的反作弊之一，Updated-NoCheatPlus 续更版，覆盖移动/战斗/挖掘/聊天。
+description: 老牌反作弊，Updated-NoCheatPlus 续更版，覆盖移动/战斗/挖掘/聊天。
 category: 安全管理
 pricing: free
 version: 版本未核实（MC 1.5 - 1.21，Updated-NoCheatPlus 续更）
@@ -16,7 +16,7 @@ sections:
 
 ### 用途
 
-反作弊里的老前辈：飞行加速、战斗作弊、快速挖掘、刷屏等都查。原版停更后由 Updated-NoCheatPlus 接手维护到 1.21。检查面广，但配置也复杂，新手调起来费劲。
+飞行加速、战斗作弊、快速挖掘、刷屏等都查。原版停更后由 Updated-NoCheatPlus 接手维护到 1.21。检查面广，但配置也复杂，新手调起来费劲。
 
 ### 安装
 

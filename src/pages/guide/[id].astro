@@ -138,6 +138,7 @@ const related = guides.filter((g) => g.data.id !== data.id)
     </button>
   </div>
   <script>
+    import { pressFeedback } from '../../scripts/motion'
     const article = document.querySelector<HTMLElement>('[data-article]')
     const bar = document.querySelector<HTMLElement>('[data-reading-bar]')
     const backToTop = document.querySelector<HTMLButtonElement>('[data-back-to-top]')
@@ -162,6 +163,7 @@ const related = guides.filter((g) => g.data.id !== data.id)
         } catch {
           if (status) status.textContent = '复制失败，链接是 ' + url
         }
+        pressFeedback(anchor)
         window.setTimeout(() => { anchor.textContent = '#' }, 1400)
       })
       heading.appendChild(anchor)
@@ -174,7 +176,7 @@ const related = guides.filter((g) => g.data.id !== data.id)
         const total = article.offsetHeight - window.innerHeight * 0.4
         const passed = window.scrollY - start + window.innerHeight * 0.4
         const ratio = total > 0 ? passed / total : 0
-        bar.style.width = `${Math.min(1, Math.max(0, ratio)) * 100}%`
+        bar.style.transform = `scaleX(${Math.min(1, Math.max(0, ratio))})`
       }
       backToTop?.classList.toggle('is-visible', window.scrollY > window.innerHeight * 2)
       const marker = 132

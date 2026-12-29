@@ -80,8 +80,6 @@ sections:
 
 ### 6. 群组服（Velocity / BungeeCord）注意事项
 
-**这是最容易踩坑的地方。**
-
 在群组服里，玩家在 Velocity（或 Bungee）上有 UUID，在后端服务器上又可能生成一个 UUID。**SkinsRestorer 需要在代理端和后端都装**，且配置里的 UUID 传递方式要一致。
 
 - 只装后端 → 玩家换材质肤换个服就变回去

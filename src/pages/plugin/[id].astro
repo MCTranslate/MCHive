@@ -145,7 +145,7 @@ function downloadName(item: (typeof downloads)[number]) {
     <p class="sr-only" role="status" aria-live="polite" data-copy-status></p>
     <noscript>
       <style>.plugin-tabs { display: none; } [data-tab-panel] { display: block !important; }</style>
-      <p class="plugin-noscript">未启用 JavaScript：教程、语言文件与配置文件依次全部显示在下方，可以直接阅读和手动复制。</p>
+      <p class="plugin-noscript">未启用 JavaScript：教程、语言文件与配置文件全部显示在下方，可直接阅读和手动复制。</p>
     </noscript>
 
     {downloads.length > 0 ? (
@@ -185,7 +185,7 @@ function downloadName(item: (typeof downloads)[number]) {
           <span class="icon-tile download-icon is-empty"><Icon name="folder" size={20} /></span>
           <div>
             <h2>暂无可下载文件</h2>
-            <span class="note">可以在上方的 Lang / Config 标签页里直接复制内容。</span>
+            <span class="note">在上方的 Lang / Config 标签页里可直接复制内容。</span>
           </div>
         </div>
       </footer>
@@ -246,6 +246,7 @@ function downloadName(item: (typeof downloads)[number]) {
     )}
   </div>
   <script>
+    import { fadeSlideIn, pressFeedback } from '../../scripts/motion'
     const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-tab]')]
     const panels = [...document.querySelectorAll<HTMLElement>('[data-tab-panel]')]
     function selectTab(id: string, focus = false) {
@@ -256,7 +257,11 @@ function downloadName(item: (typeof downloads)[number]) {
         tab.tabIndex = active ? 0 : -1
         if (active && focus) tab.focus()
       })
-      panels.forEach((panel) => { panel.hidden = panel.dataset.tabPanel !== id })
+      panels.forEach((panel) => {
+        const show = panel.dataset.tabPanel === id
+        panel.hidden = !show
+        if (show) fadeSlideIn([panel], { y: 8 })
+      })
       const url = new URL(window.location.href)
       if (id === 'tutorial') url.searchParams.delete('tab')
       else url.searchParams.set('tab', id)
@@ -290,6 +295,7 @@ function downloadName(item: (typeof downloads)[number]) {
           if (label) label.textContent = '复制失败'
           if (status) status.textContent = '复制失败，请在下方文件内容里手动选中全文复制。'
         }
+        pressFeedback(button)
         window.setTimeout(() => { if (label) label.textContent = '复制内容' }, 1400)
       })
     })
@@ -301,6 +307,7 @@ function downloadName(item: (typeof downloads)[number]) {
     })
     document.querySelectorAll<HTMLAnchorElement>('[data-download]').forEach((link) => {
       link.addEventListener('click', () => {
+        pressFeedback(link)
         const label = link.querySelector('span')
         link.classList.add('loading')
         if (label) label.textContent = '下载中…'

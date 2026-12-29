@@ -14,8 +14,6 @@ sections:
 
 ## ⚠️ 先看这里：squaremap 需要外部 HTTP 服务
 
-**这是 squaremap 和 BlueMap 最大的区别，也是最容易卡住新人的地方。**
-
 BlueMap **自带 Web 服务**，装完就能打开 `http://IP:8100/`。
 
 squaremap 不带。 渲染出来的地图是**静态文件**放在磁盘上，你**必须**自己准备一个 Web 服务器（Nginx / Caddy / Apache）来托管这些文件。没有外部 HTTP 服务，squaremap 渲染得再好，浏览器也打不开。

@@ -17,7 +17,7 @@ downloads: []
 
 ## PlotSquared 安装教程
 
-> **付费分发说明**：PlotSquared v7 在 SpigotMC 以付费资源分发，同时项目公开源码。本站只提供安装说明，不提供 jar 下载。请通过官方页面获取与你服务端匹配的构建。
+> PlotSquared v7 在 SpigotMC 以付费资源分发，同时项目公开源码。
 
 ### 1. 它适合什么服务器
 

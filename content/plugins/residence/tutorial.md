@@ -19,7 +19,7 @@ downloads: []
 
 ### 1. 它是什么、适合谁
 
-Residence 是 Minecraft 服务器里使用时间较长的玩家自助领地插件之一（原作者 bekvon，后由 Zrips 经原作者许可接手并转为 Premium 继续开发）。它的定位很明确：让玩家自己圈地保护家园，不需要事事找管理员。
+Residence 是 Minecraft 服务器里使用时间较长的玩家自助领地插件之一（原作者 bekvon，后由 Zrips 经原作者许可接手并转为 Premium 继续开发）。它让玩家自己圈地保护家园，不需要事事找管理员。
 
 主要玩法是「选一块长方体区域 → 创建领地 → 用标志（flag）控制这块地里能发生什么」。官方列出的主要能力包括：
 
@@ -41,7 +41,7 @@ Residence 是 Minecraft 服务器里使用时间较长的玩家自助领地插�
 
 ### 2. 版本与获取（付费版与免费版的区别）
 
-Residence 的收费模式比较特殊，必须说清楚：
+Residence 的收费模式比较特殊：
 
 - 它在 SpigotMC 是 **Premium（付费）资源**，销售页标题标注支持 **1.7.10 up to 26.2** 并带 [Paid] 标记；
 - 同时作者在官方站明确写道：插件经原作者许可由免费转为 Premium 以支持持续开发，但**欢迎下载同版本的免费版**（官方站原文大意为「you are welcome to download the same versions for free」）。

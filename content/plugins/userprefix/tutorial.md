@@ -51,11 +51,11 @@ UserPrefix 做一件事：**让玩家名字前面挂一段前缀，并且这段�
 | [LuckPerms](#/plugin/luckperms) 或等价权限插件 | **必须** | 前缀数据挂在权限上 |
 | [PlaceholderAPI](#/plugin/placeholderapi) | 强烈建议 | 不装就用不了变量功能 |
 
-LuckPerms 是硬性依赖，**UserPrefix 不自带玩家前缀数据存储**，它靠权限表达「这个玩家该戴哪个前缀」。这点和 [MythicPrefixes](#/plugin/mythicprefixes) 是同一个设计哲学。
+LuckPerms 是硬性依赖，**UserPrefix 不自带玩家前缀数据存储**，它靠权限表达「这个玩家该戴哪个前缀」。这点和 [MythicPrefixes](#/plugin/mythicprefixes) 一样。
 
 ### 4. 配置文件结构
 
-装完之后 `plugins/UserPrefix/` 下有三类文件，**分得很清楚，这个设计比同价位插件整洁**：
+装完之后 `plugins/UserPrefix/` 下有三类文件：
 
 ```
 plugins/UserPrefix/
@@ -87,7 +87,7 @@ plugins/UserPrefix/
 | `/UserPrefixAdmin reload` | 重载配置 |
 | `/UserPrefixAdmin list` | 列出所有已配置的前缀 |
 
-> 建议统一用 `/UserPrefixAdmin reload` 而不是别的方式重载，**它设计上就是游戏内重载，玩家不掉线**。这一点是 UserPrefix 相对同类的优势。
+> 建议统一用 `/UserPrefixAdmin reload` 而不是别的方式重载，**它设计上就是游戏内重载，玩家不掉线**。
 
 玩家侧命令权限给普通玩家就行，管理命令留给 OP。
 

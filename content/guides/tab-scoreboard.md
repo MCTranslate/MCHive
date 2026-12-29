@@ -256,7 +256,7 @@ TAB 会返回它自己解析出来的值。PAPI 侧正常、TAB 侧不正常，�
 /papi ecloud placeholders Vault
 ```
 
-会直接列出该扩展支持的所有变量，永远是最新版，比任何教程都准。也可以查 [官方 Wiki](https://wiki.placeholderapi.com/)。
+会直接列出该扩展支持的所有变量。也可以查 [官方 Wiki](https://wiki.placeholderapi.com/)。
 
 ---
 

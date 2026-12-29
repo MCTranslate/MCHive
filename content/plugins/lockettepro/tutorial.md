@@ -1,7 +1,7 @@
 ---
 id: lockettepro
 name: LockettePro
-description: Lockette 的重写版告示牌锁，性能好、可定制。官方版停在 1.19。
+description: Lockette 的重写版告示牌锁，可定制。官方版停在 1.19。
 category: 领地保护
 pricing: free
 version: 2.11.1（MC 1.14 - 1.19.4；另有 fork 的 1.21 构建未充分测试）
@@ -16,7 +16,7 @@ sections:
 
 ### 用途
 
-和 BlockLocker 同类：手持告示牌右键箱子等可锁方块上锁，信息记在牌子上，不用数据库。它是原版 Lockette 的深度重写，行为和原版一致，性能和可定制性更好。
+和 BlockLocker 同类：手持告示牌右键箱子等可锁方块上锁，信息记在牌子上，不用数据库。它是原版 Lockette 的重写版，行为和原版一致，提供更多可定制选项。
 
 ### 安装
 
