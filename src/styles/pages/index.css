@@ -35,7 +35,7 @@
 }
 .filter-panel .category-chips {
   margin: 0 0 12px; gap: 7px;
-  max-height: 220px; overflow: hidden; opacity: 1;
+  max-height: 160px; overflow: hidden; opacity: 1;
   transition: max-height .24s var(--ease-standard), margin .24s var(--ease-standard), opacity .18s var(--ease-standard);
 }
 /* 向下滚动时收起分类候选栏，只留搜索与筛选工具条；向上滚或回到顶部展开 */

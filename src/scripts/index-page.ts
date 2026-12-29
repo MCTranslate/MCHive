@@ -161,10 +161,19 @@ export function initIndexPage() {
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setOverlay(false) })
 
   // 桌面端筛选栏吸顶后，向下滚动收起分类候选栏；向上滚动或回到顶部展开。
-  // 焦点在栏内时不收起，避免键盘操作时控件消失。
+  // 防抽搐：方向必须累计滚动一段距离才切换，切换后短暂锁定，
+  // 快速上下切换/触控板抖动不会让候选栏反复展开收起。
   if (panel) {
     let lastY = window.scrollY
     let ticking = false
+    let travel = 0
+    let lockedUntil = 0
+    const setCompact = (compact: boolean) => {
+      if (panel.classList.contains('is-compact') === compact) return
+      panel.classList.toggle('is-compact', compact)
+      travel = 0
+      lockedUntil = performance.now() + 400
+    }
     const onScroll = () => {
       if (ticking) return
       ticking = true
@@ -172,22 +181,29 @@ export function initIndexPage() {
         ticking = false
         const y = window.scrollY
         const delta = y - lastY
-        if (Math.abs(delta) < 8) return
         lastY = y
+        if (y < 260) { setCompact(false); return }
+        if (performance.now() < lockedUntil) return
+        if (Math.abs(delta) < 2) return
+        travel = Math.sign(delta) === Math.sign(travel) ? travel + delta : delta
         const focused = document.activeElement as HTMLElement | null
         // 只有键盘焦点（:focus-visible）才阻止收起；鼠标点选分类后焦点会留在
         // chip 上，不能因此让候选栏永远展开。收起前移走鼠标焦点，避免焦点落在隐藏元素上。
         if (focused && panel.contains(focused) && focused.matches(':focus-visible')) {
-          panel.classList.remove('is-compact')
+          setCompact(false)
           return
         }
-        if (delta > 0 && y > 420 && focused && panel.contains(focused)) focused.blur()
-        if (delta > 0 && y > 420) panel.classList.add('is-compact')
-        else if (delta < 0 || y < 260) panel.classList.remove('is-compact')
+        const stuck = panel.getBoundingClientRect().top <= 73
+        if (travel > 70 && stuck) {
+          if (focused && panel.contains(focused)) focused.blur()
+          setCompact(true)
+        } else if (travel < -90) {
+          setCompact(false)
+        }
       })
     }
     window.addEventListener('scroll', onScroll, { passive: true })
-    panel.addEventListener('focusin', () => panel.classList.remove('is-compact'))
+    panel.addEventListener('focusin', () => setCompact(false))
   }
 
   if (panel && fab && 'IntersectionObserver' in window) {
