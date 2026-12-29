@@ -25,7 +25,7 @@
 .brand .brand-mark { transition: transform var(--dur-base) var(--ease-out); }
 .brand:hover .brand-mark { transform: scale(1.06); }
 .brand-text { display: flex; flex-direction: column; gap: 2px; line-height: 1; }
-.brand-word { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 700; letter-spacing: .01em; }
+.brand-word { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 750; letter-spacing: -.02em; }
 .brand-sub { font-size: var(--fs-badge); font-weight: 650; letter-spacing: .18em; color: var(--text-muted); }
 
 .primary-nav { display: flex; align-items: center; gap: var(--space-1); flex: 1; min-width: 0; }
@@ -150,7 +150,7 @@ kbd {
   position: fixed; inset: 0; z-index: var(--z-dialog);
   display: flex; align-items: flex-start; justify-content: center;
   padding: min(14vh, 128px) var(--space-5) var(--space-6);
-  background: rgba(51,47,74,.38);
+  background: rgba(15,30,22,.42);
 }
 .search-dialog {
   width: min(620px, 100%);

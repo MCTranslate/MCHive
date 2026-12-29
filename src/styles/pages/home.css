@@ -31,7 +31,7 @@
 .hero h1 {
   margin: var(--space-5) 0 0;
   font-size: clamp(38px, 6vw, 58px);
-  font-weight: 700; line-height: 1.28; letter-spacing: .01em;
+  font-weight: 700; line-height: 1.28; letter-spacing: -.02em;
   overflow-wrap: anywhere;
 }
 .hero h1 em { font-style: normal; color: var(--accent-strong); }

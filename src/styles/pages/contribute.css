@@ -4,7 +4,7 @@
 .breadcrumb a { color: var(--text-muted); text-decoration: none; }
 .breadcrumb a:hover { color: var(--accent-strong); }
 
-/* 轻量页头：衬线大标题 + 留白，右侧仅留品牌标记 */
+/* 轻量页头：无衬线粗标题 + 留白，右侧仅留品牌标记 */
 .page-heading {
   display: flex; justify-content: space-between; align-items: center; gap: var(--space-10);
   padding: var(--space-8) 0 var(--space-8);
@@ -13,7 +13,7 @@
 .heading-copy { max-width: 680px; min-width: 0; }
 .page-heading h1 {
   margin: var(--space-4) 0 0; font-family: var(--font-display);
-  font-size: var(--fs-display); line-height: 1.22; font-weight: 600; letter-spacing: .01em;
+  font-size: var(--fs-display); line-height: 1.22; font-weight: 600; letter-spacing: -.02em;
 }
 .page-heading p { max-width: 600px; margin: var(--space-4) 0 0; color: var(--text-muted); font-size: var(--fs-body-ui); line-height: 1.9; }
 .heading-action { margin-top: var(--space-8); min-height: var(--control-lg); padding-inline: var(--space-6); }
@@ -25,7 +25,7 @@
   font: var(--fs-badge) var(--font-mono); overflow-wrap: anywhere;
 }
 
-/* 三种贡献方式：柔和分栏，衬线大序号 */
+/* 三种贡献方式：柔和分栏，无衬线大序号 */
 .contribution-types { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); margin-top: var(--space-10); }
 .contribution-card {
   display: flex; flex-direction: column; min-width: 0; padding: var(--space-8);

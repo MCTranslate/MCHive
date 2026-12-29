@@ -6,7 +6,7 @@
 .breadcrumb a { display: inline-flex; align-items: center; min-height: var(--control-sm); color: var(--text-muted); text-decoration: none; }
 .breadcrumb a:hover { color: var(--accent-strong); }
 
-/* 页头：衬线标题 + 发丝线；计数纯色 tabular，不用文字裁剪。 */
+/* 页头：无衬线粗标题 + 发丝线；计数纯色 tabular，不用文字裁剪。 */
 .index-header {
   display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-8);
   padding: var(--space-8) 0 var(--space-6);
@@ -15,7 +15,7 @@
 .header-copy { min-width: 0; }
 .index-header h1 {
   margin: var(--space-3) 0 0; font-family: var(--font-display);
-  font-size: var(--fs-display); line-height: 1.18; font-weight: 600; letter-spacing: .01em;
+  font-size: var(--fs-display); line-height: 1.18; font-weight: 600; letter-spacing: -.02em;
   overflow-wrap: anywhere;
 }
 .index-header p { max-width: 600px; margin: var(--space-3) 0 0; color: var(--text-muted); font-size: var(--fs-body-ui); line-height: 1.85; }
@@ -230,7 +230,7 @@
   .filter-overlay { display: block; position: fixed; inset: 0; z-index: 90; }
   .filter-overlay[hidden] { display: none; }
   .filter-overlay-backdrop {
-    position: absolute; inset: 0; background: rgba(24, 18, 38, .44);
+    position: absolute; inset: 0; background: rgba(10, 24, 17, .46);
   }
   .filter-sheet {
     position: absolute; left: 0; right: 0; bottom: 0;

@@ -13,12 +13,15 @@
 
 - 定位：Minecraft 插件与核心知识库。先保证查得到、读得下去、判断得准。
   特效不是目的。
-- 气质：暖纸、暖墨、衬线标题、发丝线、留白。整体接近工具书，
+- 气质：冷调纸面、绿黑墨、深松绿主色、无衬线粗标题、发丝线、留白。
+  蜂蜜色只作极小点缀（品牌标记内线、eyebrow 短线、引用边线）。整体接近工具书，
   不做 SaaS 落地页或游戏官网的样子。
 - 密度：索引页可以密，详情页必须疏。层级靠字号、字重、间距和线，
   不靠堆卡片、徽章、渐变和阴影。
-- 颜色比例约 60-30-10：60% 暖纸底，30% 暖墨文字与线，
-  10% 以内低饱和鸢尾强调。付费/免费等语义色只在需要判断时出现。
+- 颜色比例约 60-30-10：60% 冷调纸底，30% 绿黑文字与线，
+  10% 以内深松绿强调，蜂蜜色远低于 1%。付费/免费等语义色只在需要判断时出现。
+- 负向约束（配色）：不要暖奶油底、陶土/鸢尾暖色、衬线标题——
+  这三件套凑齐就是别家品牌的脸。标题靠无衬线粗字重和紧字距立层级。
 - 焦点：每屏一个主焦点。首页是搜索与入口，索引页是筛选与列表，
   详情页是标题、付费声明和正文。
 
@@ -38,46 +41,46 @@
 
 | Token | Value | Role |
 | --- | --- | --- |
-| `--bg-primary` | `#faf8f3` | 页面暖纸底 |
-| `--bg-secondary` | `#fffdf9` | 页脚、浮层、次级纸面 |
-| `--bg-card` | `#fffefa` | 卡片纸面 |
-| `--surface` | `#f5f1e8` | 表头、代码内联、弱填充 |
-| `--surface-hover` | `#efe9dc` | 弱填充 hover |
-| `--bg-tertiary` | `#f1ece1` | 更深一档填充 |
-| `--text-primary` | `#26221c` | 标题、主按钮、关键文字 |
-| `--text-secondary` | `#403a32` | 正文 |
-| `--text-muted` | `#65594d` | 元信息、说明小字 |
-| `--accent` | `#5c5478` | 唯一主强调：链接、焦点、选中 |
-| `--accent-hover` | `#4c4566` | 强调 hover |
-| `--accent-strong` | `#443d5e` | 强调文字 |
-| `--accent-2` | `#526347` | 次要语义点缀，不与主强调冲突 |
-| `--blush` | `#a67c52` | eyebrow 短线、引用边线等暖铜点缀 |
-| `--border` | `#d8cdbb` | 发丝线 |
-| `--border-strong` | `#b7a888` | 强线、控件描边 |
+| `--bg-primary` | `#f5f8f5` | 页面冷调纸底 |
+| `--bg-secondary` | `#fcfefc` | 页脚、浮层、次级纸面 |
+| `--bg-card` | `#fdfefd` | 卡片纸面 |
+| `--surface` | `#edf3ee` | 表头、代码内联、弱填充 |
+| `--surface-hover` | `#e2ece4` | 弱填充 hover |
+| `--bg-tertiary` | `#e3ede5` | 更深一档填充 |
+| `--text-primary` | `#16241d` | 标题、关键文字（绿黑墨） |
+| `--text-secondary` | `#33473c` | 正文 |
+| `--text-muted` | `#4f6457` | 元信息、说明小字 |
+| `--accent` | `#175c46` | 唯一主强调（深松绿）：链接、焦点、选中、主按钮 |
+| `--accent-hover` | `#114a39` | 强调 hover |
+| `--accent-strong` | `#0e3f30` | 强调文字 |
+| `--accent-2` | `#3f6252` | 次要语义点缀（石板灰绿），不与主强调冲突 |
+| `--blush` | `#8a5a10` | 蜂蜜色极小点缀：eyebrow 短线、引用边线、步骤序号 |
+| `--border` | `#c9d8cc` | 发丝线 |
+| `--border-strong` | `#93ab99` | 强线、控件描边 |
 
 ### Dark
 
 | Token | Value | Role |
 | --- | --- | --- |
-| `--bg-primary` | `#171512` | 深墨底 |
-| `--bg-secondary` | `#1e1b17` | 次级面 |
-| `--bg-card` | `#201d18` | 卡片面 |
-| `--surface` | `#23201b` | 弱填充 |
-| `--text-primary` | `#ece6da` | 标题与关键文字 |
-| `--text-secondary` | `#d8cfbd` | 正文 |
-| `--text-muted` | `#b3a893` | 元信息 |
-| `--accent` | `#a79cc4` | 主强调提亮版 |
-| `--accent-strong` | `#b8add4` | 强调文字 |
-| `--border` | `rgba(236,230,218,.20)` | 发丝线 |
-| `--border-strong` | `rgba(236,230,218,.36)` | 强线 |
+| `--bg-primary` | `#0f1713` | 深绿黑底 |
+| `--bg-secondary` | `#131e17` | 次级面 |
+| `--bg-card` | `#16211b` | 卡片面 |
+| `--surface` | `#1a2820` | 弱填充 |
+| `--text-primary` | `#e7f0e9` | 标题与关键文字 |
+| `--text-secondary` | `#c6d6cb` | 正文 |
+| `--text-muted` | `#a9bdae` | 元信息 |
+| `--accent` | `#7fc7a8` | 主强调提亮版（松绿） |
+| `--accent-strong` | `#9ad8bc` | 强调文字 |
+| `--border` | `rgba(231,240,233,.20)` | 发丝线 |
+| `--border-strong` | `rgba(231,240,233,.36)` | 强线 |
 
 ### Pricing semantic colors
 
 | State | Light bg | Dark bg | Text |
 | --- | --- | --- | --- |
 | Paid | `#8e2434` | `#a62b3f` | `#ffffff` |
-| Freemium | `#9a5a12` | `#a86414` | `#ffffff` |
-| Unknown | `#5b5670` | `#6e6785` | `#ffffff` |
+| Freemium | `#8f5510` | `#9c5f14` | `#ffffff` |
+| Unknown | `#4d5a55` | `#5d6d66` | `#ffffff` |
 
 - 付费徽章文字必须用 `--pricing-*-text`，不要借 `--button-text`；
   深色下两者含义不同，借用会把白字变成深字。
@@ -86,7 +89,8 @@
 
 ## 3. Typography Rules
 
-- 标题字体：`Songti SC`, `Noto Serif SC`, `STSong`, `SimSun`, Georgia, serif。
+- 标题字体：与正文同一无衬线栈（`--font-display` = `--font-sans`），
+  靠 700 字重 + `-0.02em` 紧字距立层级，不用衬线。
 - 正文字体：系统无衬线优先，`PingFang SC`, `Hiragino Sans GB`,
   `Microsoft YaHei`, `Noto Sans SC`。
 - 等宽字体：JetBrains Mono / Cascadia Code / SFMono / Consolas。
@@ -157,8 +161,8 @@
 
 ### Buttons
 
-- 主按钮：墨色实心，纸色文字，8px 圆角，最小高度 40px，
-  内边距 `9px 20px`。hover 变鸢尾深色，不位移、不流光。
+- 主按钮：深松绿实心，冷白文字，8px 圆角，最小高度 40px，
+  内边距 `9px 20px`。hover 变松绿深色，不位移、不流光。
 - 次按钮：透明底、强发丝描边、墨色文字。hover 只加深描边。
 - 触控目标：桌面点击区至少 36px（--control-sm），控件 40px
   （--control）；coarse pointer 下统一补到 44px（--control-lg）。
@@ -178,15 +182,15 @@
 ### Inputs / Search
 
 - 8px 圆角、发丝描边、纸面或弱填充底。
-- focus 用 1.5px 鸢尾 outline 加 2px offset，不用发光阴影。
+- focus 用 1.5px 松绿 outline 加 2px offset，不用发光阴影。
 - 清除按钮等小图标也要有足够点击区和 aria-label。
 
 ### Markdown
 
 - H2 下方 1px 发丝线；H3 不加装饰点。
-- 链接鸢尾色、1px 下划线、offset 3px；hover 加深下划线颜色。
-- 引用：左侧 2px 暖铜线，衬线，透明底。
-- 代码块跟随主题：浅色浅底 `#f4efe5` 深字，深色深底 `#211d18` 浅字；语法高亮用高对比双主题，悬停不变色。8px 圆角、无阴影。
+- 链接松绿色、1px 下划线、offset 3px；hover 加深下划线颜色。
+- 引用：左侧 2px 蜂蜜线，无衬线，透明底。
+- 代码块跟随主题：浅色浅底 `#edf3ee` 深字，深色深底 `#131e17` 浅字；语法高亮用高对比双主题，悬停不变色。8px 圆角、无阴影。
 - 表格用发丝线，表头弱填充，不要用斑马纹盖过正文。
 
 ### Pricing
@@ -274,13 +278,14 @@ CSS 变量（`src/styles/main.css`）与 JS 常量
 
 改 MCHive 界面前，先用这段自检：
 
-> 按 MCHive DESIGN.md 改：暖纸底、暖墨字、单一低饱和鸢尾强调，
-> 衬线标题、发丝线分层、小圆角、留白优先。禁止 Material、液态玻璃、
+> 按 MCHive DESIGN.md 改：冷调纸底、绿黑墨字、深松绿主强调、蜂蜜极小点缀，
+> 无衬线粗标题紧字距、发丝线分层、小圆角、留白优先。禁止 Material、液态玻璃、
+> 暖奶油底、陶土/鸢尾暖色、衬线标题、
 > 重莫奈色晕、渐变标题、光晕和流光。付费状态必须显式声明。
 > 改完检查浅色/深色对比度、移动端触控区、横向溢出和 reduced-motion。
 
-快速颜色参考：纸 `#faf8f3`，墨 `#26221c`，鸢尾 `#5c5478`，
-线 `#d8cdbb`；深色底 `#171512`，深色字 `#ece6da`，深色鸢尾 `#a79cc4`。
+快速颜色参考：纸 `#f5f8f5`，墨 `#16241d`，松绿 `#175c46`，
+线 `#c9d8cc`，蜂蜜 `#8a5a10`；深色底 `#0f1713`，深色字 `#e7f0e9`，深色松绿 `#7fc7a8`。
 
 ## 12. React 岛、动效库与无障碍（2026-12-29 重构）
 

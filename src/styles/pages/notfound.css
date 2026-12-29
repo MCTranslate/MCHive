@@ -1,4 +1,4 @@
-/* 404：层级为 eyebrow → 大号衬线数字（装饰，aria-hidden）→ h1 → 说明 → 返回入口。 */
+/* 404：层级为 eyebrow → 大号无衬线数字（装饰，aria-hidden）→ h1 → 说明 → 返回入口。 */
 .not-found {
   width: min(var(--page-width), calc(100% - 2 * var(--gutter))); margin: auto;
   min-height: 66vh; display: grid; place-items: center;
@@ -18,7 +18,7 @@
   margin: var(--space-5) 0 0;
   font-family: var(--font-display);
   /* 装饰性大数字，不在 --fs-* 文本阶梯内，单独 clamp。 */
-  font-size: clamp(88px, 15vw, 144px); line-height: 1; font-weight: 600; letter-spacing: .02em;
+  font-size: clamp(88px, 15vw, 144px); line-height: 1; font-weight: 600; letter-spacing: -.02em;
   color: var(--text-primary);
 }
 .not-found h1 {

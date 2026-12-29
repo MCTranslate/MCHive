@@ -36,8 +36,8 @@
 .section-desc{display:flex;gap:var(--space-4);align-items:flex-start;margin-bottom:var(--space-5);padding:var(--space-5) var(--space-6);border-radius:var(--radius-lg);background:var(--surface-accent)}
 .section-desc h3{margin:2px 0 var(--space-2);font-size:var(--fs-body);font-weight:700;color:var(--text-primary)}
 .section-desc p{margin:0;font-size:var(--fs-small);line-height:1.8;color:var(--text-secondary);overflow-wrap:anywhere}
-.file-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-3);padding:var(--space-3) var(--space-3) var(--space-3) var(--space-5);background:#2a251f;border:1px solid rgba(236,230,218,.25);border-bottom:0;border-radius:var(--radius) var(--radius) 0 0}
-.file-name{display:inline-flex;align-items:center;gap:var(--space-2);font-family:var(--font-mono);font-size:var(--fs-caption);color:#c9c0ae;overflow-wrap:anywhere}
+.file-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-3);padding:var(--space-3) var(--space-3) var(--space-3) var(--space-5);background:#1a2820;border:1px solid rgba(231,240,233,.25);border-bottom:0;border-radius:var(--radius) var(--radius) 0 0}
+.file-name{display:inline-flex;align-items:center;gap:var(--space-2);font-family:var(--font-mono);font-size:var(--fs-caption);color:#c6d6cb;overflow-wrap:anywhere}
 .copy-btn{min-height:var(--control-sm);padding:var(--space-2) var(--space-4)}
 .file-content{padding:var(--space-4) var(--space-5);border-radius:0 0 var(--radius) var(--radius);margin-bottom:0}
 /* pager：文字链接式 */
@@ -94,13 +94,13 @@
 .pricing-banner-unknown{background:var(--pricing-unknown-dim);border:1px solid var(--pricing-unknown-border);color:var(--text-primary)}
 
 /* 配置文件工具条跟随主题 */
-.file-toolbar{background:#e9e1d2;border-color:var(--border-strong)}
-.file-name{color:#403a32}
-[data-theme='dark'] .file-toolbar{background:#2a251f;border-color:rgba(236,230,218,.28)}
-[data-theme='dark'] .file-name{color:#d8cfbd}
+.file-toolbar{background:#dde8de;border-color:var(--border-strong)}
+.file-name{color:#33473c}
+[data-theme='dark'] .file-toolbar{background:#1a2820;border-color:rgba(231,240,233,.28)}
+[data-theme='dark'] .file-name{color:#c6d6cb}
 @media (prefers-color-scheme: dark) {
-  :root[data-theme='system'] .file-toolbar{background:#2a251f;border-color:rgba(236,230,218,.28)}
-  :root[data-theme='system'] .file-name{color:#d8cfbd}
+  :root[data-theme='system'] .file-toolbar{background:#1a2820;border-color:rgba(231,240,233,.28)}
+  :root[data-theme='system'] .file-name{color:#c6d6cb}
 }
 
 /* --- UI/UX refactor --- */

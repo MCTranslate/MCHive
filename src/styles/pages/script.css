@@ -59,19 +59,19 @@
 .sg-checkbox code,.sg-notes code{padding:2px var(--space-2);border-radius:var(--radius-xs);background:var(--accent-dim);color:var(--accent-strong);font:var(--fs-badge) var(--font-mono)}
 /* 输出：深紫控制台 */
 .sg-output{display:flex;flex-direction:column;gap:var(--space-5);min-width:0}
-.sg-script-block{overflow:hidden;min-width:0;background:#211d18;border:1px solid rgba(236,230,218,.25);border-radius:var(--radius-lg);box-shadow:var(--shadow)}
-.sg-script-head{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--space-4);background:#2a251f;border-bottom:1px solid rgba(236,230,218,.22)}
+.sg-script-block{overflow:hidden;min-width:0;background:#131e17;border:1px solid rgba(231,240,233,.25);border-radius:var(--radius-lg);box-shadow:var(--shadow)}
+.sg-script-head{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--space-4);background:#1a2820;border-bottom:1px solid rgba(231,240,233,.22)}
 .sg-dots{display:inline-flex;gap:var(--space-2);flex:none}
-.sg-dots i{width:10px;height:10px;border-radius:50%;background:#7a7264}
-.sg-dots i:first-child{background:#a67c52}
-.sg-dots i:nth-child(2){background:#6d7f92}
-.sg-dots i:nth-child(3){background:#8a9a7c}
-.sg-script-title{display:inline-flex;align-items:center;gap:var(--space-2);min-width:0;color:#ece6da;font:600 var(--fs-caption) var(--font-mono);letter-spacing:.03em;overflow-wrap:anywhere}
-.sg-copy-btn{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--control-sm);padding:var(--space-1) var(--space-4);border:1px solid rgba(236,230,218,.4);border-radius:var(--radius-full);background:transparent;color:#b8add4;font-size:var(--fs-caption);font-weight:650;cursor:pointer;transition:all var(--dur-fast)}
-.sg-copy-btn:hover{border-color:#b8add4;background:rgba(236,230,218,.14)}
-.sg-copy-btn.copied{border-color:#8a9a7c;color:#8a9a7c;background:rgba(138,154,124,.12)}
+.sg-dots i{width:10px;height:10px;border-radius:50%;background:#6d8174}
+.sg-dots i:first-child{background:#8a5a10}
+.sg-dots i:nth-child(2){background:#5f7f96}
+.sg-dots i:nth-child(3){background:#7fae8f}
+.sg-script-title{display:inline-flex;align-items:center;gap:var(--space-2);min-width:0;color:#e7f0e9;font:600 var(--fs-caption) var(--font-mono);letter-spacing:.03em;overflow-wrap:anywhere}
+.sg-copy-btn{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:var(--space-2);min-height:var(--control-sm);padding:var(--space-1) var(--space-4);border:1px solid rgba(231,240,233,.4);border-radius:var(--radius-full);background:transparent;color:#9ad8bc;font-size:var(--fs-caption);font-weight:650;cursor:pointer;transition:all var(--dur-fast)}
+.sg-copy-btn:hover{border-color:#9ad8bc;background:rgba(231,240,233,.14)}
+.sg-copy-btn.copied{border-color:#7fae8f;color:#7fae8f;background:rgba(127,174,143,.12)}
 .sg-code{margin:0;padding:var(--space-4) var(--space-5);overflow-x:auto}
-.sg-code code{font:var(--fs-caption)/1.78 var(--font-mono);color:#ece6da;white-space:pre}
+.sg-code code{font:var(--fs-caption)/1.78 var(--font-mono);color:#e7f0e9;white-space:pre}
 /* 参数说明 */
 .sg-explanations{margin-top:var(--space-8);padding:var(--space-8);background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow)}
 .sg-explanations>p{margin:-8px 0 var(--space-5);color:var(--text-muted);font-size:var(--fs-small);line-height:1.8}
@@ -96,25 +96,25 @@
 }
 
 /* 代码面跟随主题：浅色用浅底深字，深色用深底浅字 */
-.sg-script-block{background:#f4efe5;border-color:var(--border-strong)}
-.sg-script-head{background:#e9e1d2;border-bottom-color:var(--border-strong)}
-.sg-script-title{color:#26221c}
+.sg-script-block{background:#edf3ee;border-color:var(--border-strong)}
+.sg-script-head{background:#dde8de;border-bottom-color:var(--border-strong)}
+.sg-script-title{color:#16241d}
 .sg-copy-btn{border-color:var(--border-strong);color:var(--accent-strong);background:var(--bg-card)}
 .sg-copy-btn:hover{border-color:var(--accent-strong);background:var(--accent-dim)}
-.sg-code code{color:#26221c;font-size:var(--fs-small)}
-[data-theme='dark'] .sg-script-block{background:#211d18;border-color:rgba(236,230,218,.28)}
-[data-theme='dark'] .sg-script-head{background:#2a251f;border-bottom-color:rgba(236,230,218,.22)}
-[data-theme='dark'] .sg-script-title{color:#ece6da}
-[data-theme='dark'] .sg-copy-btn{border-color:rgba(236,230,218,.4);color:#b8add4;background:transparent}
-[data-theme='dark'] .sg-copy-btn:hover{border-color:#b8add4;background:rgba(236,230,218,.14)}
-[data-theme='dark'] .sg-code code{color:#ece6da}
+.sg-code code{color:#16241d;font-size:var(--fs-small)}
+[data-theme='dark'] .sg-script-block{background:#131e17;border-color:rgba(231,240,233,.28)}
+[data-theme='dark'] .sg-script-head{background:#1a2820;border-bottom-color:rgba(231,240,233,.22)}
+[data-theme='dark'] .sg-script-title{color:#e7f0e9}
+[data-theme='dark'] .sg-copy-btn{border-color:rgba(231,240,233,.4);color:#9ad8bc;background:transparent}
+[data-theme='dark'] .sg-copy-btn:hover{border-color:#9ad8bc;background:rgba(231,240,233,.14)}
+[data-theme='dark'] .sg-code code{color:#e7f0e9}
 @media (prefers-color-scheme: dark) {
-  :root[data-theme='system'] .sg-script-block{background:#211d18;border-color:rgba(236,230,218,.28)}
-  :root[data-theme='system'] .sg-script-head{background:#2a251f;border-bottom-color:rgba(236,230,218,.22)}
-  :root[data-theme='system'] .sg-script-title{color:#ece6da}
-  :root[data-theme='system'] .sg-copy-btn{border-color:rgba(236,230,218,.4);color:#b8add4;background:transparent}
-  :root[data-theme='system'] .sg-copy-btn:hover{border-color:#b8add4;background:rgba(236,230,218,.14)}
-  :root[data-theme='system'] .sg-code code{color:#ece6da}
+  :root[data-theme='system'] .sg-script-block{background:#131e17;border-color:rgba(231,240,233,.28)}
+  :root[data-theme='system'] .sg-script-head{background:#1a2820;border-bottom-color:rgba(231,240,233,.22)}
+  :root[data-theme='system'] .sg-script-title{color:#e7f0e9}
+  :root[data-theme='system'] .sg-copy-btn{border-color:rgba(231,240,233,.4);color:#9ad8bc;background:transparent}
+  :root[data-theme='system'] .sg-copy-btn:hover{border-color:#9ad8bc;background:rgba(231,240,233,.14)}
+  :root[data-theme='system'] .sg-code code{color:#e7f0e9}
 }
 
 /* --- UI/UX refactor --- */
