@@ -67,7 +67,8 @@ export default defineConfig({
   markdown: {
     remarkPlugins: [remarkLegacyLinks],
     shikiConfig: {
-      theme: 'github-dark',
+      themes: { light: 'github-light-high-contrast', dark: 'github-dark-high-contrast' },
+      defaultColor: false,
       wrap: false,
     },
   },

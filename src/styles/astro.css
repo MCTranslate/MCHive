@@ -11,10 +11,27 @@
   padding: 18px 20px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  background: #211d18 !important; color: #ece6da;
-  font: 13px/1.75 var(--font-mono);
+  background: #f4efe5 !important; color: #26221c;
+  font: 13.5px/1.75 var(--font-mono);
 }
+.markdown-body pre.astro-code:hover { background: #f4efe5 !important; }
 .markdown-body pre.astro-code code { background: none; padding: 0; }
+.markdown-body pre.astro-code,
+.markdown-body pre.astro-code span { color: var(--shiki-light); }
+[data-theme='dark'] .markdown-body pre.astro-code {
+  background: #211d18 !important; color: #ece6da;
+}
+[data-theme='dark'] .markdown-body pre.astro-code:hover { background: #211d18 !important; }
+[data-theme='dark'] .markdown-body pre.astro-code,
+[data-theme='dark'] .markdown-body pre.astro-code span { color: var(--shiki-dark); }
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='system'] .markdown-body pre.astro-code {
+    background: #211d18 !important; color: #ece6da;
+  }
+  :root[data-theme='system'] .markdown-body pre.astro-code:hover { background: #211d18 !important; }
+  :root[data-theme='system'] .markdown-body pre.astro-code,
+  :root[data-theme='system'] .markdown-body pre.astro-code span { color: var(--shiki-dark); }
+}
 .code-copy-btn {
   position: absolute;
   top: 8px;

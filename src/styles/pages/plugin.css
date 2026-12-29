@@ -92,3 +92,13 @@
 .pricing-banner-paid{background:var(--pricing-paid-dim);border:1px solid var(--pricing-paid-border);color:var(--text-primary)}
 .pricing-banner-freemium{background:var(--pricing-freemium-dim);border:1px solid var(--pricing-freemium-border);color:var(--text-primary)}
 .pricing-banner-unknown{background:var(--pricing-unknown-dim);border:1px solid var(--pricing-unknown-border);color:var(--text-primary)}
+
+/* 配置文件工具条跟随主题 */
+.file-toolbar{background:#e9e1d2;border-color:var(--border-strong)}
+.file-name{color:#403a32}
+[data-theme='dark'] .file-toolbar{background:#2a251f;border-color:rgba(236,230,218,.28)}
+[data-theme='dark'] .file-name{color:#d8cfbd}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='system'] .file-toolbar{background:#2a251f;border-color:rgba(236,230,218,.28)}
+  :root[data-theme='system'] .file-name{color:#d8cfbd}
+}
