@@ -77,6 +77,10 @@ function checkValue(value, schema, originFile, errs, dotPath) {
     }
   }
 
+  if (schema.enum && !schema.enum.includes(value)) {
+    errs.push({ path: dotPath || '(根)', message: `取值不合法 (期望 ${schema.enum.join(' / ')}, 实际 ${JSON.stringify(value)})` })
+  }
+
   if (schema.required && typeof value === 'object' && value !== null && !Array.isArray(value)) {
     for (const k of schema.required) {
       if (!(k in value) || value[k] === undefined) {
@@ -162,7 +166,7 @@ function validatePlugin(pluginId) {
     return
   }
 
-  const { frontmatter, error } = parseFrontmatter(readText(tutorialPath))
+  const { frontmatter, content, error } = parseFrontmatter(readText(tutorialPath))
   if (error) {
     reportFile(relFile, [{ path: '', message: `frontmatter 解析失败 — ${error}` }])
     return
@@ -203,6 +207,16 @@ function validatePlugin(pluginId) {
         }
       }
     })
+  }
+
+  // Cross-ref: non-free plugins must declare pricing at the top of the body.
+  // Concealing paid status is prohibited; the detail page banner is not a
+  // substitute for the declaration in the tutorial itself.
+  if (frontmatter.pricing && frontmatter.pricing !== 'free') {
+    const head = String(content || '').slice(0, 3000)
+    if (!head.includes('付费声明') && !head.includes('价格未核实')) {
+      errs.push({ path: 'pricing', message: `pricing=${frontmatter.pricing} 但正文开头缺少付费声明（付费必须明示，禁止隐瞒）` })
+    }
   }
 
   reportFile(relFile, errs)

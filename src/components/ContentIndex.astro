@@ -1,0 +1,341 @@
+---
+import Icon from './Icon.astro'
+import '../styles/pages/index.css'
+import { getGuides, getPlugins, materialScore, pluginBadges } from '../lib/content'
+import { categoryIcon, guideIcon, pricingLabel } from '../lib/icons'
+import { href } from '../lib/site'
+
+interface Props { kind: 'plugins' | 'guides' | 'tutorials' | 'tools' }
+const { kind } = Astro.props
+const isTools = kind === 'tools'
+
+const config = {
+  plugins: { kicker: 'PLUGIN REFERENCE', title: '插件中心', description: '从安装教程到配置说明与中文语言文件，快速找到插件资料。', emptyText: '没有找到匹配的插件，试试切换分类或输入更短的关键词。' },
+  guides: { kicker: 'SERVER SETUP PATH', title: '从 0 开始开服', description: '沿着现有教程，一步步完成服务端选型、首次启动与基础玩法配置。', emptyText: '没有找到匹配的教程，试试更短的关键词。' },
+  tutorials: { kicker: 'TUTORIAL LIBRARY', title: '教程中心', description: '按当前收录内容查找开服、核心选型、插件组合与故障排查教程。', emptyText: '没有找到匹配的教程，试试更短的关键词。' },
+  tools: { kicker: 'SERVER OWNER TOOLKIT', title: '服主工具箱', description: '常用工具入口。已发布的工具可直接使用，其余正在规划中。', emptyText: '暂无可用工具，请在教程与插件资料中查看准确的配置说明。' },
+}[kind]
+
+interface Item {
+  id: string
+  name: string
+  description: string
+  type: string
+  meta: string
+  to?: string
+  icon: string
+  category?: string
+  pricing?: string
+  badges: string[]
+  score: number
+  material: string[]
+  searchable: string
+  state?: string
+}
+
+let items: Item[] = []
+let pluginCategories: { name: string; count: number }[] = []
+
+if (kind === 'plugins') {
+  const plugins = await getPlugins()
+  const counts = new Map<string, number>()
+  for (const p of plugins) counts.set(p.data.category, (counts.get(p.data.category) ?? 0) + 1)
+  pluginCategories = [
+    { name: 'all', count: plugins.length },
+    ...[...counts.entries()]
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-CN'))
+      .map(([name, count]) => ({ name, count })),
+  ]
+  items = plugins.map((p) => {
+    const sectionIds = (p.data.sections ?? []).map((s) => s.id)
+    return {
+      id: p.data.id,
+      name: p.data.name,
+      description: p.data.description,
+      type: p.data.category,
+      meta: `${p.data.version || '版本未注明'} · ${sectionIds.length} 项资料`,
+      to: `/plugin/${p.data.id}`,
+      icon: categoryIcon(p.data.category),
+      category: p.data.category,
+      pricing: p.data.pricing,
+      badges: [
+        p.data.pricing !== 'free' ? pricingLabel(p.data.pricing) : null,
+        ...pluginBadges(p),
+      ].filter((v): v is string => Boolean(v)),
+      score: materialScore(p),
+      material: [
+        sectionIds.includes('lang') ? 'lang' : null,
+        sectionIds.includes('config') ? 'config' : null,
+        p.data.downloads?.length ? 'downloads' : null,
+      ].filter((v): v is string => Boolean(v)),
+      searchable: [p.data.id, p.data.name, p.data.description, p.data.category, p.data.version ?? '', pricingLabel(p.data.pricing), ...(p.data.tags ?? [])].join(' '),
+    }
+  }).sort((a, b) => b.score - a.score || a.name.localeCompare(b.name, 'zh-CN'))
+} else if (kind === 'guides' || kind === 'tutorials') {
+  const guides = await getGuides()
+  items = guides.map((g) => ({
+    id: g.data.id,
+    name: g.data.title,
+    description: g.data.description,
+    type: g.data.tags?.[0] || '教程',
+    meta: (g.data.tags ?? []).join(' · '),
+    to: `/guide/${g.data.id}`,
+    icon: guideIcon(g.data.id),
+    badges: [],
+    score: 0,
+    material: [],
+    searchable: [g.data.id, g.data.title, g.data.description, ...(g.data.tags ?? [])].join(' '),
+  }))
+} else {
+  items = [
+    { id: 'script-generator', name: 'JVM 启动脚本生成器', description: '按 Java 版本、内存与 GC 模式生成 Windows / Linux 启动脚本。', type: '工具', meta: '可直接使用', to: '/tools/script-generator', icon: 'terminal', badges: [], score: 1, material: [], searchable: 'JVM 启动脚本 Java GC 内存 参数 start.bat start.sh', state: '可直接使用' },
+    { id: 'java-flags', name: 'Java 启动参数', description: '理解内存参数与服务端启动命令。', type: '工具规划', meta: '内容规划中', icon: 'terminal', badges: [], score: 0, material: [], searchable: 'Java JVM 参数 启动', state: '内容规划中' },
+    { id: 'server-properties', name: 'server.properties 速查', description: '快速查阅服务器基础配置项及其影响。', type: '工具规划', meta: '内容规划中', icon: 'settings', badges: [], score: 0, material: [], searchable: 'server.properties 配置', state: '内容规划中' },
+    { id: 'motd', name: 'MOTD 与文本格式', description: '为服务器列表信息与游戏内文本做准备。', type: '工具规划', meta: '内容规划中', icon: 'message', badges: [], score: 0, material: [], searchable: 'MOTD MiniMessage RGB', state: '内容规划中' },
+    { id: 'tps-mspt', name: 'TPS / MSPT 与日志', description: '了解常见性能指标和日志排查入口。', type: '工具规划', meta: '内容规划中', icon: 'gauge', badges: [], score: 0, material: [], searchable: 'TPS MSPT 日志 性能', state: '内容规划中' },
+  ]
+}
+
+function badgeIcon(badge: string) {
+  if (badge.includes('付费') || badge.includes('价格')) return 'alert'
+  if (badge.startsWith('Lang')) return 'languages'
+  if (badge.startsWith('Config')) return 'settings'
+  return 'download'
+}
+---
+<div class="index-page" data-index-page={kind}>
+  <nav class="breadcrumb" aria-label="面包屑">
+    <a href={href('/')}>首页</a>
+    <Icon name="chevron-right" size={12} />
+    <span aria-current="page">{config.title}</span>
+  </nav>
+
+  <header class="index-header">
+    <div class="header-copy">
+      <span class="eyebrow">{config.kicker}</span>
+      <h1>{config.title}</h1>
+      <p>{config.description}</p>
+    </div>
+    {!isTools && (
+      <div class="index-count">
+        <strong data-result-count>{items.length}</strong>
+        <small>{kind === 'plugins' ? '篇插件资料' : '篇学习资源'}</small>
+      </div>
+    )}
+  </header>
+
+  <section class:list={['filter-panel', { 'plugin-filters': kind === 'plugins' }]} aria-label="内容筛选">
+    {kind === 'plugins' && pluginCategories.length > 2 && (
+      <div class="category-chips">
+        {pluginCategories.map((cat) => (
+          <button type="button" class:list={['category-chip', { active: cat.name === 'all' }]} aria-pressed={cat.name === 'all' ? 'true' : 'false'} data-category={cat.name}>
+            <Icon name={cat.name === 'all' ? 'layers' : categoryIcon(cat.name)} size={13} />
+            {cat.name === 'all' ? '全部' : cat.name}
+            <span class="chip-count">{cat.count}</span>
+          </button>
+        ))}
+      </div>
+    )}
+    <div class="index-toolbar">
+      <span class="result-summary">
+        <Icon name="sliders" size={15} />
+        {isTools ? '工具规划' : '筛选结果'} <b data-result-count>{items.length}</b>
+        <small data-shown-count hidden></small>
+      </span>
+      <div class="toolbar-controls">
+        {kind === 'plugins' && (
+          <label class="select-control">
+            <Icon name="folder" size={14} /><span>资料</span>
+            <select data-filter="material" aria-label="按资料类型筛选">
+              <option value="all">全部资料</option>
+              <option value="lang">有 Lang 汉化</option>
+              <option value="config">有 Config 说明</option>
+              <option value="downloads">有可下载文件</option>
+            </select>
+          </label>
+        )}
+        {kind === 'plugins' && (
+          <label class="select-control">
+            <Icon name="alert" size={14} /><span>价格</span>
+            <select data-filter="pricing" aria-label="按付费属性筛选">
+              <option value="all">全部价格</option>
+              <option value="free">免费</option>
+              <option value="paid">付费插件</option>
+              <option value="freemium">含付费版</option>
+              <option value="unknown">价格未核实</option>
+            </select>
+          </label>
+        )}
+        {!isTools && (
+          <label class="select-control">
+            <Icon name="list" size={14} /><span>排序</span>
+            <select data-filter="sort" aria-label="排序方式">
+              <option value="recommended">资料完整度</option>
+              <option value="name">名称</option>
+              <option value="category">分类</option>
+            </select>
+          </label>
+        )}
+        {kind === 'plugins' && (
+          <div class="view-toggle" aria-label="切换显示方式">
+            <button type="button" class="active" aria-pressed="true" data-view="list"><Icon name="list" size={14} />列表</button>
+            <button type="button" aria-pressed="false" data-view="grid"><Icon name="grid" size={14} />网格</button>
+          </div>
+        )}
+        <label class="index-search">
+          <Icon name="search" size={15} />
+          <input data-filter="q" placeholder={kind === 'plugins' ? '搜索插件、功能或标签' : '搜索标题或关键词'} />
+          <button type="button" aria-label="清除搜索" data-clear-query hidden><Icon name="x" size={14} /></button>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  {!isTools && (
+    <button type="button" class="filter-fab" aria-expanded="false" aria-label="打开筛选">
+      <Icon name="sliders" size={16} />筛选
+      <b class="filter-fab-count" hidden>0</b>
+    </button>
+  )}
+
+  {!isTools && (
+    <div class="filter-overlay" role="dialog" aria-modal="true" aria-label="筛选" hidden>
+      <div class="filter-overlay-backdrop" data-close-overlay></div>
+      <div class="filter-sheet">
+        <div class="filter-sheet-head">
+          <strong><Icon name="sliders" size={15} />筛选 · <span data-result-count>{items.length}</span> 个结果</strong>
+          <button type="button" class="filter-sheet-close" aria-label="关闭筛选" data-close-overlay><Icon name="x" size={16} /></button>
+        </div>
+        <label class="index-search filter-sheet-search">
+          <Icon name="search" size={15} />
+          <input data-filter="q" placeholder={kind === 'plugins' ? '搜索插件、功能或标签' : '搜索标题或关键词'} />
+          <button type="button" aria-label="清除搜索" data-clear-query hidden><Icon name="x" size={14} /></button>
+        </label>
+        {kind === 'plugins' && pluginCategories.length > 2 && (
+          <div class="category-chips">
+            {pluginCategories.map((cat) => (
+              <button type="button" class:list={['category-chip', { active: cat.name === 'all' }]} aria-pressed={cat.name === 'all' ? 'true' : 'false'} data-category={cat.name}>
+                <Icon name={cat.name === 'all' ? 'layers' : categoryIcon(cat.name)} size={13} />
+                {cat.name === 'all' ? '全部' : cat.name}
+                <span class="chip-count">{cat.count}</span>
+              </button>
+            ))}
+          </div>
+        )}
+        <div class="filter-sheet-controls">
+          {kind === 'plugins' && (
+            <label class="select-control">
+              <Icon name="folder" size={14} /><span>资料</span>
+              <select data-filter="material" aria-label="按资料类型筛选">
+                <option value="all">全部资料</option>
+                <option value="lang">有 Lang 汉化</option>
+                <option value="config">有 Config 说明</option>
+                <option value="downloads">有可下载文件</option>
+              </select>
+            </label>
+          )}
+          {kind === 'plugins' && (
+            <label class="select-control">
+              <Icon name="alert" size={14} /><span>价格</span>
+              <select data-filter="pricing" aria-label="按付费属性筛选">
+                <option value="all">全部价格</option>
+                <option value="free">免费</option>
+                <option value="paid">付费插件</option>
+                <option value="freemium">含付费版</option>
+                <option value="unknown">价格未核实</option>
+              </select>
+            </label>
+          )}
+          <label class="select-control">
+            <Icon name="list" size={14} /><span>排序</span>
+            <select data-filter="sort" aria-label="排序方式">
+              <option value="recommended">资料完整度</option>
+              <option value="name">名称</option>
+              <option value="category">分类</option>
+            </select>
+          </label>
+          {kind === 'plugins' && (
+            <div class="view-toggle" aria-label="切换显示方式">
+              <button type="button" class="active" aria-pressed="true" data-view="list"><Icon name="list" size={14} />列表</button>
+              <button type="button" aria-pressed="false" data-view="grid"><Icon name="grid" size={14} />网格</button>
+            </div>
+          )}
+        </div>
+        <div class="filter-sheet-actions">
+          <button type="button" class="btn btn-secondary" data-clear-filters>清除筛选</button>
+          <button type="button" class="btn btn-primary" data-close-overlay>查看 <span data-result-count>{items.length}</span> 个结果</button>
+        </div>
+      </div>
+    </div>
+  )}
+
+  <div class:list={['resource-list', { 'tool-list': isTools }]}>
+    {items.map((item, index) => {
+      const Tag = item.to ? 'a' : 'article'
+      return (
+        <Tag
+          class="resource-row"
+          href={item.to ? href(item.to) : undefined}
+          style={`animation-delay:${Math.min(index, 12) * 35}ms`}
+          data-search={item.searchable}
+          data-category={item.category ?? ''}
+          data-type={item.type}
+          data-pricing={item.pricing ?? ''}
+          data-material={item.material.join(' ')}
+          data-score={item.score}
+          data-name={item.name}
+        >
+          <span class:list={['resource-tile', { 'is-guide': kind !== 'plugins' }]} aria-hidden="true">
+            <Icon name={item.icon} size={23} />
+            {kind === 'plugins' && <i class="tile-initial">{item.name.slice(0, 1).toUpperCase()}</i>}
+          </span>
+          <span class="resource-main">
+            <span class="resource-type">{item.type}</span>
+            <b>{item.name}</b>
+            <small>{item.description}</small>
+            <span class="resource-meta">{item.meta}</span>
+            {item.badges.length > 0 && (
+              <span class="resource-badges">
+                {item.badges.map((badge) => (
+                  <i class:list={[{ 'badge-pricing': badge.includes('付费') || badge.includes('价格') }]}>
+                    <Icon name={badgeIcon(badge)} size={11} />{badge}
+                  </i>
+                ))}
+              </span>
+            )}
+          </span>
+          {isTools
+            ? <span class="planned-label"><Icon name="clock" size={12} />{item.state}</span>
+            : <span class="resource-arrow" aria-hidden="true"><Icon name="arrow-up-right" size={16} /></span>}
+        </Tag>
+      )
+    })}
+    <div class="empty-state index-empty" hidden>
+      <span class="icon"><Icon name="search" size={26} /></span>
+      <h3>{config.emptyText}</h3>
+      <button type="button" class="btn btn-secondary" data-clear-filters><Icon name="x" size={14} />清除筛选</button>
+    </div>
+  </div>
+
+  <div class="load-more" hidden={items.length <= 24}>
+    <button type="button" data-load-more>
+      <Icon name="arrow-down" size={15} />
+      加载更多 <span data-remaining>{Math.max(0, items.length - 24)} 项未显示</span>
+    </button>
+  </div>
+
+  {isTools && (
+    <div class="tools-note">
+      <span class="icon-tile"><Icon name="wrench" size={20} /></span>
+      <div>
+        <b>正在逐步扩展</b>
+        <p>JVM 启动脚本生成器已经可用，其余为工具规划入口。当前准确的配置和使用说明，请在教程与插件资料中查看。</p>
+        <a href={href('/tutorials')}>浏览已有教程 <Icon name="arrow-right" size={14} /></a>
+      </div>
+    </div>
+  )}
+</div>
+<script>
+  import { initIndexPage } from '../scripts/index-page'
+  initIndexPage()
+</script>

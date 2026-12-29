@@ -1,20 +1,25 @@
 {
   "name": "mc-plugin-translations",
   "version": "1.0.0",
-  "description": "Minecraft 插件汉化教程网站 - 收录主流插件的 lang/config 汉化及各类教程",
+  "description": "Minecraft 服务器知识库 - 开服指南、插件教程与配置资料（Astro 静态站，GitHub Pages 部署）",
   "type": "module",
   "scripts": {
-    "dev": "npm run validate && npm run build:index && vite",
-    "build": "npm run validate && npm run build:index && vite build",
-    "preview": "vite preview",
-    "validate": "node scripts/validate-content.mjs",
-    "build:index": "node scripts/build-index.mjs"
+    "dev": "astro dev",
+    "build": "npm run validate && astro build && npm run build:search",
+    "build:search": "pagefind --site dist --glob \"{plugin,guide}/**/*.html\" --force-language zh",
+    "preview": "astro preview",
+    "check": "astro check",
+    "validate": "node scripts/validate-content.mjs"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^5.2.4",
-    "esbuild": "^0.21.5",
-    "vite": "^5.4.21",
-    "vue": "^3.5.43",
-    "vue-router": "^4.6.4"
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@types/node": "^26.6.12",
+    "astro": "^7.5.4",
+    "pagefind": "^1.6.0",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=22.23.4"
   }
 }

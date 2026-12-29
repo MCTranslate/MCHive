@@ -1,0 +1,207 @@
+---
+import '../styles/main.css'
+import '../styles/pages/layout.css'
+import '../styles/pages/icon.css'
+import '../styles/pages/brand.css'
+import '../styles/astro.css'
+import Icon from '../components/Icon.astro'
+import BrandMark from '../components/BrandMark.astro'
+import { href, asset, BASE_URL, REPOSITORY } from '../lib/site'
+
+interface Props {
+  title?: string
+  description?: string
+  current?: string
+}
+const {
+  title = 'MCHive — Minecraft 开服指南、教程与插件资料库',
+  description = 'MCHive 面向 Minecraft 服务器服主，提供从零开服路线、服务端与插件教程、配置资料和故障排查指引。',
+  current = '',
+} = Astro.props
+
+const navigation = [
+  { label: '开始开服', to: '/guides', icon: 'rocket' },
+  { label: '知识库', to: '/tutorials', icon: 'book-open' },
+  { label: '插件', to: '/plugins', icon: 'puzzle' },
+  { label: '核心选择', to: '/cores', icon: 'server' },
+  { label: '贡献', to: '/contribute', icon: 'users' },
+]
+const themeModes = [
+  { value: 'system', label: '跟随系统', icon: 'monitor' },
+  { value: 'light', label: '浅色模式', icon: 'sun' },
+  { value: 'dark', label: '深色模式', icon: 'moon' },
+]
+const isActive = (to: string) => current === to || current.startsWith(`${to}/`)
+---
+<!doctype html>
+<html lang="zh-CN" data-theme="system">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href={asset('/favicon.svg')} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#faf8f3" />
+    <meta name="theme-color" content="#171512" media="(prefers-color-scheme: dark)" />
+    <script is:inline define:vars={{ base: BASE_URL }}>
+      (function () {
+        // Legacy hash-router links: /#/plugin/x -> /<base>/plugin/x/
+        if (location.hash.indexOf('#/') === 0) {
+          var target = location.hash.slice(2)
+          var parts = target.split('?')
+          var path = parts[0].replace(/^\/+|\/+$/g, '')
+          var query = parts.length > 1 ? '?' + parts.slice(1).join('?') : ''
+          location.replace(base + (path ? path + '/' : '') + query)
+          return
+        }
+        try {
+          var saved = localStorage.getItem('mchive-theme')
+          document.documentElement.dataset.theme =
+            saved === 'light' || saved === 'dark' || saved === 'system' ? saved : 'system'
+        } catch (error) {}
+      })()
+    </script>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="site-header" data-pagefind-ignore>
+        <div class="header-inner">
+          <a class="brand" href={href('/')} aria-label="MCHive 首页">
+            <BrandMark size={42} />
+            <span class="brand-text">
+              <span class="brand-word">MCHive</span>
+              <span class="brand-sub">SERVER KNOWLEDGE</span>
+            </span>
+          </a>
+          <nav class="primary-nav" aria-label="主导航">
+            {navigation.map((item) => (
+              <a href={href(item.to)} class:list={[{ active: isActive(item.to) }]} aria-current={isActive(item.to) ? 'page' : undefined}>
+                <span>{item.label}</span>
+              </a>
+            ))}
+          </nav>
+          <div class="header-actions">
+            <button class="search-trigger" type="button" aria-label="搜索 MCHive">
+              <Icon name="search" size={16} />
+              <span>搜索教程、插件、配置</span>
+              <kbd>⌘ K</kbd>
+            </button>
+            <div class="theme-control">
+              <button class="theme-trigger" type="button" aria-label="当前主题：跟随系统" aria-expanded="false">
+                <span data-theme-icon="system"><Icon name="monitor" size={18} /></span>
+                <span data-theme-icon="light" hidden><Icon name="sun" size={18} /></span>
+                <span data-theme-icon="dark" hidden><Icon name="moon" size={18} /></span>
+              </button>
+              <div class="theme-menu" role="menu" hidden>
+                {themeModes.map((mode) => (
+                  <button type="button" role="menuitem" data-theme-mode={mode.value}>
+                    <Icon name={mode.icon} size={16} />
+                    {mode.label}
+                    <span class="menu-check" hidden><Icon name="check" size={14} /></span>
+                  </button>
+                ))}
+              </div>
+            </div>
+            <a class="icon-button github-link" href={REPOSITORY} target="_blank" rel="noreferrer" aria-label="在 GitHub 查看 MCHive">
+              <Icon name="github" size={19} />
+            </a>
+            <button class="icon-button menu-trigger" type="button" aria-label="打开导航菜单" aria-expanded="false">
+              <span data-menu-icon="menu"><Icon name="menu" size={19} /></span>
+              <span data-menu-icon="x" hidden><Icon name="x" size={19} /></span>
+            </button>
+          </div>
+        </div>
+        <nav class="mobile-nav" aria-label="移动主导航" hidden>
+          {navigation.map((item) => (
+            <a href={href(item.to)} class:list={['mobile-nav-item', { active: isActive(item.to) }]}>
+              <span class="mobile-nav-label"><Icon name={item.icon} size={17} />{item.label}</span>
+              <Icon name="arrow-right" size={16} />
+            </a>
+          ))}
+          <a href={REPOSITORY} target="_blank" rel="noreferrer" class="mobile-nav-item">
+            <span class="mobile-nav-label"><Icon name="github" size={17} />GitHub</span>
+            <Icon name="arrow-up-right" size={16} />
+          </a>
+          <button class="mobile-theme" type="button" data-mobile-theme>
+            <span class="mobile-nav-label"><Icon name="monitor" size={17} />切换主题</span>
+            <small><span data-theme-current>跟随系统</span><Icon name="refresh" size={13} /></small>
+          </button>
+        </nav>
+      </header>
+
+      <main id="main-content" class="main-content">
+        <slot />
+      </main>
+
+      <footer class="site-footer" data-pagefind-ignore>
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <a class="brand footer-brand-link" href={href('/')}>
+              <BrandMark size={46} />
+              <span class="brand-text">
+                <span class="brand-word">MCHive</span>
+                <span class="brand-sub">SERVER KNOWLEDGE</span>
+              </span>
+            </a>
+            <p>让每一位服主，都能把服务器搭建好。</p>
+            <span class="footer-chip"><Icon name="check" size={13} />GPL-3.0 开源许可</span>
+          </div>
+          <div class="footer-links">
+            <span class="footer-label">探索</span>
+            <a href={href('/guides')}><Icon name="rocket" size={15} />开服指南</a>
+            <a href={href('/tutorials')}><Icon name="book-open" size={15} />教程中心</a>
+            <a href={href('/plugins')}><Icon name="puzzle" size={15} />插件中心</a>
+            <a href={href('/cores')}><Icon name="server" size={15} />核心选择</a>
+            <a href={href('/contribute')}><Icon name="users" size={15} />贡献指南</a>
+          </div>
+          <div class="footer-links">
+            <span class="footer-label">社区</span>
+            <a href={REPOSITORY} target="_blank" rel="noreferrer"><Icon name="github" size={15} />GitHub 项目</a>
+            <a href={href('/contribute')}><Icon name="hammer" size={15} />贡献指南</a>
+            <a href={`${REPOSITORY}/issues`} target="_blank" rel="noreferrer"><Icon name="message" size={15} />反馈与贡献</a>
+            <span class="footer-note"><Icon name="shield" size={15} />GPL-3.0 开源许可</span>
+          </div>
+          <div class="footer-links footer-refs">
+            <span class="footer-label">参考来源</span>
+            <a href="https://www.minebbs.com/" target="_blank" rel="noreferrer"><Icon name="users" size={15} />MineBBS<span class="footer-ref-note">中文 Minecraft 社区</span></a>
+            <a href="https://docs.papermc.io/" target="_blank" rel="noreferrer"><Icon name="book-open" size={15} />PaperMC 文档</a>
+            <a href="https://modrinth.com/" target="_blank" rel="noreferrer"><Icon name="download" size={15} />Modrinth</a>
+            <a href="https://www.spigotmc.org/" target="_blank" rel="noreferrer"><Icon name="puzzle" size={15} />SpigotMC</a>
+            <span class="footer-note footer-ref-disclaimer">引用外部资料时注明来源；付费插件特别声明。</span>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© MCHive · Minecraft Server Knowledge Platform</span>
+          <span class="footer-bottom-note"><Icon name="users" size={14} />由社区持续维护</span>
+        </div>
+      </footer>
+
+      <div class="search-backdrop" hidden data-pagefind-ignore>
+        <section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+          <div class="search-dialog-head">
+            <span class="search-head-icon"><Icon name="search" size={18} /></span>
+            <label id="search-title" class="sr-only" for="global-search">搜索 MCHive</label>
+            <input id="global-search" placeholder="搜索教程、插件、关键词..." role="combobox" aria-expanded="true" aria-controls="global-search-results" autocomplete="off" />
+            <button class="close-search" type="button" aria-label="关闭搜索">Esc</button>
+          </div>
+          <div id="global-search-results" class="search-results" role="listbox" aria-label="搜索建议"></div>
+          <div class="search-dialog-foot">
+            <span class="search-hints">
+              <span><Icon name="arrow-up" size={12} /><Icon name="arrow-down" size={12} /> 选择</span>
+              <span><kbd>Enter</kbd> 打开</span>
+              <span><kbd>Esc</kbd> 关闭</span>
+            </span>
+            <button type="button" data-search-submit>查看全部结果 <Icon name="arrow-right" size={14} /></button>
+          </div>
+        </section>
+      </div>
+    </div>
+    <script>
+      import { initLayout } from '../scripts/layout'
+      initLayout()
+    </script>
+  </body>
+</html>

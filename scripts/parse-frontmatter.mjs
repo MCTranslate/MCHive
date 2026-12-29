@@ -1,5 +1,4 @@
-// Re-export the canonical frontmatter parser so Node build/validate scripts
-// share the exact same implementation as the Vue runtime.
-//
-// Keep this file thin: any logic change belongs in src/composables/frontmatter.js.
-export { parseFrontmatter, stripFrontmatter } from '../src/composables/frontmatter.js'
+// Re-export the canonical frontmatter parser for Node validate scripts.
+// The parser lives in scripts/ now that the Vue runtime is gone; Astro
+// content collections parse frontmatter themselves at build time.
+export { parseFrontmatter, stripFrontmatter } from './frontmatter.mjs'

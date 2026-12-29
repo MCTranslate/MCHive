@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import Icon from '../components/Icon.astro'
+import BrandMark from '../components/BrandMark.astro'
+import '../styles/pages/notfound.css'
+import { href } from '../lib/site'
+---
+<BaseLayout title="404 — MCHive" description="这页还没有加入 MCHive。">
+  <main class="not-found">
+    <div class="not-found-card">
+      <div class="mark-row"><BrandMark size={60} /></div>
+      <span class="eyebrow">PAGE NOT FOUND / 404</span>
+      <p class="error-glyph" aria-hidden="true">404</p>
+      <h1>这页还没有加入 MCHive。</h1>
+      <p class="error-copy">地址可能已经改变，或你访问的内容还在整理中。返回知识库继续浏览。</p>
+      <div class="error-actions">
+        <a class="btn btn-primary" href={href('/')}><Icon name="home" size={16} />返回首页</a>
+        <a class="btn btn-secondary" href={href('/tutorials')}><Icon name="book-open" size={16} />浏览教程</a>
+        <a class="btn btn-secondary" href={href('/plugins')}><Icon name="puzzle" size={16} />插件中心</a>
+      </div>
+    </div>
+  </main>
+</BaseLayout>

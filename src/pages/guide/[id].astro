@@ -1,0 +1,192 @@
+---
+import { render } from 'astro:content'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import Icon from '../../components/Icon.astro'
+import '../../styles/pages/guide.css'
+import { getGuides, readingMinutes, type GuideEntry } from '../../lib/content'
+import { guideIcon } from '../../lib/icons'
+import { href } from '../../lib/site'
+
+export async function getStaticPaths() {
+  const guides = await getGuides()
+  return guides.map((guide) => ({ params: { id: guide.data.id }, props: { guide, guides } }))
+}
+
+interface Props { guide: GuideEntry; guides: GuideEntry[] }
+const { guide, guides } = Astro.props
+const data = guide.data
+const { Content, headings } = await render(guide)
+const toc = headings.filter((h) => h.depth >= 2 && h.depth <= 4)
+const minutes = readingMinutes(guide.body)
+const position = guides.findIndex((g) => g.data.id === data.id)
+const previous = position > 0 ? guides[position - 1] : null
+const next = position >= 0 && position < guides.length - 1 ? guides[position + 1] : null
+const related = guides.filter((g) => g.data.id !== data.id)
+---
+<BaseLayout title={`${data.title} — MCHive`} description={data.description} current="/guides">
+  <div class="guide-detail">
+    <div class="reading-progress" aria-hidden="true"><div class="reading-progress__bar" data-reading-bar></div></div>
+
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href={href('/')}><Icon name="home" size={13} />首页</a>
+      <Icon name="chevron-right" size={12} class="crumb-sep" />
+      <a href={href('/guides')}>开服指南</a>
+      <Icon name="chevron-right" size={12} class="crumb-sep" />
+      <span aria-current="page">{data.title}</span>
+    </nav>
+
+    <div data-pagefind-body>
+      <header class="guide-header">
+        <div class="guide-tile">
+          <Icon name={guideIcon(data.id)} size={30} strokeWidth={1.6} />
+          {data.order && <span class="tile-step">{String(data.order).padStart(2, '0')}</span>}
+        </div>
+        <div class="header-main">
+          <span class="eyebrow">Server Setup Guide</span>
+          <h1 data-pagefind-meta="title">{data.title}</h1>
+          <p class="tagline" data-pagefind-meta="description">{data.description}</p>
+          <span hidden data-pagefind-meta="type">教程</span>
+          <span hidden data-pagefind-meta="category">{data.tags?.[0] ?? '教程'}</span>
+          <div class="guide-meta">
+            <span class="reading-time"><Icon name="clock" size={13} />约 {minutes} 分钟</span>
+            {data.order && <span class="reading-time"><Icon name="flag" size={13} />开服路线第 {data.order} 步</span>}
+            {(data.tags ?? []).map((tag) => <span class="meta-tag">{tag}</span>)}
+          </div>
+        </div>
+      </header>
+
+      <div class="guide-layout">
+        <aside class="guide-sidebar" aria-label="教程导航" data-pagefind-ignore>
+          <span class="sidebar-title"><Icon name="book-open" size={15} />开服指南</span>
+          {guides.map((item) => (
+            <a href={href(`/guide/${item.data.id}`)} class:list={[{ active: item.data.id === data.id }]}>
+              <span class="side-icon"><Icon name={guideIcon(item.data.id)} size={15} /></span>
+              <span class="side-name">{item.data.title}</span>
+              <small>{item.data.tags?.[0] || '指南'}</small>
+            </a>
+          ))}
+        </aside>
+
+        <main class="article-column">
+          <article class="article-content" data-article>
+            <div class="doc-panel">
+              <div class="markdown-body" data-reading-length={minutes >= 9 ? 'long' : 'normal'}>
+                <Content />
+              </div>
+            </div>
+          </article>
+        </main>
+
+        {toc.length > 0 && (
+          <aside class="guide-toc" aria-label="本页目录" data-pagefind-ignore>
+            <span class="toc-title"><Icon name="list" size={15} />本页目录</span>
+            {toc.map((heading) => (
+              <a href={`#${heading.slug}`} class:list={['toc-item', `toc-level-${heading.depth}`]} data-toc={heading.slug}>
+                <span class="toc-item__dot" aria-hidden="true"></span>
+                <span>{heading.text}</span>
+              </a>
+            ))}
+          </aside>
+        )}
+      </div>
+    </div>
+
+    <footer class="related" data-pagefind-ignore>
+      <span class="eyebrow">Keep Going</span>
+      <h3>沿着开服路线继续</h3>
+      {(previous || next) && (
+        <div class="guide-sequence">
+          {previous ? (
+            <a href={href(`/guide/${previous.data.id}`)} class="sequence-item">
+              <span class="seq-dir"><Icon name="arrow-left" size={14} />上一步</span>
+              <span class="seq-main">
+                <span class="seq-tile"><Icon name={guideIcon(previous.data.id)} size={19} /></span>
+                <b>{previous.data.title}</b>
+              </span>
+            </a>
+          ) : <span></span>}
+          {next ? (
+            <a href={href(`/guide/${next.data.id}`)} class="sequence-item next">
+              <span class="seq-dir">下一步<Icon name="arrow-right" size={14} /></span>
+              <span class="seq-main">
+                <b>{next.data.title}</b>
+                <span class="seq-tile"><Icon name={guideIcon(next.data.id)} size={19} /></span>
+              </span>
+            </a>
+          ) : <span></span>}
+        </div>
+      )}
+
+      <h4 class="related-subtitle"><Icon name="compass" size={16} />全部指南</h4>
+      <div class="related-list">
+        {related.map((g) => (
+          <a href={href(`/guide/${g.data.id}`)} class="related-item">
+            <span class="related-tile"><Icon name={guideIcon(g.data.id)} size={20} /></span>
+            <span class="related-body">
+              <span class="related-name">{g.data.title}</span>
+              <span class="related-desc">{g.data.description}</span>
+            </span>
+            <Icon name="arrow-up-right" size={15} class="related-arrow" />
+          </a>
+        ))}
+      </div>
+    </footer>
+
+    <button type="button" class="back-to-top" aria-label="回到顶部" data-back-to-top>
+      <Icon name="arrow-up" size={19} />
+    </button>
+  </div>
+  <script>
+    const article = document.querySelector<HTMLElement>('[data-article]')
+    const bar = document.querySelector<HTMLElement>('[data-reading-bar]')
+    const backToTop = document.querySelector<HTMLButtonElement>('[data-back-to-top]')
+    const tocItems = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc]')]
+    const headings = [...document.querySelectorAll<HTMLElement>('.markdown-body h2, .markdown-body h3, .markdown-body h4')]
+
+    headings.forEach((heading) => {
+      if (!heading.id || heading.querySelector('.heading-anchor')) return
+      const anchor = document.createElement('a')
+      anchor.className = 'heading-anchor'
+      anchor.textContent = '#'
+      anchor.href = `#${heading.id}`
+      anchor.setAttribute('aria-label', '复制本节链接')
+      anchor.addEventListener('click', (event) => {
+        event.preventDefault()
+        const url = `${window.location.href.split('#')[0]}#${heading.id}`
+        navigator.clipboard.writeText(url).catch(() => {})
+        anchor.textContent = 'OK'
+        window.setTimeout(() => { anchor.textContent = '#' }, 1400)
+      })
+      heading.appendChild(anchor)
+    })
+
+    function onScroll() {
+      if (article && bar) {
+        const rect = article.getBoundingClientRect()
+        const start = window.scrollY + rect.top
+        const total = article.offsetHeight - window.innerHeight * 0.4
+        const passed = window.scrollY - start + window.innerHeight * 0.4
+        const ratio = total > 0 ? passed / total : 0
+        bar.style.width = `${Math.min(1, Math.max(0, ratio)) * 100}%`
+      }
+      backToTop?.classList.toggle('is-visible', window.scrollY > window.innerHeight * 2)
+      const marker = 132
+      let activeId = headings[0]?.id || ''
+      for (const heading of headings) {
+        if (heading.getBoundingClientRect().top <= marker) activeId = heading.id
+      }
+      const activeIndex = tocItems.findIndex((item) => item.dataset.toc === activeId)
+      tocItems.forEach((item, index) => {
+        item.classList.toggle('is-active', index === activeIndex)
+        item.classList.toggle('is-read', activeIndex >= 0 && index < activeIndex)
+        item.classList.toggle('is-unread', activeIndex < 0 || index > activeIndex)
+        if (index === activeIndex) item.setAttribute('aria-current', 'location')
+        else item.removeAttribute('aria-current')
+      })
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll, { passive: true })
+    onScroll()
+    backToTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }))
+  </script>
+</BaseLayout>

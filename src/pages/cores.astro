@@ -1,0 +1,198 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import Icon from '../components/Icon.astro'
+import '../styles/pages/cores.css'
+import { cores, coresCheckedAt } from '../lib/cores'
+import { href } from '../lib/site'
+
+const TYPE_LABELS: Record<string, string> = {
+  plugin: '插件端', hybrid: '混合端', mod: '模组端', proxy: '代理端', bedrock: '基岩端', independent: '独立实现',
+}
+const TYPE_ICONS: Record<string, string> = {
+  plugin: 'puzzle', hybrid: 'layers', mod: 'box', proxy: 'network', bedrock: 'phone', independent: 'cpu',
+}
+const STATUS_LABELS: Record<string, string> = { active: '活跃', stale: '放缓', archived: '已归档' }
+const activeCount = cores.filter((c) => c.status === 'active').length
+const typeCounts: Record<string, number> = { all: cores.length }
+for (const core of cores) typeCounts[core.type] = (typeCounts[core.type] ?? 0) + 1
+const typeOptions = [
+  { value: 'all', label: '全部' },
+  ...Object.entries(TYPE_LABELS).map(([value, label]) => ({ value, label })),
+]
+const questions = [
+  { key: 'mod', title: '① 要装 Mod 吗？', options: [
+    { value: 'none', label: '不装 Mod，只用插件' },
+    { value: 'forge', label: 'Forge / NeoForge Mod + 插件' },
+    { value: 'fabric', label: 'Fabric Mod + 插件' },
+    { value: 'modonly', label: '只要 Mod，不要插件' },
+  ] },
+  { key: 'play', title: '② 主要玩法是？', options: [
+    { value: 'survival', label: '原版生存' },
+    { value: 'rpg', label: 'RPG / 小游戏 / 玩法服' },
+    { value: 'redstone', label: '生电 / 红石' },
+    { value: 'network', label: '大型群组（多子服）' },
+    { value: 'bedrock', label: '基岩版玩家为主' },
+  ] },
+  { key: 'scale', title: '③ 规模或特殊需求？', options: [
+    { value: 'normal', label: '普通规模（100 人内）' },
+    { value: 'large', label: '100+ 人同服' },
+    { value: 'perf', label: '极致性能' },
+    { value: 'cross', label: '跨服群组架构' },
+  ] },
+]
+function formatStars(stars: number) {
+  return stars >= 1000 ? `${(stars / 1000).toFixed(1).replace(/\.0$/, '')}k` : String(stars)
+}
+const coreLite = Object.fromEntries(cores.map((c) => [c.id, { id: c.id, name: c.name, status: c.status }]))
+---
+<BaseLayout title="服务器核心选择 — MCHive" description={`${cores.length} 个 Minecraft 服务器核心逐个核对：插件端、混合端、模组端、代理端与基岩端，三问向导帮你选。`} current="/cores">
+  <main class="core-page" data-cores-page>
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href={href('/')}><Icon name="home" size={13} />首页</a>
+      <Icon name="chevron-right" size={12} class="crumb-sep" />
+      <span aria-current="page">核心选择</span>
+    </nav>
+
+    <header class="core-header">
+      <div class="header-copy">
+        <span class="eyebrow">SERVER CORES</span>
+        <h1>服务器核心选择</h1>
+        <p>插件端、混合端、模组端、代理端、基岩端与独立实现，一共 {cores.length} 个核心逐个核对过 GitHub 仓库。先用三问向导锁定方向，再在下方按类型、状态筛选对比。数据核对日期 {coresCheckedAt}，来源 GitHub 仓库与官方页面；stars 与最近提交为核对时快照。</p>
+      </div>
+      <div class="core-count">
+        <strong>{cores.length}</strong>
+        <small>个核心 · {activeCount} 个活跃</small>
+      </div>
+    </header>
+
+    <section class="core-wizard" aria-label="三问决策向导">
+      <div class="wizard-head">
+        <h2><Icon name="target" size={18} />三问选核心</h2>
+        <div class="wizard-actions">
+          <button type="button" class="wizard-link" data-wizard-reset>重置</button>
+          <button type="button" class="wizard-link" data-wizard-skip>跳过向导</button>
+        </div>
+      </div>
+      <div class="wizard-grid">
+        {questions.map((q) => (
+          <fieldset class="wizard-question">
+            <legend>{q.title}</legend>
+            {q.options.map((opt) => (
+              <button type="button" class="wizard-option" aria-pressed="false" data-wizard={`${q.key}:${opt.value}`}>{opt.label}</button>
+            ))}
+          </fieldset>
+        ))}
+      </div>
+      <div class="wizard-result" role="status" hidden></div>
+      <p class="wizard-hint">回答三问后给出首选与备选（已答 0/3）。</p>
+    </section>
+    <button type="button" class="wizard-reopen" hidden>
+      <Icon name="target" size={15} />打开三问选核心向导
+    </button>
+
+    <section class="core-filters" aria-label="核心筛选">
+      <div class="category-chips">
+        {typeOptions.map((opt) => (
+          <button type="button" class:list={['category-chip', { active: opt.value === 'all' }]} aria-pressed={opt.value === 'all' ? 'true' : 'false'} data-core-type={opt.value}>
+            <Icon name={opt.value === 'all' ? 'layers' : TYPE_ICONS[opt.value]} size={13} />
+            {opt.label}
+            <span class="chip-count">{typeCounts[opt.value] || 0}</span>
+          </button>
+        ))}
+      </div>
+      <div class="core-toolbar">
+        <span class="result-summary">
+          <Icon name="sliders" size={15} />筛选结果 <b data-core-count>{cores.length}</b>
+        </span>
+        <div class="toolbar-controls">
+          <label class="select-control">
+            <Icon name="gauge" size={14} /><span>状态</span>
+            <select data-core-filter="status" aria-label="按维护状态筛选">
+              <option value="all">全部状态</option>
+              <option value="active">活跃</option>
+              <option value="stale">放缓</option>
+              <option value="archived">已归档</option>
+            </select>
+          </label>
+          <label class="select-control">
+            <Icon name="list" size={14} /><span>排序</span>
+            <select data-core-filter="sort" aria-label="排序方式">
+              <option value="recommended">推荐</option>
+              <option value="stars">GitHub stars</option>
+              <option value="recent">最近更新</option>
+            </select>
+          </label>
+          <label class="core-search">
+            <Icon name="search" size={15} />
+            <input data-core-filter="q" placeholder="搜索核心、上游、标签" aria-label="搜索核心" />
+            <button type="button" aria-label="清除搜索" data-clear-core-query hidden><Icon name="x" size={14} /></button>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <div class="core-grid">
+      {cores.map((core) => (
+        <article
+          id={`core-${core.id}`}
+          class:list={['core-card', { 'is-archived': core.status === 'archived' }]}
+          data-type={core.type}
+          data-status={core.status}
+          data-stars={core.stars ?? -1}
+          data-last-push={core.lastPush ?? ''}
+          data-search={[core.name, core.repo, core.upstream, core.suitable, core.mc, ...(core.tags ?? [])].filter(Boolean).join(' ')}
+        >
+          <div class="core-card-head">
+            <h3>{core.name}</h3>
+            <span class:list={['status-badge', `status-${core.status}`]}>{STATUS_LABELS[core.status]}</span>
+          </div>
+          <div class="core-badges">
+            <span class="type-badge"><Icon name={TYPE_ICONS[core.type]} size={12} />{TYPE_LABELS[core.type]}</span>
+            {core.stars != null && <span class="meta-badge"><Icon name="star" size={12} />{formatStars(core.stars)}</span>}
+            {core.lastPush && <span class="meta-badge"><Icon name="clock" size={12} />{core.lastPush}</span>}
+          </div>
+          <p class="core-upstream"><Icon name="layers" size={13} />{core.upstream}</p>
+          {core.mc && <p class="core-mc"><Icon name="package" size={13} />{core.mc}</p>}
+          <p class="core-suitable">{core.suitable}</p>
+          {core.caution && (
+            <p class:list={['core-caution', { 'caution-strong': core.status !== 'active' }]}>
+              <Icon name="alert" size={13} /><span>{core.caution}</span>
+            </p>
+          )}
+          {core.tags && core.tags.length > 0 && (
+            <div class="core-tags">{core.tags.map((tag) => <i>{tag}</i>)}</div>
+          )}
+          <div class="core-links">
+            {core.repo && (
+              <a href={`https://github.com/${core.repo}`} target="_blank" rel="noreferrer" class="core-link">
+                <Icon name="github" size={14} />{core.repo}
+              </a>
+            )}
+            {core.url && core.url !== `https://github.com/${core.repo}` && (
+              <a href={core.url} target="_blank" rel="noreferrer" class="core-link">
+                <Icon name="arrow-up-right" size={14} />官方页面
+              </a>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="empty-state core-empty" hidden>
+      <span class="icon"><Icon name="search" size={26} /></span>
+      <h3>没有匹配的核心，试试放宽筛选或换个关键词。</h3>
+      <button type="button" class="btn btn-secondary" data-clear-core-filters>清除筛选</button>
+    </div>
+
+    <p class="core-footnote">
+      状态口径：活跃 = 近期仍有提交/发布；放缓 = 长时间未更新或官方宣布降速，新服慎选；已归档 = 仓库归档或项目终止，只作历史参考。
+      选型细节见指南 <a href={href('/guide/choose-core')}>核心怎么选：决策树版</a>。
+    </p>
+  </main>
+  <script define:vars={{ coreLite }}>
+    window.__mchiveCores = coreLite
+  </script>
+  <script>
+    import { initCores } from '../scripts/cores'
+    initCores((window as any).__mchiveCores || {})
+  </script>
+</BaseLayout>

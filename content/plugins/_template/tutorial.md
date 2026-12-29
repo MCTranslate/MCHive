@@ -39,7 +39,7 @@ downloads:
      - downloads 列出本插件可下载文件的绝对路径，文件必须放在 public/downloads/plugins/<id>/ 下
   3. tutorial.md 写正文（Markdown），会自动渲染。
   4. lang.md / config.md 默认作为代码块展示。删除整文件即可从 sections 中消失。
-  5. 跑 npm run dev：predev 钩子会先校验 frontmatter，再生成 data/plugins.json。
+  5. 跑 npm run validate && npm run build：会校验 frontmatter（含 pricing 与付费声明）并生成静态页面，无需手抄任何索引。
   6. 详细字段说明见 schemas/plugin.schema.json。
 
   ⚠ 语言文件务必先核实插件真实读取的格式与文件名，不要想当然：

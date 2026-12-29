@@ -1,0 +1,242 @@
+# MCHive DESIGN.md
+
+> 给 coding agent 的设计规格。改 MCHive 界面先读本文件，再读
+> `src/styles/main.css`。该文件已于 2026-12-29 完成 CSS 收敛：
+> 历史 v4–v8 覆盖层已删除，只保留现行编辑风的最终生效规则。
+> 不要重新引入琥珀 Hive Console、莫奈色晕、液态玻璃、渐变字、
+> 指针光晕或流光效果。
+> 框架注记（2026-12-29）：站点已由 Vue SPA 重构为 Astro 静态站
+> （GitHub Pages 托管，页面样式在 `src/styles/pages/`，按页加载）；
+> 本规格的 token、版式与负向约束不变。
+
+## 1. Visual Theme & Atmosphere
+
+- 定位：Minecraft 插件与核心知识库。第一任务是查得到、读得下去、判断得准，
+  不是展示特效。
+- 气质：暖纸、暖墨、衬线标题、发丝线、留白。像一本安静的工具书，
+  不像 SaaS 落地页，也不像游戏官网。
+- 密度：索引页可以密，详情页必须疏。层级靠字号、字重、间距和线，
+  不靠堆卡片、徽章、渐变和阴影。
+- 颜色比例约 60-30-10：60% 暖纸底，30% 暖墨文字与线，
+  10% 以内低饱和鸢尾强调。付费/免费等语义色只在需要判断时出现。
+- 焦点：每屏一个主焦点。首页是搜索与入口，索引页是筛选与列表，
+  详情页是标题、付费声明和正文。
+
+### 负向约束
+
+- 不要 Google Material、液态玻璃、重莫奈色晕、蓝紫赛博渐变、霓虹发光。
+- 不要渐变标题、指针光晕、按钮流光、背景漂移、图标旋转跳动。
+- 不要为了“丰富”加装饰徽章、双边框、重投影、大圆角胶囊堆叠。
+- 不要单字 logo，不要把品牌名做成花哨字标。
+- 不要隐藏付费状态。付费、免费增值、未知必须在列表和详情顶部明确声明。
+
+## 2. Color Palette & Roles
+
+现行 token 以 `src/styles/main.css` 顶部收敛后的 token 块为准。
+
+### Light
+
+| Token | Value | Role |
+| --- | --- | --- |
+| `--bg-primary` | `#faf8f3` | 页面暖纸底 |
+| `--bg-secondary` | `#fffdf9` | 页脚、浮层、次级纸面 |
+| `--bg-card` | `#fffefa` | 卡片纸面 |
+| `--surface` | `#f5f1e8` | 表头、代码内联、弱填充 |
+| `--surface-hover` | `#efe9dc` | 弱填充 hover |
+| `--bg-tertiary` | `#f1ece1` | 更深一档填充 |
+| `--text-primary` | `#26221c` | 标题、主按钮、关键文字 |
+| `--text-secondary` | `#4a453c` | 正文 |
+| `--text-muted` | `#706758` | 元信息、说明小字 |
+| `--accent` | `#5c5478` | 唯一主强调：链接、焦点、选中 |
+| `--accent-hover` | `#4c4566` | 强调 hover |
+| `--accent-strong` | `#443d5e` | 强调文字 |
+| `--accent-2` | `#6b7a5e` | 次要语义点缀，不与主强调抢戏 |
+| `--blush` | `#a67c52` | eyebrow 短线、引用边线等暖铜点缀 |
+| `--border` | `#e4ddd0` | 发丝线 |
+| `--border-strong` | `#c9bda6` | 强线、控件描边 |
+
+### Dark
+
+| Token | Value | Role |
+| --- | --- | --- |
+| `--bg-primary` | `#171512` | 深墨底 |
+| `--bg-secondary` | `#1e1b17` | 次级面 |
+| `--bg-card` | `#201d18` | 卡片面 |
+| `--surface` | `#23201b` | 弱填充 |
+| `--text-primary` | `#ece6da` | 标题与关键文字 |
+| `--text-secondary` | `#c9c0ae` | 正文 |
+| `--text-muted` | `#9a9080` | 元信息 |
+| `--accent` | `#a79cc4` | 主强调提亮版 |
+| `--accent-strong` | `#b8add4` | 强调文字 |
+| `--border` | `rgba(236,230,218,.13)` | 发丝线 |
+| `--border-strong` | `rgba(236,230,218,.26)` | 强线 |
+
+### Pricing semantic colors
+
+| State | Light bg | Dark bg | Text |
+| --- | --- | --- | --- |
+| Paid | `#8e2434` | `#a62b3f` | `#ffffff` |
+| Freemium | `#9a5a12` | `#a86414` | `#ffffff` |
+| Unknown | `#5b5670` | `#6e6785` | `#ffffff` |
+
+- 付费徽章文字必须用 `--pricing-*-text`，不要借 `--button-text`；
+  深色下两者含义不同，借用会把白字变成深字。
+- 正文与小字对比度至少 4.5:1，大标题至少 3:1。新增颜色先算数，
+  不要凭感觉说“应该能看清”。
+
+## 3. Typography Rules
+
+- 标题字体：`Songti SC`, `Noto Serif SC`, `STSong`, `SimSun`, Georgia, serif。
+- 正文字体：系统无衬线优先，`PingFang SC`, `Hiragino Sans GB`,
+  `Microsoft YaHei`, `Noto Sans SC`。
+- 等宽字体：JetBrains Mono / Cascadia Code / SFMono / Consolas。
+  只用于代码、版本号、路径和少量数据标签。
+- 同屏字体家族不超过 2 个正文家族；等宽只作功能字体。
+
+| Role | Size | Line height | Weight |
+| --- | ---: | ---: | ---: |
+| Caption | 12px | 1.6 | 500–600 |
+| Small | 13px | 1.65 | 400–600 |
+| Body | 16px | 1.8 | 400 |
+| Body large | 16.5px | 1.85 | 400 |
+| H4 | 17px | 1.5 | 600 |
+| H3 | 20px | 1.45 | 600 |
+| H2 | 25px | 1.4 | 600 |
+| H1 | 31px | 1.32 | 600 |
+
+- 页面主标题可用 `clamp(32px, 4.4vw, 44px)`，但不要再发明新档位。
+- 中文正文行高 1.8 左右；长文单行约 35–45 个汉字。
+- 标题字距 `-0.01em`；eyebrow 可用 `.24em`，正文不要拉字距。
+- 数字用 tabular-nums，避免列表和统计跳动。
+- 新组件优先用 token 字号。现有页面样式（`src/styles/pages/`）里大量
+  11/11.5/12.5/13.5px 是历史债务，不要继续扩散。
+
+## 4. Layout Principles
+
+- 页面最大宽度 `--page-width: 1080px`。
+- 指南正文 `--measure-guide: 42rem`；插件详情 `--measure-plugin: 44rem`；
+  通用 prose 约 38rem。
+- 间距以 8px 为模数：4 / 8 / 12 / 16 / 24 / 32 / 48 / 64。
+- 页面 gutter 24px，移动端 18px；区块间距桌面 96px，移动端 64px；
+  网格间距 20px；卡片内边距桌面 24px，移动端 18px。
+- 组间间距至少是组内间距的 2 倍。宁可留白，不要用线把每块都框起来。
+- 左对齐优先。居中只用于空状态、404、少量单焦点区块。
+- 索引页：筛选与结果同屏可达，移动端筛选收进 sheet/FAB，
+  不能挡住结果列表。
+- 详情页：标题、元信息、付费声明、正文、下载/相关内容顺序固定；
+  目录是辅助，不能抢正文宽度。
+
+## 5. Elevation & Depth
+
+- 分层主要靠纸面色差和 1px 发丝线。
+- 卡片静止时无阴影或只有 `--shadow-card` 极淡一层；
+  hover 可轻浮 2px 并使用 `--shadow-card-hover`。
+- 浮层、菜单、对话框可用 `--shadow-lg`。不要硬偏移阴影，
+  不要彩色投影，不要内高光玻璃边。
+- 背景是纯纸面。不要色晕、网格、噪点、漂移伪元素。
+
+## 6. Shapes
+
+| Token | Value | Use |
+| --- | ---: | --- |
+| `--radius-xs` | 6px | 小标签、代码工具按钮 |
+| `--radius-sm` | 8px | 按钮、输入框、表格、代码块 |
+| `--radius` | 10px | 图标砖、普通容器 |
+| `--radius-card` | 12px | 卡片 |
+| `--radius-panel` | 12px | 面板、页头区块 |
+| `--radius-lg` | 14px | 大容器、移动端 sheet 顶角 |
+| `--radius-full` | 9999px | chips、tags、圆形按钮 |
+
+- 圆角小而一致。不要 20–30px 大圆角堆叠。
+- `corner-shape: squircle` 只能渐进增强，不能改变布局尺寸；
+  胶囊和圆形保持全圆。
+
+## 7. Component Stylings
+
+### Buttons
+
+- 主按钮：墨色实心，纸色文字，8px 圆角，最小高度 40px，
+  内边距 `9px 20px`。hover 变鸢尾深色，不位移、不流光。
+- 次按钮：透明底、强发丝描边、墨色文字。hover 只加深描边。
+- 触控目标尽量 44×44px；桌面密集控件至少 38px 高，
+  移动端和 coarse pointer 下补到 44px。
+
+### Chips / Tabs / Tags
+
+- Chip：胶囊、透明底、发丝描边；选中态墨色实心。
+- Tab：文字加 2px 底线，不做胶囊背景。
+- Tag：透明底、发丝描边、弱文字；不要彩色填充堆叠。
+
+### Cards / Rows
+
+- 纸面底、1px 发丝线、12px 圆角、静止无阴影。
+- hover 只改边框、轻浮和极淡阴影；不要光晕、渐变描边、图标旋转。
+- 列表行信息顺序：名称、简介、元信息、状态。付费状态不能藏在末尾小字里。
+
+### Inputs / Search
+
+- 8px 圆角、发丝描边、纸面或弱填充底。
+- focus 用 1.5px 鸢尾 outline 加 2px offset，不用发光阴影。
+- 清除按钮等小图标也要有足够点击区和 aria-label。
+
+### Markdown
+
+- H2 下方 1px 发丝线；H3 不加装饰点。
+- 链接鸢尾色、1px 下划线、offset 3px；hover 加深下划线颜色。
+- 引用：左侧 2px 暖铜线，衬线，透明底。
+- 代码块：深墨底 `#211d18`、暖纸字 `#ece6da`、8px 圆角、无阴影。
+- 表格：发丝线、表头弱填充、不要斑马纹抢正文。
+
+### Pricing
+
+- 列表徽章和详情顶部 banner 必须同时存在。
+- Paid / Freemium / Unknown 用语义色实心徽章或浅底 banner，
+  文案直接写状态，不用含糊的“高级版”“Pro”代替付费声明。
+
+## 8. Motion
+
+- 只动 opacity 和 transform。页面切换淡入约 300ms，
+  列表浮现约 650ms、位移不超过 12px。
+- hover 位移不超过 2px。不要背景漂移、流光、呼吸光晕。
+- `prefers-reduced-motion: reduce` 时取消位移和循环动画，
+  内容必须直接可见。
+
+## 9. Responsive Behavior
+
+- 主要断点：700px 移动端；900–1020px 平板/窄桌面；
+  指南目录在 1199px 以下收起。不要为单个组件随手发明新断点，
+  先看现有页面同类布局。
+- 移动端：gutter 18px，区块间距 64px，卡片内边距 18px，
+  正文 15.5px / 1.82。
+- 导航、筛选、目录在移动端必须可达且不遮挡正文；
+  横向 chips/tabs 可以滚动，但不能造成整页横向溢出。
+- 表格和代码块内部横向滚动，页面本身不横向滚动。
+
+## 10. Do's and Don'ts
+
+### Do
+
+- 先删冗余，再加样式。能用留白解决的，不加线；能用字重解决的，不加颜色。
+- 新颜色、新字号、新圆角先找 token；找不到先说明为什么需要新 token。
+- 改一处组件时检查浅色、深色、移动端、reduced-motion 四种状态。
+- 付费状态、版本、来源、更新时间这类判断信息放前面，写清楚。
+
+### Don't
+
+- 不要把其他品牌 DESIGN.md 整份套到 MCHive。
+- 不要在页面样式里继续硬编码一串新 hex、字号和圆角。
+- 不要在 `main.css` 尾部再叠一层覆盖来修问题；直接改 token 或原规则。
+  历史叠层已清理，不要让它长回来。
+- 不要用阴影、渐变、玻璃拟态掩盖层级不清。
+
+## 11. Agent Prompt Guide
+
+改 MCHive 界面前，先用这段自检：
+
+> 按 MCHive DESIGN.md 改：暖纸底、暖墨字、单一低饱和鸢尾强调，
+> 衬线标题、发丝线分层、小圆角、留白优先。禁止 Material、液态玻璃、
+> 重莫奈色晕、渐变标题、光晕和流光。付费状态必须显式声明。
+> 改完检查浅色/深色对比度、移动端触控区、横向溢出和 reduced-motion。
+
+快速颜色参考：纸 `#faf8f3`，墨 `#26221c`，鸢尾 `#5c5478`，
+线 `#e4ddd0`；深色底 `#171512`，深色字 `#ece6da`，深色鸢尾 `#a79cc4`。

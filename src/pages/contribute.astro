@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import Icon from '../components/Icon.astro'
+import BrandMark from '../components/BrandMark.astro'
+import '../styles/pages/contribute.css'
+import { href, REPOSITORY } from '../lib/site'
+
+const contributionTypes = [
+  { step: '01', icon: 'book-open', title: '新增教程', path: '/tree/master/content/guides', linkText: '查看现有教程' },
+  { step: '02', icon: 'puzzle', title: '补充插件资料', path: '/tree/master/content/plugins/_template', linkText: '查看插件模板' },
+  { step: '03', icon: 'languages', title: '贡献汉化文件', path: '/tree/master/public/downloads/plugins', linkText: '查看下载文件' },
+]
+const checklist = [
+  '确认内容针对明确的服务端或插件版本；不确定时写明验证范围。',
+  '保留上游项目名称、作者和许可信息，不把示例文件描述为官方文件。',
+  '检查 Markdown 链接、代码围栏和下载路径，避免泄露服务器或玩家隐私。',
+]
+---
+<BaseLayout title="贡献指南 — MCHive" description="补充教程、完善插件资料或修正错误，帮助下一位服主少走弯路。" current="/contribute">
+  <div class="contribute-page">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href={href('/')}>首页</a>
+      <Icon name="chevron-right" size={12} />
+      <span aria-current="page">贡献指南</span>
+    </nav>
+
+    <header class="page-heading">
+      <div class="heading-copy">
+        <span class="eyebrow">COMMUNITY CONTRIBUTIONS</span>
+        <h1>让开服知识更容易找到。</h1>
+        <p>补充一篇教程、完善一份插件资料，或修正文档中的错误，都能帮助下一位服主少走弯路。</p>
+        <a class="btn btn-primary heading-action" href={`${REPOSITORY}/issues`} target="_blank" rel="noreferrer">
+          <Icon name="github" size={16} />提出问题或建议<Icon name="arrow-up-right" size={15} />
+        </a>
+      </div>
+      <div class="heading-mark" aria-hidden="true"><BrandMark size={92} /></div>
+    </header>
+
+    <section class="contribution-types" aria-label="贡献方式">
+      {contributionTypes.map((item) => (
+        <article class="contribution-card">
+          <div class="card-top">
+            <span class="icon-tile"><Icon name={item.icon} size={21} /></span>
+            <span class="step">{item.step}</span>
+          </div>
+          <h2>{item.title}</h2>
+          {item.step === '01' && <p>在 <code>content/guides/</code> 新建 Markdown 文件，并在文件顶部用 frontmatter 写 <code>id</code>、<code>title</code>、<code>description</code>、<code>tags</code>。</p>}
+          {item.step === '02' && <p>复制 <code>content/plugins/_template/</code> 作为起点，在 <code>tutorial.md</code> 的 frontmatter 中写插件元数据（名称、版本、描述、分类等），其中 <code>pricing</code> 必填：付费插件必须特别声明、禁止隐瞒，非免费时正文开头要写付费声明。</p>}
+          {item.step === '03' && <p>将可直接使用的语言或配置文件放入对应插件下载目录，并在插件索引中列出文件名与用途。</p>}
+          <a href={`${REPOSITORY}${item.path}`} target="_blank" rel="noreferrer">
+            {item.linkText}<Icon name="arrow-up-right" size={14} />
+          </a>
+        </article>
+      ))}
+    </section>
+
+    <section class="workflow">
+      <div class="workflow-intro">
+        <span class="eyebrow">PULL REQUEST FLOW</span>
+        <h2>提交前，先核对这些内容</h2>
+        <p>准确、可复现、来源清晰，比数量更重要。</p>
+      </div>
+      <ol class="workflow-list">
+        {checklist.map((text, index) => (
+          <li>
+            <span class="check-mark"><Icon name="check" size={14} /></span>
+            <span><b class="check-index">{String(index + 1).padStart(2, '0')}</b>{text}</span>
+          </li>
+        ))}
+        <li>
+          <span class="check-mark"><Icon name="terminal" size={14} /></span>
+          <span><b class="check-index">04</b>在本地运行 <code>npm run validate</code> 与 <code>npm run build</code>，再通过 GitHub Pull Request 提交。PR 会自动跑内容校验与 Astro 构建。</span>
+        </li>
+      </ol>
+    </section>
+
+    <section class="citation-note" aria-label="引用规范">
+      <span class="icon-tile"><Icon name="book-open" size={19} /></span>
+      <div>
+        <h2>引用规范</h2>
+        <p>引用外部社区或官方文档资料时，请注明来源并链接原文，例如中文社区 <a href="https://www.minebbs.com/" target="_blank" rel="noreferrer">MineBBS</a>、<a href="https://docs.papermc.io/" target="_blank" rel="noreferrer">PaperMC 文档</a>、<a href="https://modrinth.com/" target="_blank" rel="noreferrer">Modrinth</a> 与 <a href="https://www.spigotmc.org/" target="_blank" rel="noreferrer">SpigotMC</a>；不要整段转载他人内容。推荐付费插件时仍须特别声明其付费性质，禁止隐瞒。</p>
+      </div>
+    </section>
+
+    <footer class="contribute-footer">
+      <span class="footer-note">
+        <span class="icon-tile footer-tile"><Icon name="users" size={19} /></span>
+        内容维护以准确、可复现和来源清晰为优先。
+      </span>
+      <a class="btn btn-secondary" href={`${REPOSITORY}/blob/master/CONTRIBUTING.md`} target="_blank" rel="noreferrer">
+        <Icon name="file" size={15} />阅读仓库贡献规范<Icon name="arrow-up-right" size={14} />
+      </a>
+    </footer>
+  </div>
+</BaseLayout>

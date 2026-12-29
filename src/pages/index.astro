@@ -1,0 +1,241 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import Icon from '../components/Icon.astro'
+import '../styles/pages/home.css'
+import { getGuides, getPlugins, materialScore, pluginBadges } from '../lib/content'
+import { cores } from '../lib/cores'
+import { categoryIcon, guideIcon, pricingLabel } from '../lib/icons'
+import { href, BASE_URL } from '../lib/site'
+
+const guides = await getGuides()
+const plugins = await getPlugins()
+const totalDownloads = plugins.reduce((sum, p) => sum + (p.data.downloads?.length ?? 0), 0)
+
+const audiences = [
+  { title: '我还没有服务器', detail: '从第一次启动开始', to: '/guides', icon: 'rocket' },
+  { title: '我已经有服务器', detail: '插件、权限与日常维护', to: '/tutorials', icon: 'book-open' },
+  { title: '服务器遇到了问题', detail: '日志、网络与性能排查', to: '/guide/faq', icon: 'life-ring' },
+  { title: '需要插件资料', detail: '安装、配置与中文语言文件', to: '/plugins', icon: 'puzzle' },
+]
+const launchSteps = [
+  { number: '01', title: '准备环境', detail: 'Java 与系统要求', guide: 'quick-start' },
+  { number: '02', title: '让外网连上', detail: '端口 · 防火墙 · 内网穿透', guide: 'port-forwarding' },
+  { number: '03', title: '选择服务端', detail: 'Paper · Purpur · Folia', guide: 'choose-core' },
+  { number: '04', title: '安装插件', detail: '权限 · 经济 · 保护 · 商店', guide: 'plugin-combos' },
+  { number: '05', title: '汉化与本地化', detail: '让插件显示中文', guide: 'plugin-localization' },
+  { number: '06', title: '权限与经济', detail: '分组 · 前缀 · 余额 · 商店', guide: 'permissions-design' },
+  { number: '07', title: '性能与安全', detail: 'JVM · spark · 白名单', guide: 'performance-tuning' },
+  { number: '08', title: '运维与排错', detail: '备份 · 日志 · 故障', guide: 'server-maintenance' },
+]
+const categories = [
+  { name: '基础入门', detail: '从第一次启动开始', guide: 'quick-start' },
+  { name: '网络与端口', detail: '让外网连上你的服务器', guide: 'port-forwarding' },
+  { name: '服务端核心', detail: '核心选型与版本对照', guide: 'choose-core' },
+  { name: '插件与组合', detail: '按服务器类型选方案', guide: 'plugin-combos' },
+  { name: '汉化与本地化', detail: '每个插件的真实汉化机制', guide: 'plugin-localization' },
+  { name: '权限与经济', detail: '分组设计与货币系统', guide: 'permissions-design' },
+  { name: '多世界与群组服', detail: '世界管理到跨服架构', guide: 'multi-world-setup' },
+  { name: '性能与安全', detail: '调优 · 加固 · 排错', guide: 'performance-tuning' },
+]
+
+const groups = new Map<string, typeof plugins>()
+for (const plugin of plugins) {
+  const list = groups.get(plugin.data.category) ?? []
+  list.push(plugin)
+  groups.set(plugin.data.category, list)
+}
+const pluginsByCategory = [...groups.entries()]
+  .map(([name, items]) => ({
+    name,
+    count: items.length,
+    items: [...items]
+      .sort((a, b) => materialScore(b) - materialScore(a) || a.data.name.localeCompare(b.data.name, 'zh-CN'))
+      .slice(0, 8),
+  }))
+  .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'zh-CN'))
+
+function badges(plugin: (typeof plugins)[number]) {
+  return [
+    plugin.data.pricing !== 'free' ? pricingLabel(plugin.data.pricing) : null,
+    ...pluginBadges(plugin),
+  ].filter((v): v is string => Boolean(v))
+}
+---
+<BaseLayout current="/">
+  <div class="home-page">
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">MCHive · Minecraft 服务器知识库</p>
+        <h1>从零开始，<br />学会搭建你的 <em>Minecraft</em> 服务器</h1>
+        <p class="hero-description">面向新手服主的中文开服知识库：服务端选择、插件安装、配置、运维与问题排查，一步一步完成自己的服务器。</p>
+        <form class="hero-search" role="search" action={`${BASE_URL}search/`} method="get">
+          <Icon name="search" size={19} />
+          <input name="q" aria-label="搜索教程、插件、配置" placeholder="搜索如何开服、EssentialsX、Java、权限…" />
+          <button type="submit">搜索</button>
+        </form>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={href('/guides')}>开始第一次开服 <Icon name="arrow-right" size={16} /></a>
+          <a class="btn btn-secondary" href={href('/plugins')}>浏览插件资料</a>
+        </div>
+        <p class="hero-stats">
+          <span><strong>{guides.length}</strong> 篇实用指南</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span><strong>{plugins.length}</strong> 个插件资料</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span><strong>{cores.length}</strong> 个服务器核心</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span><strong>{totalDownloads}</strong> 个可用文件</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="section content-width" aria-labelledby="route-heading">
+      <div class="section-heading">
+        <p class="eyebrow">开服路线</p>
+        <h2 id="route-heading">从你的状态，走到服务器上线</h2>
+        <p class="section-lead">先选一个入口，或者直接沿着八个步骤往下走。</p>
+      </div>
+      <div class="audience-grid">
+        {audiences.map((item) => (
+          <a class="audience-item" href={href(item.to)}>
+            <span class="icon-tile"><Icon name={item.icon} size={20} /></span>
+            <span class="audience-copy"><b>{item.title}</b><small>{item.detail}</small></span>
+            <Icon name="arrow-right" size={17} class="audience-arrow" />
+          </a>
+        ))}
+      </div>
+      <a class="audience-item core-entry" href={href('/cores')}>
+        <span class="icon-tile"><Icon name="server" size={20} /></span>
+        <span class="audience-copy"><b>服务器核心选择</b><small>{cores.length} 个核心逐个核对 GitHub：插件端、混合端、模组端、代理与基岩端，三问向导帮你锁定</small></span>
+        <Icon name="arrow-right" size={17} class="audience-arrow" />
+      </a>
+      <ol class="steps-grid">
+        {launchSteps.map((step) => (
+          <li>
+            <a class="step-card" href={href(`/guide/${step.guide}`)}>
+              <span class="step-top">
+                <span class="icon-tile"><Icon name={guideIcon(step.guide)} size={19} /></span>
+                <span class="step-number">{step.number}</span>
+              </span>
+              <b>{step.title}</b>
+              <small>{step.detail}</small>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="section content-width" aria-labelledby="knowledge-heading">
+      <div class="section-heading heading-row">
+        <div>
+          <p class="eyebrow">知识地图</p>
+          <h2 id="knowledge-heading">一座服务器，需要这些知识</h2>
+          <p class="section-lead">把分散的配置说明、插件资料和实战经验，整理成能查找、能跟进的体系。</p>
+        </div>
+        <a href={href('/tutorials')} class="inline-link">进入教程中心 <Icon name="arrow-right" size={15} /></a>
+      </div>
+      <div class="category-grid">
+        {categories.map((item) => (
+          <a class="category-card" href={href(`/guide/${item.guide}`)}>
+            <span class="icon-tile"><Icon name={guideIcon(item.guide)} size={20} /></span>
+            <b>{item.name}</b>
+            <small>{item.detail}</small>
+          </a>
+        ))}
+      </div>
+      <div class="latest-block">
+        <h3>从这些内容开始读</h3>
+        <div class="latest-list">
+          {guides.slice(0, 3).map((guide) => (
+            <a class="latest-row" href={href(`/guide/${guide.data.id}`)}>
+              <span class="icon-tile"><Icon name={guideIcon(guide.data.id)} size={19} /></span>
+              <span class="latest-main"><b>{guide.data.title}</b><small>{guide.data.description}</small></span>
+              <span class="latest-tags">{(guide.data.tags ?? []).slice(0, 2).map((tag) => <i>{tag}</i>)}</span>
+              <Icon name="arrow-up-right" size={16} class="row-arrow" />
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section content-width" aria-labelledby="plugins-heading">
+      <div class="plugins-panel">
+        <div class="section-heading heading-row">
+          <div>
+            <p class="eyebrow">插件资料</p>
+            <h2 id="plugins-heading">插件，装得上也要看得懂</h2>
+            <p class="section-lead">安装教程、配置讲解与中文语言文件，让资料真正能落地。</p>
+          </div>
+          <a href={href('/plugins')} class="inline-link">浏览插件中心 <Icon name="arrow-right" size={15} /></a>
+        </div>
+
+        <div class="plugin-tabs" role="tablist" aria-label="按分类浏览插件">
+          {pluginsByCategory.map((group, index) => (
+            <button
+              type="button"
+              role="tab"
+              class:list={['category-chip', { active: index === 0 }]}
+              aria-selected={index === 0 ? 'true' : 'false'}
+              data-home-category={group.name}
+            >
+              <Icon name={categoryIcon(group.name)} size={14} />
+              {group.name}<span class="chip-count">{group.count}</span>
+            </button>
+          ))}
+        </div>
+
+        {pluginsByCategory.map((group, index) => (
+          <div data-home-panel={group.name} hidden={index !== 0}>
+            <p class="plugin-panel-note">
+              {group.name} · 优先展示资料较完整的 {group.items.length} / {group.count} 个
+              <a href={href(`/plugins?category=${encodeURIComponent(group.name)}`)}>查看该分类全部</a>
+            </p>
+            <div class="plugin-grid">
+              {group.items.map((plugin) => (
+                <a class="plugin-card" href={href(`/plugin/${plugin.data.id}`)}>
+                  <span class="plugin-tile"><Icon name={categoryIcon(plugin.data.category)} size={21} /></span>
+                  <span class="plugin-copy">
+                    <b>{plugin.data.name}</b>
+                    <small>{plugin.data.description}</small>
+                    {badges(plugin).length > 0 && (
+                      <span class="plugin-badges">
+                        {badges(plugin).map((badge) => (
+                          <i class:list={[{ 'badge-pricing': badge.includes('付费') || badge.includes('价格') }]}>{badge}</i>
+                        ))}
+                      </span>
+                    )}
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="section content-width contribute-wrap">
+      <div class="contribute-panel">
+        <p class="eyebrow">社区共建</p>
+        <h2>让开服知识，一起变得更好</h2>
+        <p>MCHive 是开放的社区项目。分享教程、补充配置说明，或修正文档中的错误，都能帮助下一位服主少走弯路。</p>
+        <a class="btn btn-primary" href="https://github.com/MCTranslate/MCHive" target="_blank" rel="noreferrer">
+          <Icon name="github" size={17} />参与 MCHive
+        </a>
+      </div>
+    </section>
+  </div>
+  <script>
+    const tabs = document.querySelectorAll<HTMLButtonElement>('[data-home-category]')
+    const panels = document.querySelectorAll<HTMLElement>('[data-home-panel]')
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => {
+          const active = t === tab
+          t.classList.toggle('active', active)
+          t.setAttribute('aria-selected', String(active))
+        })
+        panels.forEach((panel) => { panel.hidden = panel.dataset.homePanel !== tab.dataset.homeCategory })
+      })
+    })
+  </script>
+</BaseLayout>
