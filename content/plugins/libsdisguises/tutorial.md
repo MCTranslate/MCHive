@@ -19,7 +19,7 @@ downloads: []
 
 ### 1. 它是什么 / 适合谁
 
-Lib's Disguises（常写作 LibsDisguises）是一个**实体伪装**插件：它在发包层面改变实体在其他玩家眼中的样子，本体实体并没有真的变成另一种生物。玩家可以伪装成牛、苦力怕等生物，也可以伪装成某个玩家的外观与皮肤，甚至伪装成掉落物、下落方块、矿车等非生物对象；伪装还能附加幼年、隐形、发光、装备、自定义名、颜色等大量选项。
+Lib's Disguises（常写作 LibsDisguises）是**实体伪装**插件，在发包层面改变实体在其他玩家眼中的样子，本体实体没有变成另一种生物。玩家可以伪装成牛、苦力怕等生物，也可以伪装成某个玩家的外观与皮肤，甚至伪装成掉落物、下落方块、矿车等非生物对象；伪装还能附加幼年、隐形、发光、装备、自定义名、颜色等大量选项。
 
 | 能力 | 说明 |
 |------|------|
@@ -32,19 +32,19 @@ Lib's Disguises（常写作 LibsDisguises）是一个**实体伪装**插件：�
 
 **适合**：
 
-- 躲猫猫、变身小游戏、活动服：免费版作为前置被其他插件调用，往往就够了。
+- 躲猫猫、变身小游戏、活动服：免费版作为前置被其他插件调用，通常够用。
 - RPG / 剧情服：给 NPC、Boss 换外观，或让管理员以生物形态巡查、扮演角色；与 [MythicMobs](#/plugin/mythicmobs) 等怪物插件组合时也常用它做外观层。
-- 想把伪装当玩家福利/赞助权益的服：这正是 Premium 版的主要卖点——普通玩家可用命令、伪装可保存。
+- 想把伪装当玩家福利/赞助权益的服：需要 Premium 版，普通玩家可用命令、伪装可保存。
 
 **不适合**：
 
-- 只想换皮肤或改显示名：那是 [SkinsRestorer](#/plugin/skinsrestorer) 或名牌类插件的事，不必引入整套伪装系统。
-- 要求伪装改变真实碰撞箱、血量、AI 的玩法：伪装只改外观与发包表现，碰撞、受击判定仍按本体实体算，设计玩法时要先想清楚。
-- 不愿跟进版本适配的服：伪装强依赖发包层，MC 大版本更新后通常要等插件与前置一起适配，见 [版本兼容](#/guide/version-compat)。
+- 只想换皮肤或改显示名：看 [SkinsRestorer](#/plugin/skinsrestorer) 或名牌类插件，不必引入整套伪装系统。
+- 要求伪装改变真实碰撞箱、血量、AI 的玩法：伪装只改外观与发包表现，碰撞、受击判定仍按本体实体算。
+- 不愿跟进版本适配的服：伪装依赖发包层，MC 大版本更新后通常要等插件与前置一起适配，见 [版本兼容](#/guide/version-compat)。
 
 ### 2. 安装与前置
 
-官方分发（只认这几个渠道）：
+官方分发渠道：
 
 - 免费版 SpigotMC 更新页：<https://www.spigotmc.org/resources/libs-disguises-free.81/updates>
 - Premium 版 SpigotMC 资源页（官方购买）：<https://www.spigotmc.org/resources/libs-disguises.32453/>
@@ -66,11 +66,11 @@ Lib's Disguises（常写作 LibsDisguises）是一个**实体伪装**插件：�
 4. 若已购买 Premium：按官方说明把购买的 Premium jar 放进 `plugins/LibsDisguises/` 文件夹内以启用付费功能（免费本体仍在 `plugins/`），再重启验证；具体放置方式以购买页当前说明为准。
 5. 用 OP 号进服测试 `/disguise cow` 与 `/undisguise`，并让另一名玩家确认外观是否正常显示。
 
-> 免费版命令只对 OP、控制台与命令方块开放是**设计如此**，不是权限没配好。想让普通玩家自己变身，要么购买 Premium，要么由其他插件通过 API 代为施加伪装。
+> 免费版命令只对 OP、控制台与命令方块开放，不是权限没配好。想让普通玩家自己变身，要购买 Premium，或由其他插件通过 API 施加伪装。
 
 ### 3. 核心配置
 
-配置目录与文件名以你版本实际生成的为准，新手先只动这几类：
+配置目录与文件名以你版本实际生成的为准，先只改这几类：
 
 | 位置 | 管什么 | 新手建议 |
 |------|--------|----------|
@@ -81,9 +81,9 @@ Lib's Disguises（常写作 LibsDisguises）是一个**实体伪装**插件：�
 
 权限设计要点（节点以官方 Wiki 权限页为准）：
 
-- 伪装权限是细粒度节点，如 `libsdisguises.disguise.<伪装名>` 只给某一种伪装，再往后加选项名可只给某个选项；`.*` 则是全给。
+- 伪装权限节点较细，如 `libsdisguises.disguise.<伪装名>` 只给某一种伪装，再加选项名可只给某个选项；`.*` 是全给。
 - 给玩家福利时只开白名单生物与安全选项，隐形、玩家伪装（冒充他人）、半径伪装这类容易滥用的不要默认开放。
-- 用 [LuckPerms](#/plugin/luckperms) 按组授权并善用否定节点排除危险选项，思路见 [权限设计](#/guide/permissions-design)。
+- 用 [LuckPerms](#/plugin/luckperms) 按组授权并用否定节点排除危险选项，思路见 [权限设计](#/guide/permissions-design)。
 
 几个原则：
 
@@ -104,7 +104,7 @@ Lib's Disguises（常写作 LibsDisguises）是一个**实体伪装**插件：�
 | `/disguisehelp [伪装类型]` | 查看可用伪装与选项说明 |
 | `/libsdisguises reload` | 重载配置（管理员） |
 
-示例：`/disguise sheep setcolor RED setbaby` 把自己变成红色幼年羊；选项名与可用范围用 `/disguisehelp` 现查，不要背旧教程的选项表。
+示例：`/disguise sheep setcolor RED setbaby` 把自己变成红色幼年羊；选项名与可用范围用 `/disguisehelp` 查询。
 
 > 免费版下普通玩家执行这些命令会被拒绝（见付费声明）；权限节点如 `libsdisguises.disguise.<伪装名>`、`libsdisguises.undisguise` 以官方 Wiki 为准，节点拼写与默认值随版本可能调整。
 
@@ -128,7 +128,7 @@ Lib's Disguises（常写作 LibsDisguises）是一个**实体伪装**插件：�
 
 **伪装成玩家后名牌、Tab 列表对不上**
 
-玩家伪装与名牌显示方式、[TAB](#/plugin/tab)、[EssentialsX](#/plugin/essentialsx) 的昵称系统容易打架。先定好「谁负责显示名」，其余插件关掉重复功能，再逐项打开测试。
+玩家伪装与名牌显示方式、[TAB](#/plugin/tab)、[EssentialsX](#/plugin/essentialsx) 的昵称系统容易冲突。先定好谁负责显示名，其余插件关掉重复功能，再逐项打开测试。
 
 **下线或区块卸载后伪装没了**
 
@@ -136,7 +136,7 @@ Lib's Disguises（常写作 LibsDisguises）是一个**实体伪装**插件：�
 
 **MC 大版本升级后报错或伪装错位**
 
-发包层插件对版本最敏感。等官方发布适配版、成套升级 PacketEvents，并在测试服验证常用伪装后再上生产，参考 [版本兼容](#/guide/version-compat)。
+发包层插件对版本敏感。等官方发布适配版、成套升级 PacketEvents，并在测试服验证常用伪装后再上生产，参考 [版本兼容](#/guide/version-compat)。
 
 ### 6. 与同类取舍
 
@@ -147,7 +147,7 @@ Lib's Disguises（常写作 LibsDisguises）是一个**实体伪装**插件：�
 | 典型用途 | 小游戏、Boss 换皮、变身福利 | 商店/任务 NPC | 离线服换皮肤 |
 | 前置 | 新版需 PacketEvents | 自有体系 | 相对轻量 |
 
-一句话：**要「变成别的实体」选 Lib's Disguises，要「站一个 NPC」选 Citizens，只「换皮肤」选 SkinsRestorer。** 若是给 [MythicMobs](#/plugin/mythicmobs) 的 Boss 做外观，Lib's Disguises 常作为它的伪装层与之搭配，而不是二选一；组合思路见 [插件组合搭配](#/guide/plugin-combos)。
+要变成别的实体选 Lib's Disguises，要站一个 NPC 选 Citizens，只换皮肤选 SkinsRestorer。 若是给 [MythicMobs](#/plugin/mythicmobs) 的 Boss 做外观，Lib's Disguises 常作为它的伪装层与之搭配，而不是二选一；组合思路见 [插件组合搭配](#/guide/plugin-combos)。
 
 ### 7. 参考来源
 

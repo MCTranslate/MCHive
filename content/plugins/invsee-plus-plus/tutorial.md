@@ -1,7 +1,7 @@
 ---
 id: invsee-plus-plus
 name: InvSee++
-description: 查看和编辑玩家的背包、末影箱、装备栏 — 关键是支持离线玩家，甚至能查从来没登录过的人，附赠 give/clear 子插件。
+description: 查看和编辑玩家的背包、末影箱、装备栏，支持离线玩家，包括从未登录过的账号。另有 give/clear 子插件。
 category: 玩家管理
 pricing: free
 version: InvSee++（MC 1.8 - 26.3）
@@ -14,9 +14,9 @@ sections:
 
 ## InvSee++ 安装教程
 
-### 1. 它比 EssentialsX 的 `/seen` 强在哪
+### 1. 与 EssentialsX 的区别
 
-EssentialsX 也能查背包，但有几件事它做不到：
+EssentialsX 也能查背包，但以下几点做不到：
 
 | 能力 | EssentialsX | InvSee++ |
 |------|------------|---------|
@@ -30,9 +30,9 @@ EssentialsX 也能查背包，但有几件事它做不到：
 | 记录所有改动 | 部分 | ✅ 可配置 |
 | 自定义界面布局和标题 | ❌ | ✅ |
 
-**最关键的一条是「查从来没登录过的玩家」。** 经济服出问题时，你要处理的那个账号可能根本不是本服的账号，但它在你这儿有物品记录。
+它能查从未登录过的玩家。经济服出问题时，相关账号可能不是本服账号，但有物品记录。
 
-### 2. ⚠️ Folia 不支持（这是设计如此，不是有 bug）
+### 2. ⚠️ Folia 不支持
 
 **InvSee++ 明确说明 Folia 支持已被禁用**，原因是「会造成服务器崩溃级的 bug」，作者说需要重新设计才会恢复。
 
@@ -41,7 +41,7 @@ EssentialsX 也能查背包，但有几件事它做不到：
 | Spigot / Paper / Purpur / Glowstone | ✅ |
 | **Folia** | ❌ **明确不支持，不要装** |
 
-如果你在跑 Folia，这个插件直接排除。Folia 的架构差异见 [选择服务端核心](#/guide/choose-core) 与 [性能调优](#/guide/performance-tuning)。
+Folia 服不要用这个插件。Folia 的架构差异见 [选择服务端核心](#/guide/choose-core) 与 [性能调优](#/guide/performance-tuning)。
 
 ### 3. 前置条件
 
@@ -51,7 +51,7 @@ EssentialsX 也能查背包，但有几件事它做不到：
 | 硬依赖 | 无 |
 | 可选 | **Vault**（查离线玩家权限需要）、**PerWorldInventory**（分世界背包集成） |
 
-> ⚠️ **Vault 不是可选项——查离线玩家时它会用到。** 没有 Vault，InvSee++ 无法对离线玩家做权限检查，于是你就知道为什么它推荐 Vault 了。
+> ⚠️ **查离线玩家需要 Vault。** 没有 Vault，InvSee++ 无法对离线玩家做权限检查。
 
 ## 4. 安装
 
@@ -71,7 +71,7 @@ EssentialsX 也能查背包，但有几件事它做不到：
 | `/endersee <玩家>` | 查看并编辑该玩家的末影箱 |
 | `/invseeplusplusreload` | 重载配置 |
 
-**玩家名可以用用户名或 UUID。** 改名之后 UUID 才是可靠的方式。
+**玩家名可以用用户名或 UUID。** 改名后用 UUID 更可靠。
 
 ### PerWorldInventory 集成（可选）
 
@@ -94,9 +94,9 @@ EssentialsX 也能查背包，但有几件事它做不到：
 
 > PerWorldInventory 那边要设 `load-data-on-join: true` 才能正常工作。
 
-## 6. 附赠子插件
+## 6. 子插件
 
-InvSee++ 附带两个「扩展」插件（作者称之为 addon），非常实用：
+InvSee++ 附带两个扩展插件（addon）：
 
 ### InvSee++ Give
 
@@ -107,7 +107,7 @@ InvSee++ 附带两个「扩展」插件（作者称之为 addon），非常实�
 | `/invgive <物品>` | 加到背包 |
 | `/endergive <物品>` | 加到末影箱 |
 
-**指令格式和原版 `/give` 一样。** 记住这一点就够用了。
+指令格式和原版 `/give` 一样。
 
 > ⚠️ **版本差异要留意**：1.20.5+ 上 Give 使用接近原版的语法（不再用 NBT 标签），1.20.4 及以下仍沿用老格式。跨这个版本界线时，管理命令的写法要改。
 
@@ -135,7 +135,7 @@ InvSee++ 把权限拆成 10 个基础节点：
 | `invseeplusplus.tabcomplete` | Tab 补全玩家名 |
 | `invseeplusplus.reload` | 重载配置 |
 
-为了省事，有几个父权限：`view`（两个 view）、`edit`（两个 edit）、`exempt`（两个 exempt）、`bypass-exempt`（两个 bypass），以及 `invseeplusplus.*`（全部 10 个 + `give.*` + `clear.*`）。
+父权限包括：`view`（两个 view）、`edit`（两个 edit）、`exempt`（两个 exempt）、`bypass-exempt`（两个 bypass），以及 `invseeplusplus.*`（全部 10 个 + `give.*` + `clear.*`）。
 
 ### 推荐的权限分配
 
@@ -145,11 +145,11 @@ InvSee++ 把权限拆成 10 个基础节点：
 | **客服 / 记录员** | `invseeplusplus.view`（只读！**不要给 edit**） |
 | **玩家** | `invseeplusplus.exempt` |
 
-> 💡 **「豁免」机制值得单独讲。** 玩家可以有 `invseeplusplus.exempt.invsee`，这样**只有拥有 `bypass-exempt` 的管理员能查他**。给 VIP 玩家这个权限，是很实用的隐私保护。
+> 玩家可以有 `invseeplusplus.exempt.invsee`，这样**只有拥有 `bypass-exempt` 的管理员能查他**。可给 VIP 玩家这个权限作隐私保护。
 
 ## 8. 配置要点
 
-配置文件 `plugins/InvSee++/config.yml`。**具体键名以你手上版本的配置注释为准**，这里说几个影响最大的：
+配置文件 `plugins/InvSee++/config.yml`。**具体键名以你手上版本的配置注释为准**，影响较大的有：
 
 | 配置项方向 | 作用 | 建议 |
 |-----------|------|------|
@@ -160,7 +160,7 @@ InvSee++ 把权限拆成 10 个基础节点：
 | 改动日志 | 是否记录所有改动 | **开着。** 这是事后追责的证据 |
 | Tab 补全离线玩家 | 补全性能 | 开着（Paper 上是异步的，不卡主线程） |
 
-> **改动日志强烈建议开着。** 管理能改玩家背包这件事本身就是风险来源。有日志，出了纠纷能查；没日志，只能靠玩家截图。
+> **改动日志建议开启。** 管理员能改玩家背包，有日志时纠纷可查。
 
 ## 9. 常见坑
 
@@ -183,7 +183,7 @@ InvSee++ 把权限拆成 10 个基础节点：
 | **离线支持依赖 Vault** | 少一个前置 |
 | **API 槽位编号不稳定** | 跨版本升级会影响第三方插件 |
 
-**它的取舍很清楚：给你完整的管理能力，代价是你必须自己保证权限分配和日志到位。**
+它提供完整的管理能力，代价是需要自己保证权限分配和日志到位。
 
 ## 11. 关于汉化
 
@@ -196,7 +196,7 @@ InvSee++ 把权限拆成 10 个基础节点：
 
 **具体键名以你手上版本的官方配置文件注释为准。**
 
-顺带一提：**界面标题值得认真改。** 默认标题如果只是「XX's inventory」，在有多个同类界面的情况下容易和玩家自己的箱子混淆——用中文标题或者加明显的标识，能减少「我是不是打开了别人的背包」这类误会。
+界面标题建议改。默认标题只是「XX's inventory」时，容易和玩家自己的箱子混淆；用中文标题或明显标识可减少误会。
 
 ## 下一步
 

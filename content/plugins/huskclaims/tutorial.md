@@ -1,7 +1,7 @@
 ---
 id: huskclaims
 name: HuskClaims
-description: 现代金铲领地保护 — 可点击聊天菜单、发光边界显示、可自定义信任等级，支持跨服同步领地与 claim blocks，适合生存服与群组服。
+description: 付费金铲领地保护 — 可点击聊天菜单、发光边界显示、可自定义信任等级，支持跨服同步领地与 claim blocks。
 category: 领地保护
 pricing: paid
 version: 1.5.10（新增 MC 1.21.7 支持，核对 2026-12-11）
@@ -19,10 +19,10 @@ downloads: []
 
 ### 1. 它是什么 / 适合谁
 
-HuskClaims 是 William278 开发的领地保护插件，玩法骨架和经典金铲圈地一致：
+HuskClaims 是 William278 开发的领地保护插件，玩法和金铲圈地一致：
 玩家自己圈地、消耗 claim blocks、给朋友不同等级的信任，管理员不用逐块审批。
 
-它和老牌同类插件的差别主要在体验层：
+它和同类插件的差别主要在界面：
 
 | 特点 | 说明 |
 |------|------|
@@ -36,13 +36,13 @@ HuskClaims 是 William278 开发的领地保护插件，玩法骨架和经典金
 
 适合：
 
-- 生存服，想让玩家自助保护建筑，又嫌老插件界面太旧；
+- 生存服，想让玩家自助保护建筑；
 - 群组服，需要领地数据和 claim blocks 在多个子服之间共享；
-- 正在用 [GriefPrevention](#/plugin/griefprevention)，考虑迁移到更现代的同类方案。
+- 正在用 [GriefPrevention](#/plugin/griefprevention)，考虑迁移到同类方案。
 
 不太适合：
 
-- 只需要管理员划主城、活动区等公共区域——那是 [WorldGuard](#/plugin/worldguard) 的活；
+- 只需要管理员划主城、活动区等公共区域——看 [WorldGuard](#/plugin/worldguard)；
 - 想要国家、税收、战争等完整领地玩法——看 [Lands](#/plugin/lands)；
 - 预算为零：这是付费插件，免费替代见文末取舍一节。
 
@@ -70,7 +70,7 @@ HuskClaims 是 William278 开发的领地保护插件，玩法骨架和经典金
 
 ### 3. 核心配置
 
-配置文件名与键名以你所装版本的官方文档和生成文件注释为准，下面只讲要先想清楚的几件事：
+配置文件名与键名以你所装版本的官方文档和生成文件注释为准。下面是先要定的几件事：
 
 **claim blocks 经济**
 
@@ -167,8 +167,7 @@ HuskClaims 是 William278 开发的领地保护插件，玩法骨架和经典金
 | [Lands](#/plugin/lands)（付费） | 区块领地 + 国家/税收/战争 | 玩法最全，学习与配置成本也最高 |
 | [WorldGuard](#/plugin/worldguard)（免费） | 管理员区域保护 | 适合主城等公共区域，不是玩家自助领地，可与上面任一共存 |
 
-一句话：单服、预算优先选 GriefPrevention；群组服且在意跨服领地体验，
-HuskClaims 的付费才花得值；想要领地玩法本身成为核心系统，再看 Lands。
+单服、预算优先选 GriefPrevention；群组服且需要跨服领地时，再考虑付费的 HuskClaims；想要领地玩法成为核心系统，再看 Lands。
 
 延伸阅读：[区域保护指南](#/guide/region-protection)、
 [权限系统设计](#/guide/permissions-design)、[数据库配置](#/guide/database-setup)。

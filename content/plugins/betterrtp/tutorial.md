@@ -1,7 +1,7 @@
 ---
 id: betterrtp
 name: BetterRTP
-description: 随机传送 — 强制在安全落点传送，可设世界边界、黑名单方块、生物群系、冷却、延迟、经济收费，并自动避开所有领地插件的保护区。
+description: 随机传送：在安全落点传送，可设世界边界、黑名单方块、生物群系、冷却、延迟和经济收费，并避开领地插件的保护区。本体免费，另有付费扩展。
 category: 世界管理
 pricing: freemium
 version: BetterRTP（MC 1.8 - 1.19.4）
@@ -20,11 +20,11 @@ sections:
 
 它最后更新是 2024 年 5 月（3.6.13），作者基本没在维护。1.20+ 的服需要找别的随机传送插件。
 
-好消息是：**它的功能深度是同类别里最好的**——世界边界、领地兼容、经济收费、首次加入传送这些它都有，很多同类没有。
+它的功能较多：世界边界、领地兼容、经济收费、首次加入传送都有。
 
-## 1. 它比原版 `/rtp` 强在哪
+## 1. 它和原版 `/rtp` 的区别
 
-原版 `/rtp` 只有一条命令、一个行为。BetterRTP 解决的是**「让随机传送不破坏服务器生态」**：
+原版 `/rtp` 只有一条命令。BetterRTP 增加了落点限制，避免随机传送破坏领地和玩法：
 
 | 问题 | 原版 | BetterRTP |
 |------|------|--------|
@@ -36,7 +36,7 @@ sections:
 | 刚传送完就被 mobs 杀 | 会 | 可给**落地无敌时间** |
 | 传送前就飞走 | 无 | **延迟倒计时，移动就取消** |
 
-**「避开领地」这一条是它和其他随机传送插件的分水岭。** 没这一条，你的服上会出现「有人 RTP 到别人家基地里拆家」的纠纷。
+**避开领地**可以减少玩家随机传送到他人基地的纠纷。
 
 ## 2. 支持的领地插件
 
@@ -44,7 +44,7 @@ sections:
 
 WorldGuard、GriefPrevention、Towny、RedProtect、FactionsUUID、Lands、Residence、KingdomsX、hClaims、GriefDefender、UltimateClaims、MinePlots、CrashClaims、BetterClaims。
 
-**意思是你不用手动维护「哪些坐标不能去」的列表。** 这也是为什么它比同类多一倍的配置项。
+不需要手动维护「哪些坐标不能去」的列表。
 
 ## 3. 安装
 
@@ -52,13 +52,13 @@ WorldGuard、GriefPrevention、Towny、RedProtect、FactionsUUID、Lands、Resid
 
 丢进 `plugins/`，重启 → 编辑配置 → `/rtp reload`。
 
-> ⚠️ **和 EssentialsX 抢 `/rtp`。** 两个插件都想注册它，会打架。**推荐做法是在 EssentialsX 的 `config.yml` 里关掉它的 RTP**（干净；让 BetterRTP 抢别名也可以，但配置会散在两处）。
+> ⚠️ **和 EssentialsX 抢 `/rtp`。** 两个插件都想注册它，会冲突。**推荐做法是在 EssentialsX 的 `config.yml` 里关掉它的 RTP**（干净；让 BetterRTP 抢别名也可以，但配置会散在两处）。
 >
 > **EssentialsX 里也要给权限。** 装了 EssentialsX 的服最容易漏这一步，结果 `/rtp` 提示无权限。
 
 ## 4. 权限：最容易配错的地方
 
-**这一节请仔细读。** BetterRTP 的权限模型是新人最常卡住的地方。
+BetterRTP 的权限模型容易配错。
 
 ### 核心规则
 
@@ -95,7 +95,7 @@ WorldGuard、GriefPrevention、Towny、RedProtect、FactionsUUID、Lands、Resid
 | `betterrtp.admin` | 用 `/rtp test` 和 `/rtp queue` |
 | `betterrtp.group.<组名>` | 权限组功能（PermissionGroups） |
 
-> 💡 **`betterrtp.bypass.cooldown` 要小心给。** 它同时会跳过延迟检查。给玩家这个权限等于让他可以无准备瞬间传送——生成器式的用法很容易被用来卡传送区块。
+> 💡 **`betterrtp.bypass.cooldown` 要小心给。** 它同时会跳过延迟检查。给玩家这个权限等于让他可以无准备瞬间传送——容易被用来反复传送、卡传送区块。
 
 ## 5. 命令
 
@@ -187,7 +187,7 @@ WorldGuard、GriefPrevention、Towny、RedProtect、FactionsUUID、Lands、Resid
 | **和 EssentialsX 抢 `/rtp`** | 必须手动处理 |
 | **延迟机制和移动玩法冲突** | 鞘翅、载具中传送总是失败 |
 
-**取舍很清楚：给你最细的控制粒度和最完整的领地兼容，代价是配置量和维护成本，以及版本已经落后。**
+它的控制项和领地兼容较多，代价是配置量、维护成本，以及版本已经落后。
 
 ## 9. 汉化：BetterRTP 是例外
 
@@ -206,7 +206,7 @@ WorldGuard、GriefPrevention、Towny、RedProtect、FactionsUUID、Lands、Resid
 2. 配置文件里的消息项（`SuccessMessage`、`DisabledWorld`、`ReloadMessage`、`NoPermission` 等方向）**大概率可以直接写中文**
 3. **具体键名以你手上版本的配置注释为准**
 
-> 💡 **如果你想用中文，这个插件值得优先试。** 相比同类的英文-only 随机传送插件，它明确声明支持中文。
+> 它明确声明支持中文。
 
 ## 下一步
 

@@ -1,7 +1,7 @@
 ---
 id: economyshopgui
 name: EconomyShopGUI
-description: 免费的 GUI 系统商店插件，支持游戏内编辑商品、分类、多货币与按玩家语言显示，适合生存与空岛等经济服。
+description: GUI 系统商店插件，支持游戏内编辑商品、分类、多货币与按玩家语言显示。本体免费，另有付费 Premium 版。
 category: 经济交易
 pricing: freemium
 version: 7.4.0（支持至 MC 26.4，2026-12-11 核对）
@@ -29,7 +29,7 @@ EconomyShopGUI（ESGUI）是服主定价的系统商店：玩家用 `/shop` 打�
 - VaultUnlocked + 对应经济插件；
 - PlayerPoints、CoinsEngine、GemsEconomy、UltraEconomy 等受支持的经济插件。
 
-PlaceholderAPI、DiscordSRV、Citizens 等属于可选联动，不是开店必需品。
+PlaceholderAPI、DiscordSRV、Citizens 等属于可选联动，不是必需。
 
 从官方渠道下载免费版：
 
@@ -45,7 +45,7 @@ PlaceholderAPI、DiscordSRV、Citizens 等属于可选联动，不是开店必�
 3. 进游戏执行 `/shop`，确认默认分类能打开、余额显示与扣款正常。
 4. 先用小号完成一次买入、一次卖出，再开放给玩家。
 
-默认商店只是示例价格。直接沿用默认收购价很容易被刷钱，尤其要检查农作物、刷怪塔产物、附魔书和可复制物品的卖价是否高于获取成本。
+默认商店只是示例价格。直接沿用默认收购价容易被刷钱，尤其要检查农作物、刷怪塔产物、附魔书和可复制物品的卖价是否高于获取成本。
 
 ### 3. 配置入口
 

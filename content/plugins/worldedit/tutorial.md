@@ -1,7 +1,7 @@
 ---
 id: worldedit
 name: WorldEdit
-description: 建筑与地形编辑 — 选区、批量填充、复制粘贴建筑、球体圆柱生成，也是 WorldGuard 的前置依赖。
+description: 建筑与地形编辑插件。支持选区、批量填充、复制粘贴建筑、生成球体和圆柱，也是 WorldGuard 的前置依赖。
 category: 建筑工具
 pricing: free
 version: 7.4.5 / 7.4.6-beta-02（MC 1.21.4 - 26.3）
@@ -30,11 +30,11 @@ sections:
 - 复制一栋建筑，粘贴到 500 格外的另一个世界
 - 玩家炸了主城？框选区域一条命令恢复原样
 
-同时它是 **WorldGuard 的前置**——WorldGuard 的 `plugin.yml` 里写着 `depend: [WorldEdit]`（硬依赖），装 WorldGuard 必须先装 WorldEdit。
+同时它是 **WorldGuard 的前置**，WorldGuard 的 `plugin.yml` 里写着 `depend: [WorldEdit]`（硬依赖），装 WorldGuard 必须先装 WorldEdit。
 
 ### 2. 选哪个版本（先看这里）
 
-去 [Modrinth](https://modrinth.com/plugin/worldedit) 或 [EngineHub 官网](https://enginehub.org/worldedit) 下载，注意 **Bukkit 系（Paper/Spigot/Folia）构建** 与你服务端 MC 版本要匹配：
+去 [Modrinth](https://modrinth.com/plugin/worldedit) 或 [EngineHub 官网](https://enginehub.org/worldedit) 下载，注意 Bukkit 系（Paper/Spigot/Folia）构建 与你服务端 MC 版本要匹配：
 
 | 你的服务端 MC 版本 | 该下载的构建 | 说明 |
 |--------------------|--------------|------|
@@ -75,12 +75,12 @@ sections:
 | //regen | 选区恢复为地形原样（修复被熊区域神器） |
 | //schem save <名> / //schem load <名> | 保存 / 加载建筑文件（`//schematic` 是同名别名） |
 
-> 注意命令是 **两个斜杠** `//`——WorldEdit 的命令名本身自带一个斜杠，所以你手输时要写两个。
+> 注意命令是 **两个斜杠** `//`，WorldEdit 的命令名本身自带一个斜杠，所以你手输时要写两个。
 
 ### 6. 注意事项
 
 > **操作上限**：默认配置下 `limits.max-blocks-changed.default` 为 `-1`（不限制），也就是一次 `//set` 几十万格会直接卡死服务器。强烈建议按下方 Config 汉化页把它改成具体数值（例如几千到几万），管理员临时需要大范围操作时用 `//limit` 提高（受 `worldedit.limit` 权限约束）。
 
-> **权限**：WorldEdit 的 `plugin.yml` 没有声明默认权限，因此所有命令默认只给 OP。用 LuckPerms 分组管理时，给管理组 `worldedit.*` 权限，千万别给普通玩家——它能改地形，也就熊得了地形。
+> **权限**：WorldEdit 的 `plugin.yml` 没有声明默认权限，因此所有命令默认只给 OP。用 LuckPerms 分组管理时，给管理组 `worldedit.*` 权限，千万别给普通玩家，它能改地形，也就熊得了地形。
 
 > **修复被熊区域**：配合 CoreProtect 查出破坏范围，再用 `//regen` 或备份的 schematic 恢复，是标准处理流程。

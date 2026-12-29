@@ -148,7 +148,7 @@ export function initCores(coreById: Record<string, CoreLite>) {
     const rec = recommendation()
     if (hint) {
       hint.hidden = Boolean(rec)
-      hint.textContent = `回答三问后给出首选与备选（已答 ${answered}/3）。`
+      hint.textContent = `答完三问后显示首选和备选（已答 ${answered}/3）。`
     }
     if (!result) return
     if (!rec || !rec.primary) { result.hidden = true; return }

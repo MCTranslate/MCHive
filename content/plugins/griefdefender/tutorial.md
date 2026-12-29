@@ -1,7 +1,7 @@
 ---
 id: griefdefender
 name: GriefDefender
-description: 旗标式领地保护 — GriefPrevention 式的金铲圈地与信任系统，加上细粒度 flag、子区域、城镇/管理领地与 LuckPerms 深度整合。
+description: 付费领地保护 — GriefPrevention 式的金铲圈地与信任系统，加上 flag、子区域、城镇/管理领地，可与 LuckPerms 配合按组下发配额与权限。
 category: 领地保护
 pricing: paid
 version: 以官方页面为准（SpigotMC 标题标注 MC 1.12.2 - 26.1.1，2026-12-11 核对）
@@ -19,7 +19,7 @@ downloads: []
 
 ### 1. 它是什么 / 适合谁
 
-GriefDefender（作者 bloodmc）是 [GriefPrevention](#/plugin/griefprevention) 路线的**进阶版领地保护**：玩家用金铲（可改）圈地、消耗 claim blocks、给朋友分级信任；在此之上它加了一套**细粒度 flag 系统**（PvP、怪物生成、容器访问等逐项开关）、子区域、城镇与管理领地、领地过期、经济模式等，并与 [LuckPerms](#/plugin/luckperms) 深度绑定——权限、配额、选项都可以按 LuckPerms 组下发。
+GriefDefender（作者 bloodmc）是 [GriefPrevention](#/plugin/griefprevention) 路线的领地保护：玩家用金铲（可改）圈地、消耗 claim blocks、给朋友分级信任。它还提供 **flag 系统**（PvP、怪物生成、容器访问等逐项开关）、子区域、城镇与管理领地、领地过期、经济模式等，权限、配额、选项都可以按 [LuckPerms](#/plugin/luckperms) 组下发。
 
 | 能力 | 说明 |
 |------|------|
@@ -31,17 +31,17 @@ GriefDefender（作者 bloodmc）是 [GriefPrevention](#/plugin/griefprevention)
 | 过期与配额 | 按不活跃时长自动过期；初始/累积/上限可按组定制 |
 | 多平台 | Bukkit/Folia 为主，另有 Sponge 版；Forge/NeoForge/Fabric 为 Patreon 限定 |
 
-**适合**：想要 GriefPrevention 的自助圈地、但嫌它 flag 太粗、想按玩家组精细控制配额与规则的生存服；以及已经在用 LuckPerms 做权限体系的服。
+**适合**：想要 GriefPrevention 的自助圈地，但需要更多 flag、想按玩家组控制配额与规则的生存服；以及已经在用 LuckPerms 的服。
 
 **不适合**：
 
-- 只想装完就不用管：GriefDefender 必须先配好 LuckPerms 权限才有玩家能圈地，配置面明显比 GriefPrevention 大。
+- 只想装完就不用管：GriefDefender 必须先配好 LuckPerms 权限玩家才能圈地，配置项比 GriefPrevention 多。
 - 不用 LuckPerms 的服：它是**硬前置**且只支持 LuckPerms v5，没有替代选项。
-- 想要王国战争、城镇市政玩法：那是 [KingdomsX](#/plugin/kingdomsx)（站内同类见第 6 节）/ [Towny](#/plugin/towny) 的领域，GriefDefender 只做保护。
+- 想要王国战争、城镇市政玩法：看 [KingdomsX](#/plugin/kingdomsx) / [Towny](#/plugin/towny)，GriefDefender 只做保护。
 
 ### 2. 安装与前置
 
-官方分发（只认这几个渠道）：
+官方分发渠道：
 
 - SpigotMC（官方购买/下载）：<https://www.spigotmc.org/resources/68900/>
 - 官方文档站：<https://www.griefdefender.com/wiki/>
@@ -70,7 +70,7 @@ GriefDefender（作者 bloodmc）是 [GriefPrevention](#/plugin/griefprevention)
 
 ### 3. 核心配置
 
-配置目录 Bukkit 为 `plugins/GriefDefender/`（Sponge/模组端为 `config/GriefDefender/`），默认 YAML 格式（可切换旧 HOCON）。新手先只动这几类：
+配置目录 Bukkit 为 `plugins/GriefDefender/`（Sponge/模组端为 `config/GriefDefender/`），默认 YAML 格式（可切换旧 HOCON）。先只改这几类：
 
 | 文件 | 管什么 | 新手建议 |
 |------|--------|----------|
@@ -83,9 +83,9 @@ GriefDefender（作者 bloodmc）是 [GriefPrevention](#/plugin/griefprevention)
 几个原则：
 
 - **配额按组下发**：`options.yml` 只是默认值，`initial-blocks`、`block-accrual-per-hour`、`max-accrued-blocks` 等都可以用 LuckPerms meta 按组覆盖（如给 VIP 组更多配额），这是它相对 GriefPrevention 的主要优势之一。
-- **flag 无处不在**：未圈地荒野也被当作领地处理 flag，所以「荒野能不能 PvP/刷怪」也要在这里定，别只盯着玩家领地。
+- **荒野也受 flag 控制**：未圈地荒野也按 flag 处理，「荒野能不能 PvP/刷怪」也要在这里定。
 - **经济模式先在测试服验**：官方明确警告，开启 `economy-mode` 前先在非生产服测试；圈地改花钱后，价格与回收比例（`economy-block-cost` / `economy-sell-return`）要和服内经济一起算。
-- **过期规则提前公示**：领地按不活跃过期能回收死地，但天数（`claim-expiration`）要在开服时写进服规，避免玩家回来发现家没了。
+- **过期规则提前公示**：领地按不活跃过期能回收闲置领地，但天数（`claim-expiration`）要在开服时写进服规。
 
 ### 4. 常用命令
 
@@ -107,7 +107,7 @@ GriefDefender（作者 bloodmc）是 [GriefPrevention](#/plugin/griefprevention)
 
 **装好了但玩家圈不了地**
 
-九成是没给 `griefdefender.user.*` 权限，或 LuckPerms 的组没有继承 `default` 组。按第 2 节第 5 步补授权，并检查组继承链。
+多半是没给 `griefdefender.user.*` 权限，或 LuckPerms 的组没有继承 `default` 组。按第 2 节第 5 步补授权，并检查组继承链。
 
 **主城附近圈地/保护不生效**
 
@@ -119,7 +119,7 @@ GriefDefender（作者 bloodmc）是 [GriefPrevention](#/plugin/griefprevention)
 
 **荒野规则和预期不一样**
 
-荒野也吃 flag：PvP、怪物生成等在荒野的表现由 flag 默认值决定。玩家反馈「野外不能打架/刷怪异常」时先查 flag，而不是查领地本身。
+荒野也受 flag 控制：PvP、怪物生成等在荒野的表现由 flag 默认值决定。玩家反馈「野外不能 PvP/刷怪异常」时先查 flag。
 
 **经济模式开启后圈地价格乱套**
 
@@ -139,7 +139,7 @@ GriefDefender（作者 bloodmc）是 [GriefPrevention](#/plugin/griefprevention)
 | 强项 | flag、按组配额、多平台 | 零管理成本 | 聊天菜单、跨服同步 | 子区域、租赁出售 | 主城/活动区精确控制 |
 | 适合 | 要精细规则的生存服 | 只想防熊的小服 | 群组服/跨服领地 | 要租赁玩法的服 | 与玩家领地插件搭配 |
 
-一句话：**要 flag 与按组配额选 GriefDefender，要省心免费选 GriefPrevention，要跨服同步选 HuskClaims，要租赁选 Residence。** 玩家领地插件只装一套；[WorldGuard](#/plugin/worldguard) 管管理员区域，可以与之搭配，但边界规则要提前划清。
+要 flag 与按组配额选 GriefDefender，要免费选 GriefPrevention，要跨服同步选 HuskClaims，要租赁选 Residence。 玩家领地插件只装一套；[WorldGuard](#/plugin/worldguard) 管管理员区域，可以与之搭配，但边界规则要提前划清。
 
 ### 7. 参考来源
 

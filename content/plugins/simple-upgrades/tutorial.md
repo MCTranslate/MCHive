@@ -1,7 +1,7 @@
 ---
 id: simple-upgrades
 name: Simple-Upgrades
-description: Nova 官方附属 — 给 Nova 机器提供速度、效率、能量、范围、流体五类升级件，是 Machines 与 Logistics 的共同前置。必须先装 Nova。
+description: Nova 官方附属。给 Nova 机器提供速度、效率、能量、范围、流体五类升级件，是 Machines 与 Logistics 的共同前置。必须先装 Nova。
 category: 功能插件
 pricing: free
 version: 1.12.0-alpha.3（MC 26.3）
@@ -15,9 +15,9 @@ downloads: []
 
 ## ⚠️ 先说清楚：这是 Nova 机器的升级系统，不是玩家成长系统
 
-**Simple-Upgrades 是 xenondevs 为 [Nova](#/plugin/nova) 开发的官方附属（addon）**，作用是给 Nova 的机器方块提供**可插入的升级件**：往机器的升级槽里塞升级物品，机器跑得更快、更省电、容量更大。
+Simple-Upgrades 是 xenondevs 为 [Nova](#/plugin/nova) 开发的官方附属（addon），作用是给 Nova 的机器方块提供**可插入的升级件**：往机器的升级槽里塞升级物品，机器跑得更快、更省电、容量更大。
 
-它和职业、等级、玩家属性**没有任何关系**——升级的是机器，不是人。
+它和职业、等级、玩家属性**没有任何关系**，升级的是机器，不是人。
 
 | 情况 | 结果 |
 |------|------|
@@ -54,7 +54,7 @@ Simple-Upgrades 定义了五种标准升级类型，每台机器只接受与自�
 2. 把对应类型的升级件放进去，效果立即生效，不需要重启
 3. 升级件本身是 Nova 物品，配方用 `/nvrecipe` 查看，物品列表用 `/nova items` 找
 
-升级数值（每级提升多少、最多叠几级）由配置决定，默认在 Nova 配置目录下各附属的 `upgrade_values` 相关配置里。服主想调平衡——比如限制速度上限防止产线过强——改这里，不要去改机器本身的配置。
+升级数值（每级提升多少、最多叠几级）由配置决定，默认在 Nova 配置目录下各附属的 `upgrade_values` 相关配置里。服主想调平衡，比如限制速度上限防止产线过强，改这里，不要去改机器本身的配置。
 
 ## 3. 常用命令
 

@@ -1,7 +1,7 @@
 ---
 id: mmoitems
 name: MMOItems
-description: 付费 RPG 物品系统 — 用类型、品阶、属性与宝石做可成长的武器防具，与 MythicLib/MMOCore 同属 Phoenix Development 套件。
+description: 付费 RPG 物品系统。用类型、品阶、属性与宝石制作可成长的武器防具，与 MythicLib/MMOCore 同属 Phoenix Development 套件。
 category: 功能插件
 pricing: paid
 version: 6.10（2026-12-11 核对；MC 支持范围以官方页为准）
@@ -27,11 +27,11 @@ MMOItems 是 Phoenix Development（Indyuce）出品的 RPG 物品系统：它把
 - 与 MMOCore（同套件的职业系统）搭配：装备带职业/等级需求，属性与职业面板互通；
 - 与 [MythicMobs](#/plugin/mythicmobs) 搭配：怪物掉落表直接发 MMOItems 装备，物品技能可调用 MythicMobs 技能。
 
-先说清边界：MMOItems 管的是物品的数值与规则，不管物品长相。自定义贴图/模型要靠资源包方案（如 [ItemsAdder](#/plugin/itemsadder)、[Oraxen](#/plugin/oraxen)）或原版 custom model data 配合；它也不管玩家职业与等级成长，那是 MMOCore 的地盘。只想给原版生存加几件特殊道具的服，用它属于杀鸡用牛刀。
+需要注意：MMOItems 管的是物品的数值与规则，不管物品长相。自定义贴图/模型要靠资源包方案（如 [ItemsAdder](#/plugin/itemsadder)、[Oraxen](#/plugin/oraxen)）或原版 custom model data 配合；它也不管玩家职业与等级成长，那是 MMOCore 的地盘。只想给原版生存加几件特殊道具的服，用它属于过重。
 
 ### 2. 版本与获取
 
-截至 **2026-12-11** 核对，官方更新页列出的最新正式版为 **6.10**（主题为自定义物品类型），配套组合为 **MythicLib 1.7 / MMOItems 6.10 / MMOCore 1.13**。官方在 voxel.shop（原 Polymart）的商品页标价 **22.99 USD**；SpigotMC 也有官方商品页，价格以页面实时显示为准。
+截至 **2026-12-11** 核对，官方更新页列出的最新正式版为 **6.10**（主题为自定义物品类型），配套组合为 MythicLib 1.7 / MMOItems 6.10 / MMOCore 1.13。官方在 voxel.shop（原 Polymart）的商品页标价 **22.99 USD**；SpigotMC 也有官方商品页，价格以页面实时显示为准。
 
 获取渠道只认官方：SpigotMC 官方资源页、voxel.shop 官方商品页，以及购买后通过官方网站/Discord 验证取得的开发构建。本站不提供 jar，也不链接任何非官方来源。
 
@@ -74,7 +74,7 @@ YOUR_ITEM_ID:
 
 几个要先想清楚的设计项：
 
-- **品阶（tier）**：决定物品的稀有度表现与属性区间，掉落体系的地基，先规划品阶表再做物品；
+- **品阶（tier）**：决定物品的稀有度表现与属性区间，掉落体系的基础，先规划品阶表再做物品；
 - **等级缩放**：物品可按玩家等级生成，掉落表与 `/mi generate` 都能匹配等级；
 - **鉴定与灵魂绑定**：未鉴定物品、绑定规则等开关在主配置里，涉及经济与交易规则，开服前定好；
 - **制作站与配方**：锻造台等制作站 GUI 是独立配置，配方改完要 `/mi reload` 对应部分。
@@ -103,16 +103,16 @@ YOUR_ITEM_ID:
 - **插件加载失败**：先查 MythicLib 是否装了、版本是否与 MMOItems 配套组合一致。套件版本错位是最常见的启动报错来源。
 - **改了 YAML 不生效**：改完要 `/mi reload`；物品已发到玩家手里的旧实例不会自动更新，需要物品更新机制或重新发放，批量更新注意性能。
 - **属性不生效/数值不对**：属性系统在 MythicLib 侧，`MythicLib/stats.yml` 里的基础值、上下限会叠加到物品与职业属性上，排查时三处一起看。
-- **装备人人能穿**：职业/等级需求依赖 MMOCore 的玩家数据；没装 MMOCore 时需求判定无从谈起，别指望物品自己拦人。
+- **装备人人能穿**：职业/等级需求依赖 MMOCore 的玩家数据；没装 MMOCore 时需求判定无从谈起，不要指望物品自己拦人。
 - **品阶与掉落失衡**：随机属性区间开太大，低品阶可能roll出碾压高品阶的数值。先小范围测试掉落，再放量。
 - **升级跨版本**：6.x 各小版本改过配置结构（如物品类型、制作站），升级前读官方更新日志，该重新生成（regen）的配置文件按日志处理，并全量备份 `plugins/MMOItems/` 与 `plugins/MythicLib/`。
 - **把付费 jar/配置包乱传**：购买授权通常限自有服务器使用，不要把 jar 或付费配置包转发给其他服务器。
 
 ### 7. 与同类取舍
 
-- **MMOItems vs ItemsAdder / Oraxen**：后两者解决「物品长什么样」（贴图、模型、家具），MMOItems 解决「装备数值怎么成长」（属性、品阶、宝石、套装）。RPG 服常见组合是 MMOItems 管数值、资源包插件管外观。
-- **MMOItems vs 原版附魔/属性手搓**：只需要几件固定强度的特殊武器时，原版 attribute + 附魔或轻量物品插件就够；需要成体系的随机掉落、品阶与强化时，MMOItems 才值得它的价格与学习成本。
-- **单买 MMOItems vs 套件齐全**：只做装备系统可以单用 MMOItems + MythicLib；要职业、技能树、副职业就再加 MMOCore，但预算与配置工作量都会翻倍，先想清楚玩法闭环再买。组合思路可参考 [插件组合搭配](#/guide/plugin-combos)。
+- MMOItems vs ItemsAdder / Oraxen：后两者解决「物品长什么样」（贴图、模型、家具），MMOItems 解决「装备数值怎么成长」（属性、品阶、宝石、套装）。RPG 服常见组合是 MMOItems 管数值、资源包插件管外观。
+- **MMOItems vs 原版附魔/属性手动配置**：只需要几件固定强度的特殊武器时，原版 attribute + 附魔或轻量物品插件就够；需要成体系的随机掉落、品阶与强化时，MMOItems 才值得它的价格与学习成本。
+- **单买 MMOItems vs 套件齐全**：只做装备系统可以单用 MMOItems + MythicLib；要职业、技能树、副职业就再加 MMOCore，但预算与配置工作量都会翻倍，先想清楚玩法流程再买。组合思路可参考 [插件组合搭配](#/guide/plugin-combos)。
 
 ### 8. 参考来源
 

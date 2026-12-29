@@ -1,7 +1,7 @@
 ---
 id: luckperms
 name: LuckPerms
-description: 主流权限管理 — 分组、继承、前缀后缀、跨服同步与可视化编辑器一应俱全，让你精确控制每个玩家能做什么。
+description: 权限管理 — 分组、继承、前缀后缀、跨服同步与网页编辑器，用于控制每个玩家能用的命令和功能。
 category: 权限管理
 pricing: free
 version: 5.5.85（MC 1.8.9 – 26.3）
@@ -42,7 +42,7 @@ downloads: []
 | Forge / NeoForge | Forge / NeoForge |
 | Nukkit | Nukkit |
 
-> **注意下载源**：Modrinth 上的 LuckPerms（`v5.5.71-bukkit`）更新慢于官方，常落后好几个版本。请以 **luckperms.net 官方下载页** 为准，不要只从 Modrinth 下载。
+> Modrinth 上的 LuckPerms（`v5.5.71-bukkit`）更新慢于官方。以 **luckperms.net 官方下载页** 为准。
 
 将 jar 放入 `plugins/`，重启服务器即可（LuckPerms 的 `plugin.yml` 声明了 `load: STARTUP`，会最先加载）。
 
@@ -90,11 +90,11 @@ downloads: []
 /lp editor
 ```
 
-执行后会在聊天栏打出一个**在线编辑器链接**（指向 `https://luckperms.net/editor/…`，由插件自动生成会话）。把链接发给管理员，用浏览器打开即可可视化编辑权限树；编辑完成后点击保存，改动会通过链接回传服务器。需要手动应用时可用 `/lp applyedits <代码>`。
+执行后聊天栏会出现**在线编辑器链接**（`https://luckperms.net/editor/…`）。用浏览器打开可编辑权限树，保存后改动回传服务器。需要手动应用时可用 `/lp applyedits <代码>`。
 
 ### 3. LuckPerms 中文（内置）
 
-LuckPerms 自带多语言系统，不需要手动下载汉化（配置项 `auto-install-translations` 默认为 `true`，插件会自动下载并定期更新语言包）。
+LuckPerms 自带多语言系统（配置项 `auto-install-translations` 默认为 `true`，插件会自动下载并定期更新语言包）。
 
 ```bash
 # 在控制台执行，手动下载/更新所有语言包
@@ -105,7 +105,7 @@ LuckPerms 自带多语言系统，不需要手动下载汉化（配置项 `auto-
 
 ### 4. 多服务器同步
 
-默认 LuckPerms 使用 **H2** 单文件数据库（`storage-method: h2`），单机开箱即用。如果你有多台服务器，建议切换到 MySQL/MariaDB：
+默认使用 **H2** 单文件数据库（`storage-method: h2`），单机可直接用。多台服务器建议切换到 MySQL/MariaDB：
 
 ```yaml
 storage-method: MySQL

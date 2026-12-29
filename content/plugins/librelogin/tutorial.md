@@ -17,7 +17,7 @@ downloads: []
 
 ### 1. 它是什么 / 适合谁
 
-LibreLogin（前身 LibrePremium，作者 kyngs）是装在**代理端**的认证插件，核心卖点是「正版 + 离线混合」：正版玩家通过 Mojang/Microsoft 账号验证后可免密自动登录，离线玩家则在 limbo（登录等待服）里用 `/register`、`/login` 密码认证，认证通过才被送进大厅/后端服。它还带 TOTP 二步验证（Google Authenticator、Authy 等）、会话保持、用户名校验、改名数据迁移、邮箱找回（需配置邮件）与多数据库后端。
+LibreLogin（前身 LibrePremium，作者 kyngs）是装在**代理端**的认证插件，支持正版与离线混合登录：正版玩家通过 Mojang/Microsoft 账号验证后可免密自动登录，离线玩家则在 limbo（登录等待服）里用 `/register`、`/login` 密码认证，认证通过才被送进大厅/后端服。它还带 TOTP 二步验证（Google Authenticator、Authy 等）、会话保持、用户名校验、改名数据迁移、邮箱找回（需配置邮件）与多数据库后端。
 
 | 能力 | 说明 |
 |------|------|
@@ -29,17 +29,17 @@ LibreLogin（前身 LibrePremium，作者 kyngs）是装在**代理端**的认�
 | 数据迁移 | 官方称支持从多种旧登录系统转换，含 AuthMe 系数据库（以 wiki 清单为准） |
 | 多代理 | 官方称支持 RedisBungee 多代理部署（含 Velocity 版 RedisBungee） |
 
-**适合**：Velocity/BungeeCord 群组服、同时接正版与离线玩家、想把认证收敛到代理端一处维护的服主；也适合想给管理员/高价值账号加 2FA 的服。
+**适合**：Velocity/BungeeCord 群组服、同时接正版与离线玩家、想把认证放在代理端维护的服主；也适合想给管理员/高价值账号加 2FA 的服。
 
 **不适合**：
 
-- 纯正版单服：后端 `online-mode=true` 且无代理时，Mojang 验证已经够了，不需要再叠一层密码登录。
-- 只想在单个 Paper 服上快速装个登录：LibreLogin 虽有 Paper 平台支持，但它的设计重心在代理 + limbo，单服场景 [AuthMeReReloaded](#/plugin/authmerereloaded) 的资料与经验更多。
+- 纯正版单服：后端 `online-mode=true` 且无代理时，Mojang 验证已经够了，不需要再加密码登录。
+- 单个 Paper 服登录：LibreLogin 虽有 Paper 平台支持，但设计重心在代理加 limbo，单服场景 [AuthMeReReloaded](#/plugin/authmerereloaded) 的资料更多。
 - 追新版本服要先核实：本文核实到的最新正式版为 0.24.0（2025-01-27，标注 MC 1.13–1.21.4）。你的 MC/代理版本超出标注区间时，先去官方页确认有没有更新版本或兼容说明，**不要假设新版本协议一定能用**，见 [版本兼容](#/guide/version-compat)。
 
 ### 2. 安装与前置
 
-官方分发（只认这几个渠道）：
+官方分发渠道：
 
 - Modrinth：<https://modrinth.com/plugin/tL0SCXYq>
 - GitHub（源码、Release 与 wiki）：<https://github.com/kyngs/LibreLogin/wiki>
@@ -60,15 +60,15 @@ LibreLogin（前身 LibrePremium，作者 kyngs）是装在**代理端**的认�
 
 1. 停代理，把对应平台的 jar 放进 Velocity/BungeeCord 的 `plugins/`，启动一次生成配置（HOCON 格式的 `config.conf` 等），然后停服改配置。
 2. 按 wiki 配置 limbo 与 lobby 服务器列表：未认证进 limbo，认证后按负载送往大厅。
-3. 配置数据库：单代理可先用默认本地库验证流程；正式服建议切 MySQL/PostgreSQL 并做好备份，账号库丢了等于全服玩家要重新注册。
-4. 按 wiki 核对代理的正版验证与转发设置（Velocity 现代转发/BungeeCord 转发、后端 `online-mode` 等）。**这一步不要凭经验乱改**：转发密钥、后端是否只接受代理连接，决定了别人能不能绕过代理直连后端冒充任意玩家，原理见 [Velocity 群组网络](#/guide/velocity-network) 与 [安全加固](#/guide/security-hardening)。
+3. 配置数据库：单代理可先用默认本地库验证流程；正式服建议切 MySQL/PostgreSQL 并做好备份，账号库丢失后全服玩家要重新注册。
+4. 按 wiki 核对代理的正版验证与转发设置（Velocity 现代转发/BungeeCord 转发、后端 `online-mode` 等）。**不要凭经验改**：转发密钥、后端是否只接受代理连接，决定别人能否绕过代理直连后端冒充玩家，原理见 [Velocity 群组网络](#/guide/velocity-network) 与 [安全加固](#/guide/security-hardening)。
 5. 用三个测试号分别验证：正版号自动登录、离线号注册/登录、错误密码与未登录时执行命令/切服是否被拦。
 
-> 安全红线：后端服端口必须用防火墙只允许代理连接（或只监听内网/localhost），limbo 同样要保护好。登录插件再强，后端能被直连就等于没有登录。账号安全整体思路见 [账号安全](#/guide/account-security)。
+> 后端服端口必须用防火墙只允许代理连接（或只监听内网/localhost），limbo 同样要保护。后端能被直连时，登录插件不起作用。账号安全思路见 [账号安全](#/guide/account-security)。
 
 ### 3. 核心配置
 
-配置面较大，新手只动这几类（键名以你版本实际生成的 `config.conf` 注释为准）：
+配置项较多，先只改这几类（键名以你版本实际生成的 `config.conf` 注释为准）：
 
 | 位置 | 管什么 | 新手建议 |
 |------|--------|----------|
@@ -83,8 +83,8 @@ LibreLogin（前身 LibrePremium，作者 kyngs）是装在**代理端**的认�
 
 几个原则：
 
-- **正版名保护想清楚再开**：混合服最常见的纠纷是离线玩家抢注正版名、或正版玩家误开自动登录后离线端进不来。规则先写进服规，再开对应开关。
-- **未认证白名单命令从严**：只放行 login/register 等认证必需命令，不要把传送、聊天、切服类命令放进未认证可用列表。
+- **正版名保护**：混合服常见纠纷是离线玩家抢注正版名，或正版玩家误开自动登录后离线端进不来。规则先写进服规，再开对应开关。
+- **未认证白名单命令**：只放行 login/register 等认证必需命令，不要把传送、聊天、切服类命令放进未认证可用列表。
 - **改配置先备份数据库**：迁移、换哈希、换 UUID 策略都可能影响存量账号，操作前完整备份并在测试服演练，见 [备份与回滚](#/guide/backup-and-rollback)。
 
 ### 4. 常用命令
@@ -107,7 +107,7 @@ LibreLogin（前身 LibrePremium，作者 kyngs）是装在**代理端**的认�
 
 **正版玩家还是要输密码 / 自动登录没生效**
 
-确认玩家已用 `/premium` 开启（或配置了默认开启）、代理正版验证链路正常、账号名与正版名一致。自动登录依赖 Mojang 验证结果，代理转发或在线模式配错时先查网络层，不要先怀疑插件。
+确认玩家已用 `/premium` 开启（或配置了默认开启）、代理正版验证链路正常、账号名与正版名一致。自动登录依赖 Mojang 验证结果，代理转发或在线模式配错时先查网络层。
 
 **误开自动登录，离线端进不来了**
 
@@ -115,7 +115,7 @@ LibreLogin（前身 LibrePremium，作者 kyngs）是装在**代理端**的认�
 
 **玩家能绕过登录直连后端**
 
-后端端口暴露在公网、或转发密钥泄露/未启用。立刻用防火墙限制后端只接受代理连接，轮换转发密钥，并检查是否已有冒充登录记录。这是最严重的一类事故，处理思路见 [安全加固](#/guide/security-hardening)。
+后端端口暴露在公网，或转发密钥泄露/未启用。立刻用防火墙限制后端只接受代理连接，轮换转发密钥，并检查是否已有冒充登录记录。处理思路见 [安全加固](#/guide/security-hardening)。
 
 **limbo 满了/认证后进不了大厅**
 
@@ -123,7 +123,7 @@ LibreLogin（前身 LibrePremium，作者 kyngs）是装在**代理端**的认�
 
 **2FA 二维码扫不了**
 
-官方 wiki 提示 limbo 里玩家需要能低头看地图二维码；limbo 视角/移动受限时先调整 limbo。管理员给玩家关 2FA 前必须核实身份，关 2FA 等于降级账号安全。
+官方 wiki 提示 limbo 里玩家需要能低头看地图二维码；limbo 视角/移动受限时先调整 limbo。管理员给玩家关 2FA 前必须核实身份。
 
 **从 AuthMe 迁移后密码全错**
 
@@ -143,7 +143,7 @@ LibreLogin（前身 LibrePremium，作者 kyngs）是装在**代理端**的认�
 | 部署复杂度 | 要 limbo + 代理配置，一次到位 | 单服简单，群组服要多组件配合 |
 | 资料生态 | 英文 wiki 为主，版本更新节奏需自查 | 中文经验帖多，老服主熟悉 |
 
-一句话：**新建 Velocity/Bungee 混合群组服、想要正版免密 + 2FA，选 LibreLogin；单服离线或已有 AuthMe 存量账号且不想迁移，继续 AuthMe 系。** 两套认证不要同时管同一批玩家，账号库与 UUID 策略冲突会很难收拾。封禁类需求另看 [LibertyBans](#/plugin/libertybans) / [LiteBans](#/plugin/litebans)，登录插件不管封禁。
+新建 Velocity/Bungee 混合群组服、想要正版免密加 2FA，选 LibreLogin；单服离线或已有 AuthMe 存量账号且不想迁移，继续 AuthMe 系。两套认证不要同时管同一批玩家，账号库与 UUID 策略会冲突。封禁类需求另看 [LibertyBans](#/plugin/libertybans) / [LiteBans](#/plugin/litebans)，登录插件不管封禁。
 
 ### 7. 参考来源
 
@@ -151,4 +151,4 @@ LibreLogin（前身 LibrePremium，作者 kyngs）是装在**代理端**的认�
 - 官方 GitHub wiki（安装、命令、2FA、迁移）：<https://github.com/kyngs/LibreLogin/wiki>
 - MineBBS 中文社区介绍：未找到 LibreLogin 的 MineBBS 中文介绍帖（已检索 minebbs.com，未发现真实帖子），故只引用官方来源，不编造社区链接。
 
-> 版本与支持区间变化较快，下载与升级一律以官方 Modrinth/GitHub 为准；不要从第三方站点下载所谓「汉化版/破解版」登录插件，认证插件被植入后门等于全服账号沦陷。
+> 版本与支持区间变化较快，下载与升级以官方 Modrinth/GitHub 为准；不要从第三方站点下载「汉化版/破解版」登录插件，认证插件被植入后门会影响全服账号。

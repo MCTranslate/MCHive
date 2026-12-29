@@ -1,7 +1,7 @@
 ---
 id: vault
 name: Vault
-description: 经济与权限的 API 桥梁 — EssentialsX、ChestShop、Jobs 等插件能互通的前提，权限/经济/聊天三合一中间件。
+description: 经济与权限 API。EssentialsX、ChestShop、Jobs 等插件通过它互通，包含权限、经济、聊天三类接口。
 category: 权限管理
 pricing: free
 version: 1.7.3（遗留版本 · 兼容 MC 1.13+）
@@ -18,7 +18,7 @@ sections:
 
 服务器里经济类、权限类插件一大堆：EssentialsX 管经济、LuckPerms 管权限、ChestShop 要读余额、Jobs 要发工资……如果每对插件之间都单独对接，生态就乱套了。Vault 定义了一套统一接口，让「任何经济插件」和「任何需要钱的功能插件」能自动对接。
 
-**一句话理解**：Vault 不直接提供玩法，它是让别的插件能互相说话的「转接头」。
+Vault 不直接提供玩法，它是让别的插件能互相说话的「转接头」。
 
 ### 2. 谁需要它
 
@@ -56,14 +56,14 @@ Vault 是「中间件」，站在它两端的是两类插件：
 [Vault] Chat: ...
 ```
 
-每行括号里的名字由对应插件上报，实际显示可能不同；若某一行显示 `None`（例如 `Economy: None`），说明这一类没有挂接任何实现——缺经济就把 EssentialsX 装上。另有 `/vault-convert [economy1] [economy2]` 可在两种经济实现之间搬运数据，一般用不到。
+每行括号里的名字由对应插件上报，实际显示可能不同；若某一行显示 `None`（例如 `Economy: None`），说明这一类没有挂接任何实现，缺经济就把 EssentialsX 装上。另有 `/vault-convert [economy1] [economy2]` 可在两种经济实现之间搬运数据，一般用不到。
 
 ### 5. 为什么本页没有 Lang / Config Tab
 
 很多新手会找 Vault 的汉化文件，这里明确说明：
 
 - **没有语言文件**：Vault 从不直接向玩家显示任何消息，界面文字全部来自接入它的其他插件（如 EssentialsX），因此没有 lang.yml 可汉化。
-- **不需要配置文件**：Vault **不会**生成、也不附带默认 `config.yml`，所有行为都由代码自动协商，无需人工配置。它唯一识别的开关是更新检查 `update-check`（默认 `true`）——只有你手动创建 `plugins/Vault/config.yml` 并写下 `update-check: false` 时才会生效。日常使用无需创建该文件。
+- **不需要配置文件**：Vault **不会**生成、也不附带默认 `config.yml`，所有行为都由代码自动协商，无需人工配置。它唯一识别的开关是更新检查 `update-check`（默认 `true`），只有你手动创建 `plugins/Vault/config.yml` 并写下 `update-check: false` 时才会生效。日常使用无需创建该文件。
 
 装上、重启、`/vault-info` 确认三件事做完，Vault 的全部工作就完成了。
 
@@ -71,6 +71,6 @@ Vault 是「中间件」，站在它两端的是两类插件：
 
 > **Vault 只是转接头**：它自己不会发钱、不会管权限。经济来源（EssentialsX）和权限来源（LuckPerms）必须至少各装一个，缺了对应的提供方，依赖插件就会报错。
 
-> **不要重复装多个经济插件**：同时挂两个经济实现会让 Vault 挑一个用（按服务优先级），余额可能和玩家预期不符，用 EssentialsX 自带经济 + ChestShop 这种组合最省心。
+> **不要重复装多个经济插件**：同时挂两个经济实现会让 Vault 挑一个用（按服务优先级），余额可能和玩家预期不符，用 EssentialsX 自带经济 + ChestShop 这种组合较省心。
 
 > **时效性提示**：Vault 1.7.3 发布后长期未更新（GitHub 仓库最后一次提交为 2024-03-10，仓库未归档），但因其 `api-version: 1.13` 且只是 API 桥，至今仍能在 Paper 26.x 上正常加载。社区已有活跃的延续项目 [VaultUnlocked](https://modrinth.com/plugin/vaultunlocked)（当前 2.20.3，支持到 MC 26.3，并支持 Folia），可作为未来替换的选项。

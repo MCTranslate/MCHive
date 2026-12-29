@@ -1,7 +1,7 @@
 ---
 id: chunky
 name: Chunky
-description: 地图预生成 — 让服务器提前把世界区块生成好，玩家跑图时不再卡顿，新服必装。
+description: 地图预生成：提前生成世界区块，减少玩家跑图时现场生成区块造成的卡顿。
 category: 运维工具
 pricing: free
 version: 1.4.16（MC 1.19.4 - 26.x）
@@ -16,9 +16,9 @@ sections:
 
 ### 1. 它解决什么问题
 
-玩家第一次跑到某个区域时，服务器要**现场生成区块**——这一瞬间会卡顿（所有在线玩家都能感受到 TPS 掉落）。Chunky 让你**提前把整个世界生成好**，玩家跑到任何地方都不会触发新区块生成。
+玩家第一次跑到某个区域时，服务器要**现场生成区块**，会造成卡顿和 TPS 下降。Chunky 可以**提前生成世界区块**，玩家跑到已生成区域时不再触发新区块生成。
 
-**新服强烈推荐在开放前预生成**，与 [性能调优](#/guide/performance-tuning) 配合使用。
+新服建议在开放前预生成，配合 [性能调优](#/guide/performance-tuning) 一起看。
 
 ### 2. 安装
 
@@ -67,6 +67,6 @@ sections:
 
 ## 下一步
 
-- 预生成完之后的性能调优：[性能调优从入门到精通](#/guide/performance-tuning)
+- 预生成完之后的性能调优：[性能调优](#/guide/performance-tuning)
 - 预生成时卡顿了？→ [卡顿时怎么查](#/guide/lag-diagnosis)
 - 多世界分别预生成？→ [多世界与主城实战](#/guide/multi-world-setup)

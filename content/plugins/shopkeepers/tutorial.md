@@ -1,7 +1,7 @@
 ---
 id: shopkeepers
 name: Shopkeepers
-description: 自定义村民商店 — 管理员无限库存商店与玩家箱子商店，卖什么、收什么、什么价全由你定，还能改原版村民交易。
+description: 自定义村民商店。支持管理员无限库存商店与玩家箱子商店，可设置售卖物品、收取物品和价格，也能改原版村民交易。
 category: 经济交易
 pricing: free
 version: 2.28.1（MC 1.21.5 - 26.3）
@@ -17,7 +17,7 @@ downloads: []
 
 ### 1. 它是什么 / 适合谁
 
-Shopkeepers 是最经典的**村民商店**插件：把一个村民（或其它生物、告示牌、Citizens NPC）变成商店，交易内容完全自定义——卖什么、收什么、什么价格，都在游戏内图形界面里点选设置，不用写配置。
+Shopkeepers 是最经典的**村民商店**插件：把一个村民（或其它生物、告示牌、Citizens NPC）变成商店，交易内容完全自定义，卖什么、收什么、什么价格，都在游戏内图形界面里点选设置，不用写配置。
 
 | 商店类型 | 库存 | 适合 |
 |----------|------|------|
@@ -134,7 +134,7 @@ Shopkeepers 是最经典的**村民商店**插件：把一个村民（或其它�
 | 玩家开店 | 支持，四种类型 | 支持 | 支持 | 不适合 |
 | 氛围 | 最强，有实体店面 | 经典集市 | 现代易用 | 最方便、无实体 |
 
-一句话：**要实体店面与 NPC 氛围选 Shopkeepers，要纯玩家箱子集市选 QuickShop/ChestShop，要菜单商城选 EconomyShopGUI。** 经济体系整体怎么搭见 [经济系统搭建](#/guide/economy-setup)，商店被盗查记录可配合 [CoreProtect](#/plugin/coreprotect)。
+要实体店面与 NPC 氛围选 Shopkeepers，要纯玩家箱子集市选 QuickShop/ChestShop，要菜单商城选 EconomyShopGUI。 经济体系整体怎么搭见 [经济系统搭建](#/guide/economy-setup)，商店被盗查记录可配合 [CoreProtect](#/plugin/coreprotect)。
 
 ### 7. 参考来源
 

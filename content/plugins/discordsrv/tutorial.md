@@ -1,7 +1,7 @@
 ---
 id: discordsrv
 name: DiscordSRV
-description: 把服内聊天同步到 Discord（意义不明，反正国内玩家更多，这个插件就当凑数了）
+description: 把游戏内聊天与 Discord 频道双向同步，也可推送进服、退服、死亡和成就等事件。
 category: 社区互动
 pricing: free
 version: 1.27.0（MC 1.7.10 - 26.3）
@@ -26,7 +26,7 @@ sections:
 
 把游戏内聊天**双向同步**到 Discord 频道——玩家在游戏里发消息，Discord 里能看到；Discord 里发消息，游戏里也能看到。还可以把进服/退服/死亡/成就等事件推送到 Discord。
 
-它是公益服和社区服的标配——玩家不用打开游戏也能参与讨论。
+玩家不用打开游戏也能在 Discord 参与讨论。
 
 ### 2. 版本与下载
 
@@ -69,6 +69,6 @@ DiscordSRV 需要一个 **Discord Bot Token** 才能工作：
 
 ## 下一步
 
-- 账号安全还没做好？→ [账号安全：正版验证、白名单与登录插件](#/guide/account-security)
-- 想给不同玩家不同权限？→ [权限系统设计](#/guide/permissions-design)
-- 装完一堆插件后要清理？→ [插件组合](#/guide/plugin-combos)
+- 账号安全 → [账号安全：正版验证、白名单与登录插件](#/guide/account-security)
+- 权限划分 → [权限系统设计](#/guide/permissions-design)
+- 插件清理 → [插件组合](#/guide/plugin-combos)

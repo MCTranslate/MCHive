@@ -1,7 +1,7 @@
 ---
 id: carbon
 name: Carbon
-description: 频道制聊天系统 — 取代原版全局聊天，把交易/闲聊/管理分成独立频道，支持私聊、Discord 转发、跨服务器同步。⚠️ 当前是 beta 测试版，不建议上生产服。
+description: 频道制聊天系统：把交易/闲聊/管理分成独立频道，支持私聊、Discord 转发和跨服务器同步。当前是 beta 测试版，不建议上生产服。
 category: 聊天美化
 pricing: free
 version: 3.0.0-beta.39（MC 1.19.4 - 26.3 · 测试版）
@@ -41,7 +41,7 @@ sections:
 
 ### 1. 它是什么
 
-Carbon（Hexaoxide / Stampede2011）把原版那一个全局聊天框**换掉**，改成频道制——就是 Discord 那种模式：
+Carbon（Hexaoxide / Stampede2011）把原版的全局聊天改成频道制，类似 Discord：
 
 | 频道类型 | 用途 |
 |---------|------|
@@ -64,14 +64,14 @@ Carbon（Hexaoxide / Stampede2011）把原版那一个全局聊天框**换掉**�
 
 ### 2. 什么时候真的需要它
 
-**5-10 人的小服：不需要。** 直接用原版聊天，或者 EssentialsX 的格式自定义就够了。频道制在这种规模是纯粹的复杂度。
+**5-10 人的小服：不需要。** 用原版聊天或 EssentialsX 的格式自定义就够了，频道制只会增加复杂度。
 
 **什么时候值得上：**
 
 - 全球频道刷屏，重要消息被淹掉 → 交易频道独立出来
 - 50+ 人的社区 → 闲聊/交易/管理分开
 - 群组服 → 各子服频道不同，跨服还要同步
-- 模仿 Discord 的社区氛围
+- 需要类似 Discord 的频道划分
 
 ### 3. 前置条件
 
@@ -146,7 +146,7 @@ discord-webhooks:
     staff: "https://discord.com/api/webhooks/..."
 ```
 
-**这是 Carbon 最实用的功能之一**——玩家在 Discord 里就能看到管理频道，不用上游戏。
+玩家在 Discord 里就能看到管理频道，不用上游戏。
 
 **安全提醒**：
 - **webhook URL 等于密码。** 谁拿到就能往那个频道发消息。
@@ -171,11 +171,11 @@ discord-webhooks:
 
 **装完不加载 / 类加载失败**
 
-九成是 **Java 版本不够**。beta 版面向 Java 21+，老 Java 装不上。看控制台堆栈最上面的 `UnsupportedClassVersionError`。
+多半是 **Java 版本不够**。beta 版面向 Java 21+，老 Java 装不上。看控制台堆栈最上面的 `UnsupportedClassVersionError`。
 
 **和其他聊天插件冲突**
 
-**只能装一个聊天插件。** EssentialsX Chat / ChatControl / Carbon 三选一。同时装会出现消息被重复发送、格式叠加、命令打架。
+**只能装一个聊天插件。** EssentialsX Chat / ChatControl / Carbon 三选一。同时装会出现消息被重复发送、格式叠加、命令冲突。
 
 > 尤其注意 EssentialsX：**要用 Carbon 就把 EssentialsX 的聊天部分关掉**（`config.yml` 里禁掉），只留 EssentialsX 的经济、权限功能。
 
@@ -204,14 +204,14 @@ discord-webhooks:
 
 ### 11. 关于汉化
 
-**Carbon 自带简繁中文，开箱即用**，跟随玩家客户端语言自动切换：
+**Carbon 自带简繁中文**，跟随玩家客户端语言自动切换：
 
 - 简体中文：`messages-zh_CN.properties`
 - 繁体中文：`messages-zh_TW.properties`
 
 频道显示名和格式支持 MiniMessage，可以直接写中文（包括 RGB 渐变）。
 
-需要注意的是，语言文件只管**界面提示文本**。**自定义消息模板**（Discord 转发内容、跨服同步消息）不走语言文件，得在对应配置里自己写。
+语言文件只管**界面提示文本**。**自定义消息模板**（Discord 转发内容、跨服同步消息）不走语言文件，得在对应配置里自己写。
 
 完整机制、改文案的方法和坑，见 [汉化机制](#/plugin/carbon) 页。
 

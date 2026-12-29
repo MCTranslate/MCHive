@@ -1,7 +1,7 @@
 ---
 id: viaversion
 name: ViaVersion
-description: 让新版客户端连接老服务端 — 服务器升版本时不想丢玩家？这个插件让新客户端也能进旧服务端。
+description: 让新版客户端连接老服务端。
 category: 跨版本
 pricing: free
 version: 5.12.0（MC 1.8.9 - 26.3）
@@ -41,7 +41,7 @@ ViaVersion 的职责是：**让新客户端连接老服务端**。如果你的�
 - [Modrinth](https://modrinth.com/plugin/viaversion)
 - [Hangar](https://hangar.papermc.io/ViaVersion/ViaVersion)
 
-> **发布节奏**：MC 更新后通常需要等一两天，跨版本插件才会发布支持版本——这是正常现象，不是配置错误。
+> **发布节奏**：MC 更新后通常需要等一两天，跨版本插件才会发布支持版本，这是正常现象，不是配置错误。
 
 ### 3. 安装
 
@@ -60,7 +60,7 @@ ViaVersion 的职责是：**让新客户端连接老服务端**。如果你的�
 
 ### 5. 注意事项
 
-> **与 ProtocolLib 的关系**：ViaVersion 的 `plugin.yml` 写着 `loadbefore: [ProtocolLib]`——ViaVersion 必须在 ProtocolLib **之前**加载，Bukkit 自动处理，你不需要手动调整。
+> **与 ProtocolLib 的关系**：ViaVersion 的 `plugin.yml` 写着 `loadbefore: [ProtocolLib]`，ViaVersion 必须在 ProtocolLib **之前**加载，Bukkit 自动处理，你不需要手动调整。
 
 > **不要在生电服上装**：跨版本会让依赖精确时序的红石机器表现不一致。
 

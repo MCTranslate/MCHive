@@ -1,7 +1,7 @@
 ---
 id: coreprotect
 name: CoreProtect
-description: 回滚与日志神器 — 记录所有方块与容器操作，被熊了能一键查凶手、一键回滚，也能查谁偷了箱子的东西。
+description: 方块日志与回滚：记录方块与容器操作，可查询操作者并回滚，也能查谁动过箱子。含付费版。
 category: 安全管理
 pricing: freemium
 version: 24.1（MC 1.16.5 - 26.2）
@@ -26,9 +26,9 @@ sections:
 
 ### 1. 这个插件解决什么问题
 
-玩家喊「我被熊了」的时候，你面临三个问题：**谁干的、干了什么、怎么恢复**。CoreProtect 把服务器里每一次方块放置/破坏、箱子存取、点火、TNT 爆炸都记进数据库，事后可以精确查询到人，并**一键回滚到破坏发生前**。
+建筑被破坏后，需要查**谁干的、干了什么、怎么恢复**。CoreProtect 把方块放置/破坏、箱子存取、点火、TNT 爆炸记进数据库，事后可以查询到人，并**回滚到破坏发生前**。
 
-它是公益服、生存服的管理底牌——没有它，处理熊事件全靠猜。
+没有这类日志时，处理破坏事件只能靠猜。
 
 ### 2. 版本与下载
 
@@ -38,7 +38,7 @@ sections:
 - 官网 [coreprotect.net](https://coreprotect.net)
 - 源码与更新日志：[GitHub · PlayPro/CoreProtect](https://github.com/PlayPro/CoreProtect)
 
-> **注意**：CoreProtect 官方文档站（含 GitHub 仓库 `docs/` 目录）描述的是**开发分支**，里面的 `database-type`、`duckdb-*`、`clickhouse-*` 等配置项属于**尚未公开发布的 25.x**。在 24.1 上这些键不存在，写了也不会生效——照着官方文档配 24.1 会踩坑，请以本站 Config 页为准。
+> **注意**：CoreProtect 官方文档站（含 GitHub 仓库 `docs/` 目录）描述的是**开发分支**，里面的 `database-type`、`duckdb-*`、`clickhouse-*` 等配置项属于**尚未公开发布的 25.x**。在 24.1 上这些键不存在，写了也不会生效。配 24.1 时请以本站 Config 页为准。
 
 ### 3. 安装
 
@@ -120,7 +120,7 @@ CoreProtect 只有一个主命令 `/co`（`/core`、`/coreprotect` 是同一命�
 
 ### 7. 注意事项
 
-> **先查后滚**：回滚前一定先 `/co lookup` 或加 `#preview` 确认范围和对象。回滚本身也会记录，但误伤玩家正常建筑会引发信任危机。
+> **先查后滚**：回滚前一定先 `/co lookup` 或加 `#preview` 确认范围和对象。回滚本身也会记录，但误伤玩家正常建筑会引发纠纷。
 
 > **`lookup` 和 `rollback` 的默认范围不一样**：不写 `r:` 时，`rollback`/`restore` 会自动套用 `default-radius`（默认 10 格），而 **`lookup` 默认是全服搜索**。查全服回滚也别漏写 `r:#global`。
 

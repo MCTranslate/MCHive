@@ -1,7 +1,7 @@
 ---
 id: interactivechat
 name: InteractiveChat
-description: 聊天增强组件库 — 让玩家在聊天里[分享物品]、[展示背包]、@人，配自定义关键词与悬停点击内容；它是别的聊天插件的地基，自己不直接给玩家用。
+description: 聊天增强组件库 — 让玩家在聊天里[分享物品]、[展示背包]、@人，配自定义关键词与悬停点击内容。供其他聊天插件使用，本身不提供聊天格式。
 category: 开发前置
 pricing: free
 version: 2026.1.2（MC 1.8 - 26.3）
@@ -17,11 +17,11 @@ downloads: []
 
 ### 0. 它是前置，不是聊天插件
 
-这一条必须先说，否则你会觉得「装完什么都没变」。
+只装它时，聊天外观不会变。
 
 **InteractiveChat 自己不提供聊天格式。** 它是一个**组件库 / 聊天增强层**，工作在「你已经有一个聊天格式插件」的基础上。
 
-它的官方说明里写得很清楚：**它设计为在你现有的聊天格式插件之上工作，不是替代品。**
+官方说明：**它在现有聊天格式插件之上工作，不是替代品。**
 
 | 它做什么 | 它不做什么 |
 |---------|-----------|
@@ -33,9 +33,9 @@ downloads: []
 | 自定义交互关键词 | 不提供群组差异化格式 |
 | 提供 API 给其他插件调用 | 不提供 GUI 商店 |
 
-**所以：光装它，玩家的聊天框不会有任何变化。** 你还需要一个负责聊天格式的插件（或者你本服已经有了）。这也是为什么它被归在「开发前置」这一类。
+**只装它，玩家的聊天框不会变化。** 还需要一个负责聊天格式的插件。
 
-### 1. 为什么它值得装
+### 1. 它增加的功能
 
 它加的东西是**原版聊天做不到**的：
 
@@ -49,7 +49,7 @@ downloads: []
 | 自定义关键词 | 任意占位符 + 悬停文本 + 点击动作，能组合 |
 | **跨服** | BungeeCord / Velocity 模式下 `[item]` `[inv]` 自定义占位符、@人**全部跨服可用** |
 
-**「跨维度/跨服展示背包」是它真正的杀手功能。** 这个功能用其他方案实现起来麻烦得多。
+跨维度/跨服展示背包用其他方案实现较麻烦。
 
 ### 2. 前置依赖
 
@@ -65,7 +65,7 @@ downloads: []
 
 > ProtocolLib 和 PacketEvents 二选一。走 PacketEvents 路线要额外装 PacketEvents 的 InteractiveChat Module（Modrinth 上单独提供），且要装和你服务端版本兼容的最新版本。
 
-**装错依赖的后果**：插件能启动但所有交互关键词都无效——因为改数据包的模块没挂上。遇到这个先确认依赖装了，别急着改配置。
+**装错依赖时**，插件能启动但交互关键词无效，因为改数据包的模块没加载。先确认依赖，再改配置。
 
 ### 3. 安装
 
@@ -74,9 +74,9 @@ downloads: []
 4. 重启
 5. 需要改配置就改，改完**重启服务器**
 
-> ⚠️ 关于重启：官方安装步骤第 4 步写的是「改完配置需要重启」。这跟大多数插件的 `/xxx reload` 不一样，**这里老老实实重启**。用 PlugManX 之类的热重载搞它，恰好撞上这插件最不该被热插拔的场合（改数据包的）。
+> ⚠️ 官方安装步骤写的是「改完配置需要重启」，**不要用热重载**。它改数据包，不适合热插拔。
 
-> ⚠️ 群组模式必须「所有后端 + 代理端都装、都开」。漏一个后端，那个后端的玩家聊天就没有交互功能，症状是「有的服能用有的不能用」。这是最常见的群组服投诉来源。
+> ⚠️ 群组模式必须所有后端和代理端都装、都开。漏一个后端，那个后端的玩家聊天就没有交互功能。
 
 ### 4. 命令
 
@@ -97,7 +97,7 @@ downloads: []
 |------|------|
 | `/icp backendinfo` | 列出代理上各后端服务器的 InteractiveChat 状态 |
 
-`/icp backendinfo` 在群组服排错时很好用——它能告诉你哪个后端没接上。
+`/icp backendinfo` 可查看哪个后端没接上。
 
 ### 5. 默认关键词
 
@@ -117,7 +117,7 @@ downloads: []
 
 ### 6. 自定义关键词
 
-这是插件最灵活的部分，两种用法，可以叠加：
+两种用法，可以叠加：
 
 **① 当占位符用** — 在聊天里替换成一段内容
 
@@ -133,13 +133,13 @@ downloads: []
 
 **自定义的东西最终会变成 PAPI 变量输出到别的地方**——记分板、Tab、第三方插件都能引用。官方建议的做法是：这里定义原始内容，让聊天插件去格式化。
 
-### 7. 关键：它是怎么改数据的
+### 7. 它如何改数据
 
-这一节决定你会不会和别的插件打架。
+这决定它与别的插件是否冲突。
 
 > **它在数据包层面修改消息。**
 
-这句话是理解 InteractiveChat 一切冲突问题的钥匙。
+多数冲突都来自数据包改写。
 
 | 推论 | 后果 |
 |------|------|
@@ -147,7 +147,7 @@ downloads: []
 | 其它也在改数据包的插件会跟它抢 | **同时改数据包的插件会互相覆盖或产生乱码** |
 | 颜色码也是靠改写实现的 | 所以它的颜色转义靠 hack，别的插件读不懂就会显示成 `&#xxxxxx` 字面量 |
 
-**所以有一条硬规则：聊天链路上只能有一个插件负责颜色和数据包改写。** 想要 RGB / MiniMessage 渐变 / 特殊字体，就让 InteractiveChat 管；想用别的插件管颜色，就得关掉 InteractiveChat 的相关功能（`interactivechat.chatcolor.translate` 权限就是干这个的）。
+**聊天链路上只能有一个插件负责颜色和数据包改写。** 想要 RGB / MiniMessage 渐变 / 特殊字体，就让 InteractiveChat 管；用别的插件管颜色时，关掉 InteractiveChat 的相关功能（`interactivechat.chatcolor.translate` 权限）。
 
 官方推荐用它的 [MiniMessage 查看器](https://webui.adventure.kyori.net/) 预览效果。
 
@@ -157,7 +157,7 @@ downloads: []
 [font=uniform]
 ```
 
-**「对聊天里的任何消息都生效，包括其它插件发的消息」**——这是它的能力，也意味着它会介入别人的消息。
+它对聊天里的消息生效，包括其它插件发的消息。
 
 ### 8. 权限节点
 
@@ -186,10 +186,10 @@ downloads: []
 | `interactivechat.update` | op | 更新通知 |
 | `interactivechat.bedrock.events` | true | **基岩玩家**访问聊天事件菜单 |
 
-三点值得注意：
+注意三点：
 
 - **功能节点默认是 `true`（所有人）**。想要 VIP 专属的物品分享功能，需要主动把 `interactivechat.module.item` 从默认组移除再加给对应组。
-- `mention.here` 和 `mention.everyone` 默认 OP，**这是对的，不要给普通玩家**。
+- `mention.here` 和 `mention.everyone` 默认 OP，**不要给普通玩家**。
 - `bedrock.events` 是给 Geyser 基岩玩家用的，跨端服注意这个节点 → [Geyser 基岩玩家](#/guide/geyser-bedrock)
 
 ### 9. 常见坑
@@ -198,7 +198,7 @@ downloads: []
 
 ViaVersion 的全局包限流器（Global Packet Limiter）拦的。解决办法是把 ViaVersion 配置里的**全局包限流设为 -1**，**BungeeCord / Velocity 侧和后端都要设**。
 
-这个坑的本质是：它改数据包的量很大，被防作弊性质的限流规则误伤。**在装了 ViaVersion 的多端服上这是必配项。**
+它改数据包的量大，会被限流规则误伤。**装了 ViaVersion 的多端服需要配这一项。**
 
 **占位符显示成 `%player_name%` 原样**
 
@@ -209,7 +209,7 @@ PlaceholderAPI 的变量没下载。要用 `%player_name%` 得先：
 /papi reload
 ```
 
-PlaceholderAPI 的变量需要单独下载扩展才生效，这一步经常被忘。
+PlaceholderAPI 的变量需要单独下载扩展才生效。
 
 **群组服里有的服能用有的不能**
 
@@ -217,17 +217,17 @@ bungeecord 模式没在**所有**后端打开，或者代理端没装 jar。用 
 
 **颜色变成 `&#ff8800` 字面量**
 
-数据包改写打架，见第 7 节。
+数据包改写冲突，见第 7 节。
 
 **API 接入**
 
 它提供 API：<https://github.com/LOOHP/InteractiveChat/tree/master/common/src/java/com/loohp/interactivechat/api>
 
-**要接自己的昵称插件**（比如别的改名插件）：官方有专门的一页教程 `Registering-your-own-nickname-provider`，在仓库 Wiki 里。**这个必须照官方走**，昵称注册涉及其它插件的 API 调用，自己猜容易崩。
+**要接自己的昵称插件**（比如别的改名插件）：官方有专门的一页教程 `Registering-your-own-nickname-provider`，在仓库 Wiki 里。昵称注册涉及其它插件的 API 调用，按官方教程操作。
 
 **Discord 里也要显示物品/背包**
 
-有个官方附属插件：InteractiveChat-DiscordSRV-Addon。它还能把 Discord 发来的图片预览到地图上、把附件变成游戏内可点击的漂亮文本。有 Discord 机器人再考虑。
+官方附属插件 InteractiveChat-DiscordSRV-Addon 可把 Discord 图片预览到地图上、把附件变成游戏内可点击文本。有 Discord 机器人再考虑。
 
 ### 10. 汉化
 
@@ -244,13 +244,13 @@ bungeecord 模式没在**所有**后端打开，或者代理端没装 jar。用 
 | 自定义关键词的默认文案 | 自定义关键词配置 |
 | 默认示例关键词（`v`、`[pos]`）| 示例配置，可以直接删或改 |
 
-**物品材质名自动本地化这件事值得你亲自验一下**：找个基岩版客户端（或者用 [Geyser](#/guide/geyser-bedrock) + 基岩版客户端）看聊天里的物品名显示成中文还是英文。**这是判断它语言机制覆盖到哪一步的最快方式。**
+用基岩版客户端看聊天里的物品名显示成中文还是英文，可判断语言机制覆盖范围。
 
 > ⚠️ **以实际文件为准。** 本站不提供逐键对照的汉化文件。
 
 ## 下一步
 
 - 聊天格式本身还没配 → [聊天系统配置](#/guide/chat-system)
-- 遇到被踢的包限流问题 → [版本兼容与 ViaVersion](#/guide/version-compat)
+- 包限流问题 → [版本兼容与 ViaVersion](#/guide/version-compat)
 - 想在 Discord 里同步 → [Discord 机器人](#/plugin/discordsrv)
-- 跨端服先搞清楚架构 → [Velocity 组网](#/guide/velocity-network)
+- 跨端服架构 → [Velocity 组网](#/guide/velocity-network)

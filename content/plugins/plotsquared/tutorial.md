@@ -1,7 +1,7 @@
 ---
 id: plotsquared
 name: PlotSquared
-description: 地皮世界系统 — 生成整齐的道路与地皮网格，玩家自助认领、合并、授权和设置 flag，是创造服与建筑服的经典方案。
+description: 付费地皮世界系统。生成道路与地皮网格，玩家可认领、合并、授权和设置 flag，适合创造服与建筑服。
 category: 世界管理
 pricing: paid
 version: 7.6.1（核对 2026-12-11；Minecraft 26.x 支持以官方发布页为准）

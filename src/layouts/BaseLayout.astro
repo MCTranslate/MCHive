@@ -15,7 +15,7 @@ interface Props {
 }
 const {
   title = 'MCHive — Minecraft 开服指南、教程与插件资料库',
-  description = 'MCHive 面向 Minecraft 服务器服主，提供从零开服路线、服务端与插件教程、配置资料和故障排查指引。',
+  description = 'MCHive 是给 Minecraft 服主看的知识库，有开服路线、服务端与插件教程、配置资料和故障排查说明。',
   current = '',
 } = Astro.props
 
@@ -146,7 +146,7 @@ const isActive = (to: string) => current === to || current.startsWith(`${to}/`)
                 <span class="brand-sub">SERVER KNOWLEDGE</span>
               </span>
             </a>
-            <p>让每一位服主，都能把服务器搭建好。</p>
+            <p>给 Minecraft 服主的中文知识库。</p>
             <span class="footer-chip"><Icon name="check" size={13} />GPL-3.0 开源许可</span>
           </div>
           <div class="footer-links">

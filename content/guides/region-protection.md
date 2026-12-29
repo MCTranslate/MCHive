@@ -1,7 +1,7 @@
 ---
 id: region-protection
 title: 领地与保护实战
-description: 从「圈一块不让拆的主城」到「让玩家自己圈地」— 讲清 WorldGuard 的选区、定义区域、flag、优先级与权限分配，以及那些让保护看起来「失效」的坑。
+description: WorldGuard 的选区、定义区域、flag、优先级与权限分配，以及让保护看起来「失效」的常见原因。
 icon: 🏰
 tags: [领地, 保护, WorldGuard, WorldEdit, 防熊, flag]
 order: 10
@@ -9,13 +9,13 @@ order: 10
 
 > 本教程更新于 2026 年 9 月，适用 Paper 26.x（MC 26.3）。`/rg` 命令的语法与别名取自 WorldGuard **7.0.19** 的 jar（`RegionCommands.class` / `MemberCommands.class` 内的命令注解）并对照官方文档核对；flag 名称取自 jar 内 `Flags.class` 与官方 Region Flags 文档；圈地相关的配置键与默认值取自官方源码 `BukkitWorldConfiguration.java`。
 
-「保护」在 Minecraft 服务器里其实是一件事：**划定一片空间，规定谁能在这里做什么。** 听起来简单，但新手服主第一次装保护插件时，最常见的体验是——照着教程敲完命令，自己上去一拆，方块照样掉。
+「保护」就是**划定一片空间，规定谁能在这里做什么。** 新手第一次装保护插件时常见情况是：照教程敲完命令，自己上去拆，方块照样掉。
 
-本文按「先想清楚保护什么 → 再跑通最小流程 → 再开放给玩家」的顺序讲，最后再集中说坑。
+本文顺序：先想清楚保护什么，再跑通最小流程，再开放给玩家，最后集中说常见问题。
 
-## 一、先分清：你要保护什么
+## 一、先分清要保护什么
 
-三件事的做法完全不同，别一上来就照抄同一套命令：
+三件事的做法不同，不要套同一套命令：
 
 | 你的目标 | 典型场景 | 做法要点 |
 |----------|----------|----------|
@@ -25,7 +25,7 @@ order: 10
 
 > 判断标准：**保护范围是「服主划的」还是「玩家自己划的」。** 前者用 `/rg define`，后者用 `/rg claim`。这两个命令的权限、限制、行为都不一样，混着用会踩第六节的坑。
 
-## 二、装什么：WorldEdit + WorldGuard，缺一不可
+## 二、装什么：WorldEdit + WorldGuard
 
 保护功能由 [WorldGuard](#/plugin/worldguard) 提供，但它**硬依赖 [WorldEdit](#/plugin/worldedit)**——WorldGuard 的 `plugin.yml` 里写着 `depend: [WorldEdit]`，**不装 WorldEdit，WorldGuard 根本不会加载**（启动日志里会直接报缺少依赖）。别指望「我只要保护功能，能不能不装 WorldEdit」，不能。
 
@@ -40,7 +40,7 @@ order: 10
 
 > **WorldGuard 没有语言文件机制**：它的提示是硬编码在代码里的英文，jar 内没有任何语言包。别去找「WorldGuard 汉化包」放进插件目录——原版根本不读它。好消息是**消息类 flag（`greeting` / `farewell` / `deny-message`）可以直接写中文**，那是官方功能；插件自身的英文提示要汉化得靠第三方翻译插件，详见 [WorldGuard 插件详情](#/plugin/worldguard) 的 Lang 说明。
 
-## 三、最小可用流程：5 步圈出第一块保护区
+## 三、最小可用流程：5 步圈保护区
 
 假设你要保护主城出生点周围一片区域。
 
@@ -142,7 +142,7 @@ order: 10
 
 > ⚠️ **`/rg reload` 和 `/wg reload` 是两回事，别搞混**：前者是 `/rg load` 的别名，重载的是**区域数据**（而且官方注明「如果最近在游戏里改过区域数据，可能造成数据丢失」）；后者重载的是**插件配置**。改了 `config.yml` 要用 `/wg reload`，改了区域要小心 `/rg load` 会覆盖内存里的改动。
 
-## 五、常用 flag 速查表（本页重点）
+## 五、常用 flag 速查表
 
 ### 5.1 取值类型
 
@@ -247,7 +247,7 @@ flag 能填什么值，由它的类型决定：
 
 注意两个例外：`entry` / `exit` 默认组是 `nonmembers`，`spawn` 默认组是 `members`。另外**同一个区域上的同一个 flag 不能对不同组设不同值**——有这种需求就多建一个区域。
 
-## 六、让玩家自助圈地（公益服高频需求）
+## 六、让玩家自助圈地
 
 ### 6.1 需要哪些权限
 
@@ -336,7 +336,7 @@ flag 能填什么值，由它的类型决定：
 | `staff` | `worldguard.region.list`、`worldguard.region.info.*`、`worldguard.region.teleport.*`、`worldguard.region.unlimited`、`worldguard.region.wand` | 查询 + 协助处理领地纠纷 |
 | `admin` | 区域管理类全给（`define` / `redefine` / `remove.*` / `setpriority.*` / `setparent.*` / `flag.*`） | 需要动别人的区域时才给 |
 
-几点务必注意：
+注意：
 
 1. **别给 `worldguard.*`**。它包含 `worldguard.region.bypass.*`，等于把保护钥匙一起交出去。
 2. **`worldguard.region.bypass.<世界>` 给了就等于那个世界没有保护**（PVP 的 deny flag 除外）。这个节点只适合给你 100% 信任的、需要在保护区内施工的管理员，且**按世界给**——`/lp group staff permission set worldguard.region.bypass.world true` 只影响 `world` 世界。
@@ -379,7 +379,7 @@ plugins/WorldGuard/worlds/<世界名>/regions.yml
 
 ## 下一步
 
-- 决定「哪些权限给哪个组」：[权限系统设计：别让权限越用越乱](#/guide/permissions-design)
+- 权限分组见 [权限系统设计：别让权限越用越乱](#/guide/permissions-design)
 - 插件命令与配置的完整说明：[WorldGuard 插件详情](#/plugin/worldguard)、[WorldEdit 插件详情](#/plugin/worldedit)
-- 主城之外还要划安全边界：[安全加固：从裸奔到站稳](#/guide/security-hardening)
-- 想和世界层面的规则（PVP、刷怪、重生点）配合：[多世界与主城实战](#/guide/multi-world-setup)
+- 安全边界见 [安全加固：从裸奔到站稳](#/guide/security-hardening)
+- 世界规则（PVP、刷怪、重生点）见 [多世界与主城实战](#/guide/multi-world-setup)

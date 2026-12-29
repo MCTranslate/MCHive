@@ -1,7 +1,7 @@
 ---
 id: tab
 name: TAB
-description: Tab 列表 / 记分板 / BossBar 三合一 — 让侧边栏显示余额、延迟、在线人数，配合 PlaceholderAPI 实现全服信息展示。
+description: Tab 列表、记分板、BossBar 显示插件。可在侧边栏显示余额、延迟、在线人数，配合 PlaceholderAPI 显示服务器信息。
 category: 美化
 pricing: free
 version: 6.2.0（MC 1.13 - 26.3）
@@ -57,7 +57,7 @@ TAB 负责**在界面上展示信息**：Tab 列表的 Header/Footer、侧边栏
 
 > **不要混合安装**：TAB 的官方文档明确说明，在代理和后端**同时安装**（不按规则关闭功能）会导致冲突。选择一种方式即可。
 
-> **配置自动迁移**：升级 TAB 后配置文件格式可能变化，但插件会**自动迁移**旧配置——**不支持降级**。
+> **配置自动迁移**：升级 TAB 后配置文件格式可能变化，但插件会**自动迁移**旧配置，**不支持降级**。
 
 > **付费版历史说明**：TAB 曾有付费 Premium 版，现其功能已并入免费版、付费版不再售卖，本页介绍的就是免费版。需要注意支持差异：早期付费买家享个人支持，**免费用户无官方支持**，遇到问题请先查官方文档与社区。
 
@@ -65,4 +65,4 @@ TAB 负责**在界面上展示信息**：Tab 列表的 Header/Footer、侧边栏
 
 - 权限怎么分？→ [权限系统设计](#/guide/permissions-design)
 - PAPI 变量体系想系统了解？→ [PlaceholderAPI 插件页](#/plugin/placeholderapi)
-- 装完一堆插件后要清理？→ [插件组合](#/guide/plugin-combos)
+- 装完多个插件后要清理？→ [插件组合](#/guide/plugin-combos)

@@ -1,7 +1,7 @@
 ---
 id: worldguard
 name: WorldGuard
-description: 区域保护 — 给主城、资源区、玩家领地划定不可建造/不可破坏的安全区，防熊与领地管理的核心插件。
+description: 区域保护插件。给主城、资源区、玩家领地划定不可建造、不可破坏的安全区。
 category: 安全管理
 pricing: free
 version: 7.0.19（MC 26.2 - 26.3）
@@ -24,7 +24,7 @@ sections:
 
 ### 1. 前置依赖
 
-WorldGuard 的 `plugin.yml` 里写着 `depend: [WorldEdit]`，也就是**硬依赖**——不装 WorldEdit，WorldGuard 根本不会加载。请先装好 [WorldEdit](https://modrinth.com/plugin/worldedit)，WorldGuard 会调用它的选区系统来确定区域范围。
+WorldGuard 的 `plugin.yml` 里写着 `depend: [WorldEdit]`，也就是**硬依赖**，不装 WorldEdit，WorldGuard 根本不会加载。请先装好 [WorldEdit](https://modrinth.com/plugin/worldedit)，WorldGuard 会调用它的选区系统来确定区域范围。
 
 ### 2. 选哪个版本
 
@@ -36,7 +36,7 @@ WorldGuard 的 `api-version` 是 `26.2`，也就是服务端至少要 **MC 26.2*
 | 26.1 – 26.3 | 7.0.18 | 2026-07-31 发布 |
 | 1.21.11 – 26.2 | 7.0.17 | 2026-05-30 发布 |
 
-> WorldGuard 只提供 **Bukkit 系（Paper/Spigot/Folia）** 构建，且对 Folia 官方支持（`folia-supported: true`）。装它之前请确认 WorldEdit 版本能覆盖同一 MC 版本。
+> WorldGuard 只提供 Bukkit 系（Paper/Spigot/Folia） 构建，且对 Folia 官方支持（`folia-supported: true`）。装它之前请确认 WorldEdit 版本能覆盖同一 MC 版本。
 
 ### 3. 安装
 

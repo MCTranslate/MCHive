@@ -36,7 +36,7 @@ const questions = [
   { key: 'scale', title: '③ 规模或特殊需求？', options: [
     { value: 'normal', label: '普通规模（100 人内）' },
     { value: 'large', label: '100+ 人同服' },
-    { value: 'perf', label: '极致性能' },
+    { value: 'perf', label: '性能优先' },
     { value: 'cross', label: '跨服群组架构' },
   ] },
 ]
@@ -45,7 +45,7 @@ function formatStars(stars: number) {
 }
 const coreLite = Object.fromEntries(cores.map((c) => [c.id, { id: c.id, name: c.name, status: c.status }]))
 ---
-<BaseLayout title="服务器核心选择 — MCHive" description={`${cores.length} 个 Minecraft 服务器核心逐个核对：插件端、混合端、模组端、代理端与基岩端，三问向导帮你选。`} current="/cores">
+<BaseLayout title="服务器核心选择 — MCHive" description={`${cores.length} 个 Minecraft 服务器核心的资料，含插件端、混合端、模组端、代理端和基岩端。可以用三问向导筛选。`} current="/cores">
   <main class="core-page" data-cores-page>
     <nav class="breadcrumb" aria-label="面包屑">
       <a href={href('/')}><Icon name="home" size={13} />首页</a>
@@ -57,7 +57,7 @@ const coreLite = Object.fromEntries(cores.map((c) => [c.id, { id: c.id, name: c.
       <div class="header-copy">
         <span class="eyebrow">SERVER CORES</span>
         <h1>服务器核心选择</h1>
-        <p>插件端、混合端、模组端、代理端、基岩端与独立实现，一共 {cores.length} 个核心逐个核对过 GitHub 仓库。先用三问向导锁定方向，再在下方按类型、状态筛选对比。数据核对日期 {coresCheckedAt}，来源 GitHub 仓库与官方页面；stars 与最近提交为核对时快照。</p>
+        <p>这里收录 {cores.length} 个核心，包括插件端、混合端、模组端、代理端、基岩端和独立实现，每个都核对过 GitHub 仓库。可以先答三问缩小范围，再按类型和状态筛选。数据核对日期 {coresCheckedAt}，来源是 GitHub 仓库与官方页面；stars 与最近提交是核对时的快照。</p>
       </div>
       <div class="core-count">
         <strong>{cores.length}</strong>
@@ -84,7 +84,7 @@ const coreLite = Object.fromEntries(cores.map((c) => [c.id, { id: c.id, name: c.
         ))}
       </div>
       <div class="wizard-result" role="status" hidden></div>
-      <p class="wizard-hint">回答三问后给出首选与备选（已答 0/3）。</p>
+      <p class="wizard-hint">答完三问后显示首选和备选（已答 0/3）。</p>
     </section>
     <button type="button" class="wizard-reopen" hidden>
       <Icon name="target" size={15} />打开三问选核心向导
@@ -179,7 +179,7 @@ const coreLite = Object.fromEntries(cores.map((c) => [c.id, { id: c.id, name: c.
     </div>
     <div class="empty-state core-empty" hidden>
       <span class="icon"><Icon name="search" size={26} /></span>
-      <h3>没有匹配的核心，试试放宽筛选或换个关键词。</h3>
+      <h3>没有匹配的核心。可以放宽筛选，或换个关键词。</h3>
       <button type="button" class="btn btn-secondary" data-clear-core-filters>清除筛选</button>
     </div>
 

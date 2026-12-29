@@ -1,7 +1,7 @@
 ---
 id: screamingbedwars
 name: Screaming BedWars
-description: 起床战争小游戏 — 免费开源的 BedWars/EggWars/CakeWars 竞技场插件，地图自动重置，支持单服多竞技场与 BungeeCord/Velocity 子服部署。
+description: 起床战争小游戏。免费开源的 BedWars/EggWars/CakeWars 竞技场插件，地图自动重置，支持单服多竞技场与 BungeeCord/Velocity 子服部署。
 category: 社区互动
 pricing: free
 version: 0.2.45（MC 1.8.8 - 26.4，核对 2026-12-11）
@@ -31,7 +31,7 @@ Screaming BedWars（ScreamingSandals 团队出品，LGPL-3.0 开源、免费）�
 | 群组服 | 简单的 BungeeCord / Velocity 集成，适合独立小游戏子服 |
 | 计时显示 | 大厅与局内可用 BossBar 或经验条显示剩余时间 |
 
-**适合**：想给服务器加一个常驻小游戏模式的服主——无论是生存服旁挂几个竞技场，还是专门开一个起床战争子服；也适合想跑老版本（如 1.8.8 经典 PVP 手感）又不想用停更插件的服。
+**适合**：想给服务器加一个常驻小游戏模式的服主，无论是生存服旁挂几个竞技场，还是专门开一个起床战争子服；也适合想跑老版本（如 1.8.8 旧版 PVP 手感）又不想用停更插件的服。
 
 **不适合**：
 
@@ -158,7 +158,7 @@ Screaming BedWars（ScreamingSandals 团队出品，LGPL-3.0 开源、免费）�
 | 建场方式 | 命令式，学习成本中等 | 多带 GUI 编辑器 | 各不相同 |
 | 适合 | 新服、跨版本、预算敏感 | 想要开箱即用的精细运营功能 | 只跑其支持的旧版本存量服 |
 
-一句话：**新开起床战争，默认先试 Screaming BedWars**；只有当你明确需要某个付费插件的独有功能时再考虑付费方案，购买只走其官方渠道。与其他小游戏/生存模式的组合部署思路见 [插件组合搭配](#/guide/plugin-combos)。
+新开起床战争，默认先试 Screaming BedWars；只有当你明确需要某个付费插件的独有功能时再考虑付费方案，购买只走其官方渠道。与其他小游戏/生存模式的组合部署思路见 [插件组合搭配](#/guide/plugin-combos)。
 
 ### 7. 参考来源
 

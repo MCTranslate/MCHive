@@ -1,7 +1,7 @@
 ---
 id: bolt
 name: Bolt
-description: 方块/实体单体保护 — 现代版 LWC/Lockette 思路，锁箱子、门、展示框乃至任意方块与实体，带信任名单与访问类型，pop4959 出品。
+description: 方块/实体单体保护：按 LWC/Lockette 的方式给箱子、门、展示框等单个方块与实体上锁，带信任名单与访问类型。作者 pop4959。
 category: 领地保护
 pricing: free
 version: 1.2.37（MC 1.20.6 - 26.3 · Paper/Folia，以 Hangar 为准）
@@ -17,7 +17,7 @@ downloads: []
 
 ### 1. 它是什么 / 适合谁
 
-Bolt 是作者 pop4959（也是 Chunky、LWC Extended 的维护者）做的**单体保护**插件：不圈地、不划区域，而是给单个方块或实体上锁。官方定位是「LWC 与 Lockette 思路的现代重做」——为新版本 Minecraft 重新设计，配置更灵活。
+Bolt 是作者 pop4959（也是 Chunky、LWC Extended 的维护者）做的**单体保护**插件：不圈地、不划区域，给单个方块或实体上锁。官方定位是按 LWC 与 Lockette 的思路为新版本 Minecraft 重新设计。
 
 | 能力 | 说明 |
 |------|------|
@@ -31,8 +31,8 @@ Bolt 是作者 pop4959（也是 Chunky、LWC Extended 的维护者）做的**单
 
 **适合**：
 
-- 公开生存服，想防偷箱子、防拆展示框，但不想强迫玩家学圈地。
-- 从 LWC/Lockette 迁移过来的老服，想换一个跟得上新版本的实现。
+- 公开生存服，想防偷箱子、防拆展示框，但不想让玩家学圈地。
+- 从 LWC/Lockette 迁移、需要支持新版本的老服。
 - 已经有 [GriefPrevention](#/plugin/griefprevention) 或 [WorldGuard](#/plugin/worldguard) 做区域保护，只缺「单个容器/实体上锁」这一层。
 
 **不适合**：
@@ -41,7 +41,7 @@ Bolt 是作者 pop4959（也是 Chunky、LWC Extended 的维护者）做的**单
 - 需要经济扣费、领地买卖、GUI 管理的服：Bolt 没有这些，定位就是轻量上锁。
 - 老版本服硬套新版：当前 Hangar 版面向 Paper 1.20.6 起的版本区间，老服应找对应旧构建并自行验证，不要跨区间硬装。
 
-一句话：**Bolt 管「这个箱子谁能开」，领地插件管「这片地谁能动」**，两者是互补关系，不是替代关系。
+Bolt 管「这个箱子谁能开」，领地插件管「这片地谁能动」，两者是互补关系，不是替代关系。
 
 ### 2. 安装与前置
 
@@ -85,8 +85,8 @@ Bolt 是作者 pop4959（也是 Chunky、LWC Extended 的维护者）做的**单
 
 几个原则：
 
-- **先想清楚默认体验**：自动上锁 + private 是最省心的组合；若你的服主打共享仓库，默认 public 或 deposit 更合适，但要在开服公告里写明。
-- **信任名单要克制**：`/bolt trust` 是对你**全部**保护生效的，给错人等于把所有箱子钥匙交出去；日常共享优先用单保护的 `/bolt edit` 或玩家组。
+- **先定默认设置**：自动上锁 + private 适合多数生存服；若你的服主打共享仓库，默认 public 或 deposit 更合适，但要在开服公告里写明。
+- **信任名单要克制**：`/bolt trust` 是对你**全部**保护生效的，给错人等于开放全部保护；日常共享优先用单保护的 `/bolt edit` 或玩家组。
 - **改 protectable 列表要谨慎**：把高频交互方块全加进去会增加判定开销，也可能和红石、漏斗等机制互相影响，先小范围试。
 - **升级前备份**：保护数据在数据库里，升级 Bolt 或换存储前先备份 `plugins/Bolt/` 与数据库，参考 [备份与回滚](#/guide/backup-and-rollback)。
 
@@ -121,7 +121,7 @@ Bolt 是作者 pop4959（也是 Chunky、LWC Extended 的维护者）做的**单
 
 **锁了箱子却还是被拆/被偷**
 
-Bolt 防的是「开」和受保护对象本身，防不住别人拆你家墙、挖箱子下面的方块搞破坏，或用爆炸、活塞等机制绕。建筑本体仍需 [GriefPrevention](#/plugin/griefprevention)/[HuskClaims](#/plugin/huskclaims) 等领地保护，事后追查靠 [CoreProtect](#/plugin/coreprotect) 回滚。
+Bolt 防的是「开」和受保护对象本身，防不住别人拆墙、挖箱子下面的方块，或用爆炸、活塞等机制绕过。建筑本体仍需 [GriefPrevention](#/plugin/griefprevention)/[HuskClaims](#/plugin/huskclaims) 等领地保护，事后追查靠 [CoreProtect](#/plugin/coreprotect) 回滚。
 
 **和漏斗/红石/商店插件冲突**
 
@@ -144,7 +144,7 @@ Hangar、SpigotMC、Modrinth 各渠道版本号与 MC 区间可能不一致（�
 | 玩家学习成本 | 极低，放置自动锁 | 中，要学圈地与信任 | 玩家无感，管理员配置 |
 | 适合 | 公开生存防偷 | 生存服防熊主防线 | 主城/活动区/资源区规则 |
 
-一句话：**防偷用 Bolt，防拆用领地，定规则用 WorldGuard**，三者叠加是公开生存服的常见组合；只装 Bolt 就宣称「防熊」是误导玩家。组合思路见 [插件组合搭配](#/guide/plugin-combos) 与 [区域保护指南](#/guide/region-protection)。
+防偷用 Bolt，防拆用领地，定规则用 WorldGuard，三者可以叠加；只装 Bolt 不能宣称能防熊。组合思路见 [插件组合搭配](#/guide/plugin-combos) 与 [区域保护指南](#/guide/region-protection)。
 
 ### 7. 参考来源
 

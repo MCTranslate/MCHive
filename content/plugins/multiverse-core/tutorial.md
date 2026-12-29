@@ -1,7 +1,7 @@
 ---
 id: multiverse-core
 name: Multiverse-Core
-description: 一条命令创建 / 导入 / 管理多个世界 — 主城、资源世界、地皮世界管理必备，5.x 已全面重构
+description: 用命令创建、导入和管理多个世界，可用于主城、资源世界和地皮世界。5.x 已重构。
 category: 世界管理
 pricing: free
 version: 5.8.1（MC 26.1.2 – 26.3）

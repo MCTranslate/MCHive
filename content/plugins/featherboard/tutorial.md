@@ -1,7 +1,7 @@
 ---
 id: featherboard
 name: FeatherBoard
-description: 付费动画记分板 — 数据包级无闪烁侧边栏，支持动画效果、条件切换多块板与 PlaceholderAPI 占位符，适合重视界面表现的服务器。
+description: 付费动画记分板 — 用数据包发送侧边栏，支持动画效果、条件切换多块板与 PlaceholderAPI 占位符。
 category: 聊天美化
 pricing: paid
 version: 以官方页面为准（需与 MC / Java / ProtocolLib / PlaceholderAPI 版本匹配；2026-12-11 核对）
@@ -19,9 +19,9 @@ downloads: []
 
 ### 1. 它是什么、适合谁
 
-FeatherBoard（作者 Maximvdw / MVdW-Software）是老牌的付费侧边栏记分板插件，主打「数据包级、无闪烁、低开销」的动画记分板：标题与每一行都可以做动画帧、滚动、渐变等效果，内容通过占位符实时显示玩家与服务器数据。
+FeatherBoard（作者 Maximvdw / MVdW-Software）是付费侧边栏记分板插件，用数据包发送动画记分板：标题与每一行都可以做动画帧、滚动、渐变等效果，内容通过占位符实时显示玩家与服务器数据。
 
-它的核心能力包括：
+主要功能：
 
 - 多块记分板：可创建任意多块板（默认板、VIP 板、活动板等），按权限、权限组、世界、时间、占位符值等条件分配给不同玩家；
 - 动画系统：预设动画与效果（滚动、打字机、渐变等），每行可设独立刷新间隔；
@@ -32,11 +32,11 @@ FeatherBoard（作者 Maximvdw / MVdW-Software）是老牌的付费侧边栏记�
 
 适合谁：
 
-- 大厅服、RPG 服、小游戏服等「第一眼界面」很重要的服务器；
+- 大厅服、RPG 服、小游戏服；
 - 需要按世界/权限组/活动状态切换不同侧边栏的网络服；
-- 愿意花时间调 YAML 动画与占位符、追求界面精致度的团队。
+- 愿意花时间调 YAML 动画与占位符的团队。
 
-不适合谁：只需要一块静态信息板（在线人数+余额+坐标）的小服——免费的 [SimpleScore](#/plugin/simplescore) 或 [TAB](#/plugin/tab) 自带的记分板通常已够用；也不适合不愿为界面插件付费、或没人维护配置的服务器。FeatherBoard 的强项是表现力，代价是价格与配置复杂度。
+不适合：只需要一块静态信息板（在线人数+余额+坐标）的小服，免费的 [SimpleScore](#/plugin/simplescore) 或 [TAB](#/plugin/tab) 自带的记分板通常够用；也不适合不愿为界面插件付费、或没人维护配置的服务器。它的代价是价格与配置复杂度。
 
 ### 2. 版本与获取
 
@@ -45,7 +45,7 @@ FeatherBoard 是付费（Premium）插件，在 SpigotMC 销售。本文核对�
 - 官方销售页（SpigotMC Premium）：<https://www.spigotmc.org/resources/featherboard.2691/>
 - 官方配置文档（SpigotMC Wiki）：<https://www.spigotmc.org/wiki/featherboard-configuration/>
 
-版本匹配是 FeatherBoard 的头号注意事项：它深度依赖数据包与占位符接口，不同 MC 版本往往对应不同插件版本线。不要把为旧 MC 准备的 jar 丢进新版本服务器，也不要默认最新版兼容你的旧服；按销售页的版本说明选对应构建，并在测试服验证后再上生产。作者更新节奏以「需要时才更新」著称，购买前请确认你所用 MC 版本在官方明确支持范围内，而不是指望后续补丁。
+版本匹配需要注意：它依赖数据包与占位符接口，不同 MC 版本往往对应不同插件版本线。不要把旧 MC 的 jar 放进新版本服务器，也不要默认最新版兼容旧服；按销售页的版本说明选构建，并在测试服验证后再上生产。购买前确认你的 MC 版本在官方明确支持范围内，不要指望后续补丁。
 
 ### 3. 安装与前置
 
@@ -58,7 +58,7 @@ FeatherBoard 需要两个前置（以你所购版本的官方说明为准）：
 
 历史提醒：很旧的 FeatherBoard 版本使用的是 MVdWPlaceholderAPI 与 `{变量}` 写法；较新版本已改用 PlaceholderAPI 与 `%占位符%` 写法。照网上旧教程抄配置前，先确认教程对应的插件大版本，变量写法对不上是「占位符原样显示」的最常见原因。
 
-推荐安装顺序：
+安装顺序：
 
 1. 停服并备份现有记分板/Tab 相关配置。
 2. 确认 MC、Java、ProtocolLib、PlaceholderAPI、FeatherBoard 五者版本互相匹配（以销售页说明为准）。
@@ -107,7 +107,7 @@ FeatherBoard 的命令为 `/featherboard`，别名 `/fb`。常用子命令如下
 
 - **版本不匹配**：MC、Java、ProtocolLib、PlaceholderAPI、FeatherBoard 任一对不上都可能导致插件禁用、记分板不显示或刷屏报错；按销售页版本说明整套对齐。
 - **占位符原样显示**：多半是 PlaceholderAPI 扩展没装、占位符写错，或抄了旧版 `{变量}` 写法；先验证占位符本身，再查记分板文件。
-- **与 TAB 等插件打架**：两个插件同时接管侧边栏会互相覆盖、闪烁；明确分工并关掉重复功能。
+- **与 TAB 等插件冲突**：两个插件同时接管侧边栏会互相覆盖、闪烁；明确分工并关掉重复功能。
 - **YAML 缩进错误**：混入 Tab 或层级错位会让插件加载失败；用支持 YAML 校验的编辑器，改前备份。
 - **全板高频动画**：每行都高频刷新+动画会增加数据包与客户端负担，也让信息难读；动画只给标题和重点行。
 - **多块板分配混乱**：权限叠加后玩家看到的不是预期那块板；用不同权限组账号逐组实测，不要只用 OP 号测试（OP 权限全开，看不出分配问题）。
@@ -115,9 +115,9 @@ FeatherBoard 的命令为 `/featherboard`，别名 `/fb`。常用子命令如下
 
 ### 7. 与同类取舍
 
-- **vs [TAB](#/plugin/tab)**：TAB 免费，主攻 Tab 列表、头顶名牌与记分板的一体化，配置与中文资料丰富；FeatherBoard 专注侧边栏，动画与条件切换更强，但付费且只管一块板。只需要「Tab+简单记分板」选 TAB；侧边栏是门面、要复杂动画与多板切换才考虑 FeatherBoard。两者也可分工共存（TAB 管列表、FeatherBoard 管侧边栏）。
-- **vs [SimpleScore](#/plugin/simplescore)**：SimpleScore 免费轻量，适合静态/简单动画信息板；FeatherBoard 在动画效果、多板条件分配、细节控制上更强，代价是价格与学习成本。
-- 决策顺序建议：先用免费方案把信息架构定下来（显示什么、给谁看），确认确实需要更强的动画与切换能力，再付费迁移，记分板内容设计本身可以复用。
+- **vs [TAB](#/plugin/tab)**：TAB 免费，处理 Tab 列表、头顶名牌与记分板，配置与中文资料较多；FeatherBoard 专注侧边栏，动画与条件切换更多，但付费且只管侧边栏。只需要 Tab 加简单记分板选 TAB；需要复杂动画与多板切换再考虑 FeatherBoard。两者也可分工共存（TAB 管列表、FeatherBoard 管侧边栏）。
+- **vs [SimpleScore](#/plugin/simplescore)**：SimpleScore 免费，适合静态/简单动画信息板；FeatherBoard 的动画效果、多板条件分配、细节控制更多，代价是价格与学习成本。
+- 先用免费方案定下显示内容和受众，确认确实需要更强的动画与切换能力，再付费迁移。记分板内容设计可以复用。
 
 记分板与 Tab 的整体设计可参考本站指南 [记分板与 Tab 列表实战](#/guide/tab-scoreboard)。
 

@@ -1,7 +1,7 @@
 ---
 id: server-migration
 title: 服务器迁移与升级
-description: 换核心、换机器、跨大版本升级 — 停服顺序、该拷哪些目录（Paper 26.x 的新目录结构）、插件数据怎么搬、迁移后怎么验收，一次讲清。
+description: 换核心、换机器、跨大版本升级：停服顺序、该拷哪些目录（Paper 26.x 新目录结构）、插件数据怎么搬、迁移后怎么验收。
 icon: 🚚
 tags: [迁移, 升级, 换服, 存档, 备份]
 order: 19
@@ -9,13 +9,13 @@ order: 19
 
 # 服务器迁移与升级
 
-> 本教程更新于 2026 年 9 月，面向 Paper 26.x / Java 25。迁移是一次性重活——流程对了翻车概率很低，少拷一个目录就是一场事故。
+> 本教程更新于 2026 年 9 月，面向 Paper 26.x / Java 25。迁移少拷一个目录就可能丢数据，按流程走。
 >
 > 备份体系（3-2-1 原则、定时备份脚本、灾难恢复）见 [服务器日常运维手册](#/guide/server-maintenance)；数据库层面的搬迁见 [服务器数据库搭建](#/guide/database-setup)。本文只讲**换机、换核心、换版本**这三件事，不重复讲备份体系。
 
 ## 一、先分清：你要做的是哪种「迁移」
 
-三种「迁移」的风险完全不同，别混为一谈。
+三种「迁移」的风险不同，不要混为一谈。
 
 | 类型 | 典型场景 | 风险 | 可逆性 |
 |------|----------|------|--------|
@@ -23,9 +23,9 @@ order: 19
 | 换机器 / 换服务商 | 本地搬到云主机、A 机房搬到 B 机房 | 中（考的是「有没有拷全」） | 可逆（保留旧机数据就能回退） |
 | 跨大版本升级 | 1.21.11 → 26.3 | 高（存档被改写） | **不可逆** |
 
-> **最重要的一句话**：跨大版本升级后，存档格式会被改写，**升级后的存档无法再用旧版本核心打开**。Paper 官方在 26.1 更新公告里写得很直白：`After upgrading your world to 26.1, you cannot downgrade back to a lower version!`。升级前无论如何先做一份完整备份，并**把备份放到另一台机器或对象存储上**——和生产数据放在同一块硬盘上的「备份」，不叫备份。
+> 跨大版本升级后，存档格式会被改写，**升级后的存档无法再用旧版本核心打开**。Paper 官方在 26.1 更新公告里写道：`After upgrading your world to 26.1, you cannot downgrade back to a lower version!`。升级前无论如何先做一份完整备份，并**把备份放到另一台机器或对象存储上**——和生产数据放在同一块硬盘上的「备份」，不叫备份。
 
-## 二、Paper 26.x 的世界目录长什么样（本页最关键的一节）
+## 二、Paper 26.x 的世界目录
 
 这是**最容易整篇教程过时**的地方。网上绝大多数「MC 服务器迁移」教程还在教你去拷 `world/`、`world_nether/`、`world_the_end/` 三个平级目录——**那套写法从 Paper 26.1 起已经不对了**。
 
@@ -63,7 +63,7 @@ world/                      ← 文件夹名由 server.properties 的 level-name
 > - 有 `dimensions/` → 新结构，只拷主世界文件夹即可；
 > - 只有 `region/`、`level.dat`，且根目录另有 `world_nether/`、`world_the_end/` → 旧结构，三个目录都要拷。
 >
-> 一句话：**以你服实际生成的目录结构为准**，别照抄任何一篇不看版本的教程。
+> **以你服实际生成的目录结构为准**，不要照抄不看版本的教程。
 
 **新旧路径对照表**（排查「某个文件去哪了」时用；旧路径以 `level-name=world` 为例）：
 
@@ -85,7 +85,7 @@ world/                      ← 文件夹名由 server.properties 的 level-name
 
 默认命名空间就是 `minecraft`：普通的旧名字（如 `hub`、`resource`）等价于 `minecraft:hub`，文件夹仍在 `minecraft` 命名空间下（形如 `world/dimensions/minecraft/hub/`）；默认三界就是 `world/dimensions/minecraft/{overworld,the_nether,the_end}/`。
 
-> 结论还是那句：**迁整个世界文件夹（连同 `dimensions/`）**，别精确到某个维度单独拷，就不会漏。
+> **迁整个世界文件夹（连同 `dimensions/`）**，不要只拷单个维度，就不会漏。
 
 ## 三、动手前：停服、存档、以及「该拷什么」
 
@@ -135,7 +135,7 @@ world/                      ← 文件夹名由 server.properties 的 level-name
 | **不用带** | 服务端 `.jar` | 换机器时在新机器重新下载与版本匹配的 jar |
 | 视情况 | `logs/`、`crash-reports/` | 仅用于事后排查，一般不必带 |
 
-> 一个真正常见的翻车点：只拷了 `plugins/*.jar`，没拷 `plugins/` 里的各个**子目录**。插件的配置和玩家数据都在子目录里（`plugins/LuckPerms/`、`plugins/Essentials/`……），漏了它们，家、权限、余额、领地全部回默认。**要拷 `plugins/` 就整个目录拷。**
+> 常见错误：只拷了 `plugins/*.jar`，没拷 `plugins/` 里的各个**子目录**。插件的配置和玩家数据都在子目录里（`plugins/LuckPerms/`、`plugins/Essentials/`……），漏了它们，家、权限、余额、领地全部回默认。**要拷 `plugins/` 就整个目录拷。**
 
 > 另一个「悄悄失效」的坑：`ops.json` 和 `whitelist.json` 不在世界里，最容易被忘。漏了 `ops.json`，换完服你自己都不是 OP 了。
 
@@ -177,7 +177,7 @@ ls -lh mc-migrate.tar.gz
 
 > **坑：`pvp`、`enable-command-block`、`allow-nether`、`spawn-monsters` 这四个键已经不存在了。** 从 1.21.9（快照 25w35a）起，原版把它们从 `server.properties` 移除、改成了**游戏规则**（game rule）。老教程还在教你「在 server.properties 里把 `pvp` 设为 false」——**写了完全无效**，因为服务端根本不认这个键。要关 PvP 请用 `/gamerule pvp false`（游戏规则存在存档里，改完连重启都不需要）。
 
-## 五、场景一：同一台机器换核心
+## 五、情况一：同一台机器换核心
 
 换核心通常是把 Spigot / Purpur / 原版换成 Paper（或反向）。因为同代存档格式一致，这是**风险最低**的一种迁移。
 
@@ -197,7 +197,7 @@ ls -lh mc-migrate.tar.gz
 - 插件兼容性要重新确认：Spigot 插件通常能在 Paper 上跑，但反向不一定（为 Paper 写的、用了 Paper 独有 API 的插件，未必能在 Spigot 上跑）。
 - 换核心不改变世界数据，出错也有退路：**换回原来的 jar 即可**。
 
-## 六、场景二：换机器 / 换服务商
+## 六、情况二：换机器 / 换服务商
 
 考的是「有没有拷全」。按第三节的清单来，核心步骤：
 
@@ -220,7 +220,7 @@ ls -lh mc-migrate.tar.gz
 - **端口映射要重做**：换了机器，公网 IP 与防火墙规则都变了，客户端地址也要跟着改（见 [端口映射与外网访问](#/guide/port-forwarding)）。
 - **MySQL 不会跟着 `plugins/` 走**：如果你的插件用远程数据库，`plugins/` 里只有连接配置，**真正的数据在数据库里**，必须单独导出/导入。
 
-## 七、场景三：跨大版本升级（不可逆）
+## 七、情况三：跨大版本升级（不可逆）
 
 从 1.21.x 升到 26.x，或 26.1 → 26.2 → 26.3 这类升级，是三种迁移里**唯一不可逆**的。
 
@@ -260,7 +260,7 @@ ls -lh mc-migrate.tar.gz
 
 ## 九、迁移后验证清单
 
-切换完成、服务端能起来，只代表「没报错」，不代表「迁成功了」。管理员自己进服，按下表逐项验收：
+服务端能启动只代表没报错，不代表迁移成功。管理员进服按下表逐项验收：
 
 | 验收项 | 怎么验 | 期望结果 |
 |--------|--------|----------|
@@ -296,7 +296,7 @@ ls -lh mc-migrate.tar.gz
 
 ## 下一步
 
-- 迁移前还没搭好备份体系？先补上：[服务器日常运维手册](#/guide/server-maintenance)
-- 迁移涉及数据库（LuckPerms / CoreProtect 换 MySQL）？看：[服务器数据库搭建](#/guide/database-setup)
-- 想让玩家不改客户端也能进新版服务端？看：[版本兼容](#/guide/version-compat)
-- 想把主城、生存、小游戏拆成独立进程分别迁移？那是群组服：[用 Velocity 搭群组服](#/guide/velocity-network)
+- 备份体系见 [服务器日常运维手册](#/guide/server-maintenance)
+- 迁移涉及数据库（LuckPerms / CoreProtect 换 MySQL）见 [服务器数据库搭建](#/guide/database-setup)
+- 玩家不改客户端进新版服务端见 [版本兼容](#/guide/version-compat)
+- 主城、生存、小游戏拆成独立进程是群组服，见 [用 Velocity 搭群组服](#/guide/velocity-network)

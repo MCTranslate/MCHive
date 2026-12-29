@@ -1,7 +1,7 @@
 ---
 id: essentials-config-practice
 title: EssentialsX 配置实战
-description: config.yml 关键段逐个过 — 传送、家、礼包、经济、聊天格式，kits.yml 与 worth.yml 写法，消息汉化与模块取舍。
+description: config.yml 关键段：传送、家、礼包、经济、聊天格式，kits.yml 与 worth.yml 写法，消息汉化与模块取舍。
 icon: 🧰
 tags: [配置, EssentialsX, 礼包, 经济, 聊天]
 order: 36
@@ -11,9 +11,9 @@ order: 36
 
 > 本教程更新于 2026 年 12 月，适用 EssentialsX 2.21.x、Paper 26.x / 1.21.x。配置键以你服务端实际生成的 `plugins/Essentials/config.yml` 为准，不同版本略有增减。
 
-[EssentialsX](#/plugin/essentialsx) 是大多数生存服的地基插件：家、传送、礼包、经济、聊天、封禁全在它手里。它的 `config.yml` 有上千行，但真正需要你动的就几十行。本文按功能段过一遍关键项，改完用 `/ess reload` 重载（多数项可热重载，涉及模块启停的要重启）。
+[EssentialsX](#/plugin/essentialsx) 提供家、传送、礼包、经济、聊天、封禁等基础功能。它的 `config.yml` 有上千行，需要改的通常只有几十行。本文按功能段说明关键项，改完用 `/ess reload` 重载（多数项可热重载，涉及模块启停的要重启）。
 
-前提：权限节点配合 [LuckPerms 配置实战](#/guide/luckperms-config-practice) 一起看，本文只讲配置本身。
+权限节点配合 [LuckPerms 配置实战](#/guide/luckperms-config-practice) 一起看，本文只讲配置。
 
 ---
 

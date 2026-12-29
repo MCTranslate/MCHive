@@ -1,7 +1,7 @@
 ---
 id: trmenu
 name: TrMenu
-description: 动态 GUI 菜单插件 — 用 YAML 布局与 Kether 脚本做主菜单、商店与传送面板，支持占位符、条件与丰富点击动作；原版已归档，慎选维护分支。
+description: 含付费版的动态 GUI 菜单插件。用 YAML 布局与 Kether 脚本做主菜单、商店与传送面板，支持占位符、条件与点击动作；原版已归档，选维护分支要谨慎。
 category: 菜单界面
 pricing: freemium
 version: v3.x（原版仓库 2024-09 已归档；2026-12-11 核对）
@@ -28,7 +28,7 @@ TrMenu 是基于 TabooLib 的动态菜单插件：用 YAML 描述菜单布局（
 - 已有 TrMenu 菜单资产、需要继续维护的老服；
 - 配合本站 `itemsadder`、`oraxen` 等内容插件，用自定义物品做菜单图标与背景字形的服。
 
-先说清现状：**TrMenu 原版仓库已于 2024 年 9 月归档，不再积极维护**（Oraxen 官方文档的 TrMenu 页有明确标注）。现在能用到的多是社区 fork（如 TrMenu Continued、TrMenu-Rebirth 及若干 GitHub 分支），各分支支持的 MC 版本、修复情况与可信度参差不齐。新服选型时请把这一点算进总成本，不要只看功能表。
+现状是：TrMenu 原版仓库已于 2024 年 9 月归档，不再积极维护（Oraxen 官方文档的 TrMenu 页有明确标注）。现在能用到的多是社区 fork（如 TrMenu Continued、TrMenu-Rebirth 及若干 GitHub 分支），各分支支持的 MC 版本、修复情况与可信度参差不齐。新服选型时请把这一点算进总成本，不要只看功能表。
 
 ### 2. 版本与获取
 
@@ -36,7 +36,7 @@ TrMenu 是基于 TabooLib 的动态菜单插件：用 YAML 描述菜单布局（
 
 - 原版为 **v3.x** 线，SpigotMC 的开源付费插件列表标注 TrMenu Premium 已「Moved to GitHub」；原作者 Arasple 的仓库现为公开归档状态。
 - 原版文档记载的支持范围约为 Spigot / Paper **1.8–1.20.4**（含部分 Forge 混合端）；更高版本依赖社区 fork，例如有 fork 宣称支持 1.8.9–1.21.11，但这属于该 fork 自己的声明，不是原版保证。
-- VoxelShop 上的 TrMenu Continued 页面标价为 0.00 USD、支持版本列到 1.17，更新记录停留在 2022 年的 3.1.4——这类页面信息明显滞后，只能作参考，不能当作当前维护状态的证明。
+- VoxelShop 上的 TrMenu Continued 页面标价为 0.00 USD、支持版本列到 1.17，更新记录停留在 2022 年的 3.1.4，这类页面信息明显滞后，只能作参考，不能当作当前维护状态的证明。
 
 获取原则：只从你选定分支的官方仓库/发布页获取，并核对该分支最近提交、目标 MC 版本与许可证说明。本站不提供 jar，也不链接来路不明的整合包。
 
@@ -120,7 +120,7 @@ Icons:
 
 ### 7. 与同类取舍
 
-- 对比本站 `deluxemenus`：DeluxeMenus 仍在维护、YAML 直观、与 PlaceholderAPI 联动成熟，适合绝大多数主菜单/商店入口；TrMenu 的脚本能力更强，但维护状态是硬伤。
+- 对比本站 `deluxemenus`：DeluxeMenus 仍在维护、YAML 直观、与 PlaceholderAPI 联动较完善，适合多数主菜单/商店入口；TrMenu 的脚本能力更强，但维护状态是硬伤。
 - 对比本站 `commandpanels`：CommandPanels 上手与编辑体验更友好，适合快速做面板；复杂条件逻辑仍是 TrMenu 的长项。
 - 已有大量 TrMenu 菜单的老服：选一个活跃 fork 延续资产通常比整体迁移便宜，但要预留将来迁移的预算。
 - 新服且无历史资产：默认不推荐从 TrMenu 起步，除非团队明确需要 Kether 且能接受 fork 风险。

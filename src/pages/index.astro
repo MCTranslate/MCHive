@@ -32,7 +32,7 @@ const categories = [
   { name: '网络与端口', detail: '让外网连上你的服务器', guide: 'port-forwarding' },
   { name: '服务端核心', detail: '核心选型与版本对照', guide: 'choose-core' },
   { name: '插件与组合', detail: '按服务器类型选方案', guide: 'plugin-combos' },
-  { name: '汉化与本地化', detail: '每个插件的真实汉化机制', guide: 'plugin-localization' },
+  { name: '汉化与本地化', detail: '每个插件实际的汉化方式', guide: 'plugin-localization' },
   { name: '权限与经济', detail: '分组设计与货币系统', guide: 'permissions-design' },
   { name: '多世界与群组服', detail: '世界管理到跨服架构', guide: 'multi-world-setup' },
   { name: '性能与安全', detail: '调优 · 加固 · 排错', guide: 'performance-tuning' },
@@ -66,8 +66,8 @@ function badges(plugin: (typeof plugins)[number]) {
     <section class="hero">
       <div class="hero-inner">
         <p class="eyebrow">MCHive · Minecraft 服务器知识库</p>
-        <h1>从零开始，<br />学会搭建你的 <em>Minecraft</em> 服务器</h1>
-        <p class="hero-description">面向新手服主的中文开服知识库：服务端选择、插件安装、配置、运维与问题排查，一步一步完成自己的服务器。</p>
+        <h1>从零开始搭建<br /><em>Minecraft</em> 服务器</h1>
+        <p class="hero-description">给新手服主的中文开服知识库，内容包括服务端选择、插件安装、配置、运维和问题排查。</p>
         <form class="hero-search" role="search" action={`${BASE_URL}search/`} method="get">
           <Icon name="search" size={19} />
           <input name="q" aria-label="搜索教程、插件、配置" placeholder="搜索如何开服、EssentialsX、Java、权限…" />
@@ -78,7 +78,7 @@ function badges(plugin: (typeof plugins)[number]) {
           <a class="btn btn-secondary" href={href('/plugins')}>浏览插件资料</a>
         </div>
         <p class="hero-stats">
-          <span><strong>{guides.length}</strong> 篇实用指南</span>
+          <span><strong>{guides.length}</strong> 篇指南</span>
           <span class="dot" aria-hidden="true"></span>
           <span><strong>{plugins.length}</strong> 个插件资料</span>
           <span class="dot" aria-hidden="true"></span>
@@ -92,8 +92,8 @@ function badges(plugin: (typeof plugins)[number]) {
     <section class="section content-width" aria-labelledby="route-heading">
       <div class="section-heading">
         <p class="eyebrow">开服路线</p>
-        <h2 id="route-heading">从你的状态，走到服务器上线</h2>
-        <p class="section-lead">先选一个入口，或者直接沿着八个步骤往下走。</p>
+        <h2 id="route-heading">按现在的进度选入口</h2>
+        <p class="section-lead">选一个符合你现在情况的入口，或者按下面八个步骤依次读。</p>
       </div>
       <div class="audience-grid">
         {audiences.map((item) => (
@@ -106,7 +106,7 @@ function badges(plugin: (typeof plugins)[number]) {
       </div>
       <a class="audience-item core-entry" href={href('/cores')}>
         <span class="icon-tile"><Icon name="server" size={20} /></span>
-        <span class="audience-copy"><b>服务器核心选择</b><small>{cores.length} 个核心逐个核对 GitHub：插件端、混合端、模组端、代理与基岩端，三问向导帮你锁定</small></span>
+        <span class="audience-copy"><b>服务器核心选择</b><small>{cores.length} 个核心，每个都核对过 GitHub 仓库。可以用三问向导筛选插件端、混合端、模组端、代理端和基岩端</small></span>
         <Icon name="arrow-right" size={17} class="audience-arrow" />
       </a>
       <ol class="steps-grid">
@@ -129,8 +129,8 @@ function badges(plugin: (typeof plugins)[number]) {
       <div class="section-heading heading-row">
         <div>
           <p class="eyebrow">知识地图</p>
-          <h2 id="knowledge-heading">一座服务器，需要这些知识</h2>
-          <p class="section-lead">把分散的配置说明、插件资料和实战经验，整理成能查找、能跟进的体系。</p>
+          <h2 id="knowledge-heading">知识分类</h2>
+          <p class="section-lead">配置说明、插件资料和实际经验，按主题分类，可以直接查。</p>
         </div>
         <a href={href('/tutorials')} class="inline-link">进入教程中心 <Icon name="arrow-right" size={15} /></a>
       </div>
@@ -144,7 +144,7 @@ function badges(plugin: (typeof plugins)[number]) {
         ))}
       </div>
       <div class="latest-block">
-        <h3>从这些内容开始读</h3>
+        <h3>先读这些</h3>
         <div class="latest-list">
           {guides.slice(0, 3).map((guide) => (
             <a class="latest-row" href={href(`/guide/${guide.data.id}`)}>
@@ -163,8 +163,8 @@ function badges(plugin: (typeof plugins)[number]) {
         <div class="section-heading heading-row">
           <div>
             <p class="eyebrow">插件资料</p>
-            <h2 id="plugins-heading">插件，装得上也要看得懂</h2>
-            <p class="section-lead">安装教程、配置讲解与中文语言文件，让资料真正能落地。</p>
+            <h2 id="plugins-heading">安装、配置与汉化</h2>
+            <p class="section-lead">每个插件有安装教程、配置说明和中文语言文件。</p>
           </div>
           <a href={href('/plugins')} class="inline-link">浏览插件中心 <Icon name="arrow-right" size={15} /></a>
         </div>
@@ -187,7 +187,7 @@ function badges(plugin: (typeof plugins)[number]) {
         {pluginsByCategory.map((group, index) => (
           <div data-home-panel={group.name} hidden={index !== 0}>
             <p class="plugin-panel-note">
-              {group.name} · 优先展示资料较完整的 {group.items.length} / {group.count} 个
+              {group.name} · 先显示资料较完整的 {group.items.length} / {group.count} 个
               <a href={href(`/plugins?category=${encodeURIComponent(group.name)}`)}>查看该分类全部</a>
             </p>
             <div class="plugin-grid">
@@ -216,8 +216,8 @@ function badges(plugin: (typeof plugins)[number]) {
     <section class="section content-width contribute-wrap">
       <div class="contribute-panel">
         <p class="eyebrow">社区共建</p>
-        <h2>让开服知识，一起变得更好</h2>
-        <p>MCHive 是开放的社区项目。分享教程、补充配置说明，或修正文档中的错误，都能帮助下一位服主少走弯路。</p>
+        <h2>参与维护</h2>
+        <p>MCHive 是开放的社区项目。可以提交教程、补充配置说明，或者修正文档错误。</p>
         <a class="btn btn-primary" href="https://github.com/MCTranslate/MCHive" target="_blank" rel="noreferrer">
           <Icon name="github" size={17} />参与 MCHive
         </a>

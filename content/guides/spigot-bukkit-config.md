@@ -1,7 +1,7 @@
 ---
 id: spigot-bukkit-config
 title: bukkit.yml 与 spigot.yml 配置详解
-description: 原版配置之上的第二层 — 刷怪上限、实体激活/追踪范围、掉落物合并与消失、视距覆盖关系，以及它们和 Paper 配置谁说了算。
+description: 刷怪上限、实体激活/追踪范围、掉落物合并与消失、视距覆盖关系，以及与 Paper 配置的优先级。
 icon: ⚙️
 tags: [配置, bukkit.yml, spigot.yml, 实体, 刷怪]
 order: 34
@@ -20,7 +20,7 @@ server.properties（原版）
           └─ config/paper-global.yml + paper-world-defaults.yml（Paper 层，最高）
 ```
 
-**核心原则：在哪一层改，就去哪一层找。** 在 `server.properties` 里改视距没效果，多半是 `spigot.yml` 或 Paper 世界配置里写了别的值。Paper 的性能参数在[性能调优](#/guide/performance-tuning)里已经讲过，本文只讲 bukkit/spigot 这两层，以及它们和 Paper 的覆盖关系。
+**在哪一层改，就去哪一层找。** 在 `server.properties` 里改视距没效果，多半是 `spigot.yml` 或 Paper 世界配置里写了别的值。Paper 性能参数见[性能调优](#/guide/performance-tuning)，本文只讲 bukkit/spigot 两层及与 Paper 的覆盖关系。
 
 改这两份文件同样要**重启生效**，`/reload` 不可靠，别用。
 
@@ -41,7 +41,7 @@ spawn-limits:
   ambient: 15
 ```
 
-这是**每个玩家周围**能存在的生物上限（按类别），不是全服总数。数值是原版默认，生存服一般不用动；刷怪塔、生物农场类玩法觉得刷怪太慢时，先查是不是撞了这个上限，再考虑调高——调高直接增加实体 tick 成本。
+这是**每个玩家周围**的生物上限（按类别），不是全服总数。数值是原版默认，生存服一般不用动；刷怪太慢时先查是否撞了上限，再考虑调高。调高会增加实体 tick 成本。
 
 注意：Paper 的世界配置里有更细的刷怪控制（`spawn` 相关段），如果那边改过，以 Paper 为准。
 
@@ -129,7 +129,7 @@ messages:
 ```
 
 - `bungeecord: true` 是群组服子服的开关，配合 Velocity/BungeeCord 转发玩家信息。单服保持 `false`，开错了玩家 UUID 会乱。群组服搭建见 [Velocity 群组服](#/guide/velocity-network)。
-- `messages` 段可以改成中文提示，比如白名单、服务器已满。这是最便宜的汉化，先改这里。
+- `messages` 段可以改成中文提示，比如白名单、服务器已满。先改这里，成本最低。
 - `restart-on-crash` + `restart-script`：崩溃自动重启，脚本路径要真实存在。面板服一般由面板接管，别重复开。
 - `timeout-time`：主线程无响应多少秒判定卡死。太小会误杀加载大地图的服。
 
@@ -161,7 +161,7 @@ world-settings:
         flying-monsters-for: 100
 ```
 
-离玩家超过这个距离的实体进入「休眠」：不寻路、不运算，只偶尔被唤醒一下。这是 Spigot 时代最重要的性能手段，数值单位是格。
+离玩家超过这个距离的实体进入「休眠」：不寻路、不运算，只偶尔被唤醒。数值单位是格。
 
 - 调小（比如怪物 24）：省性能，但怪物在玩家接近前像木头，刷怪塔、村民交易所可能受影响。
 - `villagers: 32` 对村民打折、繁殖、铁傀儡农场影响明显，技术服常调大或关掉休眠。
@@ -178,7 +178,7 @@ world-settings:
       other: 64
 ```
 
-实体在多远内会被同步给客户端。调小省带宽，但玩家会看到生物/掉落物「凭空出现」。`misc` 管掉落物、经验球等杂项，建筑服、红石服别调太小，物品消失又出现很出戏。
+实体在多远内会被同步给客户端。调小省带宽，但玩家会看到生物/掉落物突然出现。`misc` 管掉落物、经验球等杂项，建筑服、红石服别调太小。
 
 它和 `server.properties` 的 `entity-broadcast-range-percentage` 是乘数关系：最终距离 = 追踪范围 × 百分比。
 
@@ -286,7 +286,7 @@ paper-world.yml（单世界） > paper-world-defaults.yml > spigot.yml world-set
 
 ## 相关阅读
 
-- [server.properties 逐项详解](#/guide/server-properties-guide) — 最底层那一层
+- [server.properties 逐项详解](#/guide/server-properties-guide) — 基础层
 - [性能调优从入门到精通](#/guide/performance-tuning) — Paper 层参数与 JVM
 - [反透视与矿物配置](#/guide/anti-xray-and-ore) — Paper 的 anti-xray
-- [spark](#/plugin/spark) — 改之前先测出瓶颈在哪
+- [spark](#/plugin/spark) — 改之前先测瓶颈

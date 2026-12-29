@@ -1,7 +1,7 @@
 ---
 id: vulcan
 name: Vulcan
-description: 反作弊系统 — 41 项检查覆盖战斗/移动/玩家行为，支持 Folia，需要 PacketEvents 前置，所有消息在 config.yml 中自定义。
+description: 付费反作弊系统。41 项检查覆盖战斗、移动和玩家行为，支持 Folia，需要 PacketEvents 前置，消息在 config.yml 中自定义。
 category: 安全管理
 pricing: paid
 version: 2.9.7.22（MC 1.13 - 26.x）
@@ -40,7 +40,7 @@ Vulcan 是一款反作弊插件，通过分析玩家行为数据来检测作弊�
 
 ### 2. 硬依赖：PacketEvents
 
-Vulcan 的 `plugin.yml` 写的是 **`depend: [packetevents]`** — 硬依赖，不装 PacketEvents Vulcan 根本不会加载。
+Vulcan 的 `plugin.yml` 写的是 **`depend: [packetevents]`**，硬依赖，不装 PacketEvents Vulcan 根本不会加载。
 
 - [PacketEvents Releases](https://github.com/retrooper/packetevents/releases)
 
@@ -66,13 +66,13 @@ Vulcan 的 `plugin.yml` 写的是 **`depend: [packetevents]`** — 硬依赖，�
 
 ### 5. 注意事项
 
-> **Vulcan 没有独立语言文件**——所有消息都在 `config.yml` 的 `messages` 段中（46 键），详见 Lang 说明页。
+> **Vulcan 没有独立语言文件**，所有消息都在 `config.yml` 的 `messages` 段中（46 键），详见 Lang 说明页。
 
 > **Vulcan 支持 Folia**（`folia-supported: True`），但也兼容 Paper / Spigot。
 
 > **软依赖 Floodgate**：如果服务器有基岩玩家（通过 Geyser + Floodgate），Vulcan 默认会忽略基岩玩家（`settings.ignore-floodgate: true`），避免误判基岩版的移动差异。
 
-> **完整汉化配置**：页面底部下载区提供整个 `config.yml` 的中文注释版 `config_zh_CN.yml`——全部注释与 46 条玩家可见消息均已汉化，配置键、结构与默认值和官方原版完全一致，下载后放入 `plugins/Vulcan/` 执行 `/vulcan reload` 即可生效。
+> **完整汉化配置**：页面底部下载区提供整个 `config.yml` 的中文注释版 `config_zh_CN.yml`，全部注释与 46 条玩家可见消息均已汉化，配置键、结构与默认值和官方原版完全一致，下载后放入 `plugins/Vulcan/` 执行 `/vulcan reload` 即可生效。
 
 ## 下一步
 

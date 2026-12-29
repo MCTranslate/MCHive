@@ -1,7 +1,7 @@
 ---
 id: coinsengine
 name: CoinsEngine
-description: 多货币经济引擎（现名 ExcellentEconomy）— 一个插件管金币/点券/代币等无限种自定义货币，带 Vault 接入、兑换、钱包与排行榜。
+description: 多货币经济（现名 ExcellentEconomy）：可定义金币、点券、代币等多种自定义货币，带 Vault 接入、兑换、钱包与排行榜。
 category: 经济交易
 pricing: free
 version: 2.8.0（现名 ExcellentEconomy，MC 1.21.8 - 26.1.2，Java 25）
@@ -15,11 +15,11 @@ downloads: []
 
 ## CoinsEngine 安装教程
 
-> **先说清改名**：CoinsEngine 是 NightExpress 的多货币插件，**2.8.0 起已正式更名为 ExcellentEconomy**。新装请直接装 ExcellentEconomy；还在用旧版 CoinsEngine 的，按官方升级指南迁移，不要把两个 jar 同时放进 `plugins/`。下文以现行 ExcellentEconomy 为准，旧名处会特别标注。
+> **改名说明**：CoinsEngine 是 NightExpress 的多货币插件，**2.8.0 起已正式更名为 ExcellentEconomy**。新装请直接装 ExcellentEconomy；还在用旧版 CoinsEngine 的，按官方升级指南迁移，不要把两个 jar 同时放进 `plugins/`。下文以现行 ExcellentEconomy 为准，旧名处会特别标注。
 
 ### 1. 它是什么 / 适合谁
 
-普通经济插件只管一种钱。CoinsEngine / ExcellentEconomy 的定位是**货币引擎**：你可以定义任意多种货币——金币、点券、活动代币、副本徽章——每种货币独立配置，统一在一个插件里管理，不用为每种货币各装一个插件。
+普通经济插件只管一种货币。CoinsEngine / ExcellentEconomy 可以定义多种货币——金币、点券、活动代币、副本徽章——每种货币独立配置，统一在一个插件里管理，不用为每种货币各装一个插件。
 
 | 能力 | 说明 |
 |------|------|
@@ -43,7 +43,7 @@ downloads: []
 
 **不适合**：
 
-- 只需要一种主货币：[EssentialsX](#/plugin/essentialsx) 自带经济 + [Vault](#/plugin/vault) 就够，加货币引擎是过度设计。
+- 只需要一种主货币：[EssentialsX](#/plugin/essentialsx) 自带经济 + [Vault](#/plugin/vault) 就够，不需要多货币插件。
 - 老版本服务端：现行版要求较新（见第 2 节），1.20 及以下不要硬装新版，应找与你版本匹配的旧版并接受不再更新。
 - Folia 服：官方兼容表明确标注 **Folia 不支持**，不要假设能跑。
 
@@ -155,7 +155,7 @@ Vault 主经济指错了货币，或商店插件里货币提供方/ID 还停留�
 | [PlayerPoints](#/plugin/playerpoints) | 独立点券钱包 | 与主经济隔离清晰；货币再多就要再叠插件 |
 | [VaultUnlocked](#/plugin/vaultunlocked) 等多货币 Vault 方案 | 在 Vault 层扩展多货币 | 适合已深度绑定 Vault 生态的服，与本插件是不同路线，二选一别叠 |
 
-一句话：**一种钱用 EssentialsX，主货币+点券可用 PlayerPoints 补，三种以上货币或要兑换/跨服同步设计时，ExcellentEconomy 更成体系。** 无论选哪条路线，同一时间只能有一个插件当 Vault 主经济提供方，重复提供会让扣费行为不可预测。
+一种货币用 EssentialsX，主货币加点券可用 PlayerPoints 补，三种以上货币或要兑换/跨服同步时，再考虑 ExcellentEconomy。 无论选哪条路线，同一时间只能有一个插件当 Vault 主经济提供方，重复提供会让扣费行为不可预测。
 
 ### 7. 参考来源
 

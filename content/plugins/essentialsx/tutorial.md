@@ -1,7 +1,7 @@
 ---
 id: essentialsx
 name: EssentialsX
-description: 全能基础功能 — 家、传送、经济、飞行、昵称、邮件、天气与时间控制，生存服必装的瑞士军刀。
+description: 基础功能插件 — 家、传送、经济、飞行、昵称、邮件、天气与时间控制。
 category: 功能插件
 pricing: free
 version: 2.22.0（MC 1.8.8 - 26.1.2）
@@ -28,17 +28,17 @@ sections:
 
 前往 [Modrinth](https://modrinth.com/plugin/essentialsx) 或 [SpigotMC](https://www.spigotmc.org/resources/essentialsx.9089/) 下载；更新日志见 [GitHub · EssentialsX/Essentials](https://github.com/EssentialsX/Essentials/releases)。
 
-> 如果你的服务端是更新的 MC 版本（如 26.2+）而 2.22.0 尚未声明支持，请先查看 GitHub Releases 或 Modrinth 上是否有更新的构建，不要硬装不匹配的版本。
+> 如果你的服务端是更新的 MC 版本（如 26.2+）而 2.22.0 尚未声明支持，请先查看 GitHub Releases 或 Modrinth 上是否有更新的构建，不要安装不匹配的版本。
 
 ### 2. 安装
 
 将 jar 文件放入服务器的 `plugins/` 文件夹，重启服务器。首次启动会生成 `plugins/Essentials/config.yml`。
 
-> 注意目录名是 **`plugins/Essentials/`**（不是 `EssentialsX`），所有配置、语言文件和玩家数据都在这里。装错位置是新手最常见的「改了没生效」原因。
+> 注意目录名是 **`plugins/Essentials/`**（不是 `EssentialsX`），所有配置、语言文件和玩家数据都在这里。目录放错是「改了没生效」的常见原因。
 
 ### 3. 汉化（不用下载任何文件）
 
-EssentialsX **自带完整的简体中文翻译**，jar 内就有 `messages_zh.properties`（1633 条，比英文原文还多）。你只需要改一行：
+EssentialsX **自带简体中文翻译**，jar 内有 `messages_zh.properties`（1633 条）。只需要改一行：
 
 1. 打开 `plugins/Essentials/config.yml`
 2. 找到被注释掉的那一行 `#locale: en`（大约在文件中部，"Set the locale for all messages." 注释下方）
@@ -50,7 +50,7 @@ locale: zh
 
 4. 执行 `/ess reload`（`/ess` 是 `/essentials` 的官方别名）或重启服务器
 
-改完后，所有界面提示都会变成中文。想要更细粒度的控制，还有一个开关：
+改完后，界面提示会变成中文。还有一个更细的开关：
 
 ```yaml
 per-player-locale: false   # 改为 true：每个玩家按自己客户端的语言显示，控制台保持英文
@@ -60,7 +60,7 @@ per-player-locale: false   # 改为 true：每个玩家按自己客户端的语�
 
 ### 4. 常用命令
 
-EssentialsX 有 150+ 条命令，新手最常用的是这些：
+EssentialsX 有 150+ 条命令，常用的是这些：
 
 | 命令 | 说明 |
 |------|------|

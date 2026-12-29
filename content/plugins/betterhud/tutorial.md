@@ -1,7 +1,7 @@
 ---
 id: betterhud
 name: BetterHud
-description: 免费开源的自定义 HUD — 无需客户端模组，用资源包在屏幕上常驻显示文字、图片、动画与占位符信息，适合 RPG / 生存 / 大厅服做专属界面。
+description: 免费开源的自定义 HUD：无需客户端模组，用资源包在屏幕上常驻显示文字、图片、动画与占位符信息，适合 RPG / 生存 / 大厅服。
 category: 美化
 pricing: free
 version: 2.0.0（Bukkit/Paper MC 1.21 - 26.1.2，需 Java 25；2026-12-11 核对）
@@ -19,14 +19,14 @@ downloads: []
 
 BetterHud 是 toxicity188 开发的**免费开源**（MIT 协议）服务端 HUD 插件：玩家不用装任何客户端模组，服务器通过自动生成的资源包，就能在屏幕任意位置常驻显示自定义文字、图片、动画、GIF、玩家头像和指南针等元素，还能挪动原版快捷栏位置、隐藏经验值文字。
 
-它解决的是「记分板太丑、BossBar 位置太死、想做游戏式界面却没工具」的问题，典型场景：
+典型场景：
 
 - RPG / 职业服：血量、魔力、技能冷却做成条形 HUD，数值来自 [PlaceholderAPI](#/plugin/placeholderapi) 占位符；
 - 生存 / 经济服：常驻显示余额、在线人数、坐标、季节时间，不用反复打命令查询；
 - 大厅 / 小游戏服：活动倒计时、队伍状态、指南针指引点（pointer）；
 - 已经在用 [ItemsAdder](#/plugin/itemsadder) / [Oraxen](#/plugin/oraxen) 的服：把 HUD 素材合并进同一份资源包统一分发。
 
-不适合的情况：只想在侧边栏放几行字——那用 [TAB](#/plugin/tab) 或 [SimpleScore](#/plugin/simplescore) 就够了，BetterHud 的学习成本明显更高；玩家普遍拒绝接受服务器资源包的服，HUD 也根本显示不出来。
+不适合的情况：只想在侧边栏放几行字，用 [TAB](#/plugin/tab) 或 [SimpleScore](#/plugin/simplescore) 就够了，BetterHud 的学习成本更高；玩家不接受服务器资源包时，HUD 显示不出来。
 
 ### 2. 版本与获取方式
 
@@ -50,11 +50,11 @@ BetterHud 是 toxicity188 开发的**免费开源**（MIT 协议）服务端 HUD
 4. 用测试账号进服，确认客户端收到并接受了资源包、示例 HUD 正常显示，再开始改配置。
 5. 若服务器已有 [ItemsAdder](#/plugin/itemsadder) 等资源包分发插件，按官方 Wiki 的合并方式把 BetterHud 生成的资源包内容并入同一份包，避免两份资源包互相覆盖、玩家只收到其中一份。
 
-> 资源包是 BetterHud 的命门：HUD 的图片与字体都靠它渲染。玩家在客户端设置里拒绝服务器资源包、或资源包下发失败时，看到的只会是缺失贴图甚至一片空白，排查时先确认这一点。
+> HUD 的图片与字体靠资源包渲染。玩家拒绝服务器资源包或资源包下发失败时，会看到缺失贴图或空白，排查时先确认这一点。
 
 ### 4. 核心配置
 
-BetterHud 的配置是「素材 → 布局 → HUD」三层结构，理解分层比背字段重要：
+BetterHud 的配置分三层：「素材 → 布局 → HUD」：
 
 | 层 | 作用 | 说明 |
 |----|------|------|
@@ -116,7 +116,7 @@ BetterHud 的配置是「素材 → 布局 → HUD」三层结构，理解分层
 | [DirectionHUD](#/plugin/directionhud) | 方向指示 | 只做「队友在哪个方位」一件事，需求单一时更省事 |
 | [ItemsAdder](#/plugin/itemsadder) 自带 HUD | 自定义内容框架的一部分 | 已付费在用 IA 时可顺带做 HUD；只为 HUD 买 IA 不划算，BetterHud 免费 |
 
-一句话：需要「游戏式界面」选 BetterHud；只需要「信息展示」先用 TAB / 记分板，别为几行字引入整套资源包流程。组合搭配可参考站内 [插件组合](#/guide/plugin-combos) 与 [Tab 与记分板](#/guide/tab-scoreboard)。
+需要自定义 HUD 界面时选 BetterHud；只需要显示几行信息时，先用 TAB / 记分板，不必引入整套资源包流程。组合搭配可参考站内 [插件组合](#/guide/plugin-combos) 与 [Tab 与记分板](#/guide/tab-scoreboard)。
 
 ### 8. 参考来源
 
@@ -124,4 +124,4 @@ BetterHud 的配置是「素材 → 布局 → HUD」三层结构，理解分层
 - 官方 GitHub Releases（正式版 / 更新说明 / shaders 变更提示）：<https://github.com/toxicity188/BetterHud/releases>
 - 官方 Wiki（教程、命令、配置结构，从 GitHub 仓库进入）
 
-> 本文核对日 2026-12-11，未找到 BetterHud 在 MineBBS 的中文介绍/搬运专帖，故只引用官方来源；如后续社区有帖子，欢迎补充真实链接。
+> 本文核对日 2026-12-11，未找到 BetterHud 在 MineBBS 的中文介绍/搬运专帖，故只引用官方来源；如后续社区有帖子，可补充真实链接。

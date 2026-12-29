@@ -1,7 +1,7 @@
 ---
 id: luckperms-config-practice
 title: LuckPerms 配置实战：从建组到排查
-description: 权限设计那篇讲「怎么想」，这篇讲「怎么动手」 — 建组、继承、权重、前后缀的完整命令流程，临时权限、verbose 排查和网页编辑器。
+description: 建组、继承、权重、前后缀的命令流程，临时权限、verbose 排查和网页编辑器。分组设计见权限系统设计。
 icon: 🔑
 tags: [权限, LuckPerms, 配置, 命令, 排查]
 order: 35
@@ -11,13 +11,13 @@ order: 35
 
 > 本教程更新于 2026 年 12 月，适用 LuckPerms 5.5.x、Paper 26.x / 1.21.x。命令以游戏内 `/lp` 为准，控制台去掉斜杠即可。
 
-先分工：[权限系统设计](#/guide/permissions-design)讲的是分组模型、继承关系该怎么设计；本文不重复设计，只讲**动手流程**——命令敲什么、顺序是什么、出了问题怎么查。还没想好分组的，先看那篇再回来。
+[权限系统设计](#/guide/permissions-design)讲分组模型和继承关系；本文只讲**操作流程**：命令、顺序和排查。还没想好分组的，先看那篇。
 
 本文假设你已经装好 [LuckPerms](#/plugin/luckperms)，并且自己是 OP 或有 `luckperms.*` 权限。
 
 ---
 
-## 一、五分钟建好一套基础组
+## 一、建一套基础组
 
 目标结构（示例，按你的服改名）：
 
@@ -146,7 +146,7 @@ default（默认组，所有人）
 
 ---
 
-## 四、排查三板斧
+## 四、排查方法
 
 ### 1. check：他到底有没有这个权限
 
@@ -187,7 +187,7 @@ verbose 会把这段时间里对 Steve 的每一次权限检查打到聊天/日�
 
 组权限「莫名其妙多出来」通常是继承链里某个父组给了通配符。顺着 `info` 里的 parents 一层层查。
 
-常见翻车对照：
+常见问题对照：
 
 | 现象 | 原因 |
 |---|---|
@@ -247,7 +247,7 @@ verbose 会把这段时间里对 Steve 的每一次权限检查打到聊天/日�
 
 ## 相关阅读
 
-- [权限系统设计：别让权限越用越乱](#/guide/permissions-design) — 先设计，再动手
+- [权限系统设计：别让权限越用越乱](#/guide/permissions-design) — 分组设计
 - [LuckPerms 插件页](#/plugin/luckperms) — 安装与版本
 - [EssentialsX 配置实战](#/guide/essentials-config-practice) — 权限节点的大头来源
 - [PlaceholderAPI](#/plugin/placeholderapi) — 前缀占位符

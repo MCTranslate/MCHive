@@ -19,7 +19,7 @@ downloads: []
 
 ### 1. 它是什么 / 适合谁
 
-HMCCosmetics（HibiscusMC 团队）是给**资源包服**用的时装/化妆品系统：它本身不生产模型，而是把你资源包（或 [ItemsAdder](#/plugin/itemsadder) / [Nexo](#/plugin/nexo) / [Oraxen](#/plugin/oraxen) 等物品插件）里的物品，挂到玩家的化妆槽位上穿戴展示，并提供菜单、衣柜预览、染色与权限解锁这一整套运营层。
+HMCCosmetics（HibiscusMC 团队）是给**资源包服**用的时装/化妆品系统：它不生产模型，而是把资源包（或 [ItemsAdder](#/plugin/itemsadder) / [Nexo](#/plugin/nexo) / [Oraxen](#/plugin/oraxen) 等物品插件）里的物品，挂到玩家的化妆槽位上穿戴展示，并提供菜单、衣柜预览、染色与权限解锁。
 
 | 能力 | 说明 |
 |------|------|
@@ -30,17 +30,17 @@ HMCCosmetics（HibiscusMC 团队）是给**资源包服**用的时装/化妆品�
 | 存储 | SQLite / MySQL，玩家穿戴数据可跨子服共享 |
 | 集成 | ItemsAdder、Nexo、Oraxen、CraftEngine、ModelEngine、WorldGuard、PlaceholderAPI 等 |
 
-**适合**：已经有资源包与自定义物品体系、想把帽子/背包/翅膀类外观做成可运营系统（活动奖励、商店售卖、会员福利）的生存服、RPG 服与大厅服。外观不影响数值，天然适合做 EULA 友好的付费/奖励内容。
+**适合**：已经有资源包与自定义物品体系、想把帽子/背包/翅膀类外观做成活动奖励、商店售卖、会员福利的生存服、RPG 服与大厅服。外观不影响数值。
 
 **不适合**：
 
-- 没有资源包、也不打算做的服：它不是建模插件，没有模型与贴图就没有时装可穿，买回来只会看到原版物品。
+- 没有资源包、也不打算做的服：它不是建模插件，没有模型与贴图就没有时装可穿。
 - 纯原版无资源包下发的小服：玩家不接受资源包时，时装只会显示成纸、皮革马铠之类的基础物品。
-- 只想要称号/聊天装饰：那是 [PlayerTitle](#/plugin/playertitle) 这类插件的活，不必为此买时装系统。
+- 只想要称号/聊天装饰：看 [PlayerTitle](#/plugin/playertitle) 这类插件，不必买时装系统。
 
 ### 2. 安装与前置
 
-官方分发（付费，只认官方渠道）：
+官方分发（付费）：
 
 - BuiltByBit 官方页（购买）：<https://builtbybit.com/resources/hmccosmetics.31893/>
 - 官方文档：<https://docs.hibiscusmc.com/hmccosmetics%20remapped/Commands>
@@ -82,10 +82,10 @@ HMCCosmetics（HibiscusMC 团队）是给**资源包服**用的时装/化妆品�
 几个关键概念：
 
 - **槽位类型**：帽子（HELMET）、背包（BACKPACK）、化妆胸甲/裤子/靴子、副手（OFFHAND）、气球（BALLOON）等。帽子与化妆护甲是「假穿戴」：玩家真实护甲还在，显示的是时装层——配置里注意与真实装备的显示优先级选项。
-- **权限即拥有权**：每件时装可绑一个权限节点，玩家有权限才能装备。发奖、售卖、会员福利本质都是发权限，用 [LuckPerms](#/plugin/luckperms) 的限时权限还能做限时时装。
+- **权限控制拥有**：每件时装可绑一个权限节点，玩家有权限才能装备。发奖、售卖、会员福利都是发权限，用 [LuckPerms](#/plugin/luckperms) 的限时权限可做限时时装。
 - **染色**：时装条目开 `dyeable: true`，但前提是模型在 Blockbench 里做了可染色面、且基础物品是可染色材质（如皮革马铠），用 PAPER 做基础物品染不了色。
-- **背包第一人称**：背包默认在第一人称可能挡视线，官方有「双模型」方案（自己看的与别人看的各一个模型），配置较繁琐，新手可先只做第三人称效果。
-- **资源包是另一半工程**：模型、贴图、CustomModelData / item model 的对应关系都在资源包与物品插件那侧，HMCCosmetics 只引用。资源包基础见 [数据包与资源包](#/guide/datapack-resourcepack)。
+- **背包第一人称**：背包默认在第一人称可能挡视线，官方有「双模型」方案（自己看的与别人看的各一个模型），配置较繁琐，可先只做第三人称效果。
+- **资源包**：模型、贴图、CustomModelData / item model 的对应关系在资源包与物品插件那侧，HMCCosmetics 只引用。资源包基础见 [数据包与资源包](#/guide/datapack-resourcepack)。
 
 ### 4. 常用命令
 
@@ -145,7 +145,7 @@ HMCCosmetics 的替代关系主要不在「另一个时装插件」，而在你�
 | [ItemsAdder](#/plugin/itemsadder) / [Nexo](#/plugin/nexo) / [Oraxen](#/plugin/oraxen) 自带能力 | 自定义物品与资源包框架 | 它们解决「物品与模型从哪来」，与 HMCCosmetics 是上下游关系，常组合使用而非二选一 |
 | [PlayerTitle](#/plugin/playertitle) | 称号系统 | 只做称号/聊天装饰时更轻，不涉及模型与资源包 |
 
-一句话：**已经有资源包物品体系、要把外观做成系统，买 HMCCosmetics 当时装层；还没有模型与资源包，先解决内容框架，时装插件本身变不出时装。** 组合思路见 [插件组合搭配](#/guide/plugin-combos)。
+已经有资源包物品体系、要把外观做成系统，可买 HMCCosmetics 作时装层；还没有模型与资源包时，先解决内容框架。 组合思路见 [插件组合搭配](#/guide/plugin-combos)。
 
 ### 7. 参考来源
 

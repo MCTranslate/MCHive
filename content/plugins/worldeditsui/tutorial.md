@@ -1,7 +1,7 @@
 ---
 id: worldeditsui
 name: WorldEditSUI
-description: 用粒子把 WorldEdit 的选区框画出来 — 服务端实现，玩家不用装 WorldEditCUI 客户端模组，还能预览剪贴板和 WorldGuard 区域。
+description: 用粒子显示 WorldEdit 选区框。服务端实现，玩家不用装 WorldEditCUI 客户端模组，还能预览剪贴板和 WorldGuard 区域。
 category: 建筑工具
 pricing: free
 version: WorldEditSUI（MC 1.9 - 26.3）
@@ -16,16 +16,16 @@ sections:
 
 ### 1. 它解决什么
 
-WorldEdit 有一个长期存在的问题：**选区是隐形的。**
+WorldEdit 有一个长期存在的问题：选区是隐形的。
 
 ```
 //pos1 -100,60,100
 //pos2 100,60,-100
 ```
 
-你现在选了一个 200×200 的立方体——**但你看不到它在哪**。要找边界只能靠数方块、走一遍、或者装客户端模组。
+你现在选了一个 200×200 的立方体，**但你看不到它在哪**。要找边界只能靠数方块、走一遍、或者装客户端模组。
 
-WorldEditCUI（那个著名的客户端模组）能画出来，但要求**每个玩家都装模组**。这对服务器运营是灾难：不是所有玩家愿意装、装了还得统一版本、还要在客户端分配内存。
+WorldEditCUI（那个著名的客户端模组）能画出来，但要求**每个玩家都装模组**。这对服务器运营问题很严重：不是所有玩家愿意装、装了还得统一版本、还要在客户端分配内存。
 
 **WorldEditSUI 的做法：粒子画在服务端。**
 
@@ -36,9 +36,9 @@ WorldEditCUI（那个著名的客户端模组）能画出来，但要求**每个
 └────────────────────────────────┘
 ```
 
-作者自己说得直白：**「It mimics the functionality of the popular WorldEditCUI client mod, but running as a serverside plugin, so that you/your users do not need to install any mods.」**
+作者自己说得直白：「It mimics the functionality of the popular WorldEditCUI client mod, but running as a serverside plugin, so that you/your users do not need to install any mods.」
 
-**代价是它不如客户端模组精细**（作者也承认），换来的是零门槛。
+**代价是它不如客户端模组精细**（作者也承认），换来的是不用装客户端模组。
 
 ### 2. 它能显示什么
 
@@ -58,9 +58,9 @@ WorldEditCUI（那个著名的客户端模组）能画出来，但要求**每个
 | 2D 多边形 | ✅ |
 | 3D 多面体 | ✅（较新版本） |
 
-**注意：FAWE（FastAsyncWorldEdit）的部分选区类型可能不支持。** 它主要针对 WorldEdit 自身的选区类型实现。
+注意：FAWE（FastAsyncWorldEdit）的部分选区类型可能不支持。 它主要针对 WorldEdit 自身的选区类型实现。
 
-**剪贴板预览的实际用途**：复制一个建筑之后，先用粒子看一眼粘贴范围对不对，再 `//paste`。**粘贴错位置是建筑服最常见的灾难**——这个功能能防住大部分。
+**剪贴板预览的实际用途**：复制一个建筑之后，先用粒子看一眼粘贴范围对不对，再 `//paste`。**粘贴错位置是建筑服最常见的灾难**，这个功能能防住大部分。
 
 ## 3. 前置条件
 
@@ -81,7 +81,7 @@ WorldEditCUI（那个著名的客户端模组）能画出来，但要求**每个
 
 **版本选错了 WorldEditSUI 就是不工作**（或者报错）。
 
-它支持三个分支：官方 **WorldEdit**、**FastAsyncWorldEdit（FAWE）**（性能更好，大型建筑服常用）、以及 **AsyncWorldEdit** 及其 Premium 版。**你的服已经装了 FAWE 也兼容。**
+它支持三个分支：官方 **WorldEdit**、**FastAsyncWorldEdit（FAWE）**（性能更好，大型建筑服常用）、以及 **AsyncWorldEdit** 及其 Premium 版。你的服已经装了 FAWE 也兼容。
 
 ## 4. 安装
 
@@ -91,7 +91,7 @@ WorldEditCUI（那个著名的客户端模组）能画出来，但要求**每个
 
 丢进 `plugins/`，重启。生成 `plugins/WorldEditSUI/config.yml`。
 
-> ⚠️ **1.8.x 必须去 GitHub Releases 下 legacy 版。** Modrinth / SpigotMC 上的版本只到 1.9+。
+> ⚠️ 1.8.x 必须去 GitHub Releases 下 legacy 版。 Modrinth / SpigotMC 上的版本只到 1.9+。
 
 ## 5. 命令与权限
 
@@ -131,10 +131,10 @@ max-ping: 150
 max-selection-size-to-display: 10000000
 ```
 
-两个值得注意的设置：
+两个设置需要注意：
 
-- **`max-ping`** —— 高延迟玩家收到大量粒子包反而更卡，这个设置直接跳过他们，挺有用
-- **`max-selection-size-to-display`** —— 大选区（比如整座城）计算粒子位置能直接把服务器拖死，这个上限就是防这一手
+- **`max-ping`**，高延迟玩家收到大量粒子包反而更卡，这个设置直接跳过他们，挺有用
+- `max-selection-size-to-display`，大选区（比如整座城）计算粒子位置能直接把服务器拖死，这个上限就是防这一手
 
 ### 进阶网格
 
@@ -148,7 +148,7 @@ advanced-grid:
 
 ### 需要额外数据的粒子
 
-有些粒子（`REDSTONE`、`FALLING_DUST`、`BLOCK_DUST`、`BLOCK_CRACK`、`ITEM_CRACK`）**需要额外数据才能显示**，得在配置里加对应的 `-data` 段才能用。**具体字段名以你的配置注释为准。**
+有些粒子（`REDSTONE`、`FALLING_DUST`、`BLOCK_DUST`、`BLOCK_CRACK`、`ITEM_CRACK`）**需要额外数据才能显示**，得在配置里加对应的 `-data` 段才能用。具体字段名以你的配置注释为准。
 
 ## 7. 性能：为什么它不卡
 
@@ -163,7 +163,7 @@ advanced-grid:
 
 这把「每 tick 重算」变成了「只在选区变化时算一次」，是它「看起来不卡」的根本原因。代价是选区频繁变动时缓存命中率低。
 
-> ⚠️ **别关缓存。** 作者加这个功能就是为了「基本消除 lag」。关掉之后大选区就是 CPU 灾难。
+> ⚠️ 别关缓存。 作者加这个功能就是为了「基本消除 lag」。关掉之后大选区就是 CPU 开销很大。
 
 **选区大小上限**：`max-selection-size-to-display` 防的就是这一手。默认值约等于 250×150×250，已经上千万方块了，再大下去计算本身就能卡死服务器。
 
@@ -193,20 +193,20 @@ advanced-grid:
 
 > 把「画选区」这件事的开销从**每个玩家的电脑**转移到**你的服务器**。
 
-对 5-20 人的小服，这个交换非常划算（省掉让所有人装模组的麻烦）。对 200 人同时建筑的服，**要仔细算一下这笔账**——可能反而让客户端模组更合适。
+对 5-20 人的小服，这个交换非常划算（省掉让所有人装模组的麻烦）。对 200 人同时建筑的服，**要仔细算一下这笔账**，可能反而让客户端模组更合适。
 
 ## 10. 关于汉化
 
-> ⚠️ **本站未核实到 WorldEditSUI 的官方中文语言文件机制。**
+> ⚠️ 本站未核实到 WorldEditSUI 的官方中文语言文件机制。
 
-它的玩家可见文本极少：一个过期提示消息（更新日志里提到「Fixed some typos in the language file」，说明确实存在语言文件，但内容和路径本站没有核实到）。
+它的玩家可见文本很少：一个过期提示消息（更新日志里提到「Fixed some typos in the language file」，说明确实存在语言文件，但内容和路径本站没有核实到）。
 
 想改文案：
 
 1. 打开 `plugins/WorldEditSUI/` 看实际生成的文件，**找语言文件（可能叫 lang 或 messages）**
 2. 命令帮助和过期提示可能在里面
 
-**具体文件名和键名以你手上版本的官方文件为准。** 不要照抄网上随便找的模板。
+具体文件名和键名以你手上版本的官方文件为准。 不要照抄网上随便找的模板。
 
 ## 下一步
 

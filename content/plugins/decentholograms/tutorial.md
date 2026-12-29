@@ -1,7 +1,7 @@
 ---
 id: decentholograms
 name: DecentHolograms
-description: 轻量全息文字 — 不用装额外依赖就能在空中悬浮显示文字与物品图标，建筑服和商店装饰必备。
+description: 全息文字 — 不用装额外依赖就能在空中悬浮显示文字与物品图标，可用于建筑和商店装饰。
 category: 美化
 pricing: free
 version: 2.8.11（MC 1.8 - 26.x）
@@ -20,7 +20,7 @@ sections:
 
 ### 1. 它能做什么
 
-在空中悬浮显示文字、物品图标、甚至动态更新内容（如商店余额、排行榜）。**不需要额外的协议库或依赖**，jar 放进去就能用。
+在空中悬浮显示文字、物品图标和动态更新内容（如商店余额、排行榜）。**不需要额外的协议库或依赖**。
 
 ### 2. 版本与下载
 
@@ -53,5 +53,5 @@ sections:
 
 ## 下一步
 
-- 装饰建筑？→ [WorldEdit](#/plugin/worldedit) 与 [WorldGuard](#/plugin/worldguard)
-- 端口还没开？→ [让外网连上你的服务器](#/guide/port-forwarding)
+- 装饰建筑 → [WorldEdit](#/plugin/worldedit) 与 [WorldGuard](#/plugin/worldguard)
+- 端口还没开 → [让外网连上你的服务器](#/guide/port-forwarding)

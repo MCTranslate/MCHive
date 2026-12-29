@@ -17,9 +17,9 @@ downloads: []
 
 ### 1. 它是什么 / 适合谁
 
-BreweryX 是经典酿酒插件 Brewery 的活跃维护 fork：原版 Brewery 已多年不更新，BreweryX 在其基础上补了 Folia 支持、RGB 颜色、可自定义前缀、按 CustomModelData 指定原料、附属（addon）支持等，并持续跟进新 MC 版本。它完全免费、GPL-3.0 开源，官方分发在 Modrinth / Hangar / SpigotMC / GitHub。
+BreweryX 是酿酒插件 Brewery 的维护 fork：原版 Brewery 已多年不更新，BreweryX 增加了 Folia 支持、RGB 颜色、可自定义前缀、按 CustomModelData 指定原料、附属（addon）支持等，并跟进新 MC 版本。它免费、GPL-3.0 开源，官方分发在 Modrinth / Hangar / SpigotMC / GitHub。
 
-玩法是一条多步骤的酿造链，而不是合成台点一下：
+玩法是多步骤酿造，不是合成台一次完成：
 
 | 阶段 | 做什么 |
 |------|--------|
@@ -38,8 +38,8 @@ BreweryX 是经典酿酒插件 Brewery 的活跃维护 fork：原版 Brewery 已
 **不适合**：
 
 - 面向低龄玩家的服：这是明确的酒精与醉酒玩法，上线前先想清楚服务器定位与规则；
-- 只想要「喝了加 buff 的饮料」：BreweryX 的流程偏慢、偏拟真，轻量需求用自定义食物/药水方案更省事；
-- 极简原味服：醉酒改聊天、改移动，存在感很强，不符合原味定位。
+- 只想要「喝了加 buff 的饮料」：BreweryX 的流程较慢，轻量需求用自定义食物/药水方案更省事；
+- 原味服：醉酒会改聊天和移动，不符合原味定位。
 
 ### 2. 安装与前置
 
@@ -80,9 +80,9 @@ BreweryX 是经典酿酒插件 Brewery 的活跃维护 fork：原版 Brewery 已
 
 几个原则：
 
-- **配方即内容**：默认配方只是示例。真正好玩的是服主自创酒单 + 配方保密，让酿酒师成为一种职业；配方难度、原料稀有度直接决定酒价，先想好经济定位再写配方，参考 [经济系统搭建](#/guide/economy-setup)。
+- **配方**：默认配方只是示例。可以自创酒单并保密配方，让酿酒成为一种职业；配方难度、原料稀有度直接决定酒价，先想好经济定位再写配方，参考 [经济系统搭建](#/guide/economy-setup)。
 - **原料可扩展**：BreweryX 支持用 CustomModelData 指定自定义原料，可与 [Slimefun](#/plugin/slimefun)、[Nova](#/plugin/nova) / [Machines](#/plugin/machines) 等物品体系的产物衔接，但衔接前先在测试服验证识别是否稳定。
-- **陈酿是时间成本**：木桶陈酿以游戏天计「年」，酒窖会变成长期资产；注意领地/区域保护下木桶的建造与取放权限，避免玩家酒窖被拆。
+- **陈酿需要时间**：木桶陈酿以游戏天计「年」；注意领地/区域保护下木桶的建造与取放权限，避免玩家酒窖被拆。
 - **改配置先备份**：配方改动会影响已酿出酒的判定与品质，改前备份整个 `plugins/BreweryX/`，参考 [备份与回滚](#/guide/backup-and-rollback)。
 
 ### 4. 常用命令
@@ -140,13 +140,13 @@ BreweryX 是经典酿酒插件 Brewery 的活跃维护 fork：原版 Brewery 已
 | 上手成本 | 低，默认配方开酿 | 高，整套体系 | 中，逐个配物品 |
 | 适合 | 酒馆经济、酿酒师职业 | 中后期科技生存 | 只要饮料 buff |
 
-一句话：**想做「酒」这条玩法线选 BreweryX；已经上了 Slimefun/Nova 大体系，可以把 BreweryX 当酒类专精补充，但先验证原料识别与经济定价别打架。** 组合思路见 [插件组合搭配](#/guide/plugin-combos)。
+想做酿酒玩法可选 BreweryX；已经在用 Slimefun/Nova 体系的，可以把它作酒类补充，但先验证原料识别与经济定价是否冲突。 组合思路见 [插件组合搭配](#/guide/plugin-combos)。
 
 ### 7. 参考来源
 
 - 官方 Modrinth 页（版本、支持区间、命令与权限）：<https://modrinth.com/plugin/breweryx>
 - 官方文档：<https://brewery.lumamc.net>
 - 官方 GitHub（源码、GPL-3.0、更新日志）：<https://github.com/BreweryTeam/BreweryX/releases>
-- MineBBS 中文社区介绍：未找到 BreweryX 的中文介绍帖（2026-12-11 检索），本站只引用官方来源；如后续发现真实帖子再补充，绝不编造链接。
+- MineBBS 中文社区介绍：未找到 BreweryX 的中文介绍帖（2026-12-11 检索），本站只引用官方来源；如后续发现真实帖子再补充，不编造链接。
 
 > 下载只走官方渠道；第三方「汉化版/整合包」jar 不要用。

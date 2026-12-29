@@ -1,7 +1,7 @@
 ---
 id: executableitems
 name: ExecutableItems
-description: 自定义物品能力引擎 — 给任意物品挂触发器、条件与命令，做技能武器、工具与消耗品，无需写代码。
+description: 给任意物品添加触发器、条件与命令，做技能武器、工具与消耗品，无需写代码。含付费 Premium 版。
 category: 功能插件
 pricing: freemium
 version: 7.26.12.5（MC 1.8 - 26.3；免费版 1.12 起，2026-12-11 核对）
@@ -19,7 +19,7 @@ downloads: []
 
 ### 1. 它是什么 / 适合谁
 
-ExecutableItems（简称 EI，作者 Ssomar / SPlugins）解决的不是「物品长什么样」，而是「物品能做什么」：你给一件物品挂上**激活器（activator）**——一个触发器加可选条件，再加触发时执行的命令列表——它就变成有技能的自定义物品。同一把剑可以攻击时点燃、右键冲刺、击杀回血，每种行为是一个激活器。
+ExecutableItems（简称 EI，作者 Ssomar / SPlugins）给物品添加行为：给一件物品挂上**激活器（activator）**，即一个触发器加可选条件，再加触发时执行的命令列表，它就成为有技能的自定义物品。同一把剑可以攻击时点燃、右键冲刺、击杀回血，每种行为是一个激活器。
 
 | 能力 | 说明 |
 |------|------|
@@ -35,19 +35,19 @@ ExecutableItems（简称 EI，作者 Ssomar / SPlugins）解决的不是「物�
 **不适合**：
 
 - 主要需求是自定义贴图、方块、家具、HUD：EI 不是资源包管理器，那是 [ItemsAdder](#/plugin/itemsadder) / [Oraxen](#/plugin/oraxen) / [Nexo](#/plugin/nexo) / [CraftEngine](#/plugin/craftengine) 的活（EI 可以给它们的物品加能力，两者是互补关系）。
-- 需要完整 RPG 数值体系（阶级、宝石、套装、随机词条生成）：看 [MMOItems](#/plugin/mmoitems)，EI 的强项是行为触发而不是数值生成。
-- 只想做一两个简单右键命令物品且已经会 [Skript](#/plugin/skript)：脚本可能更轻；EI 的价值在成规模的物品库与现成触发器/条件。
+- 需要完整 RPG 数值体系（阶级、宝石、套装、随机词条生成）：看 [MMOItems](#/plugin/mmoitems)，EI 处理行为触发，不处理数值生成。
+- 只想做一两个简单右键命令物品且已经会 [Skript](#/plugin/skript)：脚本可能更轻；EI 适合成规模的物品库与现成触发器/条件。
 
 ### 2. 安装与前置
 
-官方分发（只认这几个渠道）：
+官方分发渠道：
 
 - 官方站 SPlugins（免费版与 Premium 购买）：<https://splugins.net/zh/plugins/executableitems>
 - 官方文档 Wiki：<https://splugins.net/docs/executableitems>
 - Modrinth（免费版）：<https://modrinth.com/project/g8Zwnnmn>
 - Premium 另在 SpigotMC、BuiltByBit、Polymart 官方店铺出售，入口见官方站。
 
-免费版与 Premium 的差别（官方口径，2026-12-11 核对）：
+免费版与 Premium 的差别（2026-12-11 核对）：
 
 | | 免费版 | Premium（19.99 欧元） |
 |--|--------|------------------------|
@@ -79,7 +79,7 @@ ExecutableItems（简称 EI，作者 Ssomar / SPlugins）解决的不是「物�
 
 ### 3. 核心配置
 
-物品文件在 `plugins/ExecutableItems/items/`，一件物品一个 YAML；GUI 编辑器改的也是这些文件，可以用 Git 管理。核心结构就三层：
+物品文件在 `plugins/ExecutableItems/items/`，一件物品一个 YAML；GUI 编辑器改的也是这些文件，可以用 Git 管理。核心结构分三层：
 
 | 层 | 管什么 | 例子 |
 |----|--------|------|
@@ -110,10 +110,10 @@ activators:
 
 几个原则：
 
-- **先 GUI 后 YAML**：新手用 `/ei editor` 点选配置，理解字段后再手写批量生成；手写时注意缩进，YAML 错一位整件物品就加载失败。
-- **冷却与消耗先行**：技能物品上线前先想清楚冷却（`cooldownFeatures`）、使用次数/耐久、是否消耗本体，否则玩家会刷出无限传送、无限治疗。
+- **先 GUI 后 YAML**：先用 `/ei editor` 点选配置，理解字段后再手写；手写时注意缩进，YAML 缩进错误会让整件物品加载失败。
+- **先定冷却与消耗**：技能物品上线前先定冷却（`cooldownFeatures`）、使用次数/耐久、是否消耗本体，否则可能出现无限传送、无限治疗。
 - **权限门槛**：物品使用权限是 `ei.item.<id>`（全部物品 `ei.item.*`），配合权限插件控制谁能用；激活器内还可再加 `ifHasPermission` 条件。
-- **领地尊重**：范围挖掘、爆炸类能力要确认与领地/区域保护插件的集成已生效，在别人领地里测试一遍再上线。
+- **领地保护**：范围挖掘、爆炸类能力要确认与领地/区域保护插件的集成已生效，在别人领地里测试一遍再上线。
 - **改完重载**：改 YAML 后 `/ei reload`；已发到玩家手里的旧物品不会自动更新外观/属性，需要时用官方的 refresh 类命令刷新（以你版本命令帮助为准）。
 
 ### 4. 常用命令
@@ -141,7 +141,7 @@ activators:
 
 **免费版物品 lore 有水印、第二个技能加不上**
 
-这是免费版限制（500 物品、每件 1 个激活器、40/96 触发器、lore 水印），不是 bug。需要多激活器物品就得买 Premium，或把一件物品拆成多件凑合——长期运营建议直接评估 Premium。
+这是免费版限制（500 物品、每件 1 个激活器、40/96 触发器、lore 水印），不是 bug。需要多激活器物品需要 Premium，或把一件物品拆成多件。长期运营建议评估 Premium。
 
 **玩家点了没反应**
 
@@ -169,7 +169,7 @@ EI 大版本会重命名字段（官方更新日志里有自动迁移说明）�
 | 价格 | 免费版 + Premium 19.99 欧元 | 付费 | 付费 | 免费 |
 | 适合 | 技能武器/工具/消耗品 | 完整 RPG 装备线 | 服务器专属外观内容 | 定制逻辑、已有脚本基础 |
 
-一句话：**要物品「会做事」选 EI，要物品「有数值成长」选 MMOItems，要物品「长得不一样」选 ItemsAdder/Nexo/Oraxen/CraftEngine**；EI 可以叠在后者之上给它们的物品加技能。组合思路见 [插件组合搭配](#/guide/plugin-combos)。
+要物品有行为选 EI，要物品有数值成长选 MMOItems，要物品外观不同选 ItemsAdder/Nexo/Oraxen/CraftEngine；EI 可以叠在后者之上给它们的物品加技能。组合思路见 [插件组合搭配](#/guide/plugin-combos)。
 
 ### 7. 参考来源
 

@@ -1,7 +1,7 @@
 ---
 id: venturechat
 name: VentureChat
-description: 频道制聊天系统 — 全球/本地/管理/交易多频道、私聊与组队频道、JSON 悬停点击、过滤与禁言，支持 BungeeCord 跨服频道，Aust1n46 出品。
+description: 频道制聊天系统。支持全球、本地、管理、交易等频道、私聊与组队频道、JSON 悬停点击、过滤与禁言，支持 BungeeCord 跨服频道，作者 Aust1n46。
 category: 聊天美化
 pricing: free
 version: 3.8.0（MC 1.7 - 1.21，更新至 1.21.8；Java 17+）
@@ -17,7 +17,7 @@ downloads: []
 
 ### 1. 它是什么 / 适合谁
 
-VentureChat 是 Aust1n46 的老牌频道聊天插件，SpigotMC 上长期以「频道聊天」为卖点：把聊天拆成多个**频道**（全球、本地、管理、交易、捐赠者……），玩家自己决定加入/监听哪些频道，管理员给每个频道设权限、距离、冷却与格式。它同时包了私聊、组队（party）频道、聊天过滤、禁言管理与 JSON 悬停/点击格式，属于「聊天这一件事全包」型插件。
+VentureChat 是 Aust1n46 的频道聊天插件，SpigotMC 上长期以「频道聊天」为特点：把聊天拆成多个**频道**（全球、本地、管理、交易、捐赠者……），玩家自己决定加入/监听哪些频道，管理员给每个频道设权限、距离、冷却与格式。它同时包了私聊、组队（party）频道、聊天过滤、禁言管理与 JSON 悬停/点击格式，聊天功能较全。
 
 | 能力 | 说明 |
 |------|------|
@@ -37,7 +37,7 @@ VentureChat 是 Aust1n46 的老牌频道聊天插件，SpigotMC 上长期以「�
 
 **不适合**：
 
-- 只想要「前缀 + 颜色」的小服：VentureChat 配置面很大，杀鸡用牛刀，可先看更轻的方案或 [聊天系统指南](#/guide/chat-system) 的选型。
+- 只想要「前缀 + 颜色」的小服：VentureChat 配置面很大，过重，可先看更轻的方案或 [聊天系统指南](#/guide/chat-system) 的选型。
 - 追最新 MC 版本的服：官方 3.8.0 更新至 1.21.8，测试版本列表到 1.21；更新的 MC（如 1.21.10 以后及 26.x）未见官方确认，评论区已有兼容性反馈，上新版本前必须在测试服验证，不要假设可用。
 - 需要消息删除审核的服：官方页明示 message remover 在 1.19+ 不可用，这是已知问题，别把审核流程押在它上面。
 
@@ -66,7 +66,7 @@ VentureChat 是 Aust1n46 的老牌频道聊天插件，SpigotMC 上长期以「�
 4. 再逐个加管理/交易/本地频道，每加一个就用不同权限组的小号验证「看得见/看不见、发得出/发不出」。
 5. 群组服最后再开跨服：子服与代理端版本保持一致，按官方说明开启 BungeeCord messaging 后逐服测试。
 
-> VentureChat 本体免费。只从 SpigotMC 官方页或 GitHub 下载，不要用第三方站点转发的构建——聊天插件能监听全部聊天内容，来路不明的 jar 风险尤其高。
+> VentureChat 本体免费。只从 SpigotMC 官方页或 GitHub 下载，不要用第三方站点转发的构建，聊天插件能监听全部聊天内容，来路不明的 jar 风险尤其高。
 
 ### 3. 核心配置
 
@@ -125,7 +125,7 @@ VentureChat 是 Aust1n46 的老牌频道聊天插件，SpigotMC 上长期以「�
 
 3.8.0 官方只更新到 1.21.8，message remover 在 1.19+ 已知不可用；更新的 MC 版本未见官方确认。升级服务端前先在测试服验证聊天、私聊、JSON 悬停全流程，参考 [版本兼容](#/guide/version-compat)；若长期等不到更新，要提前评估迁移到其他聊天插件。
 
-**和其他聊天插件打架**
+**和其他聊天插件冲突**
 
 VentureChat 接管聊天事件后，再装 EssentialsChat、[InteractiveChat](#/plugin/interactivechat) 等改格式/物品展示的插件容易双重处理：格式重复、悬停失效或消息发两遍。原则是**一个服只留一个聊天格式主控**，其余功能逐个实测兼容性，见 [聊天系统指南](#/guide/chat-system)。
 
@@ -143,7 +143,7 @@ VentureChat 接管聊天事件后，再装 EssentialsChat、[InteractiveChat](#/
 | 维护状态 | 更新至 1.21.8，更高版本待确认 | 作者已宣布停止维护 | 仍为 beta 测试版 |
 | 适合 | Bungee 群组服、多频道运营 | 已在用且版本匹配的老服 | 愿意尝鲜、追新版本的新服 |
 
-一句话：**Bungee 群组服且版本在 1.21 区间内，VentureChat 仍是稳妥的全包选择；追新 MC 版本或用 Velocity 的，先看 Carbon 的成熟度再决定；HuskChat 已停更，新服不建议新装。** 聊天与 Discord 互通另有 [DiscordSRV](#/plugin/discordsrv) 这条线，与频道插件组合前先想清消息流向，避免双向转发成环。
+Bungee 群组服且版本在 1.21 区间内，VentureChat 仍是功能较全的选择；追新 MC 版本或用 Velocity 的，先看 Carbon 的维护情况再决定；HuskChat 已停更，新服不建议新装。 聊天与 Discord 互通另有 [DiscordSRV](#/plugin/discordsrv) 这条线，与频道插件组合前先想清消息流向，避免双向转发成环。
 
 ### 7. 参考来源
 

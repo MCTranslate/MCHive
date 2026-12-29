@@ -1,19 +1,19 @@
 # MCHive
 
-> Minecraft 服务器知识平台 — 从零开服指南、服务端教程、插件资料与配置说明。
+> Minecraft 服务器知识库：开服指南、服务端教程、插件资料和配置说明。
 
 ## 在线访问
 
-通过 GitHub Pages 自动部署。推送代码到 `master` 分支后，Actions 会自动构建并上线。
+站点部署在 GitHub Pages。代码推送到 `master` 分支后，GitHub Actions 自动构建并发布。
 
 ## 技术栈
 
-- Astro 7 + TypeScript，纯静态输出（`output: 'static'`，无 SSR、无服务器运行时），专为 GitHub Pages 托管
-- Markdown Content Collections：`content/` 里的教程与插件资料在构建时按 schema 校验并生成静态 HTML，贡献者只加 Markdown 就能 PR
-- 少量原生 JS islands：全局搜索、筛选、核心三问向导、脚本生成器等交互按需加载，内容页本身是静态 HTML
-- 全文搜索：Pagefind 在构建后索引插件/指南详情页正文；另有构建期生成的紧凑 `search-index.json` 供搜索弹窗与离线兜底
-- 干净 URL（`/plugin/<id>/`、`/guide/<id>/` 等）；旧 Hash 链接（`/#/plugin/<id>`）会自动跳转到新地址
-- GitHub Actions 自动部署到 GitHub Pages；PR 自动跑内容校验、`astro check` 与完整构建
+- Astro 7 + TypeScript，纯静态输出（`output: 'static'`，无 SSR、无服务器运行时），托管在 GitHub Pages
+- Markdown Content Collections：构建时按 schema 校验 `content/` 里的教程与插件资料，并生成静态 HTML。贡献内容只需加 Markdown 文件
+- 原生 JS islands：全局搜索、筛选、核心三问向导、脚本生成器按需加载；内容页是静态 HTML
+- 全文搜索：Pagefind 在构建后索引插件和指南详情页正文；构建时还生成 `search-index.json`，供搜索弹窗使用，也作离线兜底
+- URL 为 `/plugin/<id>/`、`/guide/<id>/` 等形式；旧 Hash 链接（`/#/plugin/<id>`）会自动跳转
+- GitHub Actions 部署到 GitHub Pages；PR 自动运行内容校验、`astro check` 和完整构建
 
 ## 本地开发
 
@@ -28,11 +28,11 @@ npm run build      # validate + astro build + Pagefind 索引，产物在 dist/
 npm run preview    # 本地预览 dist/
 ```
 
-`npm run build` 会先跑 `validate`（schema + id=目录/文件名 + sections/downloads 存在 + 非免费插件正文付费声明），再由 Astro 内容集合按 `src/content.config.ts` 的 schema 二次校验并生成静态页面，最后用 Pagefind 建全文索引。任何校验失败都会阻断构建。
+`npm run build` 先运行 `validate`，检查 schema、id 与目录/文件名是否一致、sections/downloads 是否存在、非免费插件正文是否有付费声明。之后 Astro 内容集合按 `src/content.config.ts` 的 schema 再校验一遍并生成静态页面。最后 Pagefind 建全文索引。任一步校验失败，构建都会停止。
 
 ## 内容与贡献
 
-MCHive 同时维护开服指南与插件资料。所有内容都以 Markdown 形式存放在 `content/`，元数据写在每个 md 文件顶部的 YAML frontmatter 里。**不需要手抄 JSON 索引**，构建时由内容集合自动聚合。
+内容分开服指南和插件资料两类，都放在 `content/`，用 Markdown 写。元数据写在每个 md 文件顶部的 YAML frontmatter 里。不需要手写 JSON 索引，构建时内容集合会自动汇总。
 
 ### 目录约定
 
@@ -49,53 +49,53 @@ content/
 
 ### 如何添加新插件
 
-只需新增一个目录并写好 frontmatter，无需修改任何 JSON 或前端代码：
+新增一个目录，写好 frontmatter 即可。不用改 JSON，也不用改前端代码：
 
-1. **复制模板**：把 `content/plugins/_template/` 整个目录复制一份，重命名为你的插件 id（必须与目录名一致、只含 `a-z 0-9 -`）。
+1. **复制模板**：复制 `content/plugins/_template/` 整个目录，改名为插件 id。id 必须与目录名一致，只含 `a-z 0-9 -`。
 2. **改 frontmatter**：在新的 `tutorial.md` 顶部 `---` 块里填：
    - `id` — 必须等于目录名
    - `name` / `description` — 必填，用于卡片与搜索
    - `category` — 分组；新增分类会自动建分组
-   - `pricing` — **必填，付费必须明示、禁止隐瞒**：`free` 完全免费 / `paid` 付费 / `freemium` 含付费版或付费扩展 / `unknown` 官方来源与价格未核实。非 `free` 时教程正文开头必须写付费声明（付费性质、官方购买渠道、本站不提供 jar）；界面会在列表、搜索与详情页顶部显示付费徽标/横幅。缺失该字段或正文无声明，校验会失败
+   - `pricing` — 必填。付费必须明示，禁止隐瞒：`free` 完全免费，`paid` 付费，`freemium` 含付费版或付费扩展，`unknown` 官方来源与价格未核实。非 `free` 时，教程正文开头必须写付费声明，写明付费性质、官方购买渠道，并说明本站不提供 jar。列表、搜索和详情页顶部会显示付费徽标或横幅。缺这个字段，或正文没有声明，校验会失败
    - `tags` / `version` — 可选，搜索关键字与版本区间
-   - `sections` — 可省略；省略时自动扫描本目录下所有 `.md`（`tutorial.md` 走 Markdown 渲染，其余走代码块）
+   - `sections` — 可省略。省略时自动扫描本目录下所有 `.md`：`tutorial.md` 按 Markdown 渲染，其余按代码块展示
    - `downloads` — 列出可下载文件路径，文件必须放在 `public/downloads/plugins/<id>/` 下
-3. **写正文**：`tutorial.md` 写 Markdown 教程正文；`lang.md` / `config.md` 粘贴 YML 或 properties 等「纯文本文件」原文（页面会自动以代码块渲染，可一键复制）。
-4. **放置下载文件**（可选）：如果有可下载的 YML 等，放到 `public/downloads/plugins/<id>/`。
-5. **验证**：`npm run validate && npm run build`，通过后发起 Pull Request。PR 会自动再跑一遍校验与构建。
+3. **写正文**：`tutorial.md` 用 Markdown 写教程正文。`lang.md` / `config.md` 粘贴 YML、properties 等纯文本文件原文，页面会按代码块展示，可以一键复制。
+4. **放置下载文件**（可选）：有可下载的 YML 等文件时，放到 `public/downloads/plugins/<id>/`。
+5. **验证**：运行 `npm run validate && npm run build`。通过后发起 Pull Request，PR 会自动再跑一遍校验和构建。
 
 ### 如何添加新教程
 
-直接新建 `content/guides/<id>.md`（id 即文件名去后缀），顶部 frontmatter：
+新建 `content/guides/<id>.md`，id 是去掉后缀的文件名。顶部写 frontmatter：
 
 ```yaml
 ---
 id: my-guide
 title: 教程展示标题
-description: 一句话讲清楚这篇教程解决什么问题
+description: 一句话说明这篇教程解决什么问题
 tags: [标签1, 标签2]
 order: 6
 ---
 ```
 
-`order` 控制侧边栏顺序（升序），省略则按文件名字典序。文件下方写 Markdown 正文即可。
+`order` 控制侧边栏顺序，从小到大排。省略时按文件名字典序。frontmatter 下方写 Markdown 正文。
 
 ### 字段契约
 
-完整契约有两处，口径一致：
+字段定义在两处，两处一致：
 
 - `src/content.config.ts` — Astro 内容集合 schema，构建时校验 frontmatter
-- `schemas/` 目录 — JSON Schema 契约（`plugin` / `guide` / `section`），供 `npm run validate` 做跨文件校验
+- `schemas/` 目录 — JSON Schema（`plugin` / `guide` / `section`），`npm run validate` 用它做跨文件校验
 
 ### 发起 PR
 
-完成上述步骤后提交并发起 Pull Request（仓库带 PR 模板，含付费声明核对项）。合并后 Actions 会自动部署到 GitHub Pages。
+提交后发起 Pull Request。仓库有 PR 模板，里面含付费声明核对项。合并后 Actions 自动部署到 GitHub Pages。
 
 ## 目录结构
 
 ```
 .
-├── content/                   ← Markdown 内容（唯一真实源）
+├── content/                   ← Markdown 内容（内容以这里为准）
 │   ├── guides/                ← 开服教程
 │   └── plugins/               ← 插件资料（_template 为贡献模板）
 ├── schemas/                   ← JSON Schema 契约
@@ -120,7 +120,7 @@ order: 6
 ## 部署配置（GitHub Pages）
 
 1. 在仓库 Settings → Pages → Build and deployment 选择 **GitHub Actions**。
-2. 无需手改 base：`astro.config.mjs` 会从 Actions 提供的 `GITHUB_REPOSITORY` 推导子路径（项目站为 `/<repo>/`，用户/组织主页 `<owner>.github.io` 为根路径），内部链接、静态资源、下载文件、favicon 与搜索索引都会带上正确前缀。
+2. 不用手改 base。`astro.config.mjs` 从 Actions 提供的 `GITHUB_REPOSITORY` 推导子路径：项目站是 `/<repo>/`，用户/组织主页 `<owner>.github.io` 是根路径。内部链接、静态资源、下载文件、favicon 和搜索索引都会带上对应前缀。
 3. 本地模拟子路径构建：`GITHUB_REPOSITORY=MCTranslate/MCHive npm run build`，产物链接应带 `/MCHive/` 前缀。
 
 ## License

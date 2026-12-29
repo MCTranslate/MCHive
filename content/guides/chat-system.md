@@ -1,7 +1,7 @@
 ---
 id: chat-system
 title: 聊天系统：格式、私聊、广播与 Discord 互通
-description: 从「聊天前缀怎么加」到「怎么让服里消息同步到 Discord」— 讲清 EssentialsX 本体、EssentialsXChat 模块、原版自带的防刷屏开关各自管哪一段，附真实配置键与命令。
+description: EssentialsX 本体、EssentialsXChat 模块、原版防刷屏开关各自管哪一段，附配置键与命令。
 icon: 💬
 tags: [聊天, 格式, 广播, Discord, EssentialsX]
 order: 24
@@ -9,9 +9,9 @@ order: 24
 
 > 本教程更新于 2026 年 9 月，适用 Paper 26.x（MC 26.3）。EssentialsX 相关配置键与命令对照官方 jar 核实，`server.properties` 键名对照官方文档核对。
 
-## 一、先分清：聊天能力分三层，装的东西不一样
+## 一、聊天能力分三层
 
-新手常以为「装了 EssentialsX 就能配聊天格式」，结果改了半天没反应。因为这三件事由**不同的东西**负责：
+「装了 EssentialsX 就能配聊天格式」是常见误解，改了没反应多半是缺模块。这三件事由**不同的东西**负责：
 
 | 能力 | 谁负责 | 不装会怎样 |
 |------|--------|-----------|
@@ -19,18 +19,18 @@ order: 24
 | **聊天格式（前缀/颜色/分组模板）** | **EssentialsXChat**（独立模块，要另外下） | 改 `chat.format` **完全不生效** |
 | **进出服消息、跨服/Discord 互通** | EssentialsX 配置 + 专门插件（如 DiscordSRV） | 用不上这些功能 |
 
-> 最容易踩的就是第二条：**EssentialsXChat 是单独的 jar**。Modrinth 上有独立项目 `essentialsx-chat-module`（与 EssentialsX 本体同日更新），必须把它也放进 `plugins/`，聊天格式化才会工作。
+> **EssentialsXChat 是单独的 jar**。Modrinth 上有独立项目 `essentialsx-chat-module`（与 EssentialsX 本体同日更新），必须把它也放进 `plugins/`，聊天格式化才会工作。
 
-## 二、时效性提醒：防刷屏不用装插件了
+## 二、防刷屏不用装插件
 
-以前防刷屏要装额外插件，现在**原版 `server.properties` 自带了两个阈值**：
+**原版 `server.properties` 自带两个防刷屏阈值**：
 
 ```properties
 chat-spam-threshold-seconds=10        # 默认 10：聊天消息的最小间隔（秒）
 command-spam-threshold-seconds=10     # 默认 10：命令的最小间隔（秒）
 ```
 
-> 这是当前 Java 版 `server.properties` 的默认键之一。想更严格就把数字调大；**别再为「防止玩家刷屏」去装一堆老插件了**。
+> 这是当前 Java 版 `server.properties` 的默认键之一。想更严格就把数字调大，不用再为防刷屏装老插件。
 
 ## 三、配置聊天格式（需要 EssentialsXChat）
 
@@ -61,13 +61,13 @@ chat:
 | `{GROUP}` | 权限组名 |
 | `{WORLDNAME}` | 所在世界名 |
 
-> **一个常见错误**：同时写 `{PREFIX}`、`{SUFFIX}` 和 `{DISPLAYNAME}`——官方注释明确提醒，`{DISPLAYNAME}` 默认已包含前缀与后缀，**一起用会出现「双重前缀」**。二选一即可。
+> 同时写 `{PREFIX}`、`{SUFFIX}` 和 `{DISPLAYNAME}` 会出现双重前缀：官方注释说明 `{DISPLAYNAME}` 默认已包含前缀与后缀。二选一即可。
 
 **进阶**：EssentialsX 2.21.0 起消息支持 **MiniMessage** 语法（渐变、悬停、点击执行等），并且可以用 `config.yml` 里 `message-colors` 段定义的 `<primary>` / `<secondary>` 标签统一配色。细节见 [插件汉化与本地化完全指南](#/guide/plugin-localization) 里关于 EssentialsX 消息格式的部分。
 
-### 一份可以直接抄的配置
+### 配置示例
 
-把下面这段按你的口味改，放进 `plugins/Essentials/config.yml`（**所有键都已核对存在**）：
+把下面这段按需要改，放进 `plugins/Essentials/config.yml`（键都已核对存在）：
 
 ```yaml
 chat:
@@ -102,7 +102,7 @@ change-displayname: true
 | `/mute <玩家> [时长]` | 禁言 |
 | `/nick <昵称>` | 改显示昵称（受 `nickname-prefix`、`max-nick-length` 限制） |
 
-**几个值得改的配置**（键名均为真实存在）：
+**几个常用配置**：
 
 ```yaml
 # 私聊回复：自动把最后一个私聊对象设为 /r 的目标
@@ -151,7 +151,7 @@ change-displayname: true                # 是否同步到头顶与聊天显示�
 - 把服务器的进服/退服、死亡、成就等事件推到 Discord
 - Discord 里执行命令（需要按官方文档配置，默认通常关闭）
 
-**落地要点**：
+**步骤**：
 
 1. 在 Discord 开发者后台建一个应用/机器人，拿到 **Bot Token**
 2. 把 DiscordSRV 的 jar 放进 `plugins/`，启动一次生成配置文件
@@ -177,7 +177,7 @@ change-displayname: true                # 是否同步到头顶与聊天显示�
 
 ## 下一步
 
-- 要给不同玩家不同前缀与权限：[权限系统设计：别让权限越用越乱](#/guide/permissions-design)
-- 想在记分板 / Tab 显示聊天里的那些变量：[记分板与 Tab 列表实战](#/guide/tab-scoreboard)
-- 聊天插件装多了互相打架：[避坑与排错速查](#/guide/faq)
-- 装完一堆插件后要清理：[插件组合：按服务器类型直接抄](#/guide/plugin-combos)
+- 前缀与权限见 [权限系统设计：别让权限越用越乱](#/guide/permissions-design)
+- 记分板 / Tab 显示变量见 [记分板与 Tab 列表实战](#/guide/tab-scoreboard)
+- 聊天插件冲突见 [避坑与排错速查](#/guide/faq)
+- 插件清单整理见 [插件组合：按服务器类型直接抄](#/guide/plugin-combos)

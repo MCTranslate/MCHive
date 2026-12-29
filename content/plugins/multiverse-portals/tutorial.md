@@ -1,7 +1,7 @@
 ---
 id: multiverse-portals
 name: Multiverse-Portals
-description: Multiverse-Core 的传送门附属 — 把任意形状的门框变成通往其他世界/坐标的传送门，支持权限限制、收费、载具通过和执行命令。
+description: Multiverse-Core 的传送门附属。把任意形状的门框做成通往其他世界或坐标的传送门，支持权限限制、收费、载具通过和执行命令。
 category: 世界管理
 pricing: free
 version: Multiverse-Portals（MC 1.13 - 26.2）
@@ -16,7 +16,7 @@ sections:
 
 **Multiverse-Portals 是 Multiverse-Core 的附属插件，没有 Core 它根本不会加载。**
 
-这不是软依赖，是硬依赖——Modrinth 页面上就明确标注 `Required content: Multiverse-Core, Any compatible version`。
+这不是软依赖，是硬依赖，Modrinth 页面上就明确标注 `Required content: Multiverse-Core, Any compatible version`。
 
 ```
 Multiverse-Core（必须有）
@@ -26,7 +26,7 @@ Multiverse-Core（必须有）
   └── Multiverse-SignPortals
 ```
 
-**装之前先确认你已经有 Multiverse-Core 并且能正常跑。** 没有 Core 就装 Portals，你会得到一个红色加载失败。
+装之前先确认你已经有 Multiverse-Core 并且能正常跑。 没有 Core 就装 Portals，你会得到一个红色加载失败。
 
 **安装顺序**：Multiverse-Core → 重启 → Multiverse-Portals → 重启。
 
@@ -56,7 +56,7 @@ Multiverse-Core（必须有）
 
 ## 2. 它的核心价值：配合 Multiverse 做世界门户
 
-**单服多世界架构里，玩家在各个世界之间走来走去是最烦的。** 原版方式只有三个命令：
+单服多世界架构里，玩家在各个世界之间走来走去是最烦的。 原版方式只有三个命令：
 
 ```
 /mv tp <世界>    ← 要输命令
@@ -64,7 +64,7 @@ Multiverse-Core（必须有）
 /rtp             ← 随机传送，不是「回家」
 ```
 
-**有了 Multiverse-Portals，你可以让玩家走进一扇门就过去了。** 这是从「命令行世界」变成「可探索世界」的关键一步。
+有了 Multiverse-Portals，你可以让玩家走进一扇门就过去了。 这是从「命令行世界」变成「可探索世界」的关键一步。
 
 玩家不需要记住任何命令，也不需要知道世界名。
 
@@ -92,7 +92,7 @@ Multiverse-Core（必须有）
 | 传送前发提示 | 门本身不是目的地，而是「准备区」的入口 |
 | 权限检查 | 门本身就是个检查点，不通过就传送到别处 |
 
-**这条功能让 Multiverse-Portals 不只是「传送工具」，而是一个通用的「门触发器」。**
+**这条功能让 Multiverse-Portals 也可以用作通用的「门触发器」。**
 
 ## 4. 前置条件
 
@@ -103,7 +103,7 @@ Multiverse-Core（必须有）
 | **硬依赖** | **Multiverse-Core**（任意兼容版本） |
 | 建议 | LuckPerms（权限）、Vault（经济） |
 
-> ⚠️ **Multiverse 5 系列要求 MC 1.18+。** 如果你要用 5.x 版本的 Core / Portals，MC 版本得够。
+> ⚠️ Multiverse 5 系列要求 MC 1.18+。 如果你要用 5.x 版本的 Core / Portals，MC 版本得够。
 
 **平台版本覆盖有差异**：Bukkit / Paper / Spigot 从 1.13 起，**Purpur 版本从 1.18.2 起**。
 
@@ -119,7 +119,7 @@ Multiverse 的附属不是随便起的名字，各管一件事：
 | **Multiverse-Inventories** | 按世界/分组隔离背包、血量、经验 |
 | **Multiverse-SignPortals** | **告示牌**当传送点 |
 
-**别搞混两个「传送门」插件：**
+**不要混淆两个「传送门」插件：**
 
 > **Multiverse-Portals** = 你自己搭的门框，通往任何地方
 > **Multiverse-NetherPortals** = 原版那种下界传送门，但每个世界独立
@@ -140,13 +140,13 @@ Multiverse 的附属不是随便起的名字，各管一件事：
 
 > Mixing a version 5 Core with a version 4 add-on is not supported.
 
-Core 用 5.x，所有附属都得用 5.x。**Core 4 + Portals 5 这种组合不支持。**
+Core 用 5.x，所有附属都得用 5.x。Core 4 + Portals 5 这种组合不支持。
 
 ## 7. 常见坑
 
 **插件加载失败 / 变红**
 
-**Core 没装或者没先装。** 这是最高频的问题。确认 `plugins/Multiverse-Core/` 存在且 Core 本身是正常的（`/mv` 能用）。
+Core 没装或者没先装。 这是最高频的问题。确认 `plugins/Multiverse-Core/` 存在且 Core 本身是正常的（`/mv` 能用）。
 
 **Core 装了但 Portals 还是不加载**
 
@@ -187,9 +187,9 @@ Purpur 版本的覆盖比 Bukkit/Paper/Spigot 晚（从 1.18.2 起）。老 Purp
 
 ## 9. 关于汉化
 
-> ⚠️ **本站未核实到 Multiverse-Portals 的官方中文语言文件机制（具体路径与格式）。**
+> ⚠️ 本站未核实到 Multiverse-Portals 的官方中文语言文件机制（具体路径与格式）。
 
-**一个间接的好消息：Multiverse-Core 支持中文**（站内 [Multiverse-Core](#/plugin/multiverse-core) 页有说明）。Portals 作为同一家族的附属，通常会跟随 Core 的语言。
+**另外，Multiverse-Core 支持中文**（站内 [Multiverse-Core](#/plugin/multiverse-core) 页有说明）。Portals 作为同一家族的附属，通常会跟随 Core 的语言。
 
 想改文案：
 

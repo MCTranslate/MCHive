@@ -168,7 +168,7 @@ function downloadName(item: (typeof downloads)[number]) {
         </div>
         <div class="download-tip">
           <Icon name="info" size={17} class="tip-icon" />
-          <p>下载后请将文件放入插件对应目录（通常是 <code>plugins/{data.name}/</code> 或 <code>plugins/{data.id}/</code>），然后重启服务器即可生效。</p>
+          <p>下载后把文件放进插件对应目录（通常是 <code>plugins/{data.name}/</code> 或 <code>plugins/{data.id}/</code>），重启服务器后生效。</p>
         </div>
       </footer>
     ) : (
@@ -177,7 +177,7 @@ function downloadName(item: (typeof downloads)[number]) {
           <span class="icon-tile download-icon is-empty"><Icon name="folder" size={20} /></span>
           <div>
             <p>暂无可下载文件</p>
-            <span class="note">可在上方的 Lang / Config 标签页中直接复制内容使用</span>
+            <span class="note">可以在上方的 Lang / Config 标签页里直接复制内容。</span>
           </div>
         </div>
       </footer>

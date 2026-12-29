@@ -1,7 +1,7 @@
 ---
 id: your-plugin-id
 name: 插件展示名
-description: 一句话讲清楚这个插件解决什么问题、适合什么场景
+description: 一句话说明这个插件解决什么问题、适合什么场景
 category: 基础工具
 # pricing 必填（付费必须明示，禁止隐瞒）：free 完全免费 / paid 付费 / freemium 含付费版 / unknown 价格未核实；非 free 时正文开头必须写付费声明
 pricing: free
@@ -31,23 +31,23 @@ downloads:
   2. 替换上方 frontmatter 字段：
      - id 必须等于目录名
      - name / description 必填，用于卡片与搜索
-     - category 用于左侧分组（已有「基础工具」；新增分类会自动建分组）
+     - category 用于左侧分组。已有「基础工具」，新增分类会自动建分组
      - tags 用于搜索关键字
      - version 建议填写：先写插件版本号，再用括号补充支持的 MC 区间，
-       例如 `24.1（MC 1.16.5 - 26.2）`。本站按此展示时效性，不要留空。
-     - sections 可省略，省略时自动扫描本目录下所有 .md（tutorial.md 走 markdown，其它走代码块）
+       例如 `24.1（MC 1.16.5 - 26.2）`。本站按这个字段判断资料是否过时，不要留空。
+     - sections 可省略。省略时自动扫描本目录下所有 .md：tutorial.md 按 Markdown 渲染，其它按代码块展示
      - downloads 列出本插件可下载文件的绝对路径，文件必须放在 public/downloads/plugins/<id>/ 下
-  3. tutorial.md 写正文（Markdown），会自动渲染。
-  4. lang.md / config.md 默认作为代码块展示。删除整文件即可从 sections 中消失。
-  5. 跑 npm run validate && npm run build：会校验 frontmatter（含 pricing 与付费声明）并生成静态页面，无需手抄任何索引。
+  3. tutorial.md 用 Markdown 写正文，页面会自动渲染。
+  4. lang.md / config.md 默认按代码块展示。删掉文件，它就不会出现在 sections 里。
+  5. 运行 npm run validate && npm run build。它会校验 frontmatter，包括 pricing 和付费声明，并生成静态页面。不需要手写索引。
   6. 详细字段说明见 schemas/plugin.schema.json。
 
-  ⚠ 语言文件务必先核实插件真实读取的格式与文件名，不要想当然：
+  ⚠ 语言文件先核实插件实际读取的格式和文件名，不要凭猜测：
      - EssentialsX 用 messages_<locale>.properties（Java properties，非 YAML），且自带简体中文，无需下载
      - WorldEdit 用 lang/*.json（内置 zh-CN）
-     - 有些插件（如 LuckPerms）根本没有语言文件，此时「Lang 汉化」页只写启用方式，不要提供下载
-     - 提供一个插件根本不读的文件（例如格式/文件名不对），读者照做后不生效，比不提供更糟
-     核对手法：下载官方 jar → 解包 → 查看实际的语言资源文件，或查阅官方文档。
+     - 有些插件（如 LuckPerms）没有语言文件。这种情况「Lang 汉化」页只写启用方式，不要提供下载
+     - 如果提供的文件插件根本不读（格式或文件名不对），读者照做也不会生效，比不提供更糟
+     核对方法：下载官方 jar，解包后查看实际的语言资源文件；也可以查官方文档。
 -->
 
 ## 插件名 安装教程

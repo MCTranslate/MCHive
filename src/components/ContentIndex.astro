@@ -10,10 +10,10 @@ const { kind } = Astro.props
 const isTools = kind === 'tools'
 
 const config = {
-  plugins: { kicker: 'PLUGIN REFERENCE', title: '插件中心', description: '从安装教程到配置说明与中文语言文件，快速找到插件资料。', emptyText: '没有找到匹配的插件，试试切换分类或输入更短的关键词。' },
-  guides: { kicker: 'SERVER SETUP PATH', title: '从 0 开始开服', description: '沿着现有教程，一步步完成服务端选型、首次启动与基础玩法配置。', emptyText: '没有找到匹配的教程，试试更短的关键词。' },
-  tutorials: { kicker: 'TUTORIAL LIBRARY', title: '教程中心', description: '按当前收录内容查找开服、核心选型、插件组合与故障排查教程。', emptyText: '没有找到匹配的教程，试试更短的关键词。' },
-  tools: { kicker: 'SERVER OWNER TOOLKIT', title: '服主工具箱', description: '常用工具入口。已发布的工具可直接使用，其余正在规划中。', emptyText: '暂无可用工具，请在教程与插件资料中查看准确的配置说明。' },
+  plugins: { kicker: 'PLUGIN REFERENCE', title: '插件中心', description: '插件的安装教程、配置说明和中文语言文件。', emptyText: '没有匹配的插件。可以换个分类，或把关键词写短一点。' },
+  guides: { kicker: 'SERVER SETUP PATH', title: '从 0 开始开服', description: '按顺序读教程，完成服务端选型、首次启动和基础玩法配置。', emptyText: '没有匹配的教程。可以把关键词写短一点。' },
+  tutorials: { kicker: 'TUTORIAL LIBRARY', title: '教程中心', description: '查找开服、核心选型、插件组合和故障排查教程。', emptyText: '没有匹配的教程。可以把关键词写短一点。' },
+  tools: { kicker: 'SERVER OWNER TOOLKIT', title: '服主工具箱', description: '已发布的工具可以直接使用，其余还在规划中。', emptyText: '暂无可用工具。配置说明先看教程和插件资料。' },
 }[kind]
 
 interface Item {
@@ -89,10 +89,10 @@ if (kind === 'plugins') {
 } else {
   items = [
     { id: 'script-generator', name: 'JVM 启动脚本生成器', description: '按 Java 版本、内存与 GC 模式生成 Windows / Linux 启动脚本。', type: '工具', meta: '可直接使用', to: '/tools/script-generator', icon: 'terminal', badges: [], score: 1, material: [], searchable: 'JVM 启动脚本 Java GC 内存 参数 start.bat start.sh', state: '可直接使用' },
-    { id: 'java-flags', name: 'Java 启动参数', description: '理解内存参数与服务端启动命令。', type: '工具规划', meta: '内容规划中', icon: 'terminal', badges: [], score: 0, material: [], searchable: 'Java JVM 参数 启动', state: '内容规划中' },
-    { id: 'server-properties', name: 'server.properties 速查', description: '快速查阅服务器基础配置项及其影响。', type: '工具规划', meta: '内容规划中', icon: 'settings', badges: [], score: 0, material: [], searchable: 'server.properties 配置', state: '内容规划中' },
-    { id: 'motd', name: 'MOTD 与文本格式', description: '为服务器列表信息与游戏内文本做准备。', type: '工具规划', meta: '内容规划中', icon: 'message', badges: [], score: 0, material: [], searchable: 'MOTD MiniMessage RGB', state: '内容规划中' },
-    { id: 'tps-mspt', name: 'TPS / MSPT 与日志', description: '了解常见性能指标和日志排查入口。', type: '工具规划', meta: '内容规划中', icon: 'gauge', badges: [], score: 0, material: [], searchable: 'TPS MSPT 日志 性能', state: '内容规划中' },
+    { id: 'java-flags', name: 'Java 启动参数', description: '说明内存参数和服务端启动命令。', type: '工具规划', meta: '内容规划中', icon: 'terminal', badges: [], score: 0, material: [], searchable: 'Java JVM 参数 启动', state: '内容规划中' },
+    { id: 'server-properties', name: 'server.properties 速查', description: '查服务器基础配置项，以及改动后的影响。', type: '工具规划', meta: '内容规划中', icon: 'settings', badges: [], score: 0, material: [], searchable: 'server.properties 配置', state: '内容规划中' },
+    { id: 'motd', name: 'MOTD 与文本格式', description: '服务器列表信息和游戏内文本的格式说明。', type: '工具规划', meta: '内容规划中', icon: 'message', badges: [], score: 0, material: [], searchable: 'MOTD MiniMessage RGB', state: '内容规划中' },
+    { id: 'tps-mspt', name: 'TPS / MSPT 与日志', description: '常见性能指标说明和日志排查方法。', type: '工具规划', meta: '内容规划中', icon: 'gauge', badges: [], score: 0, material: [], searchable: 'TPS MSPT 日志 性能', state: '内容规划中' },
   ]
 }
 
@@ -328,8 +328,8 @@ function badgeIcon(badge: string) {
     <div class="tools-note">
       <span class="icon-tile"><Icon name="wrench" size={20} /></span>
       <div>
-        <b>正在逐步扩展</b>
-        <p>JVM 启动脚本生成器已经可用，其余为工具规划入口。当前准确的配置和使用说明，请在教程与插件资料中查看。</p>
+        <b>工具还在增加</b>
+        <p>JVM 启动脚本生成器已经能用，其余入口还在规划中。配置和使用说明先看教程与插件资料。</p>
         <a href={href('/tutorials')}>浏览已有教程 <Icon name="arrow-right" size={14} /></a>
       </div>
     </div>

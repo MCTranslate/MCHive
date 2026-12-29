@@ -1,7 +1,7 @@
 ---
 id: authmevelocity
 name: AuthMeVelocity
-description: AuthMeReloaded 的 Velocity 代理端组件 — 让玩家在登录前不能执行命令或发言，跨服时不用反复登录，附带 FastLogin 自动登录支持。装在代理端，后端仍需装 AuthMe。
+description: AuthMeReloaded 的 Velocity 代理端组件：玩家登录前不能执行命令或发言，跨服时不用反复登录，支持 FastLogin 自动登录。装在代理端，后端仍需装 AuthMe。
 category: 安全管理
 pricing: free
 version: AuthMeVelocity（MC 1.8 - 3.4）
@@ -24,11 +24,11 @@ downloads: []
 | **AuthMeReloaded** | 后端 Spigot / Paper / Folia | 真正的注册、登录、改密、找回密码 |
 | **AuthMeVelocity** | **Velocity 代理端** + 后端 | 解决代理环境下 AuthMe 的一系列问题 |
 
-分工搞清了，装的顺序就清楚了。
+安装顺序按下面的分工来。
 
 ### 2. 它解决什么问题
 
-单服 AuthMe 一切正常。**一旦上代理，问题就来了：**
+单服使用 AuthMe 没有这些问题；**上了代理后会出现：**
 
 | 问题 | 现象 | AuthMeVelocity 怎么解 |
 |------|------|------------------|
@@ -38,7 +38,7 @@ downloads: []
 | 跨服重复登录 | 玩家登录后切服，被要求重新登录 | 代理端记住认证状态 |
 | 原生切服登录有 bug | AuthMe 自带的「登录后送到某服」逻辑本身有问题 | 接管这个流程 |
 
-> 最后一条是重点：**AuthMe 原生的跨服跳转功能自己带 bug**，AuthMeVelocity 的存在很大程度是为了绕开它。
+> **AuthMe 原生的跨服跳转功能有 bug**，AuthMeVelocity 的一个用途是绕开它。
 
 ### 3. ⚠️ 版本区间数据说明（重要）
 
@@ -84,9 +84,9 @@ downloads: []
 | FastLogin 兼容 | 配合 FastLogin 在代理端做自动登录（正版玩家免输密码） |
 | MiniPlaceholders 兼容 | 两边互相提供占位符 |
 
-**FastLogin 这条值得单独说**：如果你装了 FastLogin，正版玩家可以自动完成认证，AuthMeVelocity 负责在代理端正确处理这个流程。**只用 AuthMe 不用 FastLogin 的话，这条没用。**
+**FastLogin**：如果你装了 FastLogin，正版玩家可以自动完成认证，AuthMeVelocity 负责在代理端正确处理这个流程。**只用 AuthMe 不用 FastLogin 的话，这条没用。**
 
-**要不要上 FastLogin 是个安全权衡**：自动登录体验好，但它把认证责任往代理端挪了一步。只在受信任的代理后面开。
+是否启用 FastLogin 要考虑安全：自动登录方便，但认证责任转移到了代理端。只在受信任的代理后面开。
 
 ### 6. 常见问题
 
@@ -112,7 +112,7 @@ FastLogin 必须装在**代理端**。只在后端装没有效果。
 
 > ⚠️ **版本要求是最容易踩的坑。** 官方要求 Java 21+、Velocity 3.4+、后端 Paper/Folia 1.21.5+。你现在的服如果还停在老版本、老 Java，**先升服务端，再考虑这个插件**。很多「装了不工作」其实是版本没到位。
 
-> ⚠️ **别只在后端装。** 只装 AuthMeVelocity-Paper 而不装 Proxy 端，跨服跳转问题和未登录命令问题依然存在，而且现象会显得莫名其妙——单服测试完全正常，一上群组就出问题。
+> ⚠️ **别只在后端装。** 只装 AuthMeVelocity-Paper 而不装 Proxy 端，跨服跳转问题和未登录命令问题依然存在，单服测试可能正常，到了群组服才出问题。
 
 > ⚠️ **`config.conf` 的认证服列表是核心配置，不是可选装饰。** 这是它「强制首个服必须是认证服」这条能力的开关，漏了它等于放弃了一半功能。
 
@@ -126,15 +126,15 @@ FastLogin 必须装在**代理端**。只在后端装没有效果。
 
 **没有核实到 AuthMeVelocity 的官方中文语言文件机制。**
 
-这个插件的界面提示面很窄——它主要在后台拦命令，本来就没什么玩家可见文本。**汉化优先级很低。**
+这个插件的界面提示面很窄——它主要在后台拦命令，玩家可见文本很少，汉化需求低。
 
-引导式排查：
+排查方法：
 
 1. 解压 jar 看 `resources/` 下有无语言资源
 2. 启动后在代理 `plugins/` 下找它生成的目录里有没有语言相关文件
 3. 玩家实际能看到什么文本，来源多半是**后端 AuthMe 的语言文件**，不是这个插件——要去汉化的话，方向应该是 AuthMe 那边
 
-> 如果你的目标是汉化登录相关提示，**看错了插件**。该查的是 AuthMeReloaded。
+> 登录相关提示的汉化应查 AuthMeReloaded，不是这个插件。
 
 ## 下一步
 

@@ -16,7 +16,7 @@ const checklist = [
   '检查 Markdown 链接、代码围栏和下载路径，避免泄露服务器或玩家隐私。',
 ]
 ---
-<BaseLayout title="贡献指南 — MCHive" description="补充教程、完善插件资料或修正错误，帮助下一位服主少走弯路。" current="/contribute">
+<BaseLayout title="贡献指南 — MCHive" description="补充教程、插件资料，或者修正文档错误。" current="/contribute">
   <div class="contribute-page">
     <nav class="breadcrumb" aria-label="面包屑">
       <a href={href('/')}>首页</a>
@@ -27,8 +27,8 @@ const checklist = [
     <header class="page-heading">
       <div class="heading-copy">
         <span class="eyebrow">COMMUNITY CONTRIBUTIONS</span>
-        <h1>让开服知识更容易找到。</h1>
-        <p>补充一篇教程、完善一份插件资料，或修正文档中的错误，都能帮助下一位服主少走弯路。</p>
+        <h1>贡献教程和插件资料</h1>
+        <p>可以新增教程、补充插件资料，也可以修正文档里的错误。</p>
         <a class="btn btn-primary heading-action" href={`${REPOSITORY}/issues`} target="_blank" rel="noreferrer">
           <Icon name="github" size={16} />提出问题或建议<Icon name="arrow-up-right" size={15} />
         </a>
@@ -45,8 +45,8 @@ const checklist = [
           </div>
           <h2>{item.title}</h2>
           {item.step === '01' && <p>在 <code>content/guides/</code> 新建 Markdown 文件，并在文件顶部用 frontmatter 写 <code>id</code>、<code>title</code>、<code>description</code>、<code>tags</code>。</p>}
-          {item.step === '02' && <p>复制 <code>content/plugins/_template/</code> 作为起点，在 <code>tutorial.md</code> 的 frontmatter 中写插件元数据（名称、版本、描述、分类等），其中 <code>pricing</code> 必填：付费插件必须特别声明、禁止隐瞒，非免费时正文开头要写付费声明。</p>}
-          {item.step === '03' && <p>将可直接使用的语言或配置文件放入对应插件下载目录，并在插件索引中列出文件名与用途。</p>}
+          {item.step === '02' && <p>复制 <code>content/plugins/_template/</code>，在 <code>tutorial.md</code> 的 frontmatter 中写插件元数据（名称、版本、描述、分类等）。其中 <code>pricing</code> 必填：付费插件必须特别声明，禁止隐瞒；非免费时正文开头要写付费声明。</p>}
+          {item.step === '03' && <p>把可以直接使用的语言或配置文件放进对应插件的下载目录，并在插件索引中列出文件名和用途。</p>}
           <a href={`${REPOSITORY}${item.path}`} target="_blank" rel="noreferrer">
             {item.linkText}<Icon name="arrow-up-right" size={14} />
           </a>
@@ -57,8 +57,8 @@ const checklist = [
     <section class="workflow">
       <div class="workflow-intro">
         <span class="eyebrow">PULL REQUEST FLOW</span>
-        <h2>提交前，先核对这些内容</h2>
-        <p>准确、可复现、来源清晰，比数量更重要。</p>
+        <h2>提交前核对</h2>
+        <p>先保证准确、能复现、来源清楚，再考虑数量。</p>
       </div>
       <ol class="workflow-list">
         {checklist.map((text, index) => (
@@ -78,14 +78,14 @@ const checklist = [
       <span class="icon-tile"><Icon name="book-open" size={19} /></span>
       <div>
         <h2>引用规范</h2>
-        <p>引用外部社区或官方文档资料时，请注明来源并链接原文，例如中文社区 <a href="https://www.minebbs.com/" target="_blank" rel="noreferrer">MineBBS</a>、<a href="https://docs.papermc.io/" target="_blank" rel="noreferrer">PaperMC 文档</a>、<a href="https://modrinth.com/" target="_blank" rel="noreferrer">Modrinth</a> 与 <a href="https://www.spigotmc.org/" target="_blank" rel="noreferrer">SpigotMC</a>；不要整段转载他人内容。推荐付费插件时仍须特别声明其付费性质，禁止隐瞒。</p>
+        <p>引用外部社区或官方文档时，注明来源并链接原文，例如中文社区 <a href="https://www.minebbs.com/" target="_blank" rel="noreferrer">MineBBS</a>、<a href="https://docs.papermc.io/" target="_blank" rel="noreferrer">PaperMC 文档</a>、<a href="https://modrinth.com/" target="_blank" rel="noreferrer">Modrinth</a> 与 <a href="https://www.spigotmc.org/" target="_blank" rel="noreferrer">SpigotMC</a>。不要整段转载他人内容。推荐付费插件时必须特别声明其付费性质，禁止隐瞒。</p>
       </div>
     </section>
 
     <footer class="contribute-footer">
       <span class="footer-note">
         <span class="icon-tile footer-tile"><Icon name="users" size={19} /></span>
-        内容维护以准确、可复现和来源清晰为优先。
+        内容先保证准确、能复现、来源清楚。
       </span>
       <a class="btn btn-secondary" href={`${REPOSITORY}/blob/master/CONTRIBUTING.md`} target="_blank" rel="noreferrer">
         <Icon name="file" size={15} />阅读仓库贡献规范<Icon name="arrow-up-right" size={14} />

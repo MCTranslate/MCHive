@@ -1,7 +1,7 @@
 ---
 id: bettermessages
 name: BetterMessages
-description: 接管加入/离开/世界切换提示 — 支持随机文案、按次数触发、观众分组（谁能看到这条消息）和占位符，定位是 EssentialsX 自定义 join 消息的替代品。⚠️ 代理端功能仅在 BungeeCord 系可用。
+description: 接管加入/离开/世界切换提示：支持随机文案、按次数触发、观众分组（谁能看到这条消息）和占位符，可替代 EssentialsX 的自定义 join 消息。代理端功能仅在 BungeeCord 系可用。
 category: 聊天美化
 pricing: free
 version: BetterMessages（MC 1.8 - 3.3）
@@ -17,7 +17,7 @@ downloads: []
 
 ### 1. 它改的是什么
 
-原版消息就三行，白字、无格式、不能关：
+原版消息只有三类，白字、无格式、不能关：
 
 ```
 Player123 joined the game
@@ -25,7 +25,7 @@ Player123 left the game
 Player123 switched from world_nether to world_world
 ```
 
-BetterMessages 把这三类事件接管过来，核心是**同一件事可以配很多条，按条件挑一条发**：
+BetterMessages 接管这三类事件，**同一件事可以配多条消息，按条件挑一条发**：
 
 | 能力 | 说明 |
 |------|------|
@@ -53,7 +53,7 @@ BetterMessages 把这三类事件接管过来，核心是**同一件事可以配
 
 ### 3. ⚠️ 已知限制：代理端只在 BungeeCord 有效
 
-BetterMessages 分服务端版和代理版。**代理版的历史实现只覆盖 BungeeCord / Waterfall**，这是它的已知短板：
+BetterMessages 分服务端版和代理版。**代理版只覆盖 BungeeCord / Waterfall**：
 
 | 部署 | 服务端 jar | 代理 jar | 跨服切换提示 |
 |------|-----------|---------|------------|
@@ -63,7 +63,7 @@ BetterMessages 分服务端版和代理版。**代理版的历史实现只覆盖
 
 > 3.3.0 的更新日志里提到了 Velocity 相关支持，但同一份日志也写着「还没有正式文档，有问题去 Discord」。**Velocity 下的行为请自行实测验证**，不要假设它和 BungeeCord 下表现一致。
 
-**如果你就是 Velocity 群组**：跨服切换提示这块大概率不工作，或者行为诡异。这不是你能配置修好的，是插件侧的限制。
+**Velocity 群组**：跨服切换提示可能不工作或行为异常。这是插件侧的限制，改配置解决不了。
 
 ### 4. 安装
 
@@ -80,7 +80,7 @@ Bungee：BetterMessagesBungeecord-<版本>.jar → plugins/
 
 ### 5. 内置占位符
 
-只有三个，别指望更多：
+内置占位符只有三个：
 
 | 占位符 | 含义 | 适用事件 |
 |--------|------|---------|
@@ -94,7 +94,7 @@ Bungee：BetterMessagesBungeecord-<版本>.jar → plugins/
 
 玩家在群组服里从生存服切到小游戏服，**生存服的人也会看到这条切换提示**。3.3.x 把服务器切换消息改成发给所有服务器，为的是让大厅服的人也能看到「某人去小游戏了」。
 
-如果你觉得吵，**得靠观众分组过滤**，没有「只发给目标服玩家」这种开关。这是设计取舍，不是 bug。
+如果觉得吵，**得靠观众分组过滤**，没有「只发给目标服玩家」的开关。
 
 ### 7. 常见问题
 
@@ -117,15 +117,15 @@ BetterMessages 有个「静默加入/退出时不显示原版消息」的修复�
 
 - **只想要一条固定的加入提示** → 服务器properties 或 EssentialsX 够了
 - **Velocity 群组且依赖跨服提示** → 它不满足你
-- **要深度可配的广播系统** → 这不是广播插件，能力边界在 join/leave/世界切换这几件事上
+- **要可配置的广播系统** → 这不是广播插件，它只处理 join/leave/世界切换
 
 ### 9. 关于汉化
 
 **没有核实到 BetterMessages 的官方中文语言文件机制。**
 
-不提供下载，也不写猜测的语言文件路径——给一个插件不读的文件，读者照做后不生效，比不给更糟。
+不提供下载，也不写未经核实的语言文件路径。
 
-引导式排查步骤：
+排查步骤：
 
 1. 下载 jar，用解压工具看 `resources/` 下有没有 `lang/`、`locale/`、`messages_*.yml` 之类目录
 2. 装上后进服敲一次加入/离开，看控制台和 `plugins/` 下新生成的目录

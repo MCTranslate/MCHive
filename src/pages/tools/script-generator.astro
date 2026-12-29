@@ -9,9 +9,9 @@ const javaVersions = [
   { value: 17, label: 'Java 17 LTS（旧版服务端）' },
 ]
 const gcModes = [
-  { value: 'g1', label: 'G1GC（Aikar 参数）', icon: 'gauge', desc: '最经过实战验证的 GC 方案，Aikar 参数专为 Minecraft 内存分配模式优化。推荐大多数服务器使用。' },
-  { value: 'zgc', label: 'ZGC（分代模式）', icon: 'rocket', desc: '更低停顿，适合 12GB+ 大内存服务器。Java 21+ 支持分代模式，Java 23+ 为默认。吞吐略低于 G1GC 但延迟更稳定。' },
-  { value: 'shenandoah', label: 'Shenandoah', icon: 'sparkles', desc: '低停顿收集器，Red Hat 主导开发。与 ZGC 目标类似但实现不同。部分 JDK 发行版可能不包含。' },
+  { value: 'g1', label: 'G1GC（Aikar 参数）', icon: 'gauge', desc: 'Aikar 参数针对 Minecraft 的内存分配模式调整过，大多数服务器可以用这一套。' },
+  { value: 'zgc', label: 'ZGC（分代模式）', icon: 'rocket', desc: '停顿更低，适合 12GB 以上内存的服务器。Java 21+ 支持分代模式，Java 23+ 默认启用。吞吐略低于 G1GC，延迟更稳定。' },
+  { value: 'shenandoah', label: 'Shenandoah', icon: 'sparkles', desc: '低停顿收集器，由 Red Hat 主导开发，目标与 ZGC 类似，实现不同。部分 JDK 发行版可能不包含它。' },
 ]
 ---
 <BaseLayout title="JVM 启动脚本生成器 — MCHive" description="根据 Java 版本、内存大小和 GC 模式，生成 Windows 与 Linux 的 Minecraft 服务端启动脚本。" current="/tools">
@@ -22,7 +22,7 @@ const gcModes = [
         <div class="sg-header-text">
           <span class="eyebrow">Tool / JVM Startup Script</span>
           <h1>JVM 启动脚本生成器</h1>
-          <p>根据你的 Java 版本、内存大小和 GC 模式，自动生成 Windows 与 Linux 的优化启动脚本。所有参数均经官方文档核实。</p>
+          <p>按 Java 版本、内存大小和 GC 模式生成 Windows 与 Linux 启动脚本。参数按官方文档核对过。</p>
           <div class="sg-summary" aria-label="当前配置摘要">
             <span><Icon name="coffee" size={13} /><span data-summary-java>Java 25</span></span>
             <span><Icon name="database" size={13} /><span data-summary-memory>8 GB 内存</span></span>
@@ -84,7 +84,7 @@ const gcModes = [
             <span class="sg-check-box" aria-hidden="true"><Icon name="check" size={13} /></span>
             <span class="sg-checkbox-text">
               <b><Icon name="terminal" size={14} />添加 <code>--nogui</code> 参数</b>
-              <small>不启动图形界面，服务器 / 面板环境推荐勾选</small>
+              <small>不启动图形界面。在服务器或面板环境中建议勾选。</small>
             </span>
           </label>
         </div>
@@ -112,7 +112,7 @@ const gcModes = [
 
     <section class="sg-explanations" aria-label="参数说明">
       <h2><span class="icon-tile sg-h2-tile"><Icon name="book-open" size={17} /></span>参数说明</h2>
-      <p>下面列出当前配置生成的每个参数及其含义。了解它们的作用有助于你根据服务器实际情况微调。</p>
+      <p>下面是当前配置生成的每个参数和它的作用。需要调整时可以对照这里改。</p>
       <div class="sg-flag-table" data-flag-table></div>
       <div class="sg-notes">
         <h3><Icon name="info" size={16} />使用提示</h3>

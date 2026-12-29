@@ -1,7 +1,7 @@
 ---
 id: java-runtime-choice
 title: Java 与 GC 选型：先决定用什么，再谈参数
-description: 该选哪个 Java 发行版、Zulu / GraalVM / Dragonwell / Zing 怎么挑、G1GC 和 ZGC 哪个更适合你的服，以及 OpenJ9 为什么在 Paper 上会出事
+description: Java 发行版怎么选（Zulu / GraalVM / Dragonwell / Zing）、G1GC 和 ZGC 哪个适合，以及 OpenJ9 为什么不适合 Paper。
 icon: ☕
 tags: [性能, JVM, Java, GC]
 order: 15
@@ -9,9 +9,9 @@ order: 15
 
 # Java 与 GC 选型
 
-> 调优的第一步不是抄参数，是选对 Java 和垃圾回收器。这篇讲**怎么选**，[性能调优从入门到精通](#/guide/performance-tuning) 讲**选完怎么调**。
+> 先选 Java 和垃圾回收器，再调参数。本文讲**怎么选**，[性能调优从入门到精通](#/guide/performance-tuning) 讲**选完怎么调**。
 
-## 一、先说结论
+## 一、结论
 
 | 情况 | 用什么 |
 |------|--------|
@@ -45,17 +45,17 @@ Java 版本不是越高越好，得跟你的服务端匹配：
 
 社区里最常见的选法，稳定性和安全性是它的主打。**注意别把 Zulu 的性能当成它的卖点**——很多人说「Zulu 快」，其实是把同公司的 **Zing** 的名声搞混了。Zulu 的定位是稳，不是快。
 
-### GraalVM — 内存机器的高端选择
+### GraalVM — 内存充足时可选
 
 分 Community Edition（CE）和 Enterprise Edition（EE）。**除非你的服务器大到会被 Oracle 找上门，否则直接用 EE**。GraalVM 在 22.3.0 之后修掉了所有已知的 Minecraft 相关问题，兼容性没问题。
 
 Oracle 官网也提供 GraalVM，但那个 EE 套件里绝大部分组件 MC 用不上，只用到编译器而已。
 
-### Alibaba Dragonwell — 国产方案
+### Alibaba Dragonwell
 
 分 Standard 和 Extended 版，**选 Extended**。对 Java 8 / 11 的老服务端比较有价值。
 
-### Azul Zing — 性能优先，需申请
+### Azul Zing — 需申请
 
 主打低延迟，和 Zulu 是同一个公司的两个产品线。**不提供公开下载**，得提交试用申请。
 
@@ -69,7 +69,7 @@ OpenJ9 内存占用确实低，但**性能差**，而且和很多插件不兼容
 
 ## 四、GC 怎么选
 
-GC（垃圾回收器）决定 JVM 什么时候回收内存、停顿多久。MC 服务器是**低延迟场景**，玩家在等交互，停顿就是卡顿。
+GC（垃圾回收器）决定 JVM 什么时候回收内存、停顿多久。MC 服务器对延迟敏感，停顿就是卡顿。
 
 ### G1GC — 通用默认
 
@@ -130,6 +130,6 @@ Zulu21.40+17-CA
 
 ## 下一步
 
-- [性能调优从入门到精通](#/guide/performance-tuning) — 选完之后才是参数怎么调
-- [卡顿时怎么查](#/guide/lag-diagnosis) — 先确定问题出在 GC 还是别的地方
-- [启动脚本与服务端目录](#/guide/startup-script) — 参数最终要落在启动脚本里
+- [性能调优从入门到精通](#/guide/performance-tuning) — 参数怎么调
+- [卡顿时怎么查](#/guide/lag-diagnosis) — 确定问题是否出在 GC
+- [启动脚本与服务端目录](#/guide/startup-script) — 参数写在启动脚本里

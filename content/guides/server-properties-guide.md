@@ -1,7 +1,7 @@
 ---
 id: server-properties-guide
 title: server.properties 逐项详解
-description: 服务器根目录最基础的配置文件按组拆开讲 — 每项的默认值、推荐值、改了会怎样，哪些必须重启、哪些千万别乱动。
+description: 服务器根目录配置文件按组说明：每项的默认值、推荐值、改动影响，哪些要重启、哪些不要乱动。
 icon: 🗂️
 tags: [配置, server.properties, 开服, 基础]
 order: 33
@@ -11,9 +11,9 @@ order: 33
 
 > 本教程更新于 2026 年 12 月，适用 Paper 26.x / 1.21.x。不同版本字段略有增减，本文没提到的新字段以你服务端实际生成的文件为准。
 
-`server.properties` 是服务端第一次启动时在根目录生成的原版配置文件。它管的是最底层的东西：端口、游戏模式、视距、白名单、正版验证。插件和 Paper 的配置都建立在它之上。
+`server.properties` 是服务端第一次启动时在根目录生成的原版配置文件，管端口、游戏模式、视距、白名单、正版验证。插件和 Paper 的配置在它之上。
 
-先说三条规矩：
+先说三条：
 
 1. **改之前先停服**，或者至少改完重启。绝大多数项只在启动时读取，运行中改文件不会生效，下次重启还可能被服务端写回覆盖。
 2. **格式是 `键=值`**，没有空格、没有引号。`true/false` 全小写。写错一行，服务端可能整行忽略并用默认值，你还以为改好了。
@@ -66,7 +66,7 @@ order: 33
 
 ## 三、视距与性能相关
 
-这组最容易被乱调。记住一句话：**视距是性能大头，但它不是越大越好，也不是越小越流畅那么简单。**
+这组容易被乱调。**视距是性能大头，但不是越大越好，也不是越小越流畅。**
 
 | 配置项 | 默认值 | 推荐 | 说明 |
 |---|---|---|---|
@@ -98,7 +98,7 @@ order: 33
 | `log-ips` | `true` | 按隐私需求 | 日志里记录玩家 IP。排查攻击有用，介意隐私可关 |
 | `accepts-transfers` | `false` | `false` | 是否接受其他服务器 transfer 过来的玩家（新版本功能）。不懂就保持关 |
 
-`online-mode` 是这份文件里最重要的一项。开服前想清楚：正版服 `true` 一了百了；离线服从第一天就要装登录插件、想好 UUID 继承问题，中途切换模式会导致玩家数据（背包、领地、权限）对不上号。安全相关的整体思路见[安全加固](#/guide/security-hardening)。
+`online-mode` 是这份文件里重要的一项。开服前想清楚：正版服设 `true`；离线服从第一天就要装登录插件、想好 UUID 继承问题，中途切换模式会导致玩家数据（背包、领地、权限）对不上。整体思路见[安全加固](#/guide/security-hardening)。
 
 ---
 
@@ -158,7 +158,7 @@ max-players=50
 
 这组项的共同点是：**只在建世界或玩家进服时读取**，中途改了对已有世界基本没影响。想给现有世界加数据包，用游戏内 `/datapack` 命令或把包放进世界 `datapacks` 文件夹后重启，不要指望改这里。
 
-服务器资源包再多说一句，因为翻车率很高：
+服务器资源包再补充一句，这一项容易出错：
 
 1. `resource-pack` 必须是**直链**，在浏览器里打开应该直接下载 zip，而不是跳到网盘预览页。
 2. `resource-pack-sha1` 填包的 SHA-1 校验值，包更新了校验值没更新，玩家会下载失败或反复下载。
@@ -182,12 +182,12 @@ max-players=50
 | RCON 连不上/被扫 | `enable-rcon`、`rcon.password`、防火墙三件套一起查 |
 | 资源包反复下载 | `resource-pack-sha1` 与实际包不一致 |
 
-最后一句：这份文件是地基，不是调优的全部。地基稳了之后，刷怪、实体、合并这些去 [bukkit.yml 与 spigot.yml](#/guide/spigot-bukkit-config) 调，Paper 的参数去[性能调优](#/guide/performance-tuning)调，一层一层来，别三层同时改。
+这份文件是基础层，不是调优的全部。刷怪、实体、合并去 [bukkit.yml 与 spigot.yml](#/guide/spigot-bukkit-config) 调，Paper 参数去[性能调优](#/guide/performance-tuning)调，一层一层改，不要三层同时改。
 
 ## 相关阅读
 
-- [bukkit.yml 与 spigot.yml 配置详解](#/guide/spigot-bukkit-config) — 这份文件之上的第二层配置
+- [bukkit.yml 与 spigot.yml 配置详解](#/guide/spigot-bukkit-config) — 上一层配置
 - [性能调优从入门到精通](#/guide/performance-tuning) — Paper 参数与 JVM
-- [世界生成与种子](#/guide/worldgen-and-seed) — `level-seed` / `level-type` 的坑
-- [安全加固](#/guide/security-hardening) — `online-mode`、RCON、白名单的整体防线
+- [世界生成与种子](#/guide/worldgen-and-seed) — `level-seed` / `level-type`
+- [安全加固](#/guide/security-hardening) — `online-mode`、RCON、白名单
 - [从零开服](#/guide/quick-start) — 还没开起来的先看这篇

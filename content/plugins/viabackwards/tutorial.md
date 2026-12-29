@@ -1,7 +1,7 @@
 ---
 id: viabackwards
 name: ViaBackwards
-description: 跨版本登录的核心组件 — 配合 ViaVersion，让 1.10 到最新版的玩家都能进同一个服。ViaVersion 单独装没有用，这一个是必需品。
+description: 跨版本登录组件。配合 ViaVersion，让 1.10 到最新版的玩家都能进同一个服。单独装 ViaVersion 不能让老客户端进新服，还需要它。
 category: 跨版本
 pricing: free
 version: 5.12.0（MC 1.10 - 26.3）
@@ -28,7 +28,7 @@ downloads: []
 | [ViaVersion](#/plugin/viaversion) | 让**新版本**客户端能连你的服 | 「向下兼容」 |
 | **ViaBackwards** | 让**老版本**客户端能连你的服 | 「向上兼容」 |
 
-**ViaBackwards 是 ViaVersion 的硬依赖。** 只装 ViaBackwards 不装 ViaVersion，它不会正常工作。
+ViaBackwards 是 ViaVersion 的硬依赖。 只装 ViaBackwards 不装 ViaVersion，它不会正常工作。
 
 所以正常情况下你装的是**一套**，不是一个。ViaVersion 的下载页会打包好 ViaBackwards。
 
@@ -48,7 +48,7 @@ Minecraft 各版本的协议（数据包格式）一直在变。ViaBackwards 的
 - 聊天与插件消息
 - 部分 GUI 与界面数据包
 
-**它不是「让老玩家看到新内容」**——老玩家进来看到的还是老版本的东西，只是服务端可以正常运转。这是本质区别。
+**它不是「让老玩家看到新内容」**，老玩家进来看到的还是老版本的东西，只是服务端可以正常运转。这是本质区别。
 
 ### 3. 版本支持
 
@@ -72,7 +72,7 @@ ViaVersion 官方渠道（**不要从第三方网盘下**）：
 - Modrinth：<https://modrinth.com/plugin/viaversion>
 - Hangar：<https://hangar.papermc.io/ViaVersion/ViaVersion>
 
-下载时选你的服务端平台（Paper / Velocity / BungeeCord / Fabric 等），**同时装 ViaVersion 和 ViaBackwards**。
+下载时选你的服务端平台（Paper / Velocity / BungeeCord / Fabric 等），同时装 ViaVersion 和 ViaBackwards。
 
 丢进 `plugins/`，重启。控制台出现 ViaVersion 启动成功即完成。
 
@@ -99,19 +99,19 @@ ViaVersion 官方渠道（**不要从第三方网盘下**）：
 
 ViaBackwards 有两种装法，取决于你的群组架构：
 
-- **装在代理端（Velocity / BungeeCord）**：所有子服统一处理，通常更简单
+- 装在代理端（Velocity / BungeeCord）：所有子服统一处理，通常更简单
 - **装在每个后端子服**：各子服独立处理，需要代理端也装 ViaVersion
 
 两种都行，**但不要代理端装全套 + 后端又装全套**，容易出现协议翻译冲突。具体取舍见 [用 Velocity 搭建群组服](#/guide/velocity-network)。
 
 ### 7. 性能影响
 
-ViaBackwards 本身是**低开销**的——它只在有老版本客户端连入时才会做翻译工作，没有老玩家的服上几乎不产生额外负担。
+ViaBackwards 本身是**低开销**的，它只在有老版本客户端连入时才会做翻译工作，没有老玩家的服上几乎不产生额外负担。
 
-**不用担心它会拖慢服务器。** 真正需要注意的是：老玩家越多、服越活跃，翻译开销越大。但这个量级远小于插件本身的开销。
+不用担心它会拖慢服务器。 真正注意：老玩家越多、服越活跃，翻译开销越大。但这个量级远小于插件本身的开销。
 
 ## 下一步
 
-- [客户端版本兼容：让各版本玩家都能进服](#/guide/version-compat) — 完整方案与踩坑
-- [ViaVersion](#/plugin/viaversion) — 主插件
-- [ViaRewind](#/plugin/viarewind) — 还想支持 1.8 玩家就加它
+- [客户端版本兼容：让各版本玩家都能进服](#/guide/version-compat)，完整方案与踩坑
+- [ViaVersion](#/plugin/viaversion)，主插件
+- [ViaRewind](#/plugin/viarewind)，还想支持 1.8 玩家就加它

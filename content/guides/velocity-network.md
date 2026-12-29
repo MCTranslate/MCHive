@@ -1,7 +1,7 @@
 ---
 id: velocity-network
 title: 用 Velocity 搭建群组服（一个入口 · 多台子服）
-description: 当「主城 + 生存 + 小游戏」需要各自独立、玩家用 /server 互相往返时才值得上代理。手把手从 Velocity 4.2.0 到 Paper 26.3 子服配对，附真实配置键与报错速查。
+description: 「主城 + 生存 + 小游戏」需要各自独立、玩家用 /server 往返时才值得上代理。Velocity 4.2.0 与 Paper 26.3 子服配对步骤、配置键与报错速查。
 icon: 🔗
 tags: [群组服, 代理, Velocity, 跨服, 进阶]
 order: 13
@@ -11,21 +11,21 @@ order: 13
 
 > 本教程更新于 2026 年 9 月，适用 **Velocity 4.2.0** 与 **Paper 26.x**（MC 26.3 / Java 25）。
 >
-> ⚠️ **先纠正一个网上还在流传的坑**：PaperMC 的**旧下载 / 元数据接口 `https://api.papermc.io/v2/...` 已被官方停用（sunset）**。现在访问它只会返回：
+> ⚠️ **注意旧接口已停用**：PaperMC 的**旧下载 / 元数据接口 `https://api.papermc.io/v2/...` 已被官方停用（sunset）**。现在访问它只会返回：
 >
 > ```json
 > {"ok":false,"error":"sunset","message":"This API version has been sunset and is no longer available. To continue using the service, please upgrade to a supported API version."}
 > ```
 >
-> 旧接口的下载直链会返回 **HTTP 410 Gone**。**新接口是 `https://fill.papermc.io/v3/...`**。很多教程还在贴 v2 链接，照着做必然下载失败——认识这一点，你就已经比 90% 的教程领先了。
+> 旧接口的下载直链会返回 **HTTP 410 Gone**。**新接口是 `https://fill.papermc.io/v3/...`**。很多教程还在贴 v2 链接，照着做会下载失败。
 
 单服玩腻了，想搞「主城 + 生存 + 小游戏」三台独立世界，还想让玩家自己用 `/server` 来回跳？这就是**群组服（代理服）**要解决的问题。
 
 ---
 
-## 第一步：先判断你要不要上代理
+## 第一步：先判断要不要上代理
 
-**群组服不是「更高级的单服」，它是为了解决一个特定问题：多个独立服务端之间的无缝跳转。** 如果单台 Paper 加 Multiverse 就能满足你，硬上代理只会凭空多出一台机器、多一堆配置、多一层排查难度。
+**群组服解决的是多个独立服务端之间的跳转问题。** 如果单台 Paper 加 Multiverse 就能满足需求，上代理只会多一台机器、多一堆配置和排查难度。
 
 | 你的需求 | 用单服 + [Multiverse](#/plugin/multiverse-core) | 上代理（Velocity） |
 |----------|----------------------|--------------------|
@@ -36,11 +36,11 @@ order: 13
 | 玩家用 `/server survival` 跨服往返 | ⚠️ 只能同世界传送 | ✅ 就是为它设计的 |
 | 单机玩家数 < 20、玩法单一 | ✅ **别折腾** | ❌ 徒增复杂度 |
 
-> **一句话判断**：只要你回答不了「我为什么非得让两台服务端**互相隔离**」，就先别上代理。先按 [15 分钟极速开服](#/guide/quick-start) 把单服跑顺。
+> **判断标准**：说不清为什么两台服务端必须**互相隔离**，就先别上代理。先按 [15 分钟极速开服](#/guide/quick-start) 把单服跑顺。
 
 ---
 
-## 第二步：搞懂架构 —— 一个入口，多台子服
+## 第二步：架构 —— 一个入口，多台子服
 
 群组服只有**一个对外端口**，所有玩家从代理进来，再由代理分发到后台子服：
 
@@ -77,7 +77,7 @@ order: 13
 
 ---
 
-## 第三步：手把手搭建
+## 第三步：搭建
 
 ### 第 0 步：装 Java 25 与准备目录
 
@@ -98,7 +98,7 @@ Velocity 与 Paper 26.x 都用 Java 25。若还没装，见 [15 分钟极速开�
     └── server.jar
 ```
 
-> 路径**不要含中文与空格**，否则 Java 会出现诡异的编码问题。Vue 静态站如此，服务端更是如此。
+> 路径**不要含中文与空格**，否则 Java 会出现编码问题。
 
 ### 第 1 步：下载 Velocity 4.2.0（用对入口）
 
@@ -424,7 +424,7 @@ java -Xms512M -Xmx512M -jar velocity.jar
 - **`try`**：玩家登录时、以及从某个子服被踢出后，按顺序尝试的连接列表。通常把 `lobby` 放首位。
 - **`forced-hosts`**：按**域名**分流。例如让 `survival.你的域名` 固定进生存服、`mc.你的域名` 默认进主城。需要把域名解析指向代理 IP，并在该段里配置。
 
-### 跨服数据同步（群组服真正的难点）
+### 跨服数据同步
 
 代理只解决「跳转」，**不解决「数据」。** 每个子服是独立进程、独立文件，默认互不相通：
 
@@ -444,8 +444,8 @@ java -Xms512M -Xmx512M -jar velocity.jar
 
 ## 下一步
 
-- 还没搞懂单服基础？先回去把单服跑顺：[15 分钟极速开服](#/guide/quick-start)
+- 单服基础见 [15 分钟极速开服](#/guide/quick-start)
 - 多世界 / 主城 / 资源世界的常规做法：[多世界管理](#/guide/multi-world-setup)
-- 群组服的权限怎么设计才不打架：[权限体系设计](#/guide/permissions-design)
-- 想让代理和子服都更稳：[性能调优从入门到精通](#/guide/performance-tuning)
+- 群组服权限设计见 [权限体系设计](#/guide/permissions-design)
+- 性能问题见 [性能调优从入门到精通](#/guide/performance-tuning)
 - 担心子服被绕过代理直连、被攻击：[安全加固](#/guide/security-hardening)

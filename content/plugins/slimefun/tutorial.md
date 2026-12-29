@@ -1,7 +1,7 @@
 ---
 id: slimefun
 name: Slimefun
-description: 数百种可自定义的机器、物品与研究系统 — 把废弃科技、魔法、食物、矿物玩出花，是长期生存服的中后期核心玩法插件。
+description: 包含数百种可自定义的机器、物品与研究系统，涉及科技、魔法、食物和矿物，适合长期生存服中后期玩法。
 category: 功能插件
 pricing: free
 version: Slimefun 4（MC 1.14+ · 需 Java 17+）
@@ -21,7 +21,7 @@ downloads: []
 
 ### 1. 它是什么
 
-Slimefun（ slimefun4 ）是一个**纯玩法插件**——它不加新方块、不加新生物，而是在原有物品和机制上搭出一整套「科技树」：
+Slimefun（ slimefun4 ）是一个**纯玩法插件**，它不加新方块、不加新生物，而是在原有物品和机制上搭出一整套「科技树」：
 
 - **矿物**：再矿石、原子矿、放射性矿石
 - **食物**：吸血鬼食物、暴食等级、超级糖
@@ -41,14 +41,14 @@ Slimefun（ slimefun4 ）是一个**纯玩法插件**——它不加新方块、
 | Java 17+ | 1.14+ 版本的服务端需要 |
 | MC 1.14+ | 更老的版本要下旧版 Slimefun |
 
-Slimefun **需要**的插件：几乎没有。核心功能自足。
+Slimefun **需要**的插件：几乎没有。主要功能自足。
 
 可选联动（装了体验更好）：
 
-- **MythicMobs** — 刷 Slimefun 相关的怪
-- **ItemsAdder / Oraxen** — 自定义材质包
-- **WorldGuard** — 保护机器区域
-- **PlaceholderAPI** — 记分板显示研究进度
+- **MythicMobs**，刷 Slimefun 相关的怪
+- **ItemsAdder / Oraxen**，自定义材质包
+- **WorldGuard**，保护机器区域
+- **PlaceholderAPI**，记分板显示研究进度
 
 ### 3. 下载与安装
 
@@ -113,7 +113,7 @@ worlds:
     gravity: false
 ```
 
-想**只在生存世界开 Slimefun、下界关掉**，就照这个写。这在世界多的服里很有用——下界玩家不该挖到 Slimefun 矿。
+想**只在生存世界开 Slimefun、下界关掉**，就照这个写。这在世界多的服里很有用，下界玩家不该挖到 Slimefun 矿。
 
 ### 7. 常见问题
 
@@ -131,6 +131,6 @@ Slimefun 本身不需要资源包，紫黑格子说明是**别的东西**（Item
 
 ## 下一步
 
-- [汉化机制](#/plugin/slimefun) — Slimefun 的 15 个中文语言文件实测
-- [性能调优从入门到精通](#/guide/performance-tuning) — Slimefun 吃性能的真相
-- [插件组合：按服务器类型直接抄](#/guide/plugin-combos) — 和哪些插件搭配
+- [汉化机制](#/plugin/slimefun)，Slimefun 的 15 个中文语言文件实测
+- [性能调优从入门到精通](#/guide/performance-tuning)，Slimefun 吃性能的真相
+- [插件组合：按服务器类型直接抄](#/guide/plugin-combos)，和哪些插件搭配

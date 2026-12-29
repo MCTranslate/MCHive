@@ -1,7 +1,7 @@
 ---
 id: prefix
 name: PrefiX
-description: LuckPerms 的前缀管理器 — 玩家自己就能在聊天框里选颜色、改前缀/后缀，支持 RGB 十六进制和渐变，不用管理员一个个发权限。
+description: LuckPerms 的前缀管理器。玩家可在聊天框里选颜色、改前缀和后缀，支持 RGB 十六进制和渐变，不用管理员逐个发权限。
 category: 聊天美化
 pricing: free
 version: PrefiX（MC 1.8 - 26.2）
@@ -14,7 +14,7 @@ sections:
 
 ## ⚠️ 硬依赖：LuckPerms v5
 
-**PrefiX 只能配 LuckPerms。** 它的 wiki 原话：
+PrefiX 只能配 LuckPerms。 它的 wiki 原话：
 
 > Please be aware it requires **LuckPerms v5** to work.
 
@@ -26,7 +26,7 @@ sections:
 有 LuckPerms v5 →  ✅
 ```
 
-**为什么依赖 LuckPerms：** 前缀本质上是「给玩家附加一个元数据」，LuckPerms 的 meta 数据模型正好干这个。PrefiX 不自己存数据，全靠 LuckPerms。
+**为什么依赖 LuckPerms：** 前缀是「给玩家附加一个元数据」，LuckPerms 的 meta 数据模型正好干这个。PrefiX 不自己存数据，全靠 LuckPerms。
 
 **安装顺序**：LuckPerms → 重启 → PrefiX → 重启。
 
@@ -40,7 +40,7 @@ sections:
 3. 玩家 Steve 现在有前缀了
 ```
 
-问题在于：**玩家想换个颜色、想换个样式，你得再发一次权限。** 一百个玩家就是一百次操作。
+问题在于：玩家想换个颜色、想换个样式，你得再发一次权限。 一百个玩家就是一百次操作。
 
 PrefiX 把流程反过来了：
 
@@ -52,7 +52,7 @@ PrefiX 把流程反过来了：
 5. 满意了就用
 ```
 
-**核心价值是「玩家自助」+「权限控制可选样式」。**
+**主要作用是「玩家自助」+「权限控制可选样式」。**
 
 ## 2. 第二个必须知道的限制：它不管显示
 
@@ -85,16 +85,16 @@ PrefiX 的 wiki 里专门有一段警告，值得原文引用：
 | **PAPI / LuckPerms 上下文** | 前缀里能用占位符；尊重 context |
 | **跨服（BungeeCord）** | 支持 |
 
-**「颜色分开设置」这条值得注意。** 传统做法是整个前缀一个颜色。PrefiX 能让前缀是 A 色、名字是 B 色、括号是 C 色、后缀是 D 色——这在设计上更有层次。前缀里有空格的话用双引号包裹。
+「颜色分开设置」。 传统做法是整个前缀一个颜色。PrefiX 能让前缀是 A 色、名字是 B 色、括号是 C 色、后缀是 D 色，这在设计上更有层次。前缀里有空格的话用双引号包裹。
 
 ## 4. 安装
 
 - SpigotMC：<https://www.spigotmc.org/resources/prefix.70359/>
 - 文档：<https://gitlab.com/martijnpu/prefix/-/wikis/home>
 
-丢进 `plugins/`，重启。**开箱即用**——作者说只要 LuckPerms v5 在就行。
+丢进 `plugins/`，重启。**装好就能用**，作者说只要 LuckPerms v5 在就行。
 
-> ⚠️ **平台版本要选对。** 它支持 Spigot / Paper / Folia，以及 BungeeCord。装了 Folia 版就别在纯 Spigot 上用。
+> ⚠️ 平台版本要选对。 它支持 Spigot / Paper / Folia，以及 BungeeCord。装了 Folia 版就别在纯 Spigot 上用。
 
 ## 5. 命令
 
@@ -140,7 +140,7 @@ PrefiX 的 wiki 里专门有一段警告，值得原文引用：
 | **VIP** | 上面 + 更多颜色权限 |
 | **管理员** | `prefix.*` `prefix.other` |
 
-> 💡 **「每种颜色独立权限」是它的精髓。** 你想做成「付费 VIP 才能用金色」，只需给 VIP 金色的权限节点，不给就不显示。**不需要写任何配置列表。**
+> 💡 「每种颜色独立权限」是它的精髓。 你想做成「付费 VIP 才能用金色」，只需给 VIP 金色的权限节点，不给就不显示。不需要写任何配置列表。
 
 ## 7. 关键配置方向
 
@@ -161,7 +161,7 @@ PrefiX 的 wiki 里专门有一段警告，值得原文引用：
 | **屏蔽词（blacklist）** | **防止玩家把前缀设成冒充管理员的样子。** 比如 `[管理员]`，欺骗其他玩家 |
 | **字符白名单（whitelist）** | 限制玩家只能输入颜色代码和字母数字，防止刷屏、乱码、恶意格式 |
 
-> 🔥 **屏蔽词一定要配。** 「玩家可自定义前缀」这个功能最大的风险就是冒充。哪怕只有付费玩家有这个权限，也要防止他们设成 `[Admin]`。
+> 🔥 屏蔽词一定要配。 「玩家可自定义前缀」这个功能最大的风险就是冒充。哪怕只有付费玩家有这个权限，也要防止他们设成 `[Admin]`。
 
 ## 8. 常见坑
 
@@ -194,13 +194,13 @@ PrefiX 的 wiki 里专门有一段警告，值得原文引用：
 | **MythicPrefixes** | 更重的称号/前缀系统 |
 | **UserPrefix** | 前缀管理 |
 
-**这三个不要同时装。** 它们都会往 LuckPerms 的 meta 里写前缀，互相覆盖，玩家改一次就被另一个覆盖回来。
+这三个不要同时装。 它们都会往 LuckPerms 的 meta 里写前缀，互相覆盖，玩家改一次就被另一个覆盖回来。
 
 ## 10. 关于汉化
 
-> ⚠️ **本站未核实到 PrefiX 的官方中文语言文件机制（具体路径与文件名）。**
+> ⚠️ 本站未核实到 PrefiX 的官方中文语言文件机制（具体路径与文件名）。
 
-但有一个明确信息：**它的功能列表里有「Define your own custom messages (Or other languages)」** ——也就是说它明确支持自定义消息文案。
+但有一个明确信息：它的功能列表里有「Define your own custom messages (Or other languages)」 ，也就是说它明确支持自定义消息文案。
 
 想汉化：
 
