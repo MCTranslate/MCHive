@@ -66,6 +66,7 @@ const isActive = (to: string) => current === to || current.startsWith(`${to}/`)
     <title>{title}</title>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
     <div class="app-shell">
       <header class="site-header" data-pagefind-ignore>
         <div class="header-inner">
@@ -84,18 +85,22 @@ const isActive = (to: string) => current === to || current.startsWith(`${to}/`)
             ))}
           </nav>
           <div class="header-actions">
-            <button class="search-trigger" type="button" aria-label="搜索 MCHive">
+            {/* 全局搜索 React 岛意图懒加载：触发器 SSR 为搜索页链接
+                （no-JS 可达），hover/focus 预加载、点击/⌘K 才 mount
+                React，避免每页首屏下载约 200KB 运行时。见 layout.ts。 */}
+            <a id="global-search-trigger" class="search-trigger" href={href('/search')} aria-label="搜索 MCHive" aria-haspopup="dialog" aria-expanded="false">
               <Icon name="search" size={16} />
               <span>搜索教程、插件、配置</span>
               <kbd>⌘ K</kbd>
-            </button>
+            </a>
+            <div id="global-search-root"></div>
             <div class="theme-control">
-              <button class="theme-trigger" type="button" aria-label="当前主题：跟随系统" aria-expanded="false">
+              <button class="theme-trigger" type="button" aria-label="当前主题：跟随系统" aria-haspopup="menu" aria-controls="theme-menu" aria-expanded="false">
                 <span data-theme-icon="system"><Icon name="monitor" size={18} /></span>
                 <span data-theme-icon="light" hidden><Icon name="sun" size={18} /></span>
                 <span data-theme-icon="dark" hidden><Icon name="moon" size={18} /></span>
               </button>
-              <div class="theme-menu" role="menu" hidden>
+              <div class="theme-menu" id="theme-menu" role="menu" aria-label="主题" hidden>
                 {themeModes.map((mode) => (
                   <button type="button" role="menuitem" data-theme-mode={mode.value}>
                     <Icon name={mode.icon} size={16} />
@@ -108,15 +113,15 @@ const isActive = (to: string) => current === to || current.startsWith(`${to}/`)
             <a class="icon-button github-link" href={REPOSITORY} target="_blank" rel="noreferrer" aria-label="在 GitHub 查看 MCHive">
               <Icon name="github" size={19} />
             </a>
-            <button class="icon-button menu-trigger" type="button" aria-label="打开导航菜单" aria-expanded="false">
+            <button class="icon-button menu-trigger" type="button" aria-label="打开导航菜单" aria-controls="mobile-nav" aria-expanded="false">
               <span data-menu-icon="menu"><Icon name="menu" size={19} /></span>
               <span data-menu-icon="x" hidden><Icon name="x" size={19} /></span>
             </button>
           </div>
         </div>
-        <nav class="mobile-nav" aria-label="移动主导航" hidden>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="移动主导航" hidden>
           {navigation.map((item) => (
-            <a href={href(item.to)} class:list={['mobile-nav-item', { active: isActive(item.to) }]}>
+            <a href={href(item.to)} class:list={['mobile-nav-item', { active: isActive(item.to) }]} aria-current={isActive(item.to) ? 'page' : undefined}>
               <span class="mobile-nav-label"><Icon name={item.icon} size={17} />{item.label}</span>
               <Icon name="arrow-right" size={16} />
             </a>
@@ -132,14 +137,14 @@ const isActive = (to: string) => current === to || current.startsWith(`${to}/`)
         </nav>
       </header>
 
-      <main id="main-content" class="main-content">
+      <main id="main-content" class="main-content" tabindex="-1">
         <slot />
       </main>
 
       <footer class="site-footer" data-pagefind-ignore>
         <div class="footer-inner">
           <div class="footer-brand">
-            <a class="brand footer-brand-link" href={href('/')}>
+            <a class="brand footer-brand-link" href={href('/')} aria-label="MCHive 首页">
               <BrandMark size={46} />
               <span class="brand-text">
                 <span class="brand-word">MCHive</span>
@@ -149,29 +154,29 @@ const isActive = (to: string) => current === to || current.startsWith(`${to}/`)
             <p>给 Minecraft 服主的中文知识库。</p>
             <span class="footer-chip"><Icon name="check" size={13} />GPL-3.0 开源许可</span>
           </div>
-          <div class="footer-links">
-            <span class="footer-label">探索</span>
+          <nav class="footer-links" aria-label="页脚导航：探索">
+            <h2 class="footer-label">探索</h2>
             <a href={href('/guides')}><Icon name="rocket" size={15} />开服指南</a>
             <a href={href('/tutorials')}><Icon name="book-open" size={15} />教程中心</a>
             <a href={href('/plugins')}><Icon name="puzzle" size={15} />插件中心</a>
             <a href={href('/cores')}><Icon name="server" size={15} />核心选择</a>
             <a href={href('/contribute')}><Icon name="users" size={15} />贡献指南</a>
-          </div>
-          <div class="footer-links">
-            <span class="footer-label">社区</span>
+          </nav>
+          <nav class="footer-links" aria-label="页脚导航：社区">
+            <h2 class="footer-label">社区</h2>
             <a href={REPOSITORY} target="_blank" rel="noreferrer"><Icon name="github" size={15} />GitHub 项目</a>
             <a href={href('/contribute')}><Icon name="hammer" size={15} />贡献指南</a>
             <a href={`${REPOSITORY}/issues`} target="_blank" rel="noreferrer"><Icon name="message" size={15} />反馈与贡献</a>
             <span class="footer-note"><Icon name="shield" size={15} />GPL-3.0 开源许可</span>
-          </div>
-          <div class="footer-links footer-refs">
-            <span class="footer-label">参考来源</span>
+          </nav>
+          <nav class="footer-links footer-refs" aria-label="页脚导航：参考来源">
+            <h2 class="footer-label">参考来源</h2>
             <a href="https://www.minebbs.com/" target="_blank" rel="noreferrer"><Icon name="users" size={15} />MineBBS<span class="footer-ref-note">中文 Minecraft 社区</span></a>
             <a href="https://docs.papermc.io/" target="_blank" rel="noreferrer"><Icon name="book-open" size={15} />PaperMC 文档</a>
             <a href="https://modrinth.com/" target="_blank" rel="noreferrer"><Icon name="download" size={15} />Modrinth</a>
             <a href="https://www.spigotmc.org/" target="_blank" rel="noreferrer"><Icon name="puzzle" size={15} />SpigotMC</a>
             <span class="footer-note footer-ref-disclaimer">引用外部资料时注明来源；付费插件特别声明。</span>
-          </div>
+          </nav>
         </div>
         <div class="footer-bottom">
           <span>© MCHive · Minecraft Server Knowledge Platform</span>
@@ -179,25 +184,6 @@ const isActive = (to: string) => current === to || current.startsWith(`${to}/`)
         </div>
       </footer>
 
-      <div class="search-backdrop" hidden data-pagefind-ignore>
-        <section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
-          <div class="search-dialog-head">
-            <span class="search-head-icon"><Icon name="search" size={18} /></span>
-            <label id="search-title" class="sr-only" for="global-search">搜索 MCHive</label>
-            <input id="global-search" placeholder="搜索教程、插件、关键词..." role="combobox" aria-expanded="true" aria-controls="global-search-results" autocomplete="off" />
-            <button class="close-search" type="button" aria-label="关闭搜索">Esc</button>
-          </div>
-          <div id="global-search-results" class="search-results" role="listbox" aria-label="搜索建议"></div>
-          <div class="search-dialog-foot">
-            <span class="search-hints">
-              <span><Icon name="arrow-up" size={12} /><Icon name="arrow-down" size={12} /> 选择</span>
-              <span><kbd>Enter</kbd> 打开</span>
-              <span><kbd>Esc</kbd> 关闭</span>
-            </span>
-            <button type="button" data-search-submit>查看全部结果 <Icon name="arrow-right" size={14} /></button>
-          </div>
-        </section>
-      </div>
     </div>
     <script>
       import { initLayout } from '../scripts/layout'

@@ -88,7 +88,11 @@ export function initCores(coreById: Record<string, CoreLite>) {
     state.q = (event.target as HTMLInputElement).value
     apply()
   })
-  root.querySelector('[data-clear-core-query]')?.addEventListener('click', () => { state.q = ''; apply() })
+  root.querySelector('[data-clear-core-query]')?.addEventListener('click', () => {
+    state.q = ''; apply()
+    // 清除按钮随即隐藏，把焦点还给搜索框，避免落到 body。
+    root.querySelector<HTMLInputElement>('[data-core-filter="q"]')?.focus()
+  })
   root.querySelector<HTMLSelectElement>('[data-core-filter="status"]')?.addEventListener('change', (event) => {
     state.status = (event.target as HTMLSelectElement).value
     apply()
@@ -100,7 +104,11 @@ export function initCores(coreById: Record<string, CoreLite>) {
   root.querySelectorAll<HTMLButtonElement>('[data-core-type]').forEach((btn) => {
     btn.addEventListener('click', () => { state.type = btn.dataset.coreType || 'all'; apply() })
   })
-  root.querySelector('[data-clear-core-filters]')?.addEventListener('click', clearFilters)
+  root.querySelector('[data-clear-core-filters]')?.addEventListener('click', () => {
+    clearFilters()
+    // 空状态随即隐藏，焦点移到结果数（aria-live 会播报新数量）。
+    root.querySelector<HTMLElement>('[data-result-summary]')?.focus()
+  })
 
   // ---------- three-question wizard ----------
   const answers: Record<string, string> = { mod: '', play: '', scale: '' }
@@ -132,9 +140,12 @@ export function initCores(coreById: Record<string, CoreLite>) {
     clearFilters()
     const el = document.getElementById(`core-${id}`)
     if (!el) return
-    el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' })
     el.classList.add('is-highlighted')
     window.setTimeout(() => el.classList.remove('is-highlighted'), 2400)
+    // 焦点跟到卡片，键盘用户不用从向导重新 Tab 一遍；preventScroll 避免打断上面的滚动。
+    el.focus({ preventScroll: true })
   }
 
   function renderWizard() {
@@ -143,6 +154,9 @@ export function initCores(coreById: Record<string, CoreLite>) {
       const active = answers[key] === value
       btn.classList.toggle('active', active)
       btn.setAttribute('aria-pressed', String(active))
+    })
+    root!.querySelectorAll<HTMLElement>('.wizard-question').forEach((fieldset, i) => {
+      fieldset.classList.toggle('is-answered', Boolean(answers[QUESTIONS[i].key]))
     })
     const answered = Object.values(answers).filter(Boolean).length
     const rec = recommendation()
@@ -173,6 +187,22 @@ export function initCores(coreById: Record<string, CoreLite>) {
       answers[key] = value
       renderWizard()
     })
+    // 同一问内方向键移动并选中（单选语义），Home/End 跳首尾；Tab 仍可逐个到达。
+    btn.addEventListener('keydown', (event) => {
+      if (!['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return
+      const group = [...(btn.closest('.wizard-question')?.querySelectorAll<HTMLButtonElement>('[data-wizard]') || [])]
+      if (!group.length) return
+      event.preventDefault()
+      const index = group.indexOf(btn)
+      const target = event.key === 'Home' ? 0
+        : event.key === 'End' ? group.length - 1
+        : (index + (event.key === 'ArrowDown' || event.key === 'ArrowRight' ? 1 : -1) + group.length) % group.length
+      const next = group[target]
+      const [key, value] = (next.dataset.wizard || '').split(':')
+      answers[key] = value
+      renderWizard()
+      next.focus()
+    })
   })
   root.querySelector('[data-wizard-reset]')?.addEventListener('click', () => {
     QUESTIONS.forEach((q) => { answers[q.key] = '' })
@@ -182,11 +212,12 @@ export function initCores(coreById: Record<string, CoreLite>) {
   })
   root.querySelector('[data-wizard-skip]')?.addEventListener('click', () => {
     if (wizard) wizard.hidden = true
-    if (reopen) reopen.hidden = false
+    if (reopen) { reopen.hidden = false; reopen.focus() }
   })
   reopen?.addEventListener('click', () => {
     if (wizard) wizard.hidden = false
     reopen.hidden = true
+    root.querySelector<HTMLElement>('[data-wizard-title]')?.focus()
   })
 
   apply()

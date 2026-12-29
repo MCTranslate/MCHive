@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config'
+import react from '@astrojs/react'
 
 // GitHub Pages project sites live under /<repo>/; user/organization sites
 // (<owner>.github.io) live at the root. GITHUB_REPOSITORY is provided by
@@ -60,6 +61,7 @@ export default defineConfig({
   site,
   base,
   output: 'static',
+  integrations: [react()],
   trailingSlash: 'always',
   build: {
     format: 'directory',

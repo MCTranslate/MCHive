@@ -16,19 +16,31 @@ import { href } from '../lib/site'
       <div class="header-copy">
         <span class="eyebrow">SEARCH THE KNOWLEDGE BASE</span>
         <h1>搜索结果</h1>
-        <p data-search-summary><Icon name="search" size={14} /><span>输入教程名称、插件或遇到的问题。</span></p>
+        <p data-search-summary role="status" aria-live="polite"><Icon name="search" size={14} /><span>输入教程名称、插件或遇到的问题。</span></p>
       </div>
+      <form class="search-form" method="get" action={href('/search')} role="search">
+        <label for="search-q">搜索教程、插件和配置说明</label>
+        <div class="search-form-row">
+          <input id="search-q" name="q" type="search" placeholder="例如：Paper、权限、报错信息" autocomplete="off" data-search-input />
+          <button type="submit" class="btn btn-primary">搜索</button>
+        </div>
+        <p class="search-form-hint">可以用插件名、配置项名称或遇到的问题搜；付费插件会在结果里标明。</p>
+      </form>
     </header>
 
-    <div class="type-filters" aria-label="按内容类型筛选" data-type-filters hidden></div>
-    <div class="results-list" data-results hidden></div>
+    <div class="type-filters" role="group" aria-label="按内容类型筛选" data-type-filters hidden></div>
+    <h2 class="sr-only" data-results-title hidden>搜索结果列表</h2>
+    <ul class="results-list" data-results hidden></ul>
 
     <div class="empty-state search-empty" data-search-empty>
       <span class="icon"><Icon name="search" size={26} /></span>
       <span class="eyebrow empty-kicker" data-empty-kicker>SEARCH MCHIVE</span>
       <h2 data-empty-title>可以搜什么</h2>
       <p data-empty-copy>教程、插件资料、配置说明和常见问题都能搜。</p>
-      <a href={href('/tutorials')} class="btn btn-primary">浏览全部教程 <Icon name="arrow-right" size={15} /></a>
+      <div class="empty-actions">
+        <a href={href('/tutorials')} class="btn btn-primary">浏览全部教程 <Icon name="arrow-right" size={15} /></a>
+        <a href={href('/plugins')} class="btn btn-secondary">浏览插件中心</a>
+      </div>
     </div>
   </div>
   <script>
@@ -39,6 +51,9 @@ import { href } from '../lib/site'
     const filtersEl = document.querySelector<HTMLElement>('[data-type-filters]')!
     const resultsEl = document.querySelector<HTMLElement>('[data-results]')!
     const emptyEl = document.querySelector<HTMLElement>('[data-search-empty]')!
+    const resultsTitle = document.querySelector<HTMLElement>('[data-results-title]')!
+    const searchInput = document.querySelector<HTMLInputElement>('[data-search-input]')!
+    if (query) searchInput.value = query
     let activeType = '全部'
     let all: SearchEntry[] = []
 
@@ -55,28 +70,38 @@ import { href } from '../lib/site'
 
       const results = activeType === '全部' ? all : all.filter((i) => i.type === activeType)
       resultsEl.hidden = results.length === 0
+      resultsTitle.hidden = results.length === 0
       emptyEl.hidden = results.length > 0
       resultsEl.innerHTML = results.map((item, index) => `
-        <a class="result-row" href="${escapeHtml(item.url)}" style="animation-delay:${Math.min(index, 12) * 35}ms">
+        <li><a class="result-row" href="${escapeHtml(item.url)}" style="animation-delay:${Math.min(index, 12) * 35}ms">
           <span class="result-tile${item.type !== '插件' ? ' is-guide' : ''}" aria-hidden="true">${item.type === '插件' ? '◆' : '▤'}</span>
           <span class="result-copy">
-            <span class="result-type">${escapeHtml(item.type)}${item.category ? ` · ${escapeHtml(item.category)}` : ''}${item.pricingLabel ? `<em class="result-pricing">${escapeHtml(item.pricingLabel)}</em>` : ''}</span>
+            <span class="result-type">${escapeHtml(item.type)}${item.category ? ` · ${escapeHtml(item.category)}` : ''}${item.pricingLabel ? `<em class="result-pricing result-pricing--${escapeHtml(item.pricing || 'paid')}">${escapeHtml(item.pricingLabel)}</em>` : ''}</span>
             <b>${escapeHtml(item.name)}</b>
             <small>${escapeHtml(item.excerpt || item.description)}</small>
           </span>
           <span class="result-arrow" aria-hidden="true">↗</span>
-        </a>`).join('')
+        </a></li>`).join('')
     }
 
     async function run() {
       if (!query) { render(); return }
       summary.innerHTML = `“${escapeHtml(query)}” 正在搜索…`
-      all = await searchContent(query, 80)
+      try {
+        all = await searchContent(query, 80)
+      } catch {
+        summary.innerHTML = `“${escapeHtml(query)}” 搜索没完成`
+        document.querySelector('[data-empty-kicker]')!.textContent = 'SEARCH FAILED'
+        document.querySelector('[data-empty-title]')!.textContent = '搜索没完成。'
+        document.querySelector('[data-empty-copy]')!.textContent = '可能是网络问题。可以检查网络后在上方重新搜索，或先浏览全部教程和插件。'
+        render()
+        return
+      }
       summary.innerHTML = `“${escapeHtml(query)}” 找到 <b>${all.length}</b> 条相关内容`
       if (!all.length) {
         document.querySelector('[data-empty-kicker]')!.textContent = 'NO RESULTS'
         document.querySelector('[data-empty-title]')!.textContent = '没有找到匹配内容。'
-        document.querySelector('[data-empty-copy]')!.textContent = '可以把关键词写短一点，或改用插件名、配置项名称。'
+        document.querySelector('[data-empty-copy]')!.textContent = '可以把关键词写短一点，或改用插件名、配置项名称，在上方重新搜索；也可以先浏览全部教程和插件。'
       }
       render()
     }

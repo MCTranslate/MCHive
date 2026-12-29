@@ -126,7 +126,7 @@ function badgeIcon(badge: string) {
 
   <section class:list={['filter-panel', { 'plugin-filters': kind === 'plugins' }]} aria-label="内容筛选">
     {kind === 'plugins' && pluginCategories.length > 2 && (
-      <div class="category-chips">
+      <div class="category-chips" role="group" aria-label="插件分类">
         {pluginCategories.map((cat) => (
           <button type="button" class:list={['category-chip', { active: cat.name === 'all' }]} aria-pressed={cat.name === 'all' ? 'true' : 'false'} data-category={cat.name}>
             <Icon name={cat.name === 'all' ? 'layers' : categoryIcon(cat.name)} size={13} />
@@ -137,11 +137,12 @@ function badgeIcon(badge: string) {
       </div>
     )}
     <div class="index-toolbar">
-      <span class="result-summary">
+      <span class="result-summary" data-result-summary tabindex="-1">
         <Icon name="sliders" size={15} />
-        {isTools ? '工具规划' : '筛选结果'} <b data-result-count>{items.length}</b>
+        {isTools ? '工具规划' : '筛选结果'} <b data-result-count>{items.length}</b> 个
         <small data-shown-count hidden></small>
       </span>
+      <span class="sr-only" role="status" aria-live="polite" aria-atomic="true" data-result-live>筛选结果 {items.length} 个，当前显示 {Math.min(24, items.length)} 个</span>
       <div class="toolbar-controls">
         {kind === 'plugins' && (
           <label class="select-control">
@@ -177,14 +178,14 @@ function badgeIcon(badge: string) {
           </label>
         )}
         {kind === 'plugins' && (
-          <div class="view-toggle" aria-label="切换显示方式">
+          <div class="view-toggle" role="group" aria-label="切换显示方式">
             <button type="button" class="active" aria-pressed="true" data-view="list"><Icon name="list" size={14} />列表</button>
             <button type="button" aria-pressed="false" data-view="grid"><Icon name="grid" size={14} />网格</button>
           </div>
         )}
         <label class="index-search">
           <Icon name="search" size={15} />
-          <input data-filter="q" placeholder={kind === 'plugins' ? '搜索插件、功能或标签' : '搜索标题或关键词'} />
+          <input type="search" autocomplete="off" enterkeyhint="search" data-filter="q" aria-label={kind === 'plugins' ? '搜索插件、功能或标签' : '搜索标题或关键词'} placeholder={kind === 'plugins' ? '搜索插件、功能或标签' : '搜索标题或关键词'} />
           <button type="button" aria-label="清除搜索" data-clear-query hidden><Icon name="x" size={14} /></button>
         </label>
       </div>
@@ -192,27 +193,27 @@ function badgeIcon(badge: string) {
   </section>
 
   {!isTools && (
-    <button type="button" class="filter-fab" aria-expanded="false" aria-label="打开筛选">
+    <button type="button" class="filter-fab" aria-expanded="false" aria-haspopup="dialog" aria-controls="filter-overlay" aria-label="打开筛选">
       <Icon name="sliders" size={16} />筛选
       <b class="filter-fab-count" hidden>0</b>
     </button>
   )}
 
   {!isTools && (
-    <div class="filter-overlay" role="dialog" aria-modal="true" aria-label="筛选" hidden>
+    <div class="filter-overlay" id="filter-overlay" role="dialog" aria-modal="true" aria-labelledby="filter-sheet-title" hidden>
       <div class="filter-overlay-backdrop" data-close-overlay></div>
       <div class="filter-sheet">
         <div class="filter-sheet-head">
-          <strong><Icon name="sliders" size={15} />筛选 · <span data-result-count>{items.length}</span> 个结果</strong>
+          <strong id="filter-sheet-title"><Icon name="sliders" size={15} />筛选 · <span data-result-count>{items.length}</span> 个结果</strong>
           <button type="button" class="filter-sheet-close" aria-label="关闭筛选" data-close-overlay><Icon name="x" size={16} /></button>
         </div>
         <label class="index-search filter-sheet-search">
           <Icon name="search" size={15} />
-          <input data-filter="q" placeholder={kind === 'plugins' ? '搜索插件、功能或标签' : '搜索标题或关键词'} />
+          <input type="search" autocomplete="off" enterkeyhint="search" data-filter="q" aria-label={kind === 'plugins' ? '搜索插件、功能或标签' : '搜索标题或关键词'} placeholder={kind === 'plugins' ? '搜索插件、功能或标签' : '搜索标题或关键词'} />
           <button type="button" aria-label="清除搜索" data-clear-query hidden><Icon name="x" size={14} /></button>
         </label>
         {kind === 'plugins' && pluginCategories.length > 2 && (
-          <div class="category-chips">
+          <div class="category-chips" role="group" aria-label="插件分类">
             {pluginCategories.map((cat) => (
               <button type="button" class:list={['category-chip', { active: cat.name === 'all' }]} aria-pressed={cat.name === 'all' ? 'true' : 'false'} data-category={cat.name}>
                 <Icon name={cat.name === 'all' ? 'layers' : categoryIcon(cat.name)} size={13} />
@@ -255,7 +256,7 @@ function badgeIcon(badge: string) {
             </select>
           </label>
           {kind === 'plugins' && (
-            <div class="view-toggle" aria-label="切换显示方式">
+            <div class="view-toggle" role="group" aria-label="切换显示方式">
               <button type="button" class="active" aria-pressed="true" data-view="list"><Icon name="list" size={14} />列表</button>
               <button type="button" aria-pressed="false" data-view="grid"><Icon name="grid" size={14} />网格</button>
             </div>
@@ -313,6 +314,7 @@ function badgeIcon(badge: string) {
     <div class="empty-state index-empty" hidden>
       <span class="icon"><Icon name="search" size={26} /></span>
       <h3>{config.emptyText}</h3>
+      <p class="index-empty-hint">清除筛选后会显示全部内容，再换个关键词或分类查找。</p>
       <button type="button" class="btn btn-secondary" data-clear-filters><Icon name="x" size={14} />清除筛选</button>
     </div>
   </div>

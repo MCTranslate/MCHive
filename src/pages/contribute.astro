@@ -36,14 +36,15 @@ const checklist = [
       <div class="heading-mark" aria-hidden="true"><BrandMark size={92} /></div>
     </header>
 
+    <h2 class="sr-only">贡献方式</h2>
     <section class="contribution-types" aria-label="贡献方式">
       {contributionTypes.map((item) => (
         <article class="contribution-card">
           <div class="card-top">
             <span class="icon-tile"><Icon name={item.icon} size={21} /></span>
-            <span class="step">{item.step}</span>
+            <span class="step" aria-hidden="true">{item.step}</span>
           </div>
-          <h2>{item.title}</h2>
+          <h3>{item.title}</h3>
           {item.step === '01' && <p>在 <code>content/guides/</code> 新建 Markdown 文件，并在文件顶部用 frontmatter 写 <code>id</code>、<code>title</code>、<code>description</code>、<code>tags</code>。</p>}
           {item.step === '02' && <p>复制 <code>content/plugins/_template/</code>，在 <code>tutorial.md</code> 的 frontmatter 中写插件元数据（名称、版本、描述、分类等）。其中 <code>pricing</code> 必填：付费插件必须特别声明，禁止隐瞒；非免费时正文开头要写付费声明。</p>}
           {item.step === '03' && <p>把可以直接使用的语言或配置文件放进对应插件的下载目录，并在插件索引中列出文件名和用途。</p>}
@@ -63,13 +64,13 @@ const checklist = [
       <ol class="workflow-list">
         {checklist.map((text, index) => (
           <li>
-            <span class="check-mark"><Icon name="check" size={14} /></span>
-            <span><b class="check-index">{String(index + 1).padStart(2, '0')}</b>{text}</span>
+            <span class="check-mark" aria-hidden="true"><Icon name="check" size={14} /></span>
+            <span><b class="check-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</b>{text}</span>
           </li>
         ))}
         <li>
-          <span class="check-mark"><Icon name="terminal" size={14} /></span>
-          <span><b class="check-index">04</b>在本地运行 <code>npm run validate</code> 与 <code>npm run build</code>，再通过 GitHub Pull Request 提交。PR 会自动跑内容校验与 Astro 构建。</span>
+          <span class="check-mark" aria-hidden="true"><Icon name="terminal" size={14} /></span>
+          <span><b class="check-index" aria-hidden="true">04</b>在本地运行 <code>npm run validate</code> 与 <code>npm run build</code>，再通过 GitHub Pull Request 提交。PR 会自动跑内容校验与 Astro 构建。</span>
         </li>
       </ol>
     </section>

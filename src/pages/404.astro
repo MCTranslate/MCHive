@@ -6,18 +6,20 @@ import '../styles/pages/notfound.css'
 import { href } from '../lib/site'
 ---
 <BaseLayout title="404 — MCHive" description="这个页面不存在。">
-  <main class="not-found">
+  {/* BaseLayout 已提供 <main id="main-content">，这里用 section 避免嵌套 main。 */}
+  <section class="not-found" aria-labelledby="not-found-title">
     <div class="not-found-card">
       <div class="mark-row"><BrandMark size={60} /></div>
       <span class="eyebrow">PAGE NOT FOUND / 404</span>
       <p class="error-glyph" aria-hidden="true">404</p>
-      <h1>这个页面不存在。</h1>
-      <p class="error-copy">地址可能已经变了，或者这个页面还没写。</p>
+      <h1 id="not-found-title">这个页面不存在。</h1>
+      <p class="error-copy">地址可能已经变了，或者这个页面还没写。可以回首页，或者直接搜索要找的内容。</p>
       <div class="error-actions">
         <a class="btn btn-primary" href={href('/')}><Icon name="home" size={16} />返回首页</a>
+        <a class="btn btn-secondary" href={href('/search')}><Icon name="search" size={16} />搜索内容</a>
         <a class="btn btn-secondary" href={href('/tutorials')}><Icon name="book-open" size={16} />浏览教程</a>
         <a class="btn btn-secondary" href={href('/plugins')}><Icon name="puzzle" size={16} />插件中心</a>
       </div>
     </div>
-  </main>
+  </section>
 </BaseLayout>

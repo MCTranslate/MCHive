@@ -37,7 +37,7 @@ const related = guides.filter((g) => g.data.id !== data.id)
 
     <div data-pagefind-body>
       <header class="guide-header">
-        <div class="guide-tile">
+        <div class="guide-tile" aria-hidden="true">
           <Icon name={guideIcon(data.id)} size={30} strokeWidth={1.6} />
           {data.order && <span class="tile-step">{String(data.order).padStart(2, '0')}</span>}
         </div>
@@ -59,8 +59,8 @@ const related = guides.filter((g) => g.data.id !== data.id)
         <aside class="guide-sidebar" aria-label="教程导航" data-pagefind-ignore>
           <span class="sidebar-title"><Icon name="book-open" size={15} />开服指南</span>
           {guides.map((item) => (
-            <a href={href(`/guide/${item.data.id}`)} class:list={[{ active: item.data.id === data.id }]}>
-              <span class="side-icon"><Icon name={guideIcon(item.data.id)} size={15} /></span>
+            <a href={href(`/guide/${item.data.id}`)} class:list={[{ active: item.data.id === data.id }]} aria-current={item.data.id === data.id ? 'page' : undefined}>
+              <span class="side-icon" aria-hidden="true"><Icon name={guideIcon(item.data.id)} size={15} /></span>
               <span class="side-name">{item.data.title}</span>
               <small>{item.data.tags?.[0] || '指南'}</small>
             </a>
@@ -93,35 +93,35 @@ const related = guides.filter((g) => g.data.id !== data.id)
 
     <footer class="related" data-pagefind-ignore>
       <span class="eyebrow">Keep Going</span>
-      <h3>开服路线</h3>
+      <h2>开服路线</h2>
       {(previous || next) && (
-        <div class="guide-sequence">
+        <nav class="guide-sequence" aria-label="上一篇与下一篇指南">
           {previous ? (
-            <a href={href(`/guide/${previous.data.id}`)} class="sequence-item">
+            <a href={href(`/guide/${previous.data.id}`)} class="sequence-item" rel="prev">
               <span class="seq-dir"><Icon name="arrow-left" size={14} />上一步</span>
               <span class="seq-main">
-                <span class="seq-tile"><Icon name={guideIcon(previous.data.id)} size={19} /></span>
+                <span class="seq-tile" aria-hidden="true"><Icon name={guideIcon(previous.data.id)} size={19} /></span>
                 <b>{previous.data.title}</b>
               </span>
             </a>
           ) : <span></span>}
           {next ? (
-            <a href={href(`/guide/${next.data.id}`)} class="sequence-item next">
+            <a href={href(`/guide/${next.data.id}`)} class="sequence-item next" rel="next">
               <span class="seq-dir">下一步<Icon name="arrow-right" size={14} /></span>
               <span class="seq-main">
                 <b>{next.data.title}</b>
-                <span class="seq-tile"><Icon name={guideIcon(next.data.id)} size={19} /></span>
+                <span class="seq-tile" aria-hidden="true"><Icon name={guideIcon(next.data.id)} size={19} /></span>
               </span>
             </a>
           ) : <span></span>}
-        </div>
+        </nav>
       )}
 
-      <h4 class="related-subtitle"><Icon name="compass" size={16} />全部指南</h4>
+      <h3 class="related-subtitle"><Icon name="compass" size={16} />全部指南</h3>
       <div class="related-list">
         {related.map((g) => (
           <a href={href(`/guide/${g.data.id}`)} class="related-item">
-            <span class="related-tile"><Icon name={guideIcon(g.data.id)} size={20} /></span>
+            <span class="related-tile" aria-hidden="true"><Icon name={guideIcon(g.data.id)} size={20} /></span>
             <span class="related-body">
               <span class="related-name">{g.data.title}</span>
               <span class="related-desc">{g.data.description}</span>
@@ -132,6 +132,7 @@ const related = guides.filter((g) => g.data.id !== data.id)
       </div>
     </footer>
 
+    <p class="sr-only" role="status" aria-live="polite" data-anchor-status></p>
     <button type="button" class="back-to-top" aria-label="回到顶部" data-back-to-top>
       <Icon name="arrow-up" size={19} />
     </button>
@@ -149,12 +150,18 @@ const related = guides.filter((g) => g.data.id !== data.id)
       anchor.className = 'heading-anchor'
       anchor.textContent = '#'
       anchor.href = `#${heading.id}`
-      anchor.setAttribute('aria-label', '复制本节链接')
-      anchor.addEventListener('click', (event) => {
+      anchor.setAttribute('aria-label', `复制“${heading.textContent?.trim() || '本节'}”一节的链接`)
+      anchor.addEventListener('click', async (event) => {
         event.preventDefault()
         const url = `${window.location.href.split('#')[0]}#${heading.id}`
-        navigator.clipboard.writeText(url).catch(() => {})
-        anchor.textContent = 'OK'
+        const status = document.querySelector('[data-anchor-status]')
+        try {
+          await navigator.clipboard.writeText(url)
+          anchor.textContent = 'OK'
+          if (status) status.textContent = '本节链接已复制。'
+        } catch {
+          if (status) status.textContent = '复制失败，链接是 ' + url
+        }
         window.setTimeout(() => { anchor.textContent = '#' }, 1400)
       })
       heading.appendChild(anchor)
@@ -187,6 +194,15 @@ const related = guides.filter((g) => g.data.id !== data.id)
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onScroll, { passive: true })
     onScroll()
-    backToTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }))
+    // 模板层只保证图片有 alt 属性并懒加载；alt 写什么仍由内容作者决定，不在这里编造。
+    document.querySelectorAll<HTMLImageElement>('.markdown-body img').forEach((img) => {
+      if (!img.hasAttribute('alt')) img.setAttribute('alt', '')
+      if (!img.hasAttribute('loading')) img.loading = 'lazy'
+      img.decoding = 'async'
+    })
+    backToTop?.addEventListener('click', () => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })
+    })
   </script>
 </BaseLayout>

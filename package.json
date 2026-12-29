@@ -15,11 +15,18 @@
     "@astrojs/check": "^0.9.12",
     "@astrojs/markdown-remark": "^7.4.0",
     "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "astro": "^7.5.4",
     "pagefind": "^1.6.0",
     "typescript": "^6.0.3"
   },
   "engines": {
     "node": ">=22.23.4"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.11",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   }
 }

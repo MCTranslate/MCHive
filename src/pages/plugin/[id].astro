@@ -52,7 +52,7 @@ function downloadName(item: (typeof downloads)[number]) {
     <div data-pagefind-body>
       <header class="detail-header">
         <div class="header-info">
-          <div class="plugin-tile">
+          <div class="plugin-tile" aria-hidden="true">
             <span class="tile-letter">{data.name[0]}</span>
             <span class="tile-badge"><Icon name={categoryIcon(data.category)} size={17} /></span>
           </div>
@@ -103,6 +103,8 @@ function downloadName(item: (typeof downloads)[number]) {
             type="button"
             class:list={['tab', { active: i === 0 }]}
             role="tab"
+            id={`plugin-tab-${section.id}`}
+            aria-controls={`plugin-panel-${section.id}`}
             aria-selected={i === 0 ? 'true' : 'false'}
             tabindex={i === 0 ? 0 : -1}
             data-tab={section.id}
@@ -114,7 +116,7 @@ function downloadName(item: (typeof downloads)[number]) {
 
       <div class="tab-content">
         {sections.map((section, i) => (
-          <div data-tab-panel={section.id} hidden={i !== 0}>
+          <div data-tab-panel={section.id} id={`plugin-panel-${section.id}`} role="tabpanel" aria-labelledby={`plugin-tab-${section.id}`} tabindex="0" hidden={i !== 0}>
             {section.id === 'tutorial' ? (
               <div class="doc-panel"><div class="markdown-body"><Content /></div></div>
             ) : (
@@ -122,7 +124,7 @@ function downloadName(item: (typeof downloads)[number]) {
                 <div class="section-desc">
                   <span class="icon-tile"><Icon name={tabIcon(section.id)} size={20} /></span>
                   <div>
-                    <h3>{sectionTitle(section)}</h3>
+                    <h2>{sectionTitle(section)}</h2>
                     {section.description && <p>{section.description}</p>}
                   </div>
                 </div>
@@ -140,12 +142,18 @@ function downloadName(item: (typeof downloads)[number]) {
       </div>
     </div>
 
+    <p class="sr-only" role="status" aria-live="polite" data-copy-status></p>
+    <noscript>
+      <style>.plugin-tabs { display: none; } [data-tab-panel] { display: block !important; }</style>
+      <p class="plugin-noscript">未启用 JavaScript：教程、语言文件与配置文件依次全部显示在下方，可以直接阅读和手动复制。</p>
+    </noscript>
+
     {downloads.length > 0 ? (
       <footer class="download-section" data-pagefind-ignore>
         <div class="download-head">
           <div>
             <span class="eyebrow">Downloads</span>
-            <h3 class="download-title">可用文件</h3>
+            <h2 class="download-title">可用文件</h2>
           </div>
           <span class="download-count"><Icon name="folder" size={14} />{downloads.length} 个文件</span>
         </div>
@@ -176,7 +184,7 @@ function downloadName(item: (typeof downloads)[number]) {
         <div class="empty-download">
           <span class="icon-tile download-icon is-empty"><Icon name="folder" size={20} /></span>
           <div>
-            <p>暂无可下载文件</p>
+            <h2>暂无可下载文件</h2>
             <span class="note">可以在上方的 Lang / Config 标签页里直接复制内容。</span>
           </div>
         </div>
@@ -185,20 +193,20 @@ function downloadName(item: (typeof downloads)[number]) {
 
     <nav class="plugin-pager" aria-label="相邻插件" data-pagefind-ignore>
       {previous ? (
-        <a href={href(`/plugin/${previous.data.id}`)} class="pager-card">
+        <a href={href(`/plugin/${previous.data.id}`)} class="pager-card" rel="prev">
           <span class="pager-dir"><Icon name="arrow-left" size={14} />上一个插件</span>
           <span class="pager-main">
-            <span class="pager-tile"><Icon name={categoryIcon(previous.data.category)} size={18} /></span>
+            <span class="pager-tile" aria-hidden="true"><Icon name={categoryIcon(previous.data.category)} size={18} /></span>
             <span class="pager-text"><b>{previous.data.name}</b><small>{previous.data.category}</small></span>
           </span>
         </a>
       ) : <span class="pager-placeholder"></span>}
       {next && (
-        <a href={href(`/plugin/${next.data.id}`)} class="pager-card pager-next">
+        <a href={href(`/plugin/${next.data.id}`)} class="pager-card pager-next" rel="next">
           <span class="pager-dir">下一个插件<Icon name="arrow-right" size={14} /></span>
           <span class="pager-main">
             <span class="pager-text"><b>{next.data.name}</b><small>{next.data.category}</small></span>
-            <span class="pager-tile"><Icon name={categoryIcon(next.data.category)} size={18} /></span>
+            <span class="pager-tile" aria-hidden="true"><Icon name={categoryIcon(next.data.category)} size={18} /></span>
           </span>
         </a>
       )}
@@ -218,7 +226,7 @@ function downloadName(item: (typeof downloads)[number]) {
         <div class="related-grid">
           {related.map((item) => (
             <a class="related-card" href={href(`/plugin/${item.data.id}`)}>
-              <span class="related-tile">
+              <span class="related-tile" aria-hidden="true">
                 <span class="tile-letter">{item.data.name[0]}</span>
                 <span class="tile-badge"><Icon name={categoryIcon(item.data.category)} size={13} /></span>
               </span>
@@ -257,10 +265,12 @@ function downloadName(item: (typeof downloads)[number]) {
     tabs.forEach((tab, index) => {
       tab.addEventListener('click', () => selectTab(tab.dataset.tab || 'tutorial'))
       tab.addEventListener('keydown', (event) => {
-        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
         event.preventDefault()
-        const dir = event.key === 'ArrowRight' ? 1 : -1
-        const next = tabs[(index + dir + tabs.length) % tabs.length]
+        const target = event.key === 'Home' ? 0
+          : event.key === 'End' ? tabs.length - 1
+          : (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length
+        const next = tabs[target]
         selectTab(next.dataset.tab || 'tutorial', true)
       })
     })
@@ -271,14 +281,23 @@ function downloadName(item: (typeof downloads)[number]) {
       button.addEventListener('click', async () => {
         const body = document.querySelector(`[data-section-body="${button.dataset.copySection}"] code`)?.textContent || ''
         const label = button.querySelector('span')
+        const status = document.querySelector('[data-copy-status]')
         try {
           await navigator.clipboard.writeText(body)
           if (label) label.textContent = '已复制'
+          if (status) status.textContent = '文件内容已复制到剪贴板。'
         } catch {
           if (label) label.textContent = '复制失败'
+          if (status) status.textContent = '复制失败，请在下方文件内容里手动选中全文复制。'
         }
         window.setTimeout(() => { if (label) label.textContent = '复制内容' }, 1400)
       })
+    })
+    // 模板层只保证图片有 alt 属性并懒加载；alt 写什么仍由内容作者决定，不在这里编造。
+    document.querySelectorAll<HTMLImageElement>('.markdown-body img').forEach((img) => {
+      if (!img.hasAttribute('alt')) img.setAttribute('alt', '')
+      if (!img.hasAttribute('loading')) img.loading = 'lazy'
+      img.decoding = 'async'
     })
     document.querySelectorAll<HTMLAnchorElement>('[data-download]').forEach((link) => {
       link.addEventListener('click', () => {

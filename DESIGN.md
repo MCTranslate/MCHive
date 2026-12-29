@@ -45,15 +45,15 @@
 | `--surface-hover` | `#efe9dc` | 弱填充 hover |
 | `--bg-tertiary` | `#f1ece1` | 更深一档填充 |
 | `--text-primary` | `#26221c` | 标题、主按钮、关键文字 |
-| `--text-secondary` | `#4a453c` | 正文 |
-| `--text-muted` | `#706758` | 元信息、说明小字 |
+| `--text-secondary` | `#403a32` | 正文 |
+| `--text-muted` | `#65594d` | 元信息、说明小字 |
 | `--accent` | `#5c5478` | 唯一主强调：链接、焦点、选中 |
 | `--accent-hover` | `#4c4566` | 强调 hover |
 | `--accent-strong` | `#443d5e` | 强调文字 |
-| `--accent-2` | `#6b7a5e` | 次要语义点缀，不与主强调冲突 |
+| `--accent-2` | `#526347` | 次要语义点缀，不与主强调冲突 |
 | `--blush` | `#a67c52` | eyebrow 短线、引用边线等暖铜点缀 |
-| `--border` | `#e4ddd0` | 发丝线 |
-| `--border-strong` | `#c9bda6` | 强线、控件描边 |
+| `--border` | `#d8cdbb` | 发丝线 |
+| `--border-strong` | `#b7a888` | 强线、控件描边 |
 
 ### Dark
 
@@ -64,12 +64,12 @@
 | `--bg-card` | `#201d18` | 卡片面 |
 | `--surface` | `#23201b` | 弱填充 |
 | `--text-primary` | `#ece6da` | 标题与关键文字 |
-| `--text-secondary` | `#c9c0ae` | 正文 |
-| `--text-muted` | `#9a9080` | 元信息 |
+| `--text-secondary` | `#d8cfbd` | 正文 |
+| `--text-muted` | `#b3a893` | 元信息 |
 | `--accent` | `#a79cc4` | 主强调提亮版 |
 | `--accent-strong` | `#b8add4` | 强调文字 |
-| `--border` | `rgba(236,230,218,.13)` | 发丝线 |
-| `--border-strong` | `rgba(236,230,218,.26)` | 强线 |
+| `--border` | `rgba(236,230,218,.20)` | 发丝线 |
+| `--border-strong` | `rgba(236,230,218,.36)` | 强线 |
 
 ### Pricing semantic colors
 
@@ -108,8 +108,10 @@
 - 中文正文行高 1.8 左右；长文单行约 35–45 个汉字。
 - 标题字距 `-0.01em`；eyebrow 可用 `.24em`，正文不要拉字距。
 - 数字用 tabular-nums，避免列表和统计跳动。
-- 新组件先用 token 里的字号。`src/styles/pages/` 现有页面样式里大量
-  11/11.5/12.5/13.5px 是历史遗留，不要再增加。
+- 字号只用 token 阶梯：badge 11 / caption 12 / small 13 / ui 14 /
+  body-ui 15 / body 16 / lead 18 / h4 17 / h3 20 / h2 25 / h1 31 /
+  display clamp(32,4.4vw,44) / display-sm clamp(26,3.8vw,36)。
+  页面 CSS 不再写裸 px 字号。
 
 ## 4. Layout Principles
 
@@ -158,8 +160,8 @@
 - 主按钮：墨色实心，纸色文字，8px 圆角，最小高度 40px，
   内边距 `9px 20px`。hover 变鸢尾深色，不位移、不流光。
 - 次按钮：透明底、强发丝描边、墨色文字。hover 只加深描边。
-- 触控目标尽量 44×44px；桌面密集控件至少 38px 高，
-  移动端和 coarse pointer 下补到 44px。
+- 触控目标：桌面点击区至少 36px（--control-sm），控件 40px
+  （--control）；coarse pointer 下统一补到 44px（--control-lg）。
 
 ### Chips / Tabs / Tags
 
@@ -184,7 +186,7 @@
 - H2 下方 1px 发丝线；H3 不加装饰点。
 - 链接鸢尾色、1px 下划线、offset 3px；hover 加深下划线颜色。
 - 引用：左侧 2px 暖铜线，衬线，透明底。
-- 代码块：深墨底 `#211d18`、暖纸字 `#ece6da`、8px 圆角、无阴影。
+- 代码块跟随主题：浅色浅底 `#f4efe5` 深字，深色深底 `#211d18` 浅字；语法高亮用高对比双主题，悬停不变色。8px 圆角、无阴影。
 - 表格用发丝线，表头弱填充，不要用斑马纹盖过正文。
 
 ### Pricing
@@ -195,19 +197,20 @@
 
 ## 8. Motion
 
-- 只动 opacity 和 transform。页面切换淡入约 300ms，
-  列表浮现约 650ms、位移不超过 12px。
+- 动效 token：--dur-fast 150ms / --dur-base 240ms / --dur-slow 420ms，
+  --ease-out 入场、--ease-in-out 状态切换。只动 opacity 和 transform
+  （插件页候选栏高度收起是既有例外，带滞回防抽搐）。
+  页面切换淡入约 300ms，列表浮现位移不超过 12px。
 - hover 位移不超过 2px。不要背景漂移、流光、呼吸光晕。
 - `prefers-reduced-motion: reduce` 时取消位移和循环动画，
   内容必须直接可见。
 
 ## 9. Responsive Behavior
 
-- 主要断点：700px 移动端；900–1020px 平板/窄桌面；
-  指南目录在 1199px 以下收起。不要为单个组件新增断点，
-  先看现有页面同类布局用的断点。
+- 断点只有三档：700px 移动端、900px 平板、1020px 窄桌面。
+  不要为单个组件新增断点。
 - 移动端：gutter 18px，区块间距 64px，卡片内边距 18px，
-  正文 15.5px / 1.82。
+  正文 15px / 1.82。
 - 导航、筛选、目录在移动端必须可达且不遮挡正文；
   横向 chips/tabs 可以滚动，但不能造成整页横向溢出。
 - 表格和代码块内部横向滚动，页面本身不横向滚动。
@@ -239,4 +242,22 @@
 > 改完检查浅色/深色对比度、移动端触控区、横向溢出和 reduced-motion。
 
 快速颜色参考：纸 `#faf8f3`，墨 `#26221c`，鸢尾 `#5c5478`，
-线 `#e4ddd0`；深色底 `#171512`，深色字 `#ece6da`，深色鸢尾 `#a79cc4`。
+线 `#d8cdbb`；深色底 `#171512`，深色字 `#ece6da`，深色鸢尾 `#a79cc4`。
+
+## 12. React 岛与无障碍（2026-12-29 UI/UX 重构）
+
+- React 只用在状态复杂的交互岛：全局搜索弹窗（client:idle，
+  触发器 SSR 为搜索页链接，no-JS 可达）与脚本生成器
+  （client:visible，SSR 输出默认脚本）。内容页、插件索引筛选、
+  核心筛选保持 Astro 静态 HTML + 原生 DOM，不为用 React 而用。
+- 不引入 Motion/NumberFlow/dnd-kit/Animate UI/React Bits/Magic UI/
+  affectUI：本站无拖拽、数字动画用原生 count-up、组件库与编辑风
+  冲突或带 Commons Clause/付费边界，CSS transition 已够。
+- 键盘：弹窗焦点陷阱 + Esc + 焦点归还；tabs 方向键/Home/End；
+  skip-link 到主内容；结果数变化 aria-live 播报完整短语。
+- 插件页候选栏：向下累计 >70px 收起、向上累计 >90px 展开、
+  切换锁定 400ms；用输入模态区分键盘/鼠标，只有键盘模态
+  阻止收起，鼠标点选分类后 blur。不要改回单靠 :focus-visible
+  判断（自动化/部分浏览器点击后仍匹配，会永不收起）。
+- 对比度：正文/小字双模式逐对计算 ≥4.5:1；accent-2 浅色
+  已加深到 #526347（原 #6b7a5e 在纸面上只有约 4.3:1）。

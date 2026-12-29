@@ -1,6 +1,3 @@
-import { searchContent, highlight, type SearchEntry } from './search'
-
-const base = import.meta.env.BASE_URL || '/'
 const themeModes = ['system', 'light', 'dark'] as const
 type ThemeMode = (typeof themeModes)[number]
 const themeLabels: Record<ThemeMode, string> = { system: '跟随系统', light: '浅色模式', dark: '深色模式' }
@@ -74,103 +71,12 @@ function closeThemeMenu() {
   trigger?.setAttribute('aria-expanded', 'false')
 }
 
-// ---------- search dialog ----------
-let searchItems: SearchEntry[] = []
-let activeIndex = 0
-let searchSeq = 0
-
-function readRecent(): string[] {
-  try {
-    const parsed = JSON.parse(localStorage.getItem('mchive-recent-searches') || '[]')
-    return Array.isArray(parsed) ? parsed.filter((v) => typeof v === 'string').slice(0, 5) : []
-  } catch { return [] }
-}
-
-function remember(keyword: string) {
-  const value = keyword.trim()
-  if (!value) return
-  const next = [value, ...readRecent().filter((v) => v !== value)].slice(0, 5)
-  try { localStorage.setItem('mchive-recent-searches', JSON.stringify(next)) } catch { /* ignore */ }
-}
-
-function renderSearch(query: string) {
-  const list = document.querySelector<HTMLElement>('#global-search-results')
-  const input = document.querySelector<HTMLInputElement>('#global-search')
-  if (!list || !input) return
-  const recent = readRecent()
-  const recentHtml = !query.trim() && recent.length
-    ? `<div class="recent-searches"><p class="search-caption">最近搜索</p><div>${recent.map((k) => `<button type="button" data-recent="${k.replace(/"/g, '&quot;')}">${k.replace(/</g, '&lt;')}</button>`).join('')}</div></div>`
-    : ''
-  const caption = `<p class="search-caption">${query.trim() ? '匹配内容' : '快速访问'}</p>`
-  const rows = searchItems.map((item, index) => `
-    <button type="button" id="search-option-${index}" class="search-result${index === activeIndex ? ' active' : ''}" role="option" aria-selected="${index === activeIndex}" data-search-index="${index}">
-      <span class="result-type">${item.type}${item.pricingLabel ? `<em class="result-pricing">${item.pricingLabel}</em>` : ''}</span>
-      <span class="result-copy"><strong>${highlight(item.name, query)}</strong><small>${highlight(item.excerpt || item.description, query)}</small></span>
-      <span class="result-arrow" aria-hidden="true">↗</span>
-    </button>`).join('')
-  const empty = searchItems.length ? '' : '<div class="search-empty"><span class="search-empty-icon">◎</span>没有找到相关内容，试试插件名、关键词或问题描述。</div>'
-  list.innerHTML = recentHtml + caption + rows + empty
-  input.setAttribute('aria-activedescendant', searchItems[activeIndex] ? `search-option-${activeIndex}` : '')
-  list.querySelectorAll<HTMLButtonElement>('[data-recent]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      input.value = btn.dataset.recent || ''
-      void updateSearch()
-      input.focus()
-    })
-  })
-  list.querySelectorAll<HTMLButtonElement>('[data-search-index]').forEach((btn) => {
-    btn.addEventListener('mouseenter', () => { activeIndex = Number(btn.dataset.searchIndex); renderSearch(input.value) })
-    btn.addEventListener('click', () => goTo(searchItems[Number(btn.dataset.searchIndex)]))
-  })
-}
-
-async function updateSearch() {
-  const input = document.querySelector<HTMLInputElement>('#global-search')
-  if (!input) return
-  const seq = ++searchSeq
-  const query = input.value
-  const results = await searchContent(query, query.trim() ? 8 : 6)
-  if (seq !== searchSeq) return
-  searchItems = results
-  activeIndex = 0
-  renderSearch(query)
-}
-
-function goTo(item?: SearchEntry) {
-  const input = document.querySelector<HTMLInputElement>('#global-search')
-  if (input?.value.trim()) remember(input.value)
-  if (item) window.location.href = item.url
-}
-
-function submitSearch() {
-  const input = document.querySelector<HTMLInputElement>('#global-search')
-  const query = input?.value.trim()
-  if (!query) return
-  remember(query)
-  window.location.href = `${base}search/?q=${encodeURIComponent(query)}`
-}
-
-function openSearch() {
-  const backdrop = document.querySelector<HTMLElement>('.search-backdrop')
-  const input = document.querySelector<HTMLInputElement>('#global-search')
-  closeMenu()
-  if (backdrop) backdrop.hidden = false
-  document.body.style.overflow = 'hidden'
-  void updateSearch()
-  requestAnimationFrame(() => { input?.focus(); input?.select() })
-}
-
-function closeSearch() {
-  const backdrop = document.querySelector<HTMLElement>('.search-backdrop')
-  if (backdrop) backdrop.hidden = true
-  document.body.style.overflow = ''
-}
-
 function closeMenu() {
   const nav = document.querySelector<HTMLElement>('.mobile-nav')
   const trigger = document.querySelector<HTMLButtonElement>('.menu-trigger')
   if (nav) nav.hidden = true
   trigger?.setAttribute('aria-expanded', 'false')
+  trigger?.setAttribute('aria-label', '打开导航菜单')
   trigger?.querySelectorAll('[data-menu-icon]').forEach((el) => {
     ;(el as HTMLElement).hidden = (el as HTMLElement).dataset.menuIcon !== 'menu'
   })
@@ -281,37 +187,94 @@ export function initLayout() {
   initCountUp()
   enhanceCodeBlocks()
 
-  document.querySelector('.search-trigger')?.addEventListener('click', openSearch)
-  document.querySelector('.close-search')?.addEventListener('click', closeSearch)
-  document.querySelector('[data-search-submit]')?.addEventListener('click', submitSearch)
-  const backdrop = document.querySelector<HTMLElement>('.search-backdrop')
-  backdrop?.addEventListener('click', (event) => { if (event.target === backdrop) closeSearch() })
-  const input = document.querySelector<HTMLInputElement>('#global-search')
-  input?.addEventListener('input', () => void updateSearch())
-  input?.addEventListener('keydown', (event) => {
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+  // 全局搜索 React 岛意图懒加载：hover/focus 预加载，点击/⌘K mount 并打开。
+  // 加载失败回退搜索页链接，不让用户点到死按钮。
+  document.addEventListener('mchive:close-mobile-nav', closeMenu)
+  const searchTrigger = document.getElementById('global-search-trigger') as HTMLAnchorElement | null
+  const searchRoot = document.getElementById('global-search-root')
+  let searchState: 'idle' | 'loading' | 'mounted' = 'idle'
+  const loadSearch = (autoOpen: boolean) => {
+    if (!searchTrigger || !searchRoot || searchState !== 'idle') return
+    searchState = 'loading'
+    import('../components/react/mountGlobalSearch')
+      .then((mod) => {
+        searchState = 'mounted'
+        mod.mountGlobalSearch(searchRoot, searchTrigger.href, searchTrigger.id, autoOpen)
+      })
+      .catch(() => {
+        searchState = 'idle'
+        if (autoOpen) window.location.href = searchTrigger.href
+      })
+  }
+  searchTrigger?.addEventListener('pointerenter', () => loadSearch(false), { once: true })
+  searchTrigger?.addEventListener('focus', () => loadSearch(false), { once: true })
+  searchTrigger?.addEventListener('click', (event) => {
+    if (searchState === 'mounted') return // 组件自己拦截
+    event.preventDefault()
+    loadSearch(true)
+  })
+  document.addEventListener('keydown', (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k' && searchState !== 'mounted') {
       event.preventDefault()
-      if (!searchItems.length) return
-      const dir = event.key === 'ArrowDown' ? 1 : -1
-      activeIndex = (activeIndex + dir + searchItems.length) % searchItems.length
-      renderSearch(input.value)
-    } else if (event.key === 'Enter') {
-      event.preventDefault()
-      if (searchItems[activeIndex] && input.value.trim()) goTo(searchItems[activeIndex])
-      else submitSearch()
+      loadSearch(true)
     }
   })
 
+  // ---------- 主题菜单（非 modal：不困焦点，Tab 可自然离开并关闭） ----------
   const themeTrigger = document.querySelector<HTMLButtonElement>('.theme-trigger')
+  const themeMenu = document.querySelector<HTMLElement>('.theme-menu')
+  const themeItems = () =>
+    [...document.querySelectorAll<HTMLButtonElement>('[data-theme-mode]')]
+  const openThemeMenu = (focus: 'current' | 'last' | null) => {
+    if (!themeMenu || !themeTrigger) return
+    themeMenu.hidden = false
+    themeTrigger.setAttribute('aria-expanded', 'true')
+    if (focus) {
+      const items = themeItems()
+      const target =
+        focus === 'last' ? items[items.length - 1] : items[themeModes.indexOf(theme)] || items[0]
+      target?.focus()
+    }
+  }
   themeTrigger?.addEventListener('click', (event) => {
     event.stopPropagation()
-    const menu = document.querySelector<HTMLElement>('.theme-menu')
-    if (!menu) return
-    menu.hidden = !menu.hidden
-    themeTrigger.setAttribute('aria-expanded', String(!menu.hidden))
+    if (!themeMenu) return
+    if (themeMenu.hidden) openThemeMenu(null)
+    else closeThemeMenu()
   })
-  document.querySelectorAll<HTMLButtonElement>('[data-theme-mode]').forEach((btn) => {
-    btn.addEventListener('click', (event) => applyTheme(btn.dataset.themeMode as ThemeMode, event))
+  themeTrigger?.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault()
+      openThemeMenu(event.key === 'ArrowDown' ? 'current' : 'last')
+    } else if (event.key === 'Escape' && themeMenu && !themeMenu.hidden) {
+      event.preventDefault()
+      closeThemeMenu()
+    }
+  })
+  themeMenu?.addEventListener('keydown', (event) => {
+    const items = themeItems()
+    const index = items.indexOf(document.activeElement as HTMLButtonElement)
+    if (event.key === 'Escape') {
+      event.preventDefault()
+      closeThemeMenu()
+      themeTrigger?.focus()
+    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault()
+      const dir = event.key === 'ArrowDown' ? 1 : -1
+      items[(index + dir + items.length) % items.length]?.focus()
+    } else if (event.key === 'Home' || event.key === 'End') {
+      event.preventDefault()
+      items[event.key === 'Home' ? 0 : items.length - 1]?.focus()
+    } else if (event.key === 'Tab') {
+      // 非 modal：不拦截 Tab，只关闭菜单，焦点按自然顺序走。
+      closeThemeMenu()
+    }
+  })
+  themeItems().forEach((btn) => {
+    btn.addEventListener('click', (event) => {
+      applyTheme(btn.dataset.themeMode as ThemeMode, event)
+      themeTrigger?.focus()
+    })
   })
   document.querySelector('[data-mobile-theme]')?.addEventListener('click', (event) => {
     const next = themeModes[(themeModes.indexOf(theme) + 1) % themeModes.length]
@@ -321,26 +284,31 @@ export function initLayout() {
     if (!(event.target as Element).closest('.theme-control')) closeThemeMenu()
   })
 
+  // ---------- 移动菜单（非 modal：不困焦点） ----------
   const menuTrigger = document.querySelector<HTMLButtonElement>('.menu-trigger')
   menuTrigger?.addEventListener('click', () => {
     const nav = document.querySelector<HTMLElement>('.mobile-nav')
     if (!nav) return
     nav.hidden = !nav.hidden
     menuTrigger.setAttribute('aria-expanded', String(!nav.hidden))
+    menuTrigger.setAttribute('aria-label', nav.hidden ? '打开导航菜单' : '关闭导航菜单')
     menuTrigger.querySelectorAll<HTMLElement>('[data-menu-icon]').forEach((el) => {
       el.hidden = el.dataset.menuIcon !== (nav.hidden ? 'menu' : 'x')
     })
   })
 
   document.addEventListener('keydown', (event) => {
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-      event.preventDefault()
-      openSearch()
-    }
-    if (event.key === 'Escape') {
-      closeSearch()
+    if (event.key !== 'Escape' || event.defaultPrevented) return
+    // 搜索弹窗的 Esc 由 React 岛自己处理；这里只关非 modal 的菜单，
+    // 且仅在菜单打开时把焦点还给对应触发器。
+    const nav = document.querySelector<HTMLElement>('.mobile-nav')
+    if (nav && !nav.hidden) {
       closeMenu()
+      menuTrigger?.focus()
+    }
+    if (themeMenu && !themeMenu.hidden) {
       closeThemeMenu()
+      themeTrigger?.focus()
     }
   })
 }

@@ -56,9 +56,11 @@ const pluginsByCategory = [...groups.entries()]
 
 function badges(plugin: (typeof plugins)[number]) {
   return [
-    plugin.data.pricing !== 'free' ? pricingLabel(plugin.data.pricing) : null,
-    ...pluginBadges(plugin),
-  ].filter((v): v is string => Boolean(v))
+    plugin.data.pricing !== 'free'
+      ? { label: pricingLabel(plugin.data.pricing), pricing: plugin.data.pricing }
+      : null,
+    ...pluginBadges(plugin).map((label) => ({ label, pricing: '' })),
+  ].filter((v): v is { label: string; pricing: string } => Boolean(v))
 }
 ---
 <BaseLayout current="/">
@@ -70,7 +72,7 @@ function badges(plugin: (typeof plugins)[number]) {
         <p class="hero-description">给新手服主的中文开服知识库，内容包括服务端选择、插件安装、配置、运维和问题排查。</p>
         <form class="hero-search" role="search" action={`${BASE_URL}search/`} method="get">
           <Icon name="search" size={19} />
-          <input name="q" aria-label="搜索教程、插件、配置" placeholder="搜索如何开服、EssentialsX、Java、权限…" />
+          <input type="search" name="q" autocomplete="off" enterkeyhint="search" aria-label="搜索教程、插件、配置" placeholder="搜索如何开服、EssentialsX、Java、权限…" />
           <button type="submit">搜索</button>
         </form>
         <div class="hero-actions">
@@ -174,6 +176,9 @@ function badges(plugin: (typeof plugins)[number]) {
             <button
               type="button"
               role="tab"
+              id={`home-tab-${index}`}
+              aria-controls={`home-panel-${index}`}
+              tabindex={index === 0 ? 0 : -1}
               class:list={['category-chip', { active: index === 0 }]}
               aria-selected={index === 0 ? 'true' : 'false'}
               data-home-category={group.name}
@@ -185,7 +190,7 @@ function badges(plugin: (typeof plugins)[number]) {
         </div>
 
         {pluginsByCategory.map((group, index) => (
-          <div data-home-panel={group.name} hidden={index !== 0}>
+          <div role="tabpanel" id={`home-panel-${index}`} aria-labelledby={`home-tab-${index}`} tabindex="0" data-home-panel={group.name} hidden={index !== 0}>
             <p class="plugin-panel-note">
               {group.name} · 先显示资料较完整的 {group.items.length} / {group.count} 个
               <a href={href(`/plugins?category=${encodeURIComponent(group.name)}`)}>查看该分类全部</a>
@@ -200,7 +205,7 @@ function badges(plugin: (typeof plugins)[number]) {
                     {badges(plugin).length > 0 && (
                       <span class="plugin-badges">
                         {badges(plugin).map((badge) => (
-                          <i class:list={[{ 'badge-pricing': badge.includes('付费') || badge.includes('价格') }]}>{badge}</i>
+                          <i class:list={[{ 'badge-pricing': Boolean(badge.pricing) }]} data-pricing={badge.pricing || undefined}>{badge.label}</i>
                         ))}
                       </span>
                     )}
@@ -224,17 +229,29 @@ function badges(plugin: (typeof plugins)[number]) {
       </div>
     </section>
   </div>
+  <noscript><style>.plugin-tabs{display:none}[data-home-panel]{display:block!important;margin-bottom:40px}</style></noscript>
   <script>
-    const tabs = document.querySelectorAll<HTMLButtonElement>('[data-home-category]')
+    const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-home-category]')]
     const panels = document.querySelectorAll<HTMLElement>('[data-home-panel]')
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        tabs.forEach((t) => {
-          const active = t === tab
-          t.classList.toggle('active', active)
-          t.setAttribute('aria-selected', String(active))
-        })
-        panels.forEach((panel) => { panel.hidden = panel.dataset.homePanel !== tab.dataset.homeCategory })
+    const selectTab = (tab: HTMLButtonElement, focus = false) => {
+      tabs.forEach((t) => {
+        const active = t === tab
+        t.classList.toggle('active', active)
+        t.setAttribute('aria-selected', String(active))
+        t.tabIndex = active ? 0 : -1
+      })
+      panels.forEach((panel) => { panel.hidden = panel.dataset.homePanel !== tab.dataset.homeCategory })
+      if (focus) tab.focus()
+    }
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectTab(tab))
+      tab.addEventListener('keydown', (event) => {
+        let next = -1
+        if (event.key === 'ArrowRight') next = (index + 1) % tabs.length
+        else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length
+        else if (event.key === 'Home') next = 0
+        else if (event.key === 'End') next = tabs.length - 1
+        if (next >= 0) { event.preventDefault(); selectTab(tabs[next], true) }
       })
     })
   </script>

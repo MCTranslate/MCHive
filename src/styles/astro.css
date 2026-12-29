@@ -12,7 +12,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: #f4efe5 !important; color: #26221c;
-  font: 13.5px/1.75 var(--font-mono);
+  font: var(--fs-small)/1.75 var(--font-mono);
 }
 .markdown-body pre.astro-code:hover { background: #f4efe5 !important; }
 .markdown-body pre.astro-code code { background: none; padding: 0; }
@@ -39,10 +39,10 @@
   min-height: 30px;
   padding: 0 10px;
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--bg-card);
   color: var(--text-secondary);
-  font-size: 12px;
+  font-size: var(--fs-caption);
   cursor: pointer;
 }
 .code-copy-btn:hover { color: var(--accent-strong); border-color: var(--border-strong); }
