@@ -24,12 +24,15 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          # Astro 7 requires Node >= 22.23.4
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
         run: npm ci
 
+      # Static build only (no SSR/adapter): content validation, Astro
+      # build with base derived from GITHUB_REPOSITORY, Pagefind index.
       - name: Build
         run: npm run build
 
