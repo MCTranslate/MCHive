@@ -174,10 +174,14 @@ export function initIndexPage() {
         const delta = y - lastY
         if (Math.abs(delta) < 8) return
         lastY = y
-        if (panel.contains(document.activeElement)) {
+        const focused = document.activeElement as HTMLElement | null
+        // 只有键盘焦点（:focus-visible）才阻止收起；鼠标点选分类后焦点会留在
+        // chip 上，不能因此让候选栏永远展开。收起前移走鼠标焦点，避免焦点落在隐藏元素上。
+        if (focused && panel.contains(focused) && focused.matches(':focus-visible')) {
           panel.classList.remove('is-compact')
           return
         }
+        if (delta > 0 && y > 420 && focused && panel.contains(focused)) focused.blur()
         if (delta > 0 && y > 420) panel.classList.add('is-compact')
         else if (delta < 0 || y < 260) panel.classList.remove('is-compact')
       })
