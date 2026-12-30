@@ -1,7 +1,5 @@
 # Vane 汉化机制
 
-> 以下路径来自官方仓库 `oddlama/vane` 的实际文件树核实。
-
 ## 一、结论：自带简繁中文，且是分模块的
 
 Vane 的语言文件在仓库里共 **7 种语言 ×多个模块**。中文占两种，**并且每个模块各自带一份**。
@@ -19,7 +17,7 @@ vane-core/src/main/resources/lang-ru.yml      ← 俄语
 vane-core/src/main/resources/lang-tr.yml      ← 土耳其语
 ```
 
-**带`lang-zh-cn.yml` / `lang-zh-tw.yml` 的模块**（从文件树核实）：
+**带`lang-zh-cn.yml` / `lang-zh-tw.yml` 的模块**：
 
 - `vane-core`
 - `vane-regions`

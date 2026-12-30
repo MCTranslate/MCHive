@@ -1,7 +1,5 @@
 # Multiverse-Inventories 汉化机制
 
-> 以下来自 Multiverse 官方系列的机制核实（与本站 [Multiverse-Core 汉化机制](#/plugin/multiverse-core) 同源）。
-
 ## 一、结论：自带中文，开箱即用
 
 Multiverse-Inventories 内置简体中文语言文件：

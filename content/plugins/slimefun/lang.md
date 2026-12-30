@@ -1,7 +1,5 @@
 # Slimefun 汉化机制
 
-> 以下路径来自官方仓库 `Slimefun/Slimefun4` 的实际文件树核实，不是猜测。
-
 ### 一、结论：汉化非常完整，装完就有中文
 
 Slimefun 的语言文件在 `src/main/resources/languages/` 下，**按语言分目录**，每个目录内是分模块的 YAML：
@@ -22,7 +20,7 @@ src/main/resources/languages/
     └── ...
 ```
 
-本站核实到 Slimefun 仓库里**共有 216 个语言相关文件**，其中**中文（`zh/`）占 15 个**，覆盖 `categories.yml`、`messages.yml`、`recipes.yml`、`researches.yml` 等核心模块。
+Slimefun 仓库里**共有 216 个语言相关文件**，其中**中文（`zh/`）占 15 个**，覆盖 `categories.yml`、`messages.yml`、`recipes.yml`、`researches.yml` 等核心模块。
 
 这个完整度在 Minecraft 插件里属于**第一梯队**——比很多只翻译提示语的插件强得多。
 

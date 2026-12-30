@@ -1,7 +1,5 @@
 # PlayerPoints 汉化机制
 
-> 以下路径来自 `Rosewood-Development/PlayerPoints` 仓库实际文件树核实，不是猜测。
-
 ### 一、结论：有官方中文，改一行就能用
 
 PlayerPoints 的语言文件是**平铺的单个 yml**，按 locale 命名：

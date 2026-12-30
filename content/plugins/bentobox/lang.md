@@ -1,7 +1,5 @@
 # BentoBox 汉化机制
 
-> 以下路径来自 `BentoBoxWorld/BentoBox` 仓库实际文件树核实，不是猜测。
-
 ### 一、结论：语言文件存在，但要你显式指定 locale
 
 BentoBox 的语言文件是**平铺的单个 yml**，按 locale 命名，**不分子目录**：

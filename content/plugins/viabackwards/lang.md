@@ -1,7 +1,5 @@
 # ViaBackwards 汉化机制
 
-> 结论来自 `ViaVersion/ViaBackwards` 官方仓库的实际文件树核实。
-
 ## 一、结论：没有语言文件，也基本不需要
 
 ViaBackwards 官方仓库里**语言文件数量为 0**——没有 `lang/`、没有 `locale/`、没有 `locales/`，任何语言都没有。

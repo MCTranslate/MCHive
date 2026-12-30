@@ -1,7 +1,5 @@
 # AuraSkills 汉化机制
 
-> 以下路径来自官方仓库 `Archy-X/AuraSkills` 的实际文件树核实。
-
 ## 一、结论：自带简繁中文，开箱即用
 
 AuraSkills 的语言文件在仓库里共 **21 个**，中文占 2 个：
@@ -13,7 +11,7 @@ common/src/main/resources/messages/messages_zh-TW.yml    ← 繁体中文
 
 命名是 `messages_` 前缀 + 语言码，**跟随玩家客户端语言自动切换**。
 
-这批核实过的插件里，AuraSkills 的汉化是**最完整的**——21 个语言文件，简体繁体都有。
+AuraSkills 的汉化很完整——21 个语言文件，简体繁体都有。
 
 ## 二、怎么切换
 

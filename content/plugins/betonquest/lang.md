@@ -1,7 +1,5 @@
 # BetonQuest 汉化机制
 
-> 以下路径来自官方仓库 `BetonQuest/BetonQuest` 的实际文件树核实。
-
 ## 一、结论：自带完整中文，含增量补丁机制
 
 BetonQuest 仓库里共 **42 个语言相关文件**，中文占 3 个：
