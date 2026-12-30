@@ -1,0 +1,25 @@
+/* 自托管字体（2026-12-30，20 仓库筛选入选件落地）。
+   Mona Sans Variable（github/mona-sans，OFL 1.1）：英文/数字，
+   只取 wght 轴 latin 子集（约 40KB）；standard 全轴（wght+wdth+opsz）
+   latin 约 100KB，对文档站首屏不值，wdth/opsz 不上。
+   Maple Mono Variable（subframe7536/maple-font，OFL 1.1）：代码块/
+   插件名，只取拉丁版 latin 子集（约 51KB），CN 整包不自托管。
+   两者都经 npm 包 @fontsource-variable/* 锁版本引入，CI 安装后
+   由 Vite 打包；unicode-range 只覆盖拉丁，中文走系统字体 fallback，
+   中文排版与行高不受影响。font-display: swap，swap 只换拉丁字形。 */
+@font-face {
+  font-family: 'Mona Sans Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 900;
+  src: url('../../node_modules/@fontsource-variable/mona-sans/files/mona-sans-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+20-7E, U+A0-AC, U+AE-B4, U+B6-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-304, U+308-309, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212;
+}
+@font-face {
+  font-family: 'Maple Mono Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url('../../node_modules/@fontsource-variable/maple-mono/files/maple-mono-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0, U+D, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}

@@ -91,10 +91,17 @@
 
 - 标题字体：与正文同一无衬线栈（`--font-display` = `--font-sans`），
   靠 700 字重 + `-0.02em` 紧字距立层级，不用衬线。
-- 正文字体：系统无衬线优先，`PingFang SC`, `Hiragino Sans GB`,
-  `Microsoft YaHei`, `Noto Sans SC`。
-- 等宽字体：JetBrains Mono / Cascadia Code / SFMono / Consolas。
-  只用于代码、版本号、路径和少量数据标签。
+- 正文字体：英文/数字用自托管 Mona Sans Variable（OFL 1.1，
+  `@fontsource-variable/mona-sans` 锁版本，只取 wght 轴 latin 子集
+  约 40KB，`src/styles/fonts.css`）；中文 fallback 系统无衬线
+  `PingFang SC`, `Hiragino Sans GB`, `Microsoft YaHei`, `Noto Sans SC`。
+  Mona 的 wdth/opsz 全轴 latin 约 100KB，不上。
+- 等宽字体：Maple Mono Variable 拉丁版（OFL 1.1，
+  `@fontsource-variable/maple-mono` 锁版本，latin 子集约 51KB），
+  fallback JetBrains Mono / Cascadia Code / SFMono / Consolas。
+  只用于代码、版本号、路径、插件名和少量数据标签；CN 整包不自托管。
+- 字体都 `font-display: swap` + unicode-range 只覆盖拉丁，
+  中文排版不受 swap 影响。
 - 同屏字体家族不超过 2 个正文家族；等宽只作功能字体。
 
 | Role | Size | Line height | Weight |
@@ -295,7 +302,15 @@ CSS 变量（`src/styles/main.css`）与 JS 常量
   默认脚本）。内容页、插件索引筛选、核心筛选保持 Astro 静态
   HTML + 原生 DOM，不为用 React 而用。首页统计不用 React 岛
   （见 §8 原生 number-flow 取舍）。
-- 动效库只用 Motion + NumberFlow（均为 MIT）。不用
+- 动效库用 Motion + NumberFlow + morphicons（均为 MIT）。
+  morphicons（锁版本）只做状态图标弹簧变形：菜单 menu↔x、
+  主题 monitor/sun/moon、代码复制 copy→check；dom 入口动态
+  import、idle 预加载，`reducedMotion` 必须设 `"user"`
+  （库默认 `"never"`），加载失败直接写终态 path。
+  SmoothUI/ui-layouts 只单件借微交互思路（ButtonCopy 状态反馈、
+  FloatInput 焦点打磨），按本站 token 重做，不引 Tailwind/shadcn。
+  spectral.js 只许离线生成色板后写死 token，运行时不引入；
+  fluentui-emoji 不进本站。不用
   Animate UI（需 shadcn/Radix 体系，本站没有，且
   MIT + Commons Clause）、React Bits / Magic UI（炫光/粒子/
   渐变与编辑风冲突，React Bits 同为 Commons Clause）、

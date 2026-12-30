@@ -26,7 +26,10 @@
   },
   "dependencies": {
     "@astrojs/react": "^7.1.11",
+    "@fontsource-variable/maple-mono": "6.0.1",
+    "@fontsource-variable/mona-sans": "6.0.1",
     "@number-flow/react": "^0.6.2",
+    "morphicons": "2.0.2",
     "motion": "^15.0.3",
     "number-flow": "^0.6.2",
     "react": "^19.3.1",

@@ -1,4 +1,5 @@
 ---
+import '../styles/fonts.css'
 import '../styles/main.css'
 import '../styles/pages/layout.css'
 import '../styles/pages/icon.css'
@@ -96,9 +97,9 @@ const isActive = (to: string) => current === to || current.startsWith(`${to}/`)
             <div id="global-search-root"></div>
             <div class="theme-control">
               <button class="theme-trigger" type="button" aria-label="当前主题：跟随系统" aria-haspopup="menu" aria-controls="theme-menu" aria-expanded="false">
-                <span data-theme-icon="system"><Icon name="monitor" size={18} /></span>
-                <span data-theme-icon="light" hidden><Icon name="sun" size={18} /></span>
-                <span data-theme-icon="dark" hidden><Icon name="moon" size={18} /></span>
+                {/* 主题图标由 morphicons 弹簧变形（monitor/sun/moon），
+                    SSR 先渲染 monitor 终态，layout.ts 初始化时 set 到当前主题。 */}
+                <svg class="app-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path data-morph-theme d="M5 4h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z M8 21h8M12 17v4" /></svg>
               </button>
               <div class="theme-menu" id="theme-menu" role="menu" aria-label="主题" hidden>
                 {themeModes.map((mode) => (
@@ -114,8 +115,8 @@ const isActive = (to: string) => current === to || current.startsWith(`${to}/`)
               <Icon name="github" size={19} />
             </a>
             <button class="icon-button menu-trigger" type="button" aria-label="打开导航菜单" aria-controls="mobile-nav" aria-expanded="false">
-              <span data-menu-icon="menu"><Icon name="menu" size={19} /></span>
-              <span data-menu-icon="x" hidden><Icon name="x" size={19} /></span>
+              {/* 菜单图标 morphicons 变形 menu↔x，SSR 为 menu 终态。 */}
+              <svg class="app-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path data-morph-menu d="M4 7h16M4 12h16M4 17h16" /></svg>
             </button>
           </div>
         </div>

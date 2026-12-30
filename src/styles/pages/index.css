@@ -87,6 +87,10 @@
   transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 }
 .index-search:focus-within { border-color: var(--border-strong); box-shadow: 0 0 0 4px var(--accent-dim); color: var(--accent-strong); }
+/* 借 SmoothUI FloatInput 的焦点状态打磨：图标随焦点轻微放大并转主色，
+   只动 transform/color，reduced-motion 下关闭（见下方媒体查询）。 */
+.index-search > svg { transition: transform var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+.index-search:focus-within > svg { transform: scale(1.12); }
 .index-search input {
   flex: 1; min-width: 0; min-height: var(--control-sm);
   border: 0; outline: 0; background: transparent; color: var(--text-primary); font: inherit; font-size: var(--fs-small);
@@ -261,7 +265,8 @@
 @media (prefers-reduced-motion: reduce) {
   .filter-panel, .filter-panel .category-chips,
   .resource-row, .resource-arrow, .view-toggle button,
-  .index-search, .load-more button, .filter-fab { transition: none; }
+  .index-search, .index-search > svg, .load-more button, .filter-fab { transition: none; }
+  .index-search:focus-within > svg { transform: none; }
   .resource-row:hover, .load-more button:hover { transform: none; }
   .filter-fab { transform: none; }
 }

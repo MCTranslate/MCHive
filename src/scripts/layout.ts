@@ -2,6 +2,7 @@ import {
   DUR, EASE_OUT, STAGGER_CAP, STAGGER_MS,
   initHoverLift, loadMotion, popIn, popOut, pressFeedback, reducedMotion,
 } from './motion'
+import type { Morph } from 'morphicons/dom'
 
 const themeModes = ['system', 'light', 'dark'] as const
 type ThemeMode = (typeof themeModes)[number]
@@ -18,6 +19,63 @@ function readTheme(): ThemeMode {
 
 let theme: ThemeMode = readTheme()
 
+// ---------- 状态图标变形（morphicons，MIT，锁版本 2.0.2） ----------
+// 菜单 menu↔x、主题 monitor/sun/moon、代码复制 copy→check。
+// dom 入口动态 import（约 9.3KB gzip），idle 或触发器 hover/focus 时
+// 预加载，不进首屏关键路径；加载前/失败时直接写 path d 终态，
+// 功能不依赖动画。reducedMotion 必须设 "user"（库默认 "never"）。
+const MORPH_PATHS = {
+  menu: 'M4 7h16M4 12h16M4 17h16',
+  x: 'M6 6l12 12M18 6L6 18',
+  system: 'M5 4h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z M8 21h8M12 17v4',
+  light: 'M12 8a4 4 0 1 0 0 8 4 4 0 1 0 0-8 M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
+  dark: 'M20.7 15.4A8.9 8.9 0 0 1 8.6 3.3a9 9 0 1 0 12.1 12.1Z',
+  copy: 'M9 9h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1',
+  check: 'm4 12.5 5 5L20 6.5',
+} as const
+type MorphKind = 'menu' | 'theme'
+const morphState: Partial<Record<MorphKind, { path: SVGPathElement; ctrl: Morph | null; current: string }>> = {}
+let morphModule: Promise<typeof import('morphicons/dom') | null> | null = null
+
+function loadMorphicons() {
+  morphModule ??= import('morphicons/dom').catch(() => null)
+  return morphModule
+}
+
+function morphTarget(kind: MorphKind) {
+  if (!morphState[kind]) {
+    const path = document.querySelector<SVGPathElement>(`[data-morph-${kind}]`)
+    if (!path) return null
+    morphState[kind] = { path, ctrl: null, current: path.getAttribute('d') || '' }
+    void loadMorphicons().then((mod) => {
+      const state = morphState[kind]
+      if (!mod || !state || state.ctrl) return
+      state.ctrl = mod.createMorph(state.path, state.current, {
+        reducedMotion: 'user',
+        strokeWidth: 1.8,
+      })
+    })
+  }
+  return morphState[kind]!
+}
+
+function setMorphIcon(kind: MorphKind, d: string, animate = true) {
+  const state = morphTarget(kind)
+  if (!state || state.current === d) return
+  state.current = d
+  if (state.ctrl) {
+    if (animate) state.ctrl.morphTo(d, 'snappy')
+    else state.ctrl.set(d)
+  } else {
+    state.path.setAttribute('d', d)
+  }
+}
+
+function preloadMorphicons() {
+  morphTarget('menu')
+  morphTarget('theme')
+}
+
 function syncThemeUi() {
   document.querySelectorAll<HTMLElement>('[data-theme-current]').forEach((el) => {
     el.textContent = themeLabels[theme]
@@ -29,9 +87,7 @@ function syncThemeUi() {
   })
   const trigger = document.querySelector<HTMLButtonElement>('.theme-trigger')
   trigger?.setAttribute('aria-label', `当前主题：${themeLabels[theme]}`)
-  document.querySelectorAll<HTMLElement>('[data-theme-icon]').forEach((el) => {
-    el.toggleAttribute('hidden', el.dataset.themeIcon !== theme)
-  })
+  setMorphIcon('theme', MORPH_PATHS[theme])
 }
 
 function applyTheme(value: ThemeMode, event?: Event) {
@@ -81,9 +137,7 @@ function closeMenu() {
   const trigger = document.querySelector<HTMLButtonElement>('.menu-trigger')
   trigger?.setAttribute('aria-expanded', 'false')
   trigger?.setAttribute('aria-label', '打开导航菜单')
-  trigger?.querySelectorAll('[data-menu-icon]').forEach((el) => {
-    ;(el as HTMLElement).hidden = (el as HTMLElement).dataset.menuIcon !== 'menu'
-  })
+  setMorphIcon('menu', MORPH_PATHS.menu)
   if (nav && !nav.hidden) popOut(nav, -6, () => { nav.hidden = true })
 }
 
@@ -210,18 +264,47 @@ function enhanceCodeBlocks() {
     const button = document.createElement('button')
     button.type = 'button'
     button.className = 'code-copy-btn'
-    button.textContent = '复制'
     button.setAttribute('aria-label', '复制代码')
+    button.innerHTML =
+      '<svg class="app-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+      `<path d="${MORPH_PATHS.copy}" /></svg><span aria-live="polite">复制</span>`
+    const label = button.querySelector('span')!
+    const iconPath = button.querySelector('path')!
+    let copyCtrl: Morph | null = null
+    const setCopyIcon = (d: string) => {
+      if (copyCtrl) copyCtrl.morphTo(d, 'snappy')
+      else {
+        iconPath.setAttribute('d', d)
+        void loadMorphicons().then((mod) => {
+          if (mod && !copyCtrl) {
+            copyCtrl = mod.createMorph(iconPath, iconPath.getAttribute('d') || d, {
+              reducedMotion: 'user',
+              strokeWidth: 1.8,
+            })
+          }
+        })
+      }
+    }
+    let revertTimer = 0
     button.addEventListener('click', async () => {
       const code = pre.querySelector('code')?.textContent || ''
+      let ok = true
       try {
         await navigator.clipboard.writeText(code)
-        button.textContent = '已复制'
       } catch {
-        button.textContent = '复制失败'
+        ok = false
       }
+      label.textContent = ok ? '已复制' : '复制失败'
+      button.classList.toggle('copied', ok)
+      button.classList.toggle('failed', !ok)
+      if (ok) setCopyIcon(MORPH_PATHS.check)
       pressFeedback(button)
-      window.setTimeout(() => { button.textContent = '复制' }, 1400)
+      window.clearTimeout(revertTimer)
+      revertTimer = window.setTimeout(() => {
+        label.textContent = '复制'
+        button.classList.remove('copied', 'failed')
+        setCopyIcon(MORPH_PATHS.copy)
+      }, 1400)
     })
     pre.appendChild(button)
   })
@@ -230,6 +313,17 @@ function enhanceCodeBlocks() {
 export function initLayout() {
   document.documentElement.dataset.theme = theme
   syncThemeUi()
+  // morphicons idle 预加载，菜单/主题第一次点击就能变形；
+  // 没加载完也不阻塞，setMorphIcon 会先写终态。
+  const idle = (window as Window & {
+    requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number
+  }).requestIdleCallback
+  if (idle) idle(preloadMorphicons, { timeout: 2000 })
+  else window.setTimeout(preloadMorphicons, 800)
+  document.querySelectorAll('.menu-trigger, .theme-trigger').forEach((el) => {
+    el.addEventListener('pointerenter', preloadMorphicons, { once: true })
+    el.addEventListener('focus', preloadMorphicons, { once: true })
+  })
   initReveal()
   initHeroStats()
   initHoverLift()
@@ -343,9 +437,7 @@ export function initLayout() {
     const opening = menuTrigger.getAttribute('aria-expanded') !== 'true'
     menuTrigger.setAttribute('aria-expanded', String(opening))
     menuTrigger.setAttribute('aria-label', opening ? '关闭导航菜单' : '打开导航菜单')
-    menuTrigger.querySelectorAll<HTMLElement>('[data-menu-icon]').forEach((el) => {
-      el.hidden = el.dataset.menuIcon !== (opening ? 'x' : 'menu')
-    })
+    setMorphIcon('menu', opening ? MORPH_PATHS.x : MORPH_PATHS.menu)
     if (opening) {
       nav.hidden = false
       popIn(nav, -6)

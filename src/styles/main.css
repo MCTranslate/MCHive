@@ -15,7 +15,7 @@
   --ease-spring: cubic-bezier(.34,1.4,.64,1);
   --ease-spring-ish: cubic-bezier(.34,1.56,.64,1);
   --ease-smooth: cubic-bezier(.65,0,.35,1);
-  --font-mono: 'JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',monospace;
+  --font-mono: 'Maple Mono Variable','JetBrains Mono','Cascadia Code','SFMono-Regular',Consolas,'Liberation Mono',monospace;
 
   --space-1: 4px; --space-2: 8px; --space-3: 12px;
   --space-4: 16px; --space-5: 20px; --space-6: 24px; --space-8: 32px;
@@ -80,8 +80,8 @@
   --shadow-card-hover: 0 4px 14px rgba(22,36,29,.07);
   --glass-bg: rgba(245,248,245,.94);
   --selection-bg: rgba(23,92,70,.30);
-  --font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Segoe UI', sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Segoe UI', sans-serif;
+  --font-sans: 'Mona Sans Variable', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Segoe UI', sans-serif;
+  --font-display: 'Mona Sans Variable', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Segoe UI', sans-serif;
   --fs-badge: 11px;
   --fs-caption: 12px;
   --fs-small: 13px;
