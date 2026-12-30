@@ -17,10 +17,9 @@ MCHive 是给 Minecraft 服务器服主看的中文开源知识库。提交的�
 1. 复制 `content/plugins/_template/` 到新的插件目录（目录名即插件 `id`，只含 `a-z 0-9 -`）。
 2. 编辑 `tutorial.md` 的 frontmatter：`id`（必须等于目录名）、`name`、`description`、`category`、`pricing`、`version`、`tags`。
 3. `pricing` 必填。付费必须明示，禁止隐瞒：`free` 完全免费，`paid` 付费，`freemium` 含付费版或付费扩展，`unknown` 官方来源与价格未核实。非 `free` 时，教程正文开头必须写付费声明，写明付费性质、官方购买渠道，并说明本站不提供 jar。缺 `pricing` 或正文没有声明，校验会失败；列表、搜索和详情页顶部也会显示付费徽标或横幅。
-4. 需要时再建 `config.md`（配置注释版）和 `lang.md`（语言机制说明）。`sections` 可省略，省略时按目录下的 `.md` 文件自动生成。
+4. 需要时再建 `config.md` 和 `lang.md`（原版英文条目，补中文注释，不要写说明散文）。`sections` 可省略，省略时按目录下的 `.md` 文件自动生成。
 5. 可下载文件放在 `public/downloads/plugins/<id>/`，并在 frontmatter 的 `downloads` 中列出路径。
 
-> ⚠ 语言文件先核实插件实际读取的格式和文件名，不要凭猜测。详见 `_template/tutorial.md` 里的说明。
 
 ## 提交 Pull Request
 

@@ -1,8 +1,4 @@
-# === LuckPerms 配置文件说明（依据 5.5.85 官方默认 config.yml 核对）===
-# 文件位置：plugins/LuckPerms/config.yml
-# 官方逐条说明：https://luckperms.net/wiki/Configuration
-#
-# 注意：新版不会把新增选项自动写进你的旧文件；文件里没写的键会直接使用默认值。
+# plugins/LuckPerms/config.yml
 
 # ========= 服务器标识 =========
 # 本服在权限系统中的名字，用于“按服务器区分”的权限。
@@ -98,7 +94,7 @@ apply-global-world-groups: true # 本服是否应用“非世界专属”的全�
 inheritance-traversal-algorithm: depth-first-pre-order
 
 # ========= 语言 =========
-# 自动下载并定期更新语言包（中文相关见本站 Lang 汉化页）
+# 自动下载并定期更新语言包
 auto-install-translations: true
 
 # ========= 服务器 OP =========

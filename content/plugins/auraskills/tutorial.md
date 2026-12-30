@@ -13,7 +13,7 @@ sections:
   - id: lang
     name: 汉化机制
     file: lang.md
-    description: AuraSkills 自带简繁中文（messages_zh-CN / messages_zh-TW），共 21 个语言文件，跟随客户端语言自动切换
+    description: 原版英文语言条目，中文注释
 downloads: []
 ---
 

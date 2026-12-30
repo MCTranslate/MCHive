@@ -13,11 +13,11 @@ sections:
   - id: config
     name: Config 汉化
     file: config.md
-    description: config.yml 常用项中文注释版（基于 5.12.x 真实默认值），含已废弃的旧键对照
+    description: 原版英文配置，中文注释
   - id: lang
     name: Lang 汉化
     file: lang.md
-    description: 自带 146 种语言（含 zh-CN/strings.json），跟随玩家客户端语言自动切换
+    description: 原版英文语言条目，中文注释
 ---
 
 ## ViaVersion 安装教程

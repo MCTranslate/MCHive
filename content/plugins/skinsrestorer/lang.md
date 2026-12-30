@@ -1,82 +1,48 @@
-# SkinsRestorer 汉化机制
-
-> **它确实没有语言文件。**
-
-## 一、结论：没有独立语言文件
-
-你在 `plugins/SkinsRestorer/` 目录里**翻不到任何** `lang/`、`messages_*.yml`、`*.properties` 语言文件。这是设计如此，不是安装失败。
-
-界面文本走的是两条完全不同的路：
-
-| 界面部分 | 语言来源 | 简体中文客户端下显示什么 |
-|---------|---------|----------------------|
-| 原版 GUI 框架元素（物品槽、按钮边框、标题栏背景） | Minecraft 客户端的可翻译组件 | **中文**（跟随客户端语言） |
-| 菜单按钮上的固定文字 | 插件代码里**硬编码的英文字符串** | **英文**（不跟随） |
-
-所以实际效果是：**框架是中文，按钮文字是英文**，混在一个界面里。
-
-## 二、为什么是这个结果
-
-Minecraft 的可翻译文本（比如 `block.minecraft.stone`、`gui.done`）由**客户端**提供语言包。插件只要用原版已有的组件类型，客户端就能自动翻译。
-
-但菜单按钮的标签——比如「应用」「下一页」「清除」这类插件自己定义的语义——**原版语言包里没有对应条目**，插件只能自己写字。写死在代码里还是放在语言文件里，是作者的选择。SkinsRestorer 选择了前者。
-
-## 三、想汉化，只有三条路
-
-### 路线 1：自己改 jar（不推荐）
-
-解包 jar → 找到写死字符串的 class 文件 → 修改 → 重新打包。
-
-| 优点 | 缺点 |
-|------|------|
-| 效果直接 | 每次升级都要重做一遍 |
-| 能汉化所有硬编码文本 | 改编译产物容易出错，改坏了插件直接不加载 |
-| | 15.12.6 升 15.12.7 你就得再来一次 |
-
-**只适合**：自己长期维护的私服，愿意每次升级跟一次。
-
-### 路线 2：不汉化，改用法
-
-很多服的做法是**绕开菜单**：
-
-- 用 `/skinset <玩家> <皮肤名>` 命令直接下发，不让玩家进 GUI
-- 配合皮肤站自己的默认皮肤，玩家根本看不到 SkinsRestorer 的界面
-- 服主公告里写「进游戏后输入 `/skinskin` 重载皮肤」，不要提菜单
-
-对运营服来说这往往是**最省事**的解法——玩家不需要那个菜单。
-
-### 路线 3：用外部插件补一层
-
-某些功能（如给玩家发皮肤、批量管理）用别的插件做，SkinsRestorer 只在后台干活。**本站不推荐具体产品，需要请自行核实**——皮肤类插件质量差异很大。
-
-## 四、常见问题
-
-**Q：客户端语言设成简体中文，界面全中文了吗？**
-没有。只有走 Minecraft 客户端可翻译组件的那部分是中文，插件硬编码的按钮文字还是英文。
-
-**Q：有没有配置项能切语言？**
-本站未核实到 SkinsRestorer 存在语言切换配置项。**不要相信论坛上说「改 config 里的 locale」的说法**——那多半是把别的插件的经验套过来了。以你手上版本的 `config.yml` 实际注释为准。
-
-**Q：能不能用别的语言文件覆盖？**
-不能。仓库里没有语言文件机制，放一个文件进去插件不会去读它。
-
-**Q：菜单文字是英文就没法用了吗？**
-能用。功能完全不受影响，只是界面观感问题。皮肤菜单本身交互很简单（搜索 + 点选），玩家第一次用之后就不看那些英文标签了。
-
-## 五、与其他插件对比
-
-| 插件 | 独立语言文件 | 简繁中文 |
-|------|------------|---------|
-| **SkinsRestorer** | ❌ 无 | ❌ 硬编码英文 |
-| Carbon | ✅ `messages-zh_CN.properties` | ✅ 简 + 繁 |
-| GSit | ✅ `zh_cn.yml` / `zh_tw.yml` | ✅ 简 + 繁 |
-| Maintenance | ✅ `language-zh_tw.yml` | ⚠️ **仅繁体** |
-| LifestealZ | ✅ `zh-CN.yml` | ✅ 简 + 繁 |
-
-想找自带完整中文语言文件的插件，看本站的 [插件汉化与本地化完全指南](#/guide/plugin-localization)。
-
-## 下一步
-
-- [插件汉化与本地化完全指南](#/guide/plugin-localization) — 全站汉化机制总表
-- [SkinsRestorer 安装教程](#/plugin/skinsrestorer) — 本插件完整说明
-- [权限系统设计](#/guide/permissions-design) — 皮肤相关权限怎么分配
+// locale_zh_cn.json（官方简体中文，节选；繁体为 locale_zh_tw.json）
+{
+  "skinsrestorer.prefix_format": "<yellow>[<dark_green>SkinsRestorer</dark_green>] <message>",
+  "skinsrestorer.help_skin": "更改您自己的皮肤。",
+  "skinsrestorer.help_skins": "打开皮肤菜单",
+  "skinsrestorer.help_sr": "SkinsRestorer的管理员指令",
+  "skinsrestorer.help_skin_help": "显示此帮助命令。",
+  "skinsrestorer.help_skin_set": "更改您的皮肤。",
+  "skinsrestorer.help_skin_set_other": "为目标玩家设置皮肤。",
+  "skinsrestorer.help_skin_set_url": "从URL更改您的皮肤。",
+  "skinsrestorer.help_skin_clear": "清除你的皮肤。",
+  "skinsrestorer.help_skin_clear_other": "清除目标玩家的皮肤。",
+  "skinsrestorer.help_skin_random": "提供一个随机的皮肤。",
+  "skinsrestorer.help_skin_random_other": "为目标玩家设置随机皮肤。",
+  "skinsrestorer.help_skin_search": "搜索你想要的皮肤",
+  "skinsrestorer.help_skin_edit": "在线编辑您当前的皮肤。",
+  "skinsrestorer.help_skin_update": "更新你的皮肤。",
+  "skinsrestorer.help_skin_update_other": "更新目标玩家的皮肤。",
+  "skinsrestorer.help_skin_undo": "将您的皮肤还原到上一个皮肤。",
+  "skinsrestorer.help_skin_undo_other": "将目标玩家的皮肤还原到前一个皮肤。",
+  "skinsrestorer.help_skin_favourite": "将您的皮肤保存为收藏。",
+  "skinsrestorer.help_skin_favourite_other": "将目标玩家的皮肤保存为收藏。",
+  "skinsrestorer.help_skin_upload": "将你的皮肤上传到 SkinsRestorer。",
+  "skinsrestorer.help_skull": "给予你一个头颅。",
+  "skinsrestorer.help_skull_help": "SkinsRestorer关于头颅的指令。",
+  "skinsrestorer.help_skull_get": "给予你一个头颅。",
+  "skinsrestorer.help_skull_get_other": "给予另一个玩家一个头颅。",
+  "skinsrestorer.help_skull_get_url": "基于皮肤URL给予头颅。",
+  "skinsrestorer.help_skull_random": "给予你一个随机头颅。",
+  "skinsrestorer.help_skull_random_other": "给予另一个玩家一个随机的头颅。",
+  "skinsrestorer.help_sr_reload": "重新加载配置文件。",
+  "skinsrestorer.help_sr_status": "检查需要的插件 API 服务。",
+  "skinsrestorer.help_sr_drop": "从数据库中删除玩家或皮肤数据。",
+  "skinsrestorer.help_sr_info": "显示关于玩家或皮肤的信息。",
+  "skinsrestorer.help_sr_apply_skin": "为目标玩家重新应用皮肤。",
+  "skinsrestorer.help_sr_create_custom": "创建一个服务器范围内的自定义皮肤。",
+  "skinsrestorer.help_sr_purge_old_data": "清除超过 x 天前的旧皮肤数据。",
+  "skinsrestorer.help_sr_dump": "上传支持数据到 bytebin.lucko.me。",
+  "skinsrestorer.success_generic": "<dark_green><message>",
+  "skinsrestorer.info_use_quotes": "必须引用URL。例如： <yellow>/skin set \"https://example.com/skin.png\"</yellow> (您可以按Tab键自动填写)",
+  "skinsrestorer.success_skin_change": "你的皮肤已改变。<white><skin_head></white>",
+  "skinsrestorer.success_skin_change_other": "你改变了 <yellow><name></yellow> 的皮肤。<white><skin_head></white>",
+  "skinsrestorer.success_skin_undo": "您的皮肤已还原为 <yellow><timestamp></yellow> 的皮肤 <yellow><skin></yellow>。<white><skin_head></white>",
+  "skinsrestorer.success_skin_undo_other": "<yellow><name></yellow> 的皮肤已还原为 <yellow><timestamp></yellow> 的皮肤 <yellow><skin></yellow>。<white><skin_head></white>",
+  "skinsrestorer.success_skin_favourite": "您的皮肤 <yellow><skin></yellow> 已加入收藏。<white><skin_head></white>",
+  "skinsrestorer.success_skin_favourite_other": "<yellow><name></yellow> 的皮肤 <yellow><skin></yellow> 已加入收藏。<white><skin_head></white>",
+  "skinsrestorer.success_skin_unfavourite": "您在 <yellow><timestamp></yellow> 收藏的皮肤 <yellow><skin></yellow> 已被取消收藏。<white><skin_head></white>"
+}

@@ -1,5 +1,14 @@
-# Dynmap 语言说明（仅适用于 MC 1.21.x 及更老版本）
+# plugins/dynmap/configuration.txt
+joinmessage: "%playername% joined"          # 网页聊天里玩家加入提示，可改中文
+quitmessage: "%playername% quit"            # 网页聊天里玩家退出提示，可改中文
+spammessage: "You may only chat once every %interval% seconds."  # 网页聊天发太快的提示
+webmsgformat: "&color;2[WEB] %playername%: &color;f%message%"    # 网页消息发到游戏里的格式
+noPermissionMsg: "You don't have permission to use this command!"  # 没权限用命令时的提示
 
-Dynmap 的网页界面自带多语言，跟随浏览器语言自动切换。服务端的消息语言在 `configuration.txt` 的 `language` 键中设置。
-
-> ⚠ **本插件不适用于 Paper 26.x**——详见 [安装教程](#/guide/../dynmap/tutorial.md) 中的时效性警告。如果你在 26.x 上，请使用 [BlueMap](#/plugin/bluemap) 替代。
+msg:                                        # 网页界面文字，可直接改成中文
+    maptypes: "Map Types"                   # 地图类型
+    players: "Players"                      # 玩家列表标题
+    chatrequireslogin: "Chat Requires Login"  # 聊天需要先登录
+    chatnotallowed: "You are not permitted to send chat messages"  # 不允许发聊天消息
+    hiddennamejoin: "Player joined"         # 隐藏名字的玩家加入
+    hiddennamequit: "Player quit"           # 隐藏名字的玩家退出

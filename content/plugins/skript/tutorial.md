@@ -13,7 +13,7 @@ sections:
   - id: lang
     name: 汉化机制
     file: lang.md
-    description: Skript 的 .lang 语言文件机制 — 后缀不是 yml，且变量/条件/效果词条全在里面
+    description: 原版英文语言条目，中文注释
 ---
 
 ## Skript 安装教程

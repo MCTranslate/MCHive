@@ -13,7 +13,7 @@ sections:
   - id: lang
     name: 汉化机制
     file: lang.md
-    description: 42 个语言文件含 zh-CN，另有 zh-CN.patch.yml 增量补丁机制
+    description: 原版英文语言条目，中文注释
 downloads: []
 ---
 

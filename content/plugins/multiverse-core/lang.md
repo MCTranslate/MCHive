@@ -1,40 +1,48 @@
-# Multiverse-Core 自带中文，无需下载语言文件
-
-Multiverse-Core 5.x 的 jar 里**内置了简体中文语言包**：
-
-- `multiverse-core_zh.properties`（插件本体消息）
-- `acf-core_zh_CN.properties`、`acf-minecraft_zh_CN.properties`（命令框架 ACF 的消息）
-
-除此之外还内置了西语、波兰语、俄语、土耳其语等多种语言。命令反馈会**自动跟随每个玩家客户端的语言**显示：
-
-- 玩家客户端语言为「简体中文」→ /mv 系列命令的反馈自动显示中文
-- 玩家客户端是其他语言 → 自动切换对应语言
-
-所以本页**不提供 lang.yml 下载**。5.x 的语言由插件内置资源包提供，把语言文件丢进 `plugins/Multiverse-Core/` 目录并不会被读取（4.x 时代的语言文件机制已不适用）。
-
-## 常见问题
-
-- **游戏里还是英文？** 依次检查三点：① 你装的是不是 5.x 新版（4.x 旧包不带这套语言机制）；② 客户端「设置 → 语言」是否为简体中文；③ 重新登录服务器后再看
-- **控制台输出是英文？** 正常现象，控制台固定使用英文，只有游戏内消息会按客户端语言本地化
-- **Multiverse-Portals 等附属的提示是英文？** 附属插件的语言包独立维护，简体中文覆盖进度可能落后于主插件，个别未翻译的句子会回退到英文，属正常现象
-
-## 世界管理常用反馈对照（注解速查）
-
-自带汉化后你很少需要看英文，但排查报错时认识这几个词很有用：
-
-| 英文单词 | 含义 | 注解 |
-|----------|------|------|
-| world / overworld / nether / the_end | 世界 / 主世界 / 下界 / 末地 | 世界环境类型，创建世界时的参数 |
-| flat / amplified | 超平坦 / 放大地形 | 世界类型，`-t`（--world-type）参数的取值 |
-| alias | 别名 | worlds.yml 里设置的显示名，建议填中文 |
-| spawn | 出生点 | /mv setspawn 设置的位置 |
-| unloaded / loaded | 未加载 / 已加载 | /mv unload 后世界变 unloaded，文件还在，用 /mv load 重新加载 |
-| removed / deleted | 移除 / 删除 | remove 只卸载并清掉配置（文件保留），delete 物理删除世界文件夹（不可恢复） |
-| destination | 目的地 | 传送门、传送命令指向的目标（世界、锚点或精确坐标） |
-| anchor | 锚点 | Multiverse 自带的命名位置点，比坐标好记 |
-| entry fee | 进入费用 | worlds.yml 里可给世界设置进入收费，需 Vault 支持 |
-| respawn world | 重生世界 | 玩家在该世界死亡后重生去哪个世界 |
-
-## 玩家名字或世界别名乱码？
-
-worlds.yml 用 UTF-8 编码保存，现代服务器直接写中文即可。如果出现 `???` 之类的乱码：确认编辑器保存为 **UTF-8（无 BOM）**，不要用 Windows 记事本保存；个别老客户端显示不了中文别名时，改用颜色代码 + 英文/拼音即可。
+# multiverse-core_zh.properties（jar 内置，跟随客户端语言）
+mv-core.anchor.delete.success=&a锚点 &f{anchor}&a 已删除。
+mv-core.anchor.set.success=&a锚点 &f{anchor}&a 已设置到 &f{location}
+mv-core.clone.success=&a已将世界复制到 '{world}'！
+mv-core.config.set.success=&a成功将配置 '&6{name}&a' 设置为 '&6{value}&a'。
+mv-core.coordinates.info.title=&b--- 位置信息 ---
+mv-core.coordinates.info.world=&b世界： &f{world}
+mv-core.coordinates.info.coordinates=&b坐标： &f{coordinates}
+mv-core.create.properties=使用以下属性创建世界 {worldName} ：
+mv-core.create.properties.environment=- 环境： &f{environment}
+mv-core.create.properties.seed=- 种子： &f{seed}
+mv-core.create.properties.worldtype=- 世界类型： &f{worldType}
+mv-core.delete.deleting=正在删除世界 '{world}'……
+mv-core.delete.prompt=你确定想要删除世界 '{world}' 吗？
+mv-core.delete.success=&a世界 '{world}' 已经删除！
+mv-core.import.importing=开始导入世界 '{world}'……
+mv-core.import.success=&a已导入世界 '{world}'！
+mv-core.info.header=&a&l---- 世界信息： &f&l{world}&a&l ----
+mv-core.info.nocontent=&c没有找到这样的世界属性！
+mv-core.list.header=&6====[ 多世界列表 ]====
+mv-core.list.nocontent=&c未找到任何世界，或者你没有权限进入它们！
+mv-core.load.loading=加载世界 '{world}' 中……
+mv-core.load.success=&a已加载世界 '{world}'！
+mv-core.modify.propertyremoved=&c你不能修改 '&3{property}&c'，因为它已经改变或被移除。请使用 '&a{replacement}&c'。
+mv-core.modify.cannothavevalue=你不能指定一个值来 {action} '{property}'。
+mv-core.modify.specifyvalue=你必须指定一个值来 {action} '{property}'。
+mv-core.modify.success=&a成功在世界 &9{world}&a 中 {action} '&9{property}&a' 为 '&9{value}&a' 。
+mv-core.remove.success=&a已移除世界 '{world}'！
+mv-core.setspawn.unsafe=&c新出生点不安全！如果是有意为之，你可以通过使用 &6--unsafe&c 标志来禁用安全检查。
+mv-core.setspawn.success=&a成功在 &6{world}&a 中将出生点设置为 &6{location}&a！
+mv-core.setspawn.failed=&c在 &6{world}&c 中将出生点设置为 &6{location}&c 时失败。{error}
+mv-core.setspawn.notmvworld=&c无法为 &c{world} 设置出生点，因为它不是一个 Multiverse 世界。
+mv-core.spawn.notmvworld=&c世界 '{world}' 不是 Multiverse 世界！
+mv-core.spawn.nopermission=&c你没有权限在这个世界中使用此命令！
+mv-core.spawn.success=已传送 {player} 到 '{world}' 的出生点！
+mv-core.spawn.failed=传送 {player} 到 '{world}' 的出生点失败。{reason}
+mv-core.teleport.toomanyplayers=&c你一次不能传送超过 {count} 个玩家。
+mv-core.teleport.nopermission.self=&c你没有权限传送自己！
+mv-core.teleport.nopermission.other=&c你没有权限传送其他玩家！
+mv-core.teleport.nopermission.all=&c你没有权限传送所有这些玩家！
+mv-core.unload.unloading=正在卸载世界 '{world}'……
+mv-core.unload.success=&a已卸载 '{world}'！
+mv-core.who.empty=&7&o空
+mv-core.who.header=&b====[ Multiverse世界玩家列表 ]====
+mv-core.generic.success=成功！
+mv-core.generic.failure=失败！
+mv-core.generic.error=错误！
+mv-core.generic.error.details=错误： {error}

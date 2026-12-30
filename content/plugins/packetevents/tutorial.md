@@ -13,7 +13,7 @@ sections:
   - id: lang
     name: 汉化说明
     file: lang.md
-    description: 仓库里没有任何语言文件 — 所有文本都在 config.yml 里自行修改
+    description: 原版英文语言条目，中文注释
 downloads: []
 ---
 

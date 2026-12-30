@@ -13,7 +13,7 @@ sections:
   - id: lang
     name: Lang 汉化
     file: lang.md
-    description: 内置多语言（含简体中文），跟随浏览器语言自动切换
+    description: 原版英文语言条目，中文注释
 ---
 
 ## Dynmap 安装教程

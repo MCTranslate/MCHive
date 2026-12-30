@@ -13,7 +13,7 @@ sections:
   - id: lang
     name: 汉化机制
     file: lang.md
-    description: Carbon 自带简繁中文（messages-zh_CN / zh_TW），跟随客户端语言自动切换
+    description: 原版英文语言条目，中文注释
 ---
 
 ## ⚠️ 先看这里：这是 beta 版

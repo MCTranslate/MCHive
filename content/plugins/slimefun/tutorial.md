@@ -13,7 +13,7 @@ sections:
   - id: lang
     name: 汉化机制
     file: lang.md
-    description: Slimefun 的中文覆盖范围实测清单 — 15 个中文语言文件，完整度很高
+    description: 原版英文语言条目，中文注释
 downloads: []
 ---
 

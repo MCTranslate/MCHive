@@ -13,11 +13,11 @@ sections:
   - id: lang
     name: Lang 汉化
     file: lang.md
-    description: 官方提供简体中文语言包 — 改一行 config.yml 即可切换，另可自制 language.yml 覆盖任意消息
+    description: 原版英文语言条目，中文注释
   - id: config
     name: Config 汉化
     file: config.md
-    description: config.yml 常用项中文注释版（基于 24.1 真实默认值），含 SQLite 换 MySQL 指引
+    description: 原版英文配置，中文注释
 ---
 
 > **付费声明**：CoreProtect 为**含付费版的插件**。Community Edition 免费；新版/Edge 构建经 Patreon 订阅付费分发（源码公开可自行编译）。本站仅提供文档说明，不提供付费版 jar，也不链接非官方/盗版来源。

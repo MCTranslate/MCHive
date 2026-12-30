@@ -13,7 +13,7 @@ sections:
   - id: lang
     name: 汉化机制
     file: lang.md
-    description: 共 15 个语言文件，含 zh-CN.yml 简体中文，文件名用连字符大写风格
+    description: 原版英文语言条目，中文注释
 ---
 
 ## LifestealZ 安装教程

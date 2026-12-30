@@ -13,11 +13,11 @@ sections:
   - id: config
     name: Config 汉化
     file: config.md
-    description: config.yml 常用项中文注释版（基于 6.3.0.3 真实默认值），含经济类型与商店限制
+    description: 原版英文配置，中文注释
   - id: lang
     name: Lang 汉化
     file: lang.md
-    description: 内置 38 种语言（含简体中文），跟随玩家客户端语言自动切换
+    description: 原版英文语言条目，中文注释
 ---
 
 ## QuickShop-Hikari 安装教程

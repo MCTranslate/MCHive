@@ -13,7 +13,7 @@ sections:
   - id: config
     name: Config 说明
     file: config.md
-    description: config.yml 关键段中文注释版
+    description: 原版英文配置，中文注释
 ---
 
 ## DecentHolograms 安装教程

@@ -1,65 +1,89 @@
-# AuraSkills 汉化机制
-
-## 一、结论：自带简繁中文，开箱即用
-
-AuraSkills 的语言文件在仓库里共 **21 个**，中文占 2 个：
-
-```
-common/src/main/resources/messages/messages_zh-CN.yml← 简体中文
-common/src/main/resources/messages/messages_zh-TW.yml    ← 繁体中文
-```
-
-命名是 `messages_` 前缀 + 语言码，**跟随玩家客户端语言自动切换**。
-
-AuraSkills 的汉化很完整——21 个语言文件，简体繁体都有。
-
-## 二、怎么切换
-
-默认跟随客户端语言，简体客户端自动生效。
-
-如果服务器里玩家客户端语言五花八门、想强制统一，在 `plugins/AuraSkills/config.yml` 里找locale 相关的配置项改成 `zh_CN`。**具体配置键名请以你手上版本的 `config.yml` 为准** —— AuraSkills 改版时配置结构变过。
-
-## 三、能汉化的是什么
-
-| 内容 | 是否汉化 |
-|------|---------|
-| 技能名称与描述 | ✅ |
-| 界面菜单 | ✅ |
-| 系统提示消息 | ✅ |
-| 升级提示 | ✅ |
-
-**注意区分两件事**：语言文件管的是**界面和系统提示**；而**每个技能本身的名称和说明**通常在独立的技能配置文件里，**改那个不走语言文件**。想改「伐木」这个技能叫什么、描述写什么，要去技能配置文件改。
-
-## 四、想改文案
-
-1. 进 `plugins/AuraSkills/`，找语言覆盖目录（AuraSkills 用 `messages` 目录承载，**具体结构以实际生成的目录为准**）
-2. 复制一份 `messages_zh-CN.yml` 进去改
-3. 重启服务器
-
-**不要直接改 jar 里的文件** —— 升级就没了。
-
-## 五、三个容易踩的坑
-
-**改了没生效**
-
-语言文件启动时加载。改完必须**完整重启**。
-
-**简繁体选错了**
-
-`zh-CN` 是简体，`zh-TW` 是繁体（注意这里是大写 `CN`/`TW`，和小写写法的插件不一样）。给大陆玩家用 `zh-CN`。
-
-**改技能名改错地方**
-
-想改技能本身的名称/描述，**改语言文件没用** —— 要改技能配置文件。这是最常见的「我改了但没变」。
-
-## 六、什么不会被汉化
-
-- **技能平衡相关的数值** —— 那是配置，不是文案
-- **数据库里的历史数据** —— 玩家已有的技能数据不会因为换语言而变
-- **第三方扩展的文案** —— 各写各的
-
-## 下一步
-
-- [插件汉化与本地化完全指南](#/guide/plugin-localization) — 全站汉化机制总表
-- [经济系统配置](#/guide/economy-setup) — 技能加成影响产出，怎么配经济
-- [插件组合推荐](#/guide/plugin-combos) — 和其他成长类插件怎么搭配
+# plugins/AuraSkills/messages/messages_zh-CN.yml（官方简体中文，节选）
+commands:
+  prefix: "<dark_gray>[<aqua>技能插件<dark_gray>] "
+leveler:
+  level_up: "{skill}升级成功"
+  skill_level_up: 技能等级提升
+  rewards: 奖励
+  ability_unlock: 解锁能力
+  ability_level_up: 能力等级提升
+  mana_ability_unlock: 解锁魔法能力
+  mana_ability_level_up: 魔法能力等级提升
+  unclaimed_item: "<red>因为背包已满, 部分无法存储在物品栏的物品已被转移至临时存储区. 请输入 <yellow>/skills claimitems <red>及时领取这些物品."
+menus:
+  common:
+    close: "关闭"
+    level: "等级"
+    progress_to_level: "升级进度"
+    max_level: "最大等级"
+    ability_levels: "技能等级"
+    stats_leveled: "属性级别"
+    mana_ability: "魔法技能"
+    duration: "持续时间"
+    mana_cost: "魔力消耗"
+    cooldown: "冷却时间"
+    damage: "伤害"
+    max_mana_cost: "最大魔力消耗"
+    attack_speed: "攻击速度"
+    back: "返回"
+    back_click: "返回至 {menu_name} 菜单"
+    unlocked: "已解锁"
+    in_progress: "正在进行"
+    locked: "已锁定"
+    your_level: "当前等级"
+    next_page: "下一页"
+    next_page_click: "点击进入下一页"
+    previous_page: "上一页"
+    previous_page_click: "点击返回上一页"
+    trait: "特征"
+    trait_gain: "<1>每 {color}1 点 {stat_name}<1>属性等级\n<1>可获得 {color}{level_modifier} {trait_name}。"
+    trait_level: "特征等级"
+    base: "基础"
+    modifiers_additive: "修饰符（叠加）"
+    modifiers_multiplicative: "修饰符（叠乘）"
+skills:
+  farming:
+    name: 草药学
+    desc: "收获农作物以获取草药学 {xp_unit}"
+  foraging:
+    name: 伐树
+    desc: "砍倒树木以获得伐树 {xp_unit}"
+  mining:
+    name: 采掘
+    desc: "挖掘石头和矿物以获得采掘 {xp_unit}"
+  fishing:
+    name: 钓鱼
+    desc: "在水边垂钓以获得钓鱼 {xp_unit}"
+  excavation:
+    name: 挖掘
+    desc: "用铲子挖砂砾和沙子一类的方块以获得挖掘 {xp_unit}"
+  archery:
+    name: 弓箭手
+    desc: "使用弓箭射中生物或玩家以获得弓箭手 {xp_unit}"
+  defense:
+    name: 防御
+    desc: "被实体攻击以获得防御 {xp_unit}"
+  fighting:
+    name: 战士
+    desc: "使用近战武器对实体造成伤害以获得战士 {xp_unit}"
+  endurance:
+    name: 耐力
+    desc: "跑跑跳跳就可以获得耐力 {xp_unit}"
+  agility:
+    name: 敏捷
+    desc: "跑跑跳跳或从高处摔落可获得敏捷 {xp_unit}"
+  alchemy:
+    name: 炼金
+    desc: "酿造与使用药水可获得炼金 {xp_unit}"
+  enchanting:
+    name: 附魔
+    desc: "为物品使用铁砧或附魔台附魔, 或使用砂轮祛魔以获得附魔 {xp_unit}"
+  sorcery:
+    name: 法术
+    desc: "使用魔法技能以获得法术 {xp_unit}"
+  healing:
+    name: 药水学
+    desc: "饮用和扔出喷溅型药水以获得药水学 {xp_unit}"
+  forging:
+    name: 锻造
+    desc: "使用铁砧合并附魔书或修理装备以获得锻造 {xp_unit}"

@@ -1,91 +1,84 @@
-# PlayerPoints 汉化机制
+# plugins/PlayerPoints/locale/zh_CN.yml（官方简体中文，节选；config.yml 里 locale: zh_CN）
+# 插件信息前缀
+prefix: '&7[<g:#E8A230:#ECD32D>{{PLUGIN_NAME}}&7] '
 
-### 一、结论：有官方中文，改一行就能用
+# 货币名称
+currency-singular: '个点劵'
+currency-plural: '多个点劵'
+currency-separator: ','
+currency-decimal: '.'
+number-abbreviation-thousands: 'k'
+number-abbreviation-millions: 'm'
+number-abbreviation-billions: 'b'
 
-PlayerPoints 的语言文件是**平铺的单个 yml**，按 locale 命名：
+# 杂项
+no-permission: '&c您没有权限那么做!'
+only-player: '&c该命令只能由玩家执行。'
+invalid-amount: '&c数值必须为正数。'
+unknown-player: '&c找不到玩家: &b%player%'
+unknown-account: '&c无法找到帐户: &b%account%'
+unknown-command: '&c未知命令: &b%input%'
+invalid-argument: '无效参数: %message%。'
+command-usage: '&c使用方法: &b/%cmd% %args%'
+argument-handler-string: '文本不能为空'
+argument-handler-enum: '%enum% 类型 [%input%] 不存在'
+argument-handler-enum-list: '%enum% 类型 [%input%] 不存在。有效类型：%types%'
+argument-handler-value: '值 [%input%] 无效'
+votifier-voted: '&e感谢您在 %service% 上为我们投票! &b%amount% &e已经被添加到您的账户。'
+leaderboard-empty-entry: '这可能是你!'
+command-cooldown: '&c请等待一段时间再使用该命令。'
 
-```
-locale/
-├── en.yml
-├── zh_CN.yml         ← 简体中文
-├── zh_TW.yml         ← 繁体中文
-└── ...
-```
+# 基础命令信息
+base-command-color: '&e'
+base-command-help: '&e使用 &b/%cmd% help &e来获取命令信息。'
 
-结构最简单的一种——一个语言一个文件，没有子目录、没有分模块。
+# 帮助命令
+command-help-description: '显示帮助菜单... 就是您现在看着的这个'
+command-help-title: '&e可用命令:'
+command-help-list-description: '&8 - &d/%cmd% %subcmd% %args% &7- %desc%'
+command-help-list-description-no-args: '&8 - &d/%cmd% %subcmd% &7- %desc%'
 
-### 二、怎么切换成中文
+# 给予命令
+command-give-description: '给一名玩家点劵'
+command-give-success: '&b%player% &a被给予了 &b%amount% &a%currency%。'
+command-give-received: '&e您被给予了 &b%amount% &e%currency%。'
 
-`plugins/PlayerPoints/config.yml`：
+# 给予全体命令
+command-giveall-description: '给予所有在线玩家点劵'
+command-giveall-success: '&a已成功给予 &b%amount% &a%currency% 给所有在线玩家。'
 
-```yaml
-locale: zh_CN
-```
+# 拿去命令
+command-take-description: '从玩家那取走点劵'
+command-take-success: '&a成功从玩家 &b%player% 那拿走 &b%amount% &a%currency% 。'
+command-take-taken: ''
+command-take-not-enough: '&b%player% &c没有足够的点劵 %currency% 来被拿走。'
 
-繁体：`zh_TW`。
+# 查看命令
+command-look-description: '查看一名玩家的点卷数'
+command-look-success: '&b%player% &e有 &b%amount% &e%currency%。'
 
-### 三、⚠️ 这里是下划线，不是连字符
+# 转账命令
+command-pay-description: '给一名玩家转账'
+command-pay-self: '&c您不能给自己转账。'
+command-pay-sent: '&a您向玩家 &b%player% 转账了 %amount% &a%currency%。'
+command-pay-received: '&e您收到了来自玩家 &b%player% &e的 &b%amount% &e%currency% 。'
+command-pay-lacking-funds: '&c您没有多于 %currency% 的点劵来那么做。'
+command-pay-minimum-amount: '&c您可以支付的最低金额为 &b%amount% &c%currency%。'
 
-这是 PlayerPoints 最容易踩的坑，**和其他插件都不一样**：
+# 设置命令
+command-set-description: '设置一名玩家的点劵'
+command-set-success: '&a已设置玩家 &b%player% &a的 %currency% 至 &b%amount%&a。'
 
-| 插件 | 中文 locale 写法 |
-|------|-----------------|
-| **PlayerPoints** | `zh_CN`（下划线） |
-| Quests | `zh-CN`（连字符） |
-| BentoBox | `zh-CN`（连字符） |
+# 重置命令
+command-reset-description: '重置一名玩家的点劵'
+command-reset-success: '&a已重置 &b%player% &a的 %currency% 。'
 
-写错的后果：**控制台不报错，游戏里默默变英文。** 你会以为配置没保存、以为文件坏了、以为是版本问题——其实是分隔符。
+# 自查命令
+command-me-description: '查看您的点劵'
+command-me-success: '&e您有 &b%amount% &e%currency%。'
 
-多服服尤其要注意：**每个后端的 locale 都要单独改**，别指望主控分发。
-
-### 四、想自己补翻译
-
-1. 进 `plugins/PlayerPoints/locale/zh_CN.yml`
-2. 对照 `en.yml` 补
-3. `/points reload`
-
-优先补：
-
-| 内容 | 缺失影响 |
-|------|---------|
-| 余额变动提示 | 玩家收了点券不知道是干嘛的 |
-| 排行榜相关文本 | 排行榜界面英文 |
-| 转账/支付提示 | 日常操作看不懂 |
-| 错误信息 | 余额不足、执行失败等提示是英文 |
-
-改完存 UTF-8。
-
-### 五、几个容易踩的坑
-
-**改了 locale 还是英文**
-
-八成是分隔符。先检查是 `zh_CN` 还是 `zh-cn`——大小写和分隔符都得对。
-
-**`/points reload` 后改的配置被还原了**
-
-`reload` 会**把内存中的状态写回磁盘**。如果你是先重启前改文件、期间 reload 过，改动可能被覆盖。**改配置的正确姿势：停服 → 改文件 → 启动。**
-
-**汉化后 `/points me` 顶部标题还是英文**
-
-标题部分可能在代码里写死了，不全走语言文件。这种情况只能改 jar 内的 properties，不太建议——升级会被覆盖。
-
-**跨服时语言不一致**
-
-每个后端各改各的。语言和点券余额不一样是常态，别以为是数据库的问题。
-
-### 六、别指望汉化能覆盖的部分
-
-**语言文件只管 PlayerPoints 自己的输出。以下不会汉化：**
-
-- **物品名 / lore** —— 如果你用点券买东西，物品名字面量得自己在商店插件里改
-- **商店 GUI 的文字** —— BossShop / CMI 自己的语言文件
-- **Vault 兼容层透出的货币名** —— 商店里显示的货币名称，部分商店插件取自 Vault 注册的名字
-- **其他插件** —— 各管各的
-
-想在商店里把「点券」两个字也翻对，得去商店插件的语言文件改，光汉化 PlayerPoints 没用。
-
-## 下一步
-
-- 全站汉化的通用思路 → [插件汉化与本地化完全指南](#/guide/plugin-localization)
-- 商店里怎么接点券 → [经济系统搭建](#/guide/economy-setup)
-- 多服怎么同步数据 → [数据库配置](#/guide/database-setup)
+# 排行
+command-lead-description: '查看排行榜'
+command-lead-title: '&e排行榜 &7(页 #%page%/%pages%)'
+command-lead-entry: '&b%position%). &e%player% &7- &6%amount% %currency%'
+command-lead-usage: '&c无效的排行榜页面.'

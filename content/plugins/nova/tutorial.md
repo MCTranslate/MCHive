@@ -13,7 +13,7 @@ sections:
   - id: lang
     name: 汉化机制
     file: lang.md
-    description: Nova 的 JSON 语言文件机制 — 共 118 个语言文件，含简繁中文，完整度很高
+    description: 原版英文语言条目，中文注释
 ---
 
 ## Nova 安装教程

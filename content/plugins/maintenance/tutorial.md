@@ -13,7 +13,7 @@ sections:
   - id: lang
     name: 汉化机制
     file: lang.md
-    description: 只有 language-zh_tw.yml 繁体中文，没有简体文件 —— 简中服需自己维护一份
+    description: 原版英文语言条目，中文注释
 ---
 
 ## Maintenance 安装教程

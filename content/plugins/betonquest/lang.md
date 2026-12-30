@@ -1,92 +1,63 @@
-# BetonQuest 汉化机制
-
-## 一、结论：自带完整中文，含增量补丁机制
-
-BetonQuest 仓库里共 **42 个语言相关文件**，中文占 3 个：
-
-```
-zh-CN.yml                    ← 简体中文（主文件）
-zh-CN-Old.yml                ← 旧版中文（迁移用）
-zh-CN.patch.yml              ← 中文增量补丁
-```
-
-这个覆盖度在任务插件里算好的——42 种语言意味着社区翻译维护得比较活跃。
-
-## 二、`patch.yml` 是什么，为什么重要
-
-这是 BetonQuest 比多数插件做得好的地方。
-
-**`zh-CN.patch.yml` 是增量补丁**：你写在这个文件里的条目会**覆盖** `zh-CN.yml` 里的同名词条，但不用改主文件。
-
-这样做的好处：
-
-- **升级不丢翻译** — 主文件跟着版本更新，你的补丁独立存在
-- **改动可追溯** — 一眼看出哪些是你改的
-- **不污染上游** — 不用把整个中文文件 fork 一份
-
-示例：
-
-```yaml
-# zh-CN.patch.yml
-quest_name:
-  intro: "初来乍到"
-  boss_1: "深渊之主"
+# plugins/BetonQuest/lang/zh-CN.yml（官方简体中文，节选）
+conversation_nothing_to_start: '@[legacy]&e====&b{npc}&b has nothing to say!&e===='
+conversation_start: '@[legacy]&e====&b与{npc}&b对话中&e===='
+conversation_end: '@[legacy]&e====&b与{npc}&b的对话已经结束&e===='
+no_permission: '@[legacy]&c你没有相应的权限.'
+new_journal_entry: '@[legacy]&e*&b你的笔记已经更新!&e*'
+journal_title: '@[legacy]任务笔记'
+journal_lore: '@[legacy]可以查看你的任务状态'
+quest_item: '@[legacy]&2任务物品'
+backpack_title: '@[legacy]背包'
+previous: '@[legacy]&2前一个'
+next: '@[legacy]&2下一个'
+inventory_full_backpack: '@[legacy]&e*&b你的仓库满了!这个物品放到了你的背包里&e*'
+inventory_full_drop: '@[legacy]&e*&b你的仓库满了!这个物品掉落在地上。&e*'
+pullback: '@[legacy]&c你还在对话中!&a(输入1看看聊天栏有没有反应吧)'
+items_given: '@[legacy]&2你获得了 {amount}个{item}'
+items_taken: '@[legacy]&2你失去了 {amount}个{item}'
+money_given: '@[legacy]&2收到 {amount} {currency}'
+money_taken: '@[legacy]&2丢失 {amount} {currency}'
+point_given: '@[legacy]&2你收到了 {amount} 点券，来自 {category}'
+point_taken: '@[legacy]&2你花费了 {amount} 点券，在 {category}'
+point_set: '@[legacy]&2Your points {category} are set to {amount}'
+point_multiplied: '@[legacy]&2你的点券 {category} 被乘以 {amount}'
+busy: '@[legacy]&c你还在战斗中'
+quest_canceled: '@[legacy]&2任务 {name}&2 已取消!'
+cancel: '@[legacy]&c取消任务'
+cancel_page: '@[legacy]正在取消任务'
+compass: '@[legacy]&c指南针正在指向: '
+compass_page: '@[legacy]选择目标'
+command_blocked: '@[legacy]&c你不能在任务中使用该命令.'
+language_changed: '@[legacy]&2您的语言已更换!'
+language_missing: '@[legacy]&c请注明语言的名字'
+language_not_exist: '@[legacy]&c这个语言不存在，可用的语言有：{languages}'
+days: '@[legacy]天'
+days_singular: '@[legacy]天'
+hours: '@[legacy]小时'
+hours_singular: '@[legacy]小时'
+minutes: '@[legacy]分钟'
+minutes_singular: '@[legacy]分钟'
+seconds: '@[legacy]秒'
+seconds_singular: '@[legacy]秒'
+password: '@[legacy]密码: '
+condition_placeholder_met: '@[legacy]是'
+condition_placeholder_not_met: '@[legacy]否'
+chest_occupied: '@[legacy]这个箱子已经在使用了'
 objective:
-  kill_mobs: "击杀 %amount% 个 %mob%"
-```
-
-改完执行 `/bq reload` 生效，不用重启。
-
-## 三、怎么改
-
-### 改文案（推荐方式）
-
-在 `plugins/BetonQuest/lang/` 下建 `zh-CN.patch.yml`，按上面的格式写要覆盖的条目。
-
-**这是推荐做法**，因为升级时不会冲突。
-
-### 直接改主文件（不推荐）
-
-直接编辑 `zh-CN.yml` 也能生效，但**插件升级会覆盖你的改动**。除非你确定某个版本不会再更新，否则别这么做。
-
-### 加新语言
-
-复制 `zh-CN.yml` 改名成你的语言码（如 `zh-TW.yml`），再改里面的文本。语言码用标准的 `zh-CN` / `zh-TW` 格式。
-
-## 四、三个坑
-
-**改了不生效**
-
-BetonQuest 读语言文件需要 `/bq reload`。**光重启服务器有时候不够稳**，用 reload 命令。
-
-**`%amount%` 这类占位符别删**
-
-语言文件里有占位符：
-
-| 占位符 | 含义 |
-|--------|------|
-| `%amount%` | 数量 |
-| `%mob%` | 怪物名 |
-| `%player%` | 玩家名 |
-
-删掉会导致消息里出现 `%%` 或者变量直接不显示。**翻译时只换文案，别动占位符。**
-
-**中文文件名不要用 GBK 保存**
-
-用记事本改完保存时，编码选 **UTF-8**。存成 ANSI/GBK 的话，YAML 解析可能失败，症状是任务日志变成乱码或者整个任务读不出来。
-
-## 五、什么不会被汉化
-
-语言文件只管**任务日志和界面文本**。这些不走语言文件：
-
-- **NPC 对话** — 对话内容在任务定义里（`.yml`），要中文就直接在任务 YAML 里写中文
-- **任务描述文本** — 同上，在任务定义里
-- **物品/装备名称** — 走 Minecraft 原生机制
-
-写任务时**建议直接用中文写对话和描述**，不用绕道语言文件——BetonQuest 的任务 YAML 本身支持 UTF-8。
-
-## 下一步
-
-- [插件汉化与本地化完全指南](#/guide/plugin-localization) — 全站汉化机制总表
-- [安装教程](#/plugin/betonquest) — 任务 YAML 怎么写
-- [权限系统设计](#/guide/permissions-design) — 任务奖励发权限
+  blocks_to_break: '@[legacy]&2还需要再破坏{absoluteleft}个方块'
+  blocks_to_place: '@[legacy]&2还需要再放置{absoluteleft}个方块'
+  mobs_to_kill: '@[legacy]&2还需要杀死{absoluteleft}个怪物'
+  mobs_to_click: '@[legacy]&2{absoluteleft} 左键怪物'
+  players_to_kill: '@[legacy]&2{absoluteleft} 个玩家需要杀死'
+  fish_to_catch: '@[legacy]&2还需要钓 {absoluteleft} 条鱼'
+  sheep_to_shear: '@[legacy]&2还需要剪 {absoluteleft} 只羊的羊毛'
+  potions_to_brew: '@[legacy]&2还需要制作 {absoluteleft} 枚药水'
+  animals_to_breed: '@[legacy]&2{absoluteleft} 只动物需要繁殖'
+  items_to_pickup: '@[legacy]&2{absoluteleft} 个物品需要拾取'
+  items_to_smelt: '@[legacy]&2{absoluteleft} 个物品需要熔炼'
+  items_to_craft: '@[legacy]&2{absoluteleft} 个物品需要制作'
+  items_to_enchant: '@[legacy]&2{absoluteleft} 个物品需要附魔'
+  level_to_gain: '@[legacy]&2{absoluteleft} 级经验还需要获取'
+  payment_to_receive: '@[legacy]&2{absoluteleft} money left to receive'
+  animals_to_tame: '@[legacy]&2{absoluteleft} animals left to tame'
+  times_to_jump: '@[legacy]&2{absoluteleft} jumps left'

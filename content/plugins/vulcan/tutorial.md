@@ -13,14 +13,14 @@ sections:
   - id: config
     name: Config 汉化
     file: config.md
-    description: config.yml 常用项中文注释版（基于 2.9.7.22 真实数据），含 41 项检查与消息自定义
+    description: 原版英文配置，中文注释
   - id: lang
     name: Lang 说明
     file: lang.md
-    description: Vulcan 没有独立语言文件 — 所有消息都在 config.yml 的 messages 段中自定义
+    description: 原版英文语言条目，中文注释
 downloads:
   - name: config_zh_CN.yml
-    description: 完整 config.yml 中文注释版（4193 行，与官方原版逐键对应，注释与 46 条消息全部汉化，可直接覆盖使用）
+    description: 原版英文语言条目，中文注释
     path: /downloads/plugins/vulcan/config.yml
 ---
 

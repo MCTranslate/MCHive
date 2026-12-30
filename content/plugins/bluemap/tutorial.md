@@ -13,11 +13,11 @@ sections:
   - id: config
     name: Config 汉化
     file: config.md
-    description: HOCON 配置文件中文注释版（基于 5.28 真实默认值），含 Web 端口与渲染线程
+    description: 原版英文配置，中文注释
   - id: lang
     name: Lang 汉化
     file: lang.md
-    description: 网页地图界面自带多语言，跟随浏览器语言自动切换
+    description: 原版英文语言条目，中文注释
 ---
 
 ## BlueMap 安装教程

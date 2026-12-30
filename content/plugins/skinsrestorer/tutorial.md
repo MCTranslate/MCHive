@@ -13,7 +13,7 @@ sections:
   - id: lang
     name: 汉化机制
     file: lang.md
-    description: SkinsRestorer 没有独立语言文件，界面语言走 Minecraft 客户端，菜单按钮文字硬编码英文
+    description: 原版英文语言条目，中文注释
 ---
 
 ## SkinsRestorer 安装教程

@@ -13,11 +13,11 @@ sections:
   - id: lang
     name: Lang 汉化
     file: lang.md
-    description: 自带多语言（含简体中文），自动跟随玩家客户端语言 — 一般无需下载语言文件
+    description: 原版英文语言条目，中文注释
   - id: config
     name: Config 汉化
     file: config.md
-    description: config.yml 常用项中文注释版，重点讲解操作上限设置防止卡服
+    description: 原版英文配置，中文注释
 ---
 
 ## WorldEdit 安装教程

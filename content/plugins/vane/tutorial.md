@@ -13,7 +13,7 @@ sections:
   - id: lang
     name: 汉化机制
     file: lang.md
-    description: Vane 各模块自带 lang-zh-cn / lang-zh-tw 中文语言文件
+    description: 原版英文语言条目，中文注释
 downloads: []
 ---
 

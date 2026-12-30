@@ -13,11 +13,11 @@ sections:
   - id: lang
     name: Lang 汉化
     file: lang.md
-    description: jar 内置简体中文语言包，自动跟随玩家客户端 — 无需下载任何语言文件
+    description: 原版英文语言条目，中文注释
   - id: config
     name: Config 汉化
     file: config.md
-    description: worlds.yml（每个世界的属性表）中文注释版 — 改世界别名、PVP、难度看这里
+    description: 原版英文配置，中文注释
 ---
 
 ## Multiverse-Core 安装教程

@@ -1,13 +1,13 @@
-# === ProtocolLib config.yml 说明 ===
-# 位置: plugins/ProtocolLib/config.yml（首次启动后自动生成）
-# ⚠ 绝大多数服主不需要修改此文件——它是一个被动的底层库
-
-# ========= 常用项 =========
+# plugins/ProtocolLib/config.yml
 global:
-  auto listener tick delay: 20  # 事件监听的 tick 间隔，默认 20（= 每 1 秒一次）
-  debug: false                  # 调试模式（会输出大量日志，仅排错时开）
-```
-
-> **不要修改此文件**除非插件文档明确要求。改坏会导致依赖 ProtocolLib 的所有插件失效。
->
-> 如果你看到 `ProtocolLib` 在启动日志中报红色错误，通常是**版本与 MC 不匹配**——去 [GitHub Releases](https://github.com/dmulloy2/ProtocolLib/releases) 下载与你的 MC 版本对应的 ProtocolLib 构建。
+  auto updater:          # 自动更新
+    notify: true         # 有新版本时提醒
+    download: false      # 自动下载新版本
+    delay: 43200         # 检查间隔（秒，43200 = 12 小时）
+  metrics: true          # bStats 匿名统计
+  chat warnings: true    # 给有 protocol.info 权限的玩家发聊天警告
+  ignore version check:  # 填 MC 版本号可跳过该版本的兼容检查（先备份世界）
+  debug: false           # 启用 /filter 命令
+  detailed error: false  # 每个警告都打印完整堆栈
+  script engine: JavaScript  # /filter 用的脚本引擎
+  suppressed reports:    # 屏蔽的错误报告类型

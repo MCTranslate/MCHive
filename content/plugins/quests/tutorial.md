@@ -13,7 +13,7 @@ sections:
   - id: lang
     name: 汉化机制
     file: lang.md
-    description: 46 个语言文件、中文跟随客户端自动切换，附 config.yml 的 language 项说明
+    description: 原版英文语言条目，中文注释
 downloads: []
 ---
 

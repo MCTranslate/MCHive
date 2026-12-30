@@ -13,11 +13,11 @@ sections:
   - id: lang
     name: Lang 汉化
     file: lang.md
-    description: WorldGuard 未内置多语言，提示为英文 — 汉化需借助第三方翻译插件
+    description: 原版英文语言条目，中文注释
   - id: config
     name: Config 汉化
     file: config.md
-    description: WorldGuard 配置文件中文注释版，重点解释玩家圈地数量与体积限制
+    description: 原版英文配置，中文注释
 ---
 
 ## WorldGuard 安装与教程

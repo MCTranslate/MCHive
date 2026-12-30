@@ -1,28 +1,37 @@
-# LuckPerms 中文说明
-
-LuckPerms 自带完整的多语言系统，无需手动翻译。
-
-## 安装中文语言包
-
-默认配置里 `auto-install-translations` 为 `true`，插件会自动下载并定期更新语言包。你也可以手动触发一次：
-
-```
-/lp translations install
-```
-
-这会从与插件同一套官方服务器（`metadata.luckperms.net`）下载包括简体中文在内的所有语言包。语言文件会放在：
-
-- `plugins/LuckPerms/translations/repository/` — 插件自动下载的语言包
-- `plugins/LuckPerms/translations/custom/` — 手动放置的自定义语言包
-
-如果服务器无法访问外网，就把别人机器上 `translations/repository/` 里的 `.properties` 文件复制到你自己服务器的对应目录（或放进 `custom/`）。
-
-## 如何让玩家显示中文
-
-玩家的 Minecraft 客户端只需设置为「简体中文」，进入游戏后 LuckPerms 相关的消息就会自动显示中文。语言是按玩家客户端语言分别显示的，同一台服务器上不同语言的玩家各看各的。
-
-## 常见问题
-
-- **没汉化？** 检查语言包是否已下载（`translations/` 下是否有文件）、以及玩家客户端的语言设置
-- **部分英文？** 说明对应句子还没翻译或翻译未更新，可等待官方更新，或自行修改 `custom/` 目录下的语言文件
-- **控制台一直是英文？** 正常现象，游戏内消息按玩家客户端语言本地化
+# plugins/LuckPerms/translations/repository/luckperms_zh_CN.properties（auto-install-translations: true 自动下载，跟随客户端语言）
+luckperms.commandsystem.available-commands=使用 {0} 来查看可用的命令
+luckperms.commandsystem.command-not-recognised=未知的命令
+luckperms.commandsystem.no-permission=你没有使用此命令的权限\!
+luckperms.commandsystem.no-permission-subcommands=你没有权限使用任何子命令
+luckperms.commandsystem.usage.sub-commands-header=子命令
+luckperms.commandsystem.usage.usage-header=命令使用方法
+luckperms.commandsystem.usage.arguments-header=参数
+luckperms.first-time.no-permissions-setup=似乎还没有设置权限\!
+luckperms.first-time.use-console-to-give-access=在游戏中使用 LuckPerms 命令之前, 你需要在控制台中给自己使用 LuckPerms 的权限
+luckperms.first-time.console-command-prompt=打开控制台并执行下面的命令
+luckperms.login.try-again=请稍后再试
+luckperms.login.loading-database-error=在加载权限数据时发生了一个数据库错误
+luckperms.login.server-admin-check-console-info=请检查服务器控制台了解更多信息
+luckperms.opsystem.disabled=此服务器禁用了原版OP系统
+luckperms.command.misc.expected-number=需要输入数字
+luckperms.command.misc.date-parse-error=无法解析日期 {0}
+luckperms.command.misc.page=第 {0} 页, 共 {1} 页
+luckperms.command.misc.none=无
+luckperms.command.misc.loading.error.user-not-found=无法找到 {0} 这个用户
+luckperms.command.misc.loading.error.user-not-online=用户 {0} 未在线
+luckperms.command.misc.loading.error.group-not-found=无法找到一个名为 {0} 的权限组
+luckperms.command.editor.start=正在准备一个新的编辑会话, 请稍候...
+luckperms.command.editor.url=点击下面的链接打开网页编辑器
+luckperms.command.generic.create.success={0} 已成功创建
+luckperms.command.generic.create.error-already-exists={0} 已存在
+luckperms.command.generic.delete.success={0} 已成功删除
+luckperms.command.generic.permission.info.title={0} 的权限
+luckperms.command.generic.permission.info.empty={0} 没有设置任何权限
+luckperms.command.generic.permission.set=在情境 {3} 中将 {2} 的权限 {0} 设置为 {1}
+luckperms.command.generic.permission.unset=在情境 {2} 中为 {1} 取消设置 {0}
+luckperms.command.generic.parent.info.title={0} 的父权限组
+luckperms.command.generic.parent.add={0} 现在在情境 {2} 中继承 {1} 的权限
+luckperms.command.generic.parent.remove={0} 在情境 {2} 中不再继承 {1} 的权限
+luckperms.command.generic.chat-meta.info.title-prefix={0} 的前缀
+luckperms.command.generic.chat-meta.info.title-suffix={0} 的后缀
+luckperms.command.generic.meta.info.title={0} 的元数据

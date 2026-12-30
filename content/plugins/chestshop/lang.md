@@ -1,30 +1,63 @@
-# ChestShop 内置简体中文 — `lang.zh.yml` 已随 jar 分发
-
-**结论先说：ChestShop 自带简体中文翻译（`lang.zh.yml`，97 行），无需额外下载语言文件。**
-
-## 启用方式
-
-ChestShop 自动检测服务端语言。如果你需要强制指定：
-
-```properties
-language=zh
-```
-
-在生成的 `plugins/ChestShop/config.yml` 中设置即可。
-
-## 编辑翻译
-
-语言文件在 jar 内的 `languages/` 目录，生成后位于 `plugins/ChestShop/languages/`。每个文件是一个 **YAML** 文件（键值对，无嵌套），键名固定不可改，值可以自由编辑。
-
-## 常见坑
-
-| 症状 | 原因 |
-|------|------|
-| 招牌上显示英文 | 招牌**自动生成的部分**（物品名、价格）由插件代码控制，无法翻译 |
-| 消息仍是英文 | ChestShop 的消息文件在 `languages/` 目录下；检查 `config.yml` 的 `language` 设置 |
-| 改了语言文件没效果 | ChestShop 需要**重启服务器**才会重新加载语言文件（无 reload 命令） |
-
-## 下一步
-
-- 经济系统还没搭好？→ [经济系统搭建](#/guide/economy-setup)
-- QuickShop 和 ChestShop 怎么选？→ [插件组合](#/guide/plugin-combos) 有对比
+# plugins/ChestShop/languages/lang.zh.yml（官方简体中文，节选）
+prefix: "&a[商店] &r"
+shopinfo: |-
+  &a商店信息:
+  &f拥有者: &7%owner
+  &f库存: &7%stock
+  &f物品: &7%item
+shopinfo_buy: "&f购买 &7%amount &f售价为 &7%price"
+shopinfo_sell: "&f出售 &7%amount &f售价为 &7%price"
+ACCESS_DENIED: "你没有足够的权限!"
+TRADE_DENIED: "您没有权限与该商店进行交易！"
+TRADE_DENIED_ACCESS_PERMS: "您不能再在您有权访问的商店进行交易!"
+TRADE_DENIED_CREATIVE_MODE: "&c你不能在创造模式下使用商店交易。"
+NOT_ENOUGH_MONEY: "你没有足够的金钱!"
+NOT_ENOUGH_MONEY_SHOP: "商店老板没有足够的金钱!"
+CLIENT_DEPOSIT_FAILED: "金钱存入你的帐户失败!"
+SHOP_DEPOSIT_FAILED: "金钱存入商店老板的帐户失败!"
+NO_ECONOMY_ACCOUNT: "店主的经济账户不存在！"
+NO_BUYING_HERE: "你不能在这里买!"
+NO_SELLING_HERE: "你不能在这里卖!"
+NOT_ENOUGH_SPACE_IN_INVENTORY: "这个箱子没有足够的库存!"
+NOT_ENOUGH_SPACE_IN_CHEST: "这个箱子没有足够的空间!"
+NOT_ENOUGH_ITEMS_TO_SELL: "你没有足够的物品可以出售!"
+NOT_ENOUGH_SPACE_IN_YOUR_SHOP: "[%price %item&7 店铺已满！](&f%seller&7 尝试出售 \n&7世界：&f%world\n&7在位置：&f%x/%y/%z)"
+NOT_ENOUGH_STOCK: "这家商店断货了."
+NOT_ENOUGH_STOCK_IN_YOUR_SHOP: "你商店的 %material 断货了!"
+YOU_BOUGHT_FROM_SHOP: "你花费 %price 买下 %owner 的物品 %item ."
+SOMEBODY_BOUGHT_FROM_YOUR_SHOP: "%buyer 花费 %price 买下你的物品 %item ."
+YOU_SOLD_TO_SHOP: "你以 %price 的价格卖出物品 %item 给 %buyer ."
+SOMEBODY_SOLD_TO_YOUR_SHOP: "%seller 以 %price 的价格卖出物品 %item 给你."
+YOU_CANNOT_CREATE_SHOP: "你不能创建这种类型的商店!"
+NO_CHEST_DETECTED: "找不到箱子!"
+INVALID_SHOP_DETECTED: "这个商店无法使用!"
+INVALID_SHOP_PRICE: "该商店的价格无效!"
+INVALID_SHOP_QUANTITY: "商店有无效的数量！"
+CANNOT_ACCESS_THE_CHEST: "你没有权限打开这个箱子!"
+CANNOT_CHANGE_SIGN_BACKSIDE: "你不能修改商店告示牌背面的内容！"
+SELL_PRICE_HIGHER_THAN_BUY_PRICE: "售价高于购买价格！"
+SELL_PRICE_ABOVE_MAX: "所设定的出售价格 %price 超过了所能设置的最高价 %maxprice！"
+SELL_PRICE_BELOW_MIN: "所设定的出售价格 %price 小于所能设置的最低价 %minprice！"
+BUY_PRICE_ABOVE_MAX: "购买价格 %price 大于最大出售价格 %maxprice！"
+BUY_PRICE_BELOW_MIN: "购买价格 %price 低于出售最低价格 %minprice！"
+CLICK_TO_AUTOFILL_ITEM: "点击带有该店铺商品的标志！"
+NO_ITEM_IN_HAND: "您手上没有要自动填充的物品！"
+PROTECTED_SHOP: "LWC成功保护了商店!"
+PROTECTED_SHOP_SIGN: "用LWC成功保护了商店!"
+SHOP_CREATED: "商店创建成功!"
+SHOP_FEE_PAID: "扣除你 %amount"
+SHOP_REFUNDED: "退还你 %amount"
+ITEM_GIVEN: "将%item给予一名%player"
+RESTRICTED_SIGN_CREATED: "告示牌创建成功!"
+PLAYER_NOT_FOUND: "玩家未找到"
+NO_PERMISSION: "你没有权限!"
+INCORRECT_ITEM_ID: "你指定的物品ID无效!"
+INVALID_CLIENT_NAME: "您的用户名不是有效的 Minecraft 用户名！"
+NOT_ENOUGH_PROTECTIONS: "无法创建保护!"
+NO_SHOP_FOUND: "没有找到商店"
+CANNOT_CREATE_SHOP_HERE: "你不能在这里创建商店!"
+TOGGLE_MESSAGES_OFF: "您将不再收到来自您商店的消息."
+TOGGLE_MESSAGES_ON: "您现在将收到来自您商店的消息."
+TOGGLE_ACCESS_ON: "您不能再在您有权访问的商店进行交易"
+TOGGLE_ACCESS_OFF: "您现在可以在您可以访问的商店进行交易"
+ERROR_OCCURRED: "[出现错误！](red) [%error](yellow)"

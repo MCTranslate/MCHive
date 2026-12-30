@@ -13,11 +13,11 @@ sections:
   - id: lang
     name: Lang 汉化
     file: lang.md
-    description: 自带完整简体中文（1633 条）— 改一行 locale 即可，无需下载任何语言文件
+    description: 原版英文语言条目，中文注释
   - id: config
     name: Config 汉化
     file: config.md
-    description: config.yml 常用项中文注释版（基于 2.22.0 真实默认值），逐项解释参数含义与推荐值
+    description: 原版英文配置，中文注释
 ---
 
 ## EssentialsX 安装教程

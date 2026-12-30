@@ -1,62 +1,126 @@
-# === WorldEdit 配置文件（中文注释版）===
-# 位置: plugins/WorldEdit/config.yml（首次启动后自动生成）
-# 说明: WorldEdit 的默认配置项很多，这里只列新手真正会动到的部分。
-#       下面每个键名与默认值都取自官方 jar 内 defaults/config.yml，可直接对照。
-# 注意: YAML 缩进必须用 4 个空格，不能用 Tab，否则插件会报错。
-# 生效: 改完执行 /we reload（需要 worldedit.reload 权限）或重启服务器。
-
-# ========= 选区工具 =========
-wand-item: minecraft:wooden_axe    # 选区魔杖，默认木斧。可换成其他物品，用完整物品 ID
-
-# ========= 历史记录（//undo 靠它）=========
-history:
-    size: 15                       # 每个玩家保留多少步撤销记录，越大越吃内存
-    expiration: 10                 # 记录保留分钟数，超时后 //undo 就失效了
-
-# ========= 操作上限（开服防卡重点！）=========
-# 默认 -1 = 不限制。别人一条 //set 填几十万格会把整个服卡死，
-# 建议把 max-blocks-changed.default 设成保守值（如几千~几万）。
-# 管理员需要临时大范围操作时用 //limit 提高，但最高不超过 maximum。
-limits:
-    max-blocks-changed:
-        default: -1                # 单次操作默认最多变更多少方块（-1 = 不限制）
-        maximum: -1                # //limit 能调到的上限（-1 = 不限制）
-    vertical-height:
-        default: 256               # 垂直方向操作的最大高度
-    max-polygonal-points:
-        default: -1                # //sel poly 多边形默认最多顶点数（-1 = 用下面的 maximum）
-        maximum: 20                # 多边形选区允许的最大顶点数
-    max-radius: -1                 # //sphere、//cyl 等半径类命令的最大半径（-1 = 不限制）
-    max-super-pickaxe-size: 5      # 超级镐（//sp）范围模式的最大尺寸
-    max-brush-radius: 5            # 笔刷（//brush）最大半径
-    butcher-radius:
-        default: -1                # //butcher 清理生物的最大半径（-1 = 不限制）
+# plugins/WorldEdit/config.yml（缩进用 4 个空格，不要用 Tab）
+limits: # 操作上限
+    max-blocks-changed: # 单次操作最多变更方块数，-1 不限制
+        default: -1
         maximum: -1
-    disallowed-blocks:             # 禁止用于填充/替换的方块（默认是一批易「掉落」的物理方块）
+    vertical-height: # 垂直方向操作最大高度
+        default: 256
+    max-polygonal-points: # 多边形选区（//sel poly）最多顶点数
+        default: -1
+        maximum: 20
+    max-radius: -1 # 半径类命令最大半径，-1 不限制
+    max-super-pickaxe-size: 5 # 超级镐范围模式最大尺寸
+    max-brush-radius: 5 # 笔刷最大半径
+    butcher-radius: # //butcher 清理生物半径，-1 不限制
+        default: -1
+        maximum: -1
+    disallowed-blocks: # 禁止用于填充/替换的方块，改成 [] 全部放开
     - "minecraft:oak_sapling"
+    - "minecraft:jungle_sapling"
+    - "minecraft:dark_oak_sapling"
+    - "minecraft:spruce_sapling"
+    - "minecraft:birch_sapling"
+    - "minecraft:acacia_sapling"
+    - "minecraft:black_bed"
+    - "minecraft:blue_bed"
+    - "minecraft:brown_bed"
+    - "minecraft:cyan_bed"
+    - "minecraft:gray_bed"
+    - "minecraft:green_bed"
+    - "minecraft:light_blue_bed"
+    - "minecraft:light_gray_bed"
+    - "minecraft:lime_bed"
+    - "minecraft:magenta_bed"
+    - "minecraft:orange_bed"
+    - "minecraft:pink_bed"
+    - "minecraft:purple_bed"
+    - "minecraft:red_bed"
+    - "minecraft:white_bed"
+    - "minecraft:yellow_bed"
+    - "minecraft:powered_rail"
+    - "minecraft:detector_rail"
+    - "minecraft:short_grass"
+    - "minecraft:dead_bush"
+    - "minecraft:moving_piston"
+    - "minecraft:piston_head"
+    - "minecraft:sunflower"
+    - "minecraft:rose_bush"
+    - "minecraft:dandelion"
+    - "minecraft:poppy"
+    - "minecraft:brown_mushroom"
+    - "minecraft:red_mushroom"
     - "minecraft:tnt"
+    - "minecraft:torch"
+    - "minecraft:fire"
+    - "minecraft:redstone_wire"
+    - "minecraft:wheat"
+    - "minecraft:potatoes"
+    - "minecraft:carrots"
+    - "minecraft:melon_stem"
+    - "minecraft:pumpkin_stem"
+    - "minecraft:beetroots"
+    - "minecraft:rail"
+    - "minecraft:lever"
+    - "minecraft:redstone_torch"
+    - "minecraft:redstone_wall_torch"
+    - "minecraft:repeater"
+    - "minecraft:comparator"
+    - "minecraft:stone_button"
+    - "minecraft:birch_button"
+    - "minecraft:acacia_button"
+    - "minecraft:dark_oak_button"
+    - "minecraft:jungle_button"
+    - "minecraft:oak_button"
+    - "minecraft:spruce_button"
+    - "minecraft:cactus"
+    - "minecraft:sugar_cane"
     - "minecraft:bedrock"
-    # ……完整列表见你服生成的 config.yml；想彻底放开可改成 []
 
-# ========= 背包模式（防作弊/防熊进阶）=========
-use-inventory:
-    enable: false                  # 开启后 WorldEdit 只能使用玩家背包里真实拥有的方块来填充
-    allow-override: true           # 是否允许用权限绕过（默认 true；生存向公益服可改 false）
-    creative-mode-overrides: false # 创造模式玩家是否无视背包限制
+use-inventory: # 背包模式：只能用背包里真实有的方块填充
+    enable: false # 是否开启背包模式
+    allow-override: true # 是否允许用权限绕过
+    creative-mode-overrides: false # 创造模式是否无视背包限制
 
-# ========= 建筑文件（schematic）=========
-saving:
-    dir: schematics                # //schem 保存的建筑文件目录（相对插件目录，即 plugins/WorldEdit/schematics）
+logging: # 命令日志
+    log-commands: false # 是否记录命令使用
+    file: worldedit.log # 日志文件名
+    format: "[%1$tY-%1$tm-%1$td %1$tH:%1$tM:%1$tS %4$s]: %5$s%6$s%n" # 日志格式（java.util.Formatter 格式串）
 
-# ========= 快照（//restore 用）=========
-snapshots:
-    directory:                     # 快照目录，默认为空（= 关闭快照功能）。填入目录名后可用 //restore 回滚地形
+super-pickaxe: # 超级镐
+    drop-items: true # 单格超级镐破坏方块是否掉落物品
+    many-drop-items: false # 范围超级镐是否掉落物品
 
-# ========= 其他常用 =========
-show-help-on-first-use: true       # 玩家第一次使用时是否发送欢迎/帮助信息（嫌吵可关）
-server-side-cui: true              # 是否开启服务端选区可视化（//sel 高亮框）
-command-block-support: false       # 是否允许命令方块执行 WorldEdit 命令（谨慎开启）
-navigation-wand:
-    item: minecraft:compass        # 导航魔杖默认物品
-    max-distance: 100              # 导航传送的最大距离
-no-op-permissions: false           # 是否把「未声明权限的玩家」默认当作有全部权限（除非你清楚后果，保持 false）
+snapshots: # 快照（//restore 用）
+    directory: # 快照目录，留空关闭快照
+
+navigation-wand: # 导航魔杖
+    item: minecraft:compass # 导航魔杖物品
+    max-distance: 100 # 导航传送最大距离
+
+scripting: # CraftScript 脚本
+    timeout: 3000 # 脚本超时（毫秒）
+    dir: craftscripts # 脚本目录
+
+saving: # 建筑文件
+    dir: schematics # //schem 保存目录
+
+files: # 文件
+    allow-symbolic-links: false # 是否允许符号链接
+
+history: # 历史记录（//undo 用）
+    size: 15 # 每人保留多少步撤销记录
+    expiration: 10 # 记录保留分钟数
+
+calculation: # 表达式计算
+    timeout: 100 # 计算超时（毫秒）
+
+debugging: # 调试
+    trace-unflushed-sessions: false # 未正常结束的操作是否打印调试信息
+
+wand-item: minecraft:wooden_axe # 选区魔杖物品
+shell-save-type: # //schematic 保存类型，留空默认
+no-op-permissions: false # 未声明权限的玩家是否默认有全部权限
+debug: false # 调试模式
+show-help-on-first-use: true # 首次使用是否发送帮助信息
+server-side-cui: true # 服务端选区可视化
+command-block-support: false # 是否允许命令方块执行 WorldEdit 命令

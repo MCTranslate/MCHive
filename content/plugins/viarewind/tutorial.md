@@ -13,7 +13,7 @@ sections:
   - id: lang
     name: 汉化机制
     file: lang.md
-    description: 无独立语言文件 — 同属协议翻译层，不面向玩家输出文案
+    description: 原版英文语言条目，中文注释
 downloads: []
 ---
 

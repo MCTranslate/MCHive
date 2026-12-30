@@ -13,7 +13,7 @@ sections:
   - id: lang
     name: 汉化机制
     file: lang.md
-    description: GSit 共 19 个语言文件，含 zh_cn.yml 简体中文与 zh_tw.yml 繁体中文
+    description: 原版英文语言条目，中文注释
 ---
 
 ## GSit 安装教程

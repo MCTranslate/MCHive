@@ -13,7 +13,7 @@ sections:
   - id: lang
     name: Lang 汉化
     file: lang.md
-    description: 本插件没有语言文件 — 本页提供常用变量（占位符）的中文注解速查表
+    description: 原版英文语言条目，中文注释
 ---
 
 ## PlaceholderAPI 安装教程

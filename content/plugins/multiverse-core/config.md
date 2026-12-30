@@ -1,16 +1,4 @@
-# === Multiverse-Core worlds.yml（5.x 中文注释版）===
-# 位置: plugins/Multiverse-Core/worlds.yml
-# 这里保存「每个世界的属性」，是 Multiverse 新手最常编辑的文件
-# 建议停服修改，改完启动即可；或在游戏内执行 /mv reload
-#
-# 【5.x 结构说明】
-# 文件顶层的每个键就是一个世界（键名 = 世界名，默认三界通常是 world / world_nether / world_the_end；
-# 世界名里的点号 . 会写成 [dot]），键下面才是该世界的属性。
-# 4.x 旧格式里的 `worlds:` 外层、`==: MVWorld` 标记，以及 `color`/`style` 字段，
-# 在 5.x 已被官方自动迁移移除，请勿再照旧教程填写。
-#
-# 下面以一个名为 world 的世界为例，所列值即 5.x 的默认值。
-
+# plugins/Multiverse-Core/worlds.yml
 world:
   # ---------- 基础属性 ----------
   alias: ''                     # 世界显示别名（/mv list、传送提示中显示），支持 & 颜色代码

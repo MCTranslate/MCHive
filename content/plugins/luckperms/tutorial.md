@@ -13,11 +13,11 @@ sections:
   - id: lang
     name: Lang 汉化
     file: lang.md
-    description: LuckPerms 自带完整多语言系统，一行命令即可安装中文语言包
+    description: 原版英文语言条目，中文注释
   - id: config
     name: Config 汉化
     file: config.md
-    description: LuckPerms 配置文件中文注释版，涵盖存储方式与多服务器同步
+    description: 原版英文配置，中文注释
 downloads: []
 ---
 

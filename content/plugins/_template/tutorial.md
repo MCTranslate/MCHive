@@ -14,14 +14,14 @@ sections:
   - id: lang
     name: Lang 汉化
     file: lang.md
-    description: 中文语言文件说明（可选，删掉整行亦可）
+    description: 原版英文语言条目，中文注释
   - id: config
     name: Config 汉化
     file: config.md
-    description: 配置文件中文注释版说明（可选）
+    description: 原版英文配置，中文注释
 downloads:
   - name: 请填插件真实读取的文件名
-    description: 说明这个文件的用途，以及该放到插件的哪个目录
+    description: 原版英文配置，中文注释
     path: /downloads/plugins/your-plugin-id/<真实文件名>
 ---
 
@@ -42,12 +42,7 @@ downloads:
   5. 运行 npm run validate && npm run build。它会校验 frontmatter，包括 pricing 和付费声明，并生成静态页面。不需要手写索引。
   6. 详细字段说明见 schemas/plugin.schema.json。
 
-  ⚠ 语言文件先核实插件实际读取的格式和文件名，不要凭猜测：
-     - EssentialsX 用 messages_<locale>.properties（Java properties，非 YAML），且自带简体中文，无需下载
-     - WorldEdit 用 lang/*.json（内置 zh-CN）
-     - 有些插件（如 LuckPerms）没有语言文件。这种情况「Lang 汉化」页只写启用方式，不要提供下载
-     - 如果提供的文件插件根本不读（格式或文件名不对），读者照做也不会生效，比不提供更糟
-     核对方法：下载官方 jar，解包后查看实际的语言资源文件；也可以查官方文档。
+  lang.md / config.md 格式：原版英文条目，补中文注释即可，不要写说明散文。
 -->
 
 ## 插件名 安装教程

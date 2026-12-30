@@ -1,56 +1,36 @@
-# Carbon 汉化机制
-
-## 一、结论：自带简繁中文，开箱即用
-
-Carbon 的语言文件在仓库里共 **20 个**，中文占 2 个：
-
-```
-messages-zh_CN.properties      ← 简体中文
-messages-zh_TW.properties      ← 繁体中文
-```
-
-命名是 Java `.properties` 的标准写法（`messages-` 前缀 + 语言码 + 后缀），**跟随玩家客户端语言自动切换**。
-
-> ⚠️ 文档里前面提过「未核实到汉化机制」，那是当时的核实没查到仓库。**现已核实：Carbon 有官方中文语言文件**，本节即为更正。
-
-## 二、怎么切换
-
-默认跟随客户端语言，简体客户端自动生效。
-
-如果服务器里玩家客户端语言五花八门、想强制统一，在 `plugins/Carbon/config.yml` 里找 locale 相关的配置项改成 `zh_CN`。**具体配置键名请以你手上版本的 `config.yml` 为准**——Carbon 3.x 还是 beta，配置结构可能继续变。
-
-## 三、想改文案
-
-1. 进 `plugins/Carbon/`，找语言覆盖目录（Carbon 3.x 用 `lang/` 子目录承载自定义语言，具体结构以实际生成的目录为准）
-2. 复制一份 `messages-zh_CN.properties` 进去改
-3. 重启服务器
-
-**不要直接改 jar 里的文件**——升级就没了。
-
-## 四、三个容易踩的坑
-
-**改了没生效**
-
-Carbon 是 beta，语言文件在启动时加载。改完必须**完整重启**，`/reload` 不行。
-
-**简繁体选错了**
-
-`zh_CN` 是简体，`zh_TW` 是繁体（**注意不是 `zh_HK`**，Carbon 没有这个文件）。给大陆玩家用 `zh_CN`。
-
-**beta 版的配置不兼容**
-
-`3.0.0-beta.39` 是 beta 通道。**beta 之间升级不保证配置兼容**，跨版本升级前务必备份 `plugins/Carbon/`。真要上生产服，等正式版。
-
-## 五、什么不会被汉化
-
-语言文件只管**界面提示文本**。这些仍然需要你自己处理：
-
-- **频道显示名和格式** —— 在频道配置里写，支持 MiniMessage，可以直接写中文
-- **自定义消息模板**（Discord 转发内容、跨服同步消息）—— 在对应配置里写
-- **第三方扩展的文案** —— 各写各的
-
-## 下一步
-
-- [插件汉化与本地化完全指南](#/guide/plugin-localization) — 全站汉化机制总表
-- [聊天系统设计](#/guide/chat-system) — 频道制怎么配
-- [插件汉化与本地化完全指南](#/guide/plugin-localization)
+# plugins/CarbonChat/locale/messages-zh_CN.properties（官方简体中文，节选）
+channel.change=<green>你正在 </green><channel><green> 频道上聊天</green>
+command.clearchat.description=清空所有玩家的聊天框.
+command.help.description=Carbon 命令列表.
+command.ignore.description=屏蔽指定玩家的消息.
+command.join.description=加入你上次离开的频道.
+command.leave.description=离开你当前的频道.
+command.mute.description=禁言指定玩家, 阻止指定玩家发送消息.
+command.nickname.description=显示你的昵称.
+command.reload.description=重载配置.
+command.reply.description=向最近私信你的玩家发送消息.
+command.togglemsg.description=允许或禁止其他玩家向你发送消息.
+command.unignore.description=取消屏蔽指定玩家的消息.
+command.unmute.description=取消禁言指定玩家.
+command.whisper.description=向指定玩家发送私聊消息.
+config.reload.failed=<red>配置加载失败
+config.reload.success=<green>配置加载成功
+error.command.no_permission=<red>你没有执行此命令的权限.
+error.command.invalid_syntax=<red>无效命令, 正确用法\: <white>/</white><gray><syntax></gray>
+ignore.now_ignoring=<green>你现在正在屏蔽<target>
+ignore.no_longer_ignoring=<green>你不再屏蔽<target>
+mute.alert.target=<red>你已被禁言
+mute.cannot_speak=<red>你被禁言时不能发言
+mute.unmute.alert.target=<green>你已被取消禁言
+nickname.set=<green>你的昵称已设置为 </green><nickname>
+nickname.reset=<gold>你已重置自己的昵称
+nickname.show=<green>你的昵称是</green> <nickname>
+reply.target.missing=<red>没有回复
+whisper.ignored_by_target=<red><target> <red>已经屏蔽你的私信
+whisper.toggled.on=你开启了私信的接收.
+whisper.toggled.off=你关闭了私信的接收.
+channel.cooldown=<red>请等待 <remaining> 秒后再聊天\!
+channel.joined=<green>你已重新加入该频道</green>
+channel.left=<red>你已离开该频道</red>
+channel.no_permission=<red>你没有权限进入该频道</red>
+channel.not_found=<red>找不到该频道</red>

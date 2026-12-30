@@ -13,7 +13,7 @@ sections:
   - id: lang
     name: Lang 汉化
     file: lang.md
-    description: 内置 `lang.zh.yml`（97 行简体中文），生成后可直接编辑覆盖
+    description: 原版英文语言条目，中文注释
 ---
 
 ## ChestShop 安装教程

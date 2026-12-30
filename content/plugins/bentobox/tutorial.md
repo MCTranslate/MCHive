@@ -13,7 +13,7 @@ sections:
   - id: lang
     name: 汉化机制
     file: lang.md
-    description: locales/<locale>.yml 语言文件结构，默认跟随客户端、需在 config.yml 显式设 locale 才能锁中文
+    description: 原版英文语言条目，中文注释
 downloads: []
 ---
 

@@ -13,11 +13,11 @@ sections:
   - id: config
     name: Config 汉化
     file: config.md
-    description: config.yml 关键项中文注释版，含 Bot Token 与频道 ID 配置
+    description: 原版英文配置，中文注释
   - id: lang
     name: Lang 说明
     file: lang.md
-    description: 消息模板在 config.yml 中自定义，无独立语言文件
+    description: 原版英文语言条目，中文注释
 ---
 
 ## DiscordSRV 安装教程

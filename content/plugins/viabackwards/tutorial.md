@@ -13,7 +13,7 @@ sections:
   - id: lang
     name: 汉化机制
     file: lang.md
-    description: 无独立语言文件 — 它的提示消息走英文硬编码，但玩家实际看到的提示由 ViaVersion 决定
+    description: 原版英文语言条目，中文注释
 downloads: []
 ---
 

@@ -13,7 +13,7 @@ sections:
   - id: lang
     name: 汉化机制
     file: lang.md
-    description: Multiverse-Inventories 内置简繁中文语言文件（multiverse-inventories_zh.properties），跟随客户端语言自动切换
+    description: 原版英文语言条目，中文注释
 downloads: []
 ---
 

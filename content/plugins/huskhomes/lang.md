@@ -1,74 +1,34 @@
-# HuskHomes 汉化机制
-
-> ⚠️ **本节结论尚未完成独立核实，请谨慎对待。**
->
-> 编写时曾定位到 HuskHomes 官方仓库中含 `zh-cn` 与 `zh-tw` 两个中文语言文件（共 17 个语言文件），但**本站复核时无法通过公开渠道重新定位到该仓库**（jsDelivr 对 `William278/HuskHomes` 的多个分支与版本均返回 404）。
->
-> 在你实际使用前，**请以服务器上生成的目录为准**：启动一次后看它生成了哪些语言文件。如果里面有 `locales/` 目录且带 `zh-` 开头的文件，说明汉化确实存在，照下面的方法切换即可。
-
-## 一、预期结论：应当自带简繁中文
-
-按编写时的核实结果，HuskHomes 的语言文件结构是：
-
-```
-plugins/HuskHomes/locales/
-├── en.yml        ← 英文（基准）
-├── zh-cn.yml     ← 简体中文
-└── zh-tw.yml     ← 繁体中文
-```
-
-当时记录的语言列表包含保加利亚语、德语、西班牙语、法语、意大利语、日语、韩语、波兰语、巴西葡萄牙语、俄语、土耳其语、乌克兰语、越南语，以及简繁中文共 17 个。
-
-**以你实际目录为准**——不同版本的目录名和文件名可能变化。
-
-## 二、怎么切换
-
-预期是**默认跟随玩家客户端语言**，简体客户端自动生效。
-
-想强制统一，在 `plugins/HuskHomes/config.yml` 里找 `locale` 相关配置项改成 `zh-cn`。**具体配置键名请以你手上版本的 `config.yml` 为准**，不要照抄本节。
-
-## 三、能汉化的是什么
-
-按编写时的核实，HuskHomes 的语言文件覆盖玩家能看到的全部文本：
-
-| 内容 | 是否汉化 |
-|------|---------|
-| 家的列表菜单 | ✅ |
-| 传送请求相关提示 | ✅ |
-| 系统消息（成功/失败/无权限等） | ✅ |
-| 命令帮助 | ✅ |
-
-## 四、想改文案
-
-1. 找到 `plugins/HuskHomes/` 下的语言覆盖目录（**具体结构以你版本实际生成的目录为准**）
-2. 复制一份 `zh-cn.yml` 进去改
-3. 完整重启服务器
-
-**不要直接改 jar 里的文件** —— 升级就没了。
-
-## 五、没找到中文语言文件怎么办
-
-如果你的 `plugins/HuskHomes/` 目录里**没有**带 `zh-` 的文件，说明这个版本不带中文。可以：
-
-1. 去插件的 Discord / GitHub Issues 问维护者有没有汉化计划
-2. 自己补：在 `locales/` 下建 `zh-cn.yml`，对照 `en.yml` 逐条翻译。YAML 格式，保存时**必须用 UTF-8**
-3. 或者用运行时翻译类插件
-
-## 六、三个容易踩的坑
-
-**改了没生效**
-
-语言文件在启动时读取。改完**必须完整重启**，`/reload` 不行。
-
-**占位符被删了**
-
-语言文件里有 `%player%` 这类占位符。翻译时只换文案，别动占位符，否则玩家名字会显示不出来。
-
-**用记事本存成了 ANSI**
-
-YAML 文件必须存 **UTF-8**。存成 ANSI/GBK 会导致解析失败，症状是菜单显示乱码甚至整个配置文件读不出来。
-
-## 下一步
-
-- [安装教程](#/plugin/huskhomes) — 传送点、跨服传送怎么配
-- [插件汉化与本地化完全指南](#/guide/plugin-localization) — 全站汉化机制总表
+# plugins/HuskHomes/messages-zh-cn.yml（config.yml 里 language: zh-cn）
+locales:
+  teleporting_warmup_start: '<#00FB9A>你将在</#00FB9A> <bold><#00FB9A>%1%</#00FB9A></bold> <#00FB9A>秒后被传送,请不要移动…</#00FB9A>'
+  teleporting_cancelled_movement: '<#FF7E5E>传送取消: 你移动了!</#FF7E5E>'
+  teleporting_cancelled_damage: '<#FF7E5E>传送取消: 你受到了伤害!</#FF7E5E>'
+  teleporting_complete: '<#00FB9A>传送完成!</#00FB9A>'
+  teleporting_action_bar_warmup: '<#00FB9A>将在</#00FB9A> <bold><#00FB9A>%1%</#00FB9A></bold><#00FB9A>秒后传送…</#00FB9A>'
+  teleporting_action_bar_cancelled: '<#FF7E5E>传送取消!</#FF7E5E>'
+  tpa_request_sent: '<#00FB9A>已发送传送请求,请求传送到</#00FB9A> <bold><#00FB9A>%1%</#00FB9A></bold>'
+  tpahere_request_sent: '<#00FB9A>已发送传送请求,请求</#00FB9A> <bold><#00FB9A>%1%</#00FB9A></bold> <#00FB9A>传送到你的位置</#00FB9A>'
+  tpa_request_received: '<bold><#00FB9A>%1%</#00FB9A></bold> <#00FB9A>请求传送到你的位置</#00FB9A>'
+  tpahere_request_received: '<bold><#00FB9A>%1%</#00FB9A></bold> <#00FB9A>请求你传送到他的位置</#00FB9A>'
+  teleport_request_accepted_confirmation: '<#00FB9A>已接受 %1% 的传送请求</#00FB9A>'
+  teleport_request_declined_confirmation: '<#FF7E5E>已拒绝 %1% 的传送请求</#FF7E5E>'
+  teleport_request_accepted: '<#00FB9A>%1% 接受了你的传送请求</#00FB9A>'
+  teleport_request_declined: '<#FF7E5E>%1% 拒绝了你的传送请求</#FF7E5E>'
+  tpignore_toggle_on: '<#00FB9A>你已</#00FB9A> <bold><#00FB9A>忽略</#00FB9A></bold> <#00FB9A>传送请求</#00FB9A> %1%'
+  tpignore_toggle_off: '<#00FB9A>你已</#00FB9A> <bold><#00FB9A>恢复接收</#00FB9A></bold> <#00FB9A>传送请求</#00FB9A> %1%'
+  home_list_page_title: '<#00FB9A>%1% 的家:</#00FB9A> <#00FB9A>(%2%-%3% 共</#00FB9A><bold><#00FB9A>%4%</#00FB9A></bold><#00FB9A>个)</#00FB9A><br/>'
+  public_home_list_page_title: '<#00FB9A>☀ 公共家:</#00FB9A> <#00FB9A>(%1%-%2% 共</#00FB9A><bold><#00FB9A>%3%</#00FB9A></bold><#00FB9A>个)</#00FB9A><br/>'
+  warp_list_page_title: '<#00FB9A>地标:</#00FB9A> <#00FB9A>(%1%-%2% 共</#00FB9A><bold><#00FB9A>%3%</#00FB9A></bold><#00FB9A>个)</#00FB9A><br/>'
+  home_deleted: '<#00FB9A>成功删除家</#00FB9A> <bold><#00FB9A>%1%</#00FB9A></bold>'
+  warp_deleted: '<#00FB9A>成功删除地标</#00FB9A> <bold><#00FB9A>%1%</#00FB9A></bold>'
+  set_home_success: '<#00FB9A>成功设置家</#00FB9A> <bold><#00FB9A>%1%</#00FB9A></bold>'
+  set_warp_success: '<#00FB9A>成功设置地标</#00FB9A> <bold><#00FB9A>%1%</#00FB9A></bold>'
+  set_spawn_success: '<#00FB9A>将重生点更新到你所在的位置</#00FB9A>'
+  delete_all_homes_success: '<#00FB9A>成功删除家</#00FB9A> <bold><#00FB9A>%1%</#00FB9A></bold>'
+  delete_all_warps_success: '<#00FB9A>成功删除服务器</#00FB9A> <bold><#00FB9A>%1%</#00FB9A></bold> <#00FB9A>所有的地标</#00FB9A>'
+  return_by_death_notification: '<gray>回到上一个位置?</gray> <#00FB9A><click:run_command:''/huskhomes:back''><hover:show_text:''<#00FB9A>点击传送\n<gray>返回上一位置</gray></#00FB9A>''>[⏪ 点击传送]</hover></click></#00FB9A>'
+  reload_complete: '<bold><#00FB9A>HuskHomes</#00FB9A></bold> <#00FB9A>| 成功重载配置与消息文件.</#00FB9A><br><#00FB9A>⚠ 请确保所有服务器上的配置文件最新!</#00FB9A><br><italic><#00FB9A>部分设置可能需要重启服务器才能生效.</#00FB9A></italic>'
+  up_to_date: '<bold><#00FB9A>HuskHomes</#00FB9A></bold> <#00FB9A>| 你正在使用最新版本的HuskHomes (v%1%)</#00FB9A>'
+  update_available: '<bold><#FF7E5E>HuskHomes</#FF7E5E></bold> <#FF7E5E>| 有新版本的 HuskHomes 可用: v%1% (当前版本: v%2%).</#FF7E5E>'
+  set_home_used_free_slots: '<gray>ℹ 你设置完了 %1% 个免费的家,额外设置一个家将花费 %2%</gray>'
+  economy_transaction_complete: '<gray>ℹ %1% 已从您的账户中扣除.(%2%)</gray>'

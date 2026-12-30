@@ -13,7 +13,7 @@ sections:
   - id: lang
     name: 汉化机制
     file: lang.md
-    description: locale/<locale>.yml 单文件结构，中文用下划线命名（zh_CN），共两款中文语言包
+    description: 原版英文语言条目，中文注释
 downloads: []
 ---
 

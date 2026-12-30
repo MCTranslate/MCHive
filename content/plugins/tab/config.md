@@ -1,46 +1,101 @@
-# === TAB config.yml 关键段（中文注释版 · 基于 6.2.0）===
-# 位置: plugins/TAB/config.yml（首次启动后自动生成）
-# TAB 使用配置自动迁移——升级后旧配置会自动转换为新格式，不支持降级
-# 改完执行 /tab reload 生效
+# plugins/TAB/config.yml（节选；文本值可直接改中文）
+header-footer:                  # Tab 列表顶部/底部
+  enabled: true
+  designs:
+    default:
+      header:                   # 顶部文字（多行）
+        - "&3&lServer name"
+        - "&r&7&l>> %animation:Welcome%&3 &l%player%&7&l! &7&l<<"
+        - "&r&7Online players: &f%online%"
+        - "&6Online staff: &e%staffonline%"
+      footer:                   # 底部文字
+        - "%animation:time%"
+        - "&2Ping: %ping%"
+        - "&7&l Used memory: %memory-used% MB / %memory-max% MB"
+        - "&r&7Visit our webpage %animation:web%"
 
-# ═══════════ Tab 列表（Header/Footer）═══════════
-tablist:
-  enabled: true                 # 是否启用 Tab 列表的 Header/Footer
-  header:                       # Tab 列表顶部文字，支持多行
-    - '&3&lMCHive 服务器'
-    - '&7在线: &a%online%&7/&a%maxplayers%'
-  footer:                       # Tab 列表底部文字
-    - '&7延迟: &f%ping%'
+tablist-name-formatting:        # Tab 列表名字格式
+  enabled: true
+  disable-condition: '%world%=disabledworld'  # 在该世界禁用
 
-# ═══════════ 侧边栏记分板 ═══════════
-scoreboard:
-  enabled: false                # 默认关闭，改为 true 启用侧边栏
-  title: '&a&l服务器信息'
-  lines:                        # 每行一个占位符条目
-    - '&7在线: &f%online%'
-    - '&7延迟: &f%ping%'
-    - '&7余额: &f%vault_eco_balance%'
+scoreboard-teams:               # 头顶名牌与排序
+  enabled: true
+  enable-collision: true        # 玩家碰撞
+  invisible-nametags: false     # 隐形时隐藏名牌
+  sorting-types:                # Tab 列表排序规则
+    - "GROUPS:owner,admin,mod,helper,builder,vip,default"  # 按权限组排
+    - "PLACEHOLDER_A_TO_Z:%player%"  # 再按玩家名排
+  case-sensitive-sorting: true  # 排序区分大小写
+  can-see-friendly-invisibles: false  # 能看见同队隐形玩家
 
-# ═══════════ BossBar ═══════════
-bossbar:
-  enabled: false                # 默认关闭
-  bars:                         # BossBar 定义（需在 bossbar 段里先定义再引用）
+playerlist-objective:           # Tab 列表右侧数值
+  enabled: true
+  value: "%ping%"               # 显示延迟
+  fancy-value: "&7Ping: %ping%"
+  render-type: INTEGER
 
-# ═══════════ 名字与排序 ═══════════
-nametags:
-  enabled: true                 # 是否修改玩家头顶名称
-  format: '%luckperms_prefix%%player%'  # 头顶名称格式
+belowname-objective:            # 头顶名字下方数值
+  enabled: false
+  value: "%health%"             # 显示生命值
+  fancy-value: "&c%health%"
+  title: "&cHealth"
+  view-distance: 10             # 可见距离
 
-# ═══════════ 玩家列表排序 ═══════════
-sort:
-  enabled: true                 # 按 Tab 列表中的排序规则排序
-  type: 'GROUPS'                # 按权限组排序（也可按 WEIGHT 等）
+bossbar:                        # Boss 血条
+  enabled: false
+  toggle-command: /bossbar      # 玩家开关命令
+  remember-toggle-choice: false # 记住玩家的开关选择
+  bars:
+    ServerInfo:
+      style: "PROGRESS"         # 样式：PROGRESS / NOTCHED_6 / NOTCHED_10 / NOTCHED_12 / NOTCHED_20
+      color: "%animation:barcolors%"  # 颜色
+      progress: "100"           # 进度（%）
+      text: "&fWebsite: &bwww.domain.com"
 
-# ═══════════ 防滥用 ═══════════
-anti-override:
-  enabled: true                 # 防止其他插件覆盖 TAB 的显示效果
-```
+scoreboard:                     # 侧边栏记分板
+  enabled: false
+  toggle-command: /sb
+  remember-toggle-choice: false
+  delay-on-join-milliseconds: 0 # 进服后延迟显示（毫秒）
+  scoreboards:
+    scoreboard:
+      title: "<#E0B11E>MyServer</#FF0000>"
+      lines:
+        - "&7%date%"
+        - "&6Online:"
+        - "* &eOnline&7: &f%online%"
+        - "* &eCurrent World&7: &f%worldonline%"
+        - "* &eStaff&7: &f%staffonline%"
+        - "&6Personal Info:"
+        - "* &bRank&7: &f%group%"
+        - "* &bPing&7: &f%ping%&8ms"
+        - "* &bWorld&7: &f%world%"
 
-> **以上键名为 TAB 6.2.0 的典型结构**。完整键以你生成的 `config.yml` 为准——TAB 会在首次启动时生成带注释的默认配置。
->
-> **占位符来源**：`%luckperms_prefix%` 需要 PAPI 的 LuckPerms 扩展；`%vault_eco_balance%` 需要 PAPI 的 Vault 扩展；`%online%` / `%ping%` 是 TAB 的内部变量。
+placeholders:
+  date-format: "dd.MM.yyyy"     # 日期格式
+  time-format: "[HH:mm:ss / h:mm a]"  # 时间格式
+  time-offset: 0                # 时间偏移（小时）
+  register-tab-expansion: false # 注册 TAB 的 PAPI 扩展
+  locale: en-US                 # 语言地区
+
+placeholder-refresh-intervals:  # 变量刷新间隔（毫秒）
+  default-refresh-interval: 500
+  "%server_tps_1_colored%": 1000
+  "%player_health%": 200
+  "%player_ping%": 1000
+
+assign-groups-by-permissions: false  # 用权限节点分配组（不用权限插件的组）
+permission-refresh-interval: 1000    # 权限/组刷新间隔（毫秒）
+debug: false                         # 调试日志
+
+mysql:                          # MySQL（跨服同步用）
+  enabled: false
+  host: 127.0.0.1
+  port: 3306
+  database: tab
+  username: user
+  useSSL: true
+
+components:
+  minimessage-support: true     # 支持 MiniMessage 格式
+config-version: 8               # 配置版本，不要改

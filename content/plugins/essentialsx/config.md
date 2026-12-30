@@ -1,9 +1,4 @@
-# === EssentialsX 配置文件（中文注释版 · 基于 2.22.0）===
-# 位置: plugins/Essentials/config.yml（首次启动后自动生成，共 1300+ 行）
-# 下面每一项的键名与默认值都取自 EssentialsX 2.22.0 的真实配置，可直接对照你的文件修改
-# ⚠ 缩进必须用空格，不能用 Tab（Bukkit 会报错）
-# 改完执行 /ess reload（或 /essentials reload）生效
-
+# plugins/Essentials/config.yml
 # ========= 语言 =========
 # 去掉行首 # 并把 en 改成 zh 即启用内置简体中文（文件中该行默认是被注释掉的）
 #locale: zh
@@ -89,9 +84,3 @@ allow-silent-join-quit: false # 是否允许静默进出服（essentials.silentj
 mails-per-minute: 1000        # 每分钟邮件上限，防刷
 max-walk-speed: 0.8           # /speed 步行速度上限
 max-fly-speed: 0.8            # /speed 飞行速度上限
-
-# ========= 这些事不靠 config 做 =========
-# 给玩家发钱      → /eco give <玩家> <金额>
-# 加权限          → 权限插件（LuckPerms 等）里分配 essentials.* 系列节点
-# 单个世界禁用某功能 → world-teleport-permissions / no-god-in-worlds 等开关
-# 完整配置说明    → https://essentialsx.net/wiki/Home.html
